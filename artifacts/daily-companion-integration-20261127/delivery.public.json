@@ -1,0 +1,45 @@
+{
+  "status": "host_deployed_physical_acceptance_pending",
+  "checks": {
+    "automatic": 57,
+    "passed": 57,
+    "failed": 0,
+    "browser": 9,
+    "review": "two concurrency findings fixed; independent review passed"
+  },
+  "runtime": {
+    "xiaozhi": "ready",
+    "context_schema": "deskbot.companion-context.v1",
+    "character_id": "shaping-001",
+    "world_revision": 21303,
+    "life_progression": "not_enabled",
+    "form_known": false,
+    "body_listeners": {
+      "touch": "waiting_network",
+      "expression": "waiting_network"
+    },
+    "instance_id": "2372c494-7d5c-4462-8629-0c5a44a0c83c"
+  },
+  "archive": {
+    "records": 27274,
+    "protected_count": 2,
+    "protected_sha256": "bab9385720b1eff8a5093ffdc1f1a77cd683e3a9bf281604650f31706b9ec122",
+    "unchanged": true
+  },
+  "source_sha256": {
+    "apps/deskbot-service/src/companion-desktop.mjs": "d9f1b192cb1f4185b80e152de3400b4e8c779a9099701e2b9de7933b13f54a15",
+    "apps/deskbot-service/src/xiaozhi-companion.mjs": "3b60fdccc5ab6aa687a7b564183de5bb6cfa5a97f4fb4b698025b91c28146e7c",
+    "apps/deskbot-service/src/app.mjs": "66a4b6f83916e03c5d46d4ca3f117c335077b72804027d00a94303196f47d5dd",
+    "apps/deskbot-service/src/chat-orchestrator.mjs": "54c4e64e8475f8c8471fdecfbcd46bd41308e9cc9cfbd759d3221ffc274cf478",
+    "apps/deskbot-service/src/prompt-composer.mjs": "8308402f8267ee8d5d673567b636b0a665131dc8e5ac82fa71fb89100501c78d",
+    "apps/deskbot-service/companion/index.html": "4e3515875c0a78e3c43687ad77469d25e6e1f5ecd99424549ab0aed8ea664882",
+    "apps/deskbot-service/companion/page.js": "906e5c4bf00c6ae5c1bf69c3e9484d07d7be89df8462bb14e34e5ff8657b1a16",
+    "apps/deskbot-service/test/companion-context.test.mjs": "a382dcdc8a1686f0d79e4d84f798aa284e7d71517c7ea430ddcad719ad89ede8",
+    "scripts/verify-companion-browser.mjs": "f3a8757035ebfbb17099af62b5110d70727a0fd1c6c59779f8424a7d9e65a193"
+  },
+  "acceptance": {
+    "firmware_changed": false,
+    "physical_voice": "pending",
+    "cloud_model_behavior": "pending"
+  }
+}

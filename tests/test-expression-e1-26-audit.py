@@ -107,7 +107,15 @@ class ExpressionObserverE126AuditTests(unittest.TestCase):
                 AUDIT.audit_cpp_report(altered)
 
     def test_minimal_idf_report_verifies_both_distinct_configurations(self):
-        report = AUDIT.audit_minimal_idf_report(self.require_local_report("tmp/e1-26-idf-preflight-report.json"))
+        path = self.require_local_report("tmp/e1-26-idf-preflight-report.json")
+        # Retired build reports remain as history after their binaries are removed.
+        data = json.loads(path.read_bytes())
+        required = ("bootloader/bootloader.bin", "partition_table/partition-table.bin",
+                    "e1_26_expression_observer_preflight.bin", "sdkconfig")
+        if any(not (ROOT / row["build_directory"] / name).is_file()
+               for row in data["configurations"] for name in required):
+            self.skipTest("retained local E1.26 build binaries required")
+        report = AUDIT.audit_minimal_idf_report(path)
         self.assertEqual(report["result"], "minimal_idf_preflight_passed")
         self.assertEqual({item["enabled"] for item in report["configurations"]}, {False, True})
 

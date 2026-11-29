@@ -7,6 +7,7 @@ import unittest
 from protocol import airboat_role_deployment as tx
 from protocol import studio_app_deployment as app
 from protocol.studio_resource_package import TABLE_SHA
+from tests.wifi_deployment_fixture import partition_table
 
 
 class PairTests(unittest.TestCase):
@@ -15,9 +16,8 @@ class PairTests(unittest.TestCase):
         cls.snapshot=b'\xff'*app.FLASH
         cls.candidate=b'A'*8192
         cls.image=b'B'*tx.SIZE
-        # Use a validated real partition table while keeping all test writes in memory.
-        source=tx.ROOT/'tmp/e3c-live-20261121-wifi-network-live2/snapshot-32m.bin'
-        cls.snapshot=cls.snapshot[:0x8000]+source.read_bytes()[0x8000:0x9000]+cls.snapshot[0x9000:]
+        # The public table fixture keeps recovery tests independent of old device captures.
+        cls.snapshot=cls.snapshot[:0x8000]+partition_table()+cls.snapshot[0x9000:]
         assert app.sha(cls.snapshot[0x8000:0x8c00])==TABLE_SHA
         cls.pins=dict(original_static_sha256=app.sha(cls.snapshot[:0x9000]+cls.snapshot[0xD000:]),
             candidate_sha256=app.sha(cls.candidate),candidate_bytes=len(cls.candidate),original_bytes=4096,

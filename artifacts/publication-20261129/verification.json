@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-29",
+  "schema": "deskbot.publication_verification/v1",
+  "edition": "PUB-2026-11-29",
+  "publication": "passed",
+  "daily_context": {"automatic_passed": 57, "browser_passed": 9, "physical_acceptance": "pending"},
+  "maintenance": {"deleted_files": 75982, "d_net_free_increase_bytes": 25645043712, "retained_artifact_mismatches": 0},
+  "current_firmware": "E3f-9d.7 alarm fix + layered r8",
+  "device_written": false,
+  "offline_suite": {"tests": 1352, "passed": 1342, "skipped": 10, "failed": 0},
+  "current_feature_suite": {"tests": 79, "passed": 78, "skipped": 1, "failed": 0},
+  "publication_unit_tests": {"tests": 18, "passed": 18},
+  "daily_context_recheck": {"tests": 8, "passed": 8},
+  "portable_installation_recovery": {"tests": 16, "passed": 16, "private_capture_required": false},
+  "workbench_check": {"pages": 36, "javascript": 45, "json": 35, "loopback_http": true},
+  "diagram": {"rendered": true, "text_labels": 29, "out_of_bounds": 0},
+  "publication_checks": {"links": true, "source_hashes": true, "sensitive_text_scan": true, "historical_records_preserved": true},
+  "peer_review": {"initial_publication": "passed", "portable_test_followup": "passed"}
+}

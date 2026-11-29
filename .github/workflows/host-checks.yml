@@ -49,7 +49,7 @@ jobs:
           python scripts/build-expression-binding-decision-e1-14.py --check
           python scripts/archived_products.py --check
           python scripts/check-publication.py
-          python scripts/build-publication-20261127.py --check
+          python scripts/build-publication-20261129.py --check
           python scripts/run-offline-checks.py
           python scripts/check-workbenches.py
       - name: Current expressions, credentials and alarms

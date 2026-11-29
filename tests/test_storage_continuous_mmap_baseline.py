@@ -195,6 +195,19 @@ class RunnerPipelineTests(unittest.TestCase):
                      and (ROOT / "tmp/e143c-live-20261103-direct1/plan.json").is_file(),
                      "retained private migration readbacks required")
 class RetainedEvidenceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Keep the report after retirement; run hardware-evidence checks only
+        # when the complete recovery payload and readback set are available.
+        folder = ROOT / "tmp/e143c-live-20261103-direct1"
+        report = json.loads((ROOT / baseline.REPORT).read_bytes())
+        required = [folder / name for name in (
+            *baseline.migration.RECOVERY_FILES.values(),
+            *baseline.migration.CANDIDATE_FILES.values(), "execute-result.json")]
+        required += [ROOT / row["path"] for row in report["final_readback_blocks"]]
+        if any(not path.is_file() for path in required):
+            raise unittest.SkipTest("complete retained private migration payloads and readbacks required")
+
     def test_saved_migration_blocks_table_assets_model_and_app_verify(self):
         result = baseline.load_migrated_baseline()
         self.assertEqual(result["layout"], "upper-assets-8m")

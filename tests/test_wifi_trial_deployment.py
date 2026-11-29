@@ -14,22 +14,34 @@ from protocol.wifi_trial_deployment import ReviewedTrial, installed_pair
 from protocol.storage_upper_experiment_esptool import Runner, _NORMAL_BOOT_MARKERS, parse_identity
 from tests.test_studio_role_release_e3f9d import FakeRunner
 from tests.test_studio_resource_adapter import FLASH_LOG, SECURITY_LOG
+from tests.wifi_deployment_fixture import snapshot as synthetic_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
-SAVED = ROOT / 'tmp/e3c-live-20261120-wifi-touch-off1'
 
 
 class WifiDeploymentTests(unittest.TestCase):
     def setUp(self):
         guard = patch.object(Runner, 'run', side_effect=AssertionError('real process in offline test'))
         guard.start(); self.addCleanup(guard.stop)
-        self.pins = json.loads((SAVED / 'wifi-pins.json').read_bytes())
-        self.pins['identity_sha256'] = parse_identity(FLASH_LOG, SECURITY_LOG).digest
-        self.reviewed = ReviewedTrial(ROOT, self.pins)
-        original = app.load(SAVED)
-        self.plan = self.reviewed.prepare_plan(original.snapshot, self.reviewed.IDENTITY_SHA, original.image)
         folder = tempfile.TemporaryDirectory(prefix='wifi-deploy-test-', dir=ROOT / 'tmp')
         self.addCleanup(folder.cleanup); self.folder = Path(folder.name)
+        snapshot, original, candidate = synthetic_snapshot()
+        elf = lambda image: image[32 + 144:32 + 176].hex()
+        report = dict(edition='E3f-9d.5-touch-wifi', lab=False, effective_config_equal=True,
+            protected_equal={'partition_table':True}, app=dict(bytes=len(candidate),sha256=app.sha(candidate)),
+            app_elf_sha256=elf(candidate))
+        profile = self.folder / 'profile'; build = profile / 'build'; build.mkdir(parents=True)
+        (build / 'report.json').write_bytes(app.canonical(report))
+        (build / 'xiaozhi.bin').write_bytes(candidate)
+        self.pins = dict(edition=report['edition'], rollback_edition='synthetic-original',
+            identity_sha256=parse_identity(FLASH_LOG, SECURITY_LOG).digest,
+            original_bytes=len(original), original_sha256=app.sha(original),
+            original_static_sha256=app.sha(snapshot[:0x9000]+snapshot[0xD000:]),
+            candidate_bytes=len(candidate), candidate_sha256=app.sha(candidate),
+            app_elf_sha256=elf(candidate), build_report_sha256=app.sha(app.canonical(report)),
+            profile=profile.relative_to(ROOT).as_posix())
+        self.reviewed = ReviewedTrial(ROOT, self.pins)
+        self.plan = self.reviewed.prepare_plan(snapshot, self.reviewed.IDENTITY_SHA, candidate)
         app.persist(self.folder, self.plan)
         spec = importlib.util.spec_from_file_location('wifi_test_deployment', ROOT / 'scripts/deploy-wifi-trial.py')
         self.module = importlib.util.module_from_spec(spec); spec.loader.exec_module(self.module)

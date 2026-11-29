@@ -2,6 +2,16 @@
 
 [简体中文](CHANGELOG.md) · [English](CHANGELOG.en.md)
 
+## 2026-11-29 · Shared daily context and workspace maintenance
+
+- The companion page, XiaoZhi life tool and text prompts share read-only daily context. Each turn keeps one world snapshot and confirmed form; 57 automated checks and 9 browser flows passed.
+- Updated bilingual overviews, pipeline illustration, architecture and next steps: daily expression → stable operation → persistent service → life and wishes → physical adoption.
+- Removed 75,982 duplicate and retired files, recovering 23.88 GiB on D:. Current firmware, recent recovery, source and the original archive remain. All 337 retained file hashes and current build inputs passed verification.
+- Published integration and cleanup records, with joint physical acceptance next for daily context, r8, alarms and browser installation/recovery.
+- Installation and recovery tests use independent synthetic inputs. Historical device checks require their complete optional evidence set, keeping public regression runnable after old captures are retired.
+
+Records: [Current update](docs/publication-20261129.md) · [Daily companion](docs/daily-companion-integration.md) · [Cleanup](docs/cleanup-20261128.md).
+
 ## 2026-11-27 · Expression creation and daily maintenance
 
 - Integrated layered r8: 29 semantics, smooth 480-to-360 adaptation, full performances, micro-motions, independent eyes, XiaoZhi mapping and base motion. Sleepy and tired share the tired artwork.
