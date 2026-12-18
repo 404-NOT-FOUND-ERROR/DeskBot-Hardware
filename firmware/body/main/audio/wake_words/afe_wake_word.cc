@@ -88,6 +88,8 @@ bool AfeWakeWord::Initialize(AudioCodec* codec, srmodel_list_t* models_list) {
     afe_data_ = afe_iface_->create_from_config(afe_config);
 
     afe_config_print(afe_config);
+    // ESP-SR keeps its own configuration and channel index arrays.
+    afe_config_free(afe_config);
 
     xTaskCreate([](void* arg) {
         auto this_ = (AfeWakeWord*)arg;

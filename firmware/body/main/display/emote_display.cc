@@ -29,6 +29,9 @@
 #include "gfx.h"
 #include "vocat_base_control.h"
 #include "expression_emote.h"
+#if DESKBOT_FRAME_TIMING
+#include "studio_frame_timing.h"
+#endif
 #if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE
 #include "studio_role_player.h"
 #if CONFIG_DESKBOT_ROLE_ACTIVATION_ENABLE
@@ -74,14 +77,31 @@ static void OnFlushCallback(int x_start, int y_start, int x_end, int y_end, cons
 {
     (void)manager;
 
+#if DESKBOT_FRAME_TIMING
+    deskbot_frame_trace_mark(TraceLcd, TraceLock);
+    bool submitted = false;
+    bool completed = false;
+#endif
     lv_display_t *disp = lv_display_get_default();
     if (disp != nullptr) {
         bool state = esp_lv_adapter_get_dummy_draw_enabled(disp);
         if (state) {
-            esp_lv_adapter_dummy_draw_blit(
+            const esp_err_t result = esp_lv_adapter_dummy_draw_blit(
                 disp, x_start, y_start, x_end, y_end, data, true);
+#if DESKBOT_FRAME_TIMING
+            submitted = true;
+            completed = result == ESP_OK;
+#else
+            (void)result;
+#endif
         }
     }
+#if DESKBOT_FRAME_TIMING
+    const bool valid_area = x_end > x_start && y_end > y_start;
+    const uint32_t pixels = valid_area ? uint32_t(x_end - x_start) * uint32_t(y_end - y_start) : 0;
+    deskbot_frame_timing_tile(pixels, submitted, completed, esp_timer_get_time());
+    deskbot_frame_trace_mark(TraceLcd, TraceDone);
+#endif
     // ESP_LOGI(TAG, "OnFlushCallback: x_start: %d, y_start: %d, x_end: %d, y_end: %d", x_start, y_start, x_end, y_end);
     emote_notify_flush_finished(manager);
 }
@@ -102,14 +122,26 @@ static emote_handle_t InitializeEmote(const esp_lcd_panel_handle_t panel, const 
             .swap = true,
             .double_buffer = true,
             .buff_dma = false,
+#if DESKBOT_N32R16_PROFILE
+            .buff_spiram = true,
+#endif
         },
         .gfx_emote = {
             .h_res = width,
             .v_res = height,
+#if DESKBOT_PROCEDURAL_FACE
+            // Shorten the gap between a promoted pose and the next render tick.
+            .fps = 40,
+#else
             .fps = 30,
+#endif
         },
         .buffers = {
+#if DESKBOT_N32R16_PROFILE
+            .buf_pixels = static_cast<size_t>(width * 60),
+#else
             .buf_pixels = static_cast<size_t>(width * 16),
+#endif
         },
         .task = {
             .task_priority = 5,
@@ -244,6 +276,9 @@ void EmoteDisplay::SetChatMessage(const char* const role, const char* const cont
 {
     ESP_LOGI(TAG, "SetChatMessage: %s, %s", role, content);
     if (emote_handle_ && content && strlen(content) > 0) {
+#if DESKBOT_FRAME_TIMING
+        deskbot_frame_trace_mark(TraceSubtitle, TraceApply);
+#endif
         if ((std::strcmp(role, "system") == 0) && std::strstr(content, "xiaozhi.me")) {
             size_t len = strlen(content);
             char* new_content = new char[len + 1];
@@ -254,6 +289,9 @@ void EmoteDisplay::SetChatMessage(const char* const role, const char* const cont
         } else {
             emote_set_event_msg(emote_handle_, EMOTE_MGR_EVT_SPEAK, content);
         }
+#if DESKBOT_FRAME_TIMING
+        deskbot_frame_trace_mark(TraceSubtitle, TraceDone);
+#endif
     }
 }
 
@@ -261,9 +299,16 @@ void EmoteDisplay::SetStatus(const char* const status)
 {
     ESP_LOGI(TAG, "SetStatus: %s", status);
     if (emote_handle_ && status && strlen(status) > 0) {
+#if DESKBOT_FRAME_TIMING
+        auto mode = FrameOther;
+        if (std::strcmp(status, Lang::Strings::STANDBY) == 0) mode = FrameIdle;
+        else if (std::strcmp(status, Lang::Strings::LISTENING) == 0) mode = FrameListening;
+        else if (std::strcmp(status, Lang::Strings::SPEAKING) == 0) mode = FrameSpeaking;
+        deskbot_frame_timing_set_mode(mode);
+        deskbot_frame_trace_mark(TraceStatus, TraceApply);
+#endif
 #if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE
-        deskbot_role::SetBlocked(emote_handle_, deskbot_role::Block::Listening,
-                                 std::strcmp(status, Lang::Strings::LISTENING) == 0);
+        deskbot_role::SetListening(emote_handle_, std::strcmp(status, Lang::Strings::LISTENING) == 0);
 #endif
         if (std::strcmp(status, Lang::Strings::LISTENING) == 0) {
             emote_set_event_msg(emote_handle_, EMOTE_MGR_EVT_LISTEN, NULL);
@@ -274,6 +319,9 @@ void EmoteDisplay::SetStatus(const char* const status)
         } else if (std::strcmp(status, Lang::Strings::ERROR) == 0) {
             emote_set_event_msg(emote_handle_, EMOTE_MGR_EVT_SET, NULL);
         }
+#if DESKBOT_FRAME_TIMING
+        deskbot_frame_trace_mark(TraceStatus, TraceDone);
+#endif
     }
 }
 
@@ -292,7 +340,7 @@ void EmoteDisplay::UpdateStatusBar(bool update_all)
         return;
     }
 #if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE
-    deskbot_role::SyncOwners(emote_handle_, deskbot_role::OwnerBlockers(deskbot_studio_runtime::Read()));
+    deskbot_role::SyncOwners(emote_handle_, deskbot_role::ReadOwners(deskbot_studio_runtime::Read()));
     deskbot_role::Poll(emote_handle_);
 #if CONFIG_DESKBOT_ROLE_ACTIVATION_ENABLE
     deskbot_role_activation::Observe(emote_handle_);

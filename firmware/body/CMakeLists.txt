@@ -12,3 +12,7 @@ add_compile_options(-Wno-missing-field-initializers)
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(xiaozhi)
 
+if(DESKBOT_N32R16_PATCH_SCRIPT)
+    include(cmake/deskbot_n32r16.cmake)
+endif()
+

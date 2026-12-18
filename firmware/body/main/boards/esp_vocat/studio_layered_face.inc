@@ -22,20 +22,14 @@ Rect MixRect(Rect a,Rect b,float u) { return {Mix(a.x,b.x,u),Mix(a.y,b.y,u),Mix(
 Blend Between(Source a,Source b,float u) {
     return {a,b,a.Present() && b.Present() ? MixRect(a.rect,b.rect,u) : (a.Present()?a.rect:b.rect),u};
 }
-void HSV(const uint8_t* c,float* hsv) {
-    float r=c[0]/255.f,g=c[1]/255.f,b=c[2]/255.f;
-    float mx=std::max(r,std::max(g,b)),mn=std::min(r,std::min(g,b)),d=mx-mn,h=0;
-    if (d>0) h=(mx==r?std::fmod((g-b)/d+6,6.f):mx==g?(b-r)/d+2:(r-g)/d+4)/6;
-    hsv[0]=h; hsv[1]=mx?d/mx:0; hsv[2]=mx;
-}
-void Hue(const uint8_t* a,const uint8_t* b,float u,uint8_t* out) {
-    if(u<=0) { std::memcpy(out,a,3); return; }
-    if(u>=1) { std::memcpy(out,b,3); return; }
-    float x[3],y[3]; HSV(a,x); HSV(b,y);
-    float h=x[0]+(std::fmod(y[0]-x[0]+1.5f,1.f)-.5f)*u;
-    h=std::fmod(h+1,1.f); float s=Mix(x[1],y[1],u),v=Mix(x[2],y[2],u);
-    for(int i=0;i<3;++i) { float k=std::fmod((5-2*i)+h*6,6.f);
-        out[i]=uint8_t(std::lround(255*v*(1-s*std::max(0.f,std::min(1.f,std::min(k,4-k)))))); }
+void BlendBackground(const uint8_t* from, const uint8_t* to, float progress, uint8_t* out) {
+    const float position = Clamp(progress);
+    // A mostly linear progression avoids concentrating the color change in a
+    // few visible updates when the LCD presents fewer samples than the asset FPS.
+    const float weight = Mix(position, Ease(position), 1.0f / 3.0f);
+    for (unsigned channel = 0; channel < 3; ++channel) {
+        out[channel] = uint8_t(std::lround(Mix(from[channel], to[channel], weight)));
+    }
 }
 bool Inside(Rect r,float x,float y) { return x>=r.x && x<r.r && y>=r.y && y<r.b; }
 void MaskRun(MaskSpan& span,unsigned x,unsigned n,unsigned alpha,unsigned& solid_start,bool& solid) {
@@ -152,6 +146,12 @@ bool Pack::DecodeRow(unsigned sprite,unsigned y,uint8_t* out,MaskSpan* span) con
 bool Player::Init(const Pack& pack,uint8_t* workspace,size_t bytes) {
     if(pack.Find("idle")<0 || !workspace || bytes!=kSnapshotBytes) return false;
     pack_=&pack; snapshots_=workspace; idle_=unsigned(pack.Find("idle")); wanted_=current_=idle_;
+#if DESKBOT_FACE_RASTER
+    gaze_ = {};
+    listening_ = pack.Find("listening");
+#endif
+    sample_ms_=0;
+    for(auto& velocity:eye_velocity_) velocity={};
     phase_=Phase::Idle; clock_=body_cycles_=0; BodyPose(0); return true;
 }
 void Player::Compile() {
@@ -167,8 +167,8 @@ void Player::Compile() {
         plan.sprite=plan.source.bank==255?pack_->GetSprite(plan.source.sprite):Sprite{
             uint16_t(std::lround(plan.source.rect.r-plan.source.rect.x)),
             uint16_t(std::lround(plan.source.rect.b-plan.source.rect.y)),uint8_t(slot<8?1:4),0,0,0};
-        plan.first=std::max(0,int(std::ceil(plan.rect.x-.5f)));
-        plan.end=std::min(kSide,int(std::ceil(plan.rect.r-.5f)));
+        plan.first=std::clamp(int(std::ceil(plan.rect.x-.5f)),0,kSide);
+        plan.end=std::clamp(int(std::ceil(plan.rect.r-.5f)),0,kSide);
         for(int x=plan.first;x<plan.end;++x) {
             float u=(x+.5f-plan.rect.x)/(plan.rect.r-plan.rect.x);
             float fx=Clamp(u)*plan.sprite.w-.5f;
@@ -337,32 +337,82 @@ void Player::Freeze() {
     for(unsigned l=0;l<5;++l) {
         Rect r{}; bool present=false;
         if(l<4) { r=pose_.eyes[l].rect; present=pose_.eyes[l].a.Present() || pose_.eyes[l].b.Present(); }
-        else for(const auto& s:pose_.accent) if(s.Present()) {
+        else for(unsigned i=0;i<2;++i) {
+            const auto& s=pose_.accent[i];
+            if(!s.Present() || (i==0 ? pose_.accent_u>=1 : pose_.accent_u<=0)) continue;
             if(!present) r=s.rect;
             else r={std::min(r.x,s.rect.x),std::min(r.y,s.rect.y),std::max(r.r,s.rect.r),std::max(r.b,s.rect.b)};
             present=true;
         }
         if(!present) { frozen_[l]={}; continue; }
-        r={std::floor(r.x),std::floor(r.y),std::ceil(r.r),std::ceil(r.b)};
+        // Capture screen pixels 1:1. The rounded box stores their exact
+        // values, and clipping keeps each snapshot within its 360px stride.
+        r={std::max(0.f,std::floor(r.x)),std::max(0.f,std::floor(r.y)),
+           std::min(float(kSide),std::ceil(r.r)),std::min(float(kSide),std::ceil(r.b))};
+        if(r.r<=r.x || r.b<=r.y) { frozen_[l]={}; continue; }
         frozen_[l]={r,65535,0,bank_};
         auto* target=snapshots_+(size_t(bank_)*8+(l==4?4:l))*kSide*kSide;
         for(int y=0;y<int(r.b-r.y);++y) {
           const auto a=ScanRow(l<4?l*2:8,y+r.y+.5f),b=ScanRow(l<4?l*2+1:9,y+r.y+.5f);
           MaskSpan span{};unsigned solid_start=0;bool solid=false;
-          for(int x=0;x<int(r.r-r.x);++x) {
-            uint8_t pixel[4];
-            if(l==4) { AccentValue(x+int(r.x),a,b,pixel); std::memcpy(target+(y*kSide+x)*4,pixel,4); }
-            else {
-                const auto alpha=MaskValue(l,x+int(r.x),a,b);target[y*kSide+x]=alpha;
-                MaskRun(span,unsigned(x),1,alpha,solid_start,solid);
-            }
+          const int width=int(r.r-r.x),left=int(r.x);
+          if(l==4) {
+            for(int x=0;x<width;++x) AccentValue(x+left,a,b,target+(y*kSide+x)*4);
+            continue;
           }
-          if(l<4) snapshot_spans_[bank_][l][y]=span;
+          auto* row=target+y*kSide;
+          int first=0,end=width,solid_first=0,solid_end=0;
+#ifndef DESKBOT_FACE_REFERENCE_MASKS
+          const auto bounds=MaskBounds(l,a,b);
+          first=std::clamp(int(bounds.first)-left,0,width);
+          end=std::clamp(int(bounds.end)-left,first,width);
+          solid_first=std::clamp(int(bounds.solid_first)-left,first,end);
+          solid_end=std::clamp(int(bounds.solid_end)-left,solid_first,end);
+          std::fill(row,row+first,0);
+          std::fill(row+end,row+width,0);
+#endif
+          for(int x=first;x<end;) {
+            if(x==solid_first && solid_end>solid_first) {
+                std::fill(row+x,row+solid_end,255);
+                MaskRun(span,unsigned(x),unsigned(solid_end-x),255,solid_start,solid);
+                x=solid_end;
+                continue;
+            }
+            const auto alpha=MaskValue(l,x+left,a,b);
+            row[x]=alpha;
+            MaskRun(span,unsigned(x),1,alpha,solid_start,solid);
+            ++x;
+          }
+          snapshot_spans_[bank_][l][y]=span;
         }
     }
     std::memcpy(from_color_,pose_.color,3);
 }
+void Player::DiscardMotionSample() {
+    sample_ms_=0;
+    if(!clock_) for(auto& velocity:eye_velocity_) velocity={};
+}
 void Player::Begin(unsigned target,Phase phase) {
+    // Requests at the same timestamp share the same visible pose and slope.
+    if(sample_ms_ || clock_ || (phase_!=Phase::Entry && phase_!=Phase::Exit)) {
+        for(unsigned layer=0;layer<4;++layer) {
+            auto& velocity=eye_velocity_[layer];
+            velocity={};
+            const auto& before=previous_eyes_[layer];
+            const auto& now=pose_.eyes[layer].rect;
+            if(!sample_ms_ || before.r<=before.x || before.b<=before.y ||
+               now.r<=now.x || now.b<=now.y) continue;
+            const float left=(now.x-before.x)/sample_ms_;
+            const float right=(now.r-before.r)/sample_ms_;
+            const float top=(now.y-before.y)/sample_ms_;
+            const float bottom=(now.b-before.b)/sample_ms_;
+            velocity={std::clamp((left+right)*.5f,-.24f,.24f),
+                      std::clamp((top+bottom)*.5f,-.24f,.24f),
+                      std::clamp((right-left)*.5f,-.12f,.12f),
+                      std::clamp((bottom-top)*.5f,-.12f,.12f)};
+        }
+    }
+    sample_ms_=0;
     Freeze(); current_=target; wanted_=target; clock_=0; phase_=phase; TransitionPose(0);
 }
 bool Player::Request(const char* semantic,bool replay) {
@@ -399,34 +449,88 @@ void Player::BodyPose(float progress) {
     for(unsigned l=0;l<4;++l) pose_.eyes[l]=Between(OrientedRef(c,c.first+first,l),OrientedRef(c,c.first+next,l),u);
     pose_.accent[0]=OrientedRef(c,c.first+first,4);pose_.accent[1]=OrientedRef(c,c.first+next,4);pose_.accent_u=u;
     std::memcpy(pose_.color,c.color,3);
+#if DESKBOT_FACE_RASTER
+    if (AcceptsGaze() && (gaze_.x || gaze_.y || gaze_.lid)) {
+        for (unsigned eye = 0; eye < 2; ++eye) {
+            auto& white = pose_.eyes[eye * 2].rect;
+            auto& pupil = pose_.eyes[eye * 2 + 1].rect;
+            const float center = (white.y + white.b) * 0.5f;
+            const float height = 1.f - gaze_.lid;
+            white.y = center + (white.y - center) * height;
+            white.b = center + (white.b - center) * height;
+            pupil.x += gaze_.x;
+            pupil.r += gaze_.x;
+            pupil.y = center + (pupil.y - center) * height + gaze_.y;
+            pupil.b = center + (pupil.b - center) * height + gaze_.y;
+        }
+    }
+#endif
 }
+#if DESKBOT_FACE_RASTER
+bool Player::AcceptsGaze() const {
+    return pack_->ClipPupils() &&
+           (phase_ == Phase::Idle || (phase_ == Phase::Body && int(current_) == listening_));
+}
+
+void Player::SetGaze(GazeOffset gaze) {
+    if (!AcceptsGaze()) gaze = {};
+    if (gaze.x == gaze_.x && gaze.y == gaze_.y && gaze.lid == gaze_.lid) return;
+    gaze_ = gaze;
+    if (AcceptsGaze()) Evaluate();
+}
+#endif
 void Player::TransitionPose(float progress) {
     compiled_=false;
     auto c=pack_->GetClip(current_);
+    // Start with the incoming motion. The added displacement and its
+    // derivative both reach zero at the authored opening pose.
+    const float remaining=1.f-progress;
+    const float carry=pack_->TransitionMs()*progress*remaining*remaining*remaining;
     for(unsigned l=0;l<4;++l) {
         unsigned eye=l/2; bool pupil=l%2;
         float u=Ease((progress-(pupil?eye*35/360.f:.12f+eye*25/360.f))/(pupil?.75f:.8f));
-        pose_.eyes[l]=Between(frozen_[l],OrientedRef(c,c.first,l),u);
+        const auto target=OrientedRef(c,c.first,l);
+        auto& blend=pose_.eyes[l];
+        blend=Between(frozen_[l],target,u);
+        if(!carry || !frozen_[l].Present() || !target.Present()) continue;
+        const auto& v=eye_velocity_[l];
+        if(!v.x && !v.y && !v.half_width && !v.half_height) continue;
+        auto& r=blend.rect;
+        const float half_width=std::clamp((r.r-r.x)*.5f+v.half_width*carry,.5f,kSide*.5f);
+        const float half_height=std::clamp((r.b-r.y)*.5f+v.half_height*carry,.5f,kSide*.5f);
+        const float x=(r.x+r.r)*.5f+v.x*carry;
+        const float y=(r.y+r.b)*.5f+v.y*carry;
+        r={x-half_width,y-half_height,x+half_width,y+half_height};
     }
     pose_.accent[0]=frozen_[4];pose_.accent[1]=OrientedRef(c,c.first,4);
     pose_.accent_u=Ease((progress-.12f)/.8f);
-    Hue(from_color_,c.color,Ease((progress-.08f)/.92f),pose_.color);
+    BlendBackground(from_color_, c.color, progress, pose_.color);
 }
 void Player::Evaluate() {
     if(phase_==Phase::Entry || phase_==Phase::Exit) TransitionPose(float(clock_)/pack_->TransitionMs());
-    else BodyPose(float(clock_)/(pack_->GetClip(current_).body*40));
+    else {
+        auto time=clock_;
+#if DESKBOT_EFC_HAPPY_TRIAL
+        if(current_==sampled_body_ && phase_==Phase::Body &&
+           time<pack_->GetClip(current_).body*40U) time-=time%40;
+#endif
+        BodyPose(float(time)/(pack_->GetClip(current_).body*40));
+    }
 }
 void Player::Advance(uint32_t elapsed) {
-    if(!pack_) return;
-    // Clamp only the caller's pathological elapsed range, never the authored
-    // body. Paused wall time is excluded by the display adapter.
+    if(!pack_ || !elapsed) return;
+    // Track consecutive poses only within the same phase. In the live path
+    // SetGaze follows Advance, so the next request also sees the gaze motion.
     elapsed=std::min<uint32_t>(elapsed,60000u);
+    sample_ms_=elapsed<=kMaxMotionSampleMs?elapsed:0;
+    for(unsigned l=0;l<4;++l) previous_eyes_[l]=pose_.eyes[l].rect;
     while(elapsed) {
         auto c=pack_->GetClip(current_);
         unsigned duration=(phase_==Phase::Entry || phase_==Phase::Exit)?pack_->TransitionMs():c.body*40;
         unsigned step=std::min(elapsed,duration-clock_); clock_+=step;elapsed-=step;Evaluate();
         if(clock_!=duration) break;
         clock_=0;
+        DiscardMotionSample();
         if(phase_==Phase::Entry) {phase_=Phase::Body;BodyPose(0);}
         else if(phase_==Phase::Exit) {phase_=Phase::Idle;current_=idle_;BodyPose(0);}
         else { ++body_cycles_;
@@ -436,6 +540,11 @@ void Player::Advance(uint32_t elapsed) {
     }
 }
 unsigned Player::Damage(const Pose& previous,Region* regions) const {
+#if DESKBOT_FACE_RASTER
+    return Damage(previous,pose_,regions);
+}
+unsigned Player::Damage(const Pose& previous,const Pose& pose_,Region* regions) {
+#endif
     if(!regions) return 0;
     if(std::memcmp(previous.color,pose_.color,3)) {
         regions[0]={0,0,kSide,kSide};return 1;

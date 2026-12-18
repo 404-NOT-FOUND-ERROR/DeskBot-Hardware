@@ -1,7 +1,9 @@
 """Exercise the local pinned Wi-Fi trial with the actual App transport."""
+from contextlib import redirect_stdout
 import copy
 import hashlib
 import importlib.util
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -10,6 +12,7 @@ from unittest.mock import patch
 
 from protocol import airboat_role_deployment as paired
 from protocol import studio_app_deployment as app
+from protocol import device_link
 from protocol.wifi_trial_deployment import ReviewedTrial, installed_pair
 from protocol.storage_upper_experiment_esptool import Runner, _NORMAL_BOOT_MARKERS, parse_identity
 from tests.test_studio_role_release_e3f9d import FakeRunner
@@ -63,7 +66,12 @@ class WifiDeploymentTests(unittest.TestCase):
                 extra = ['DeskBotTouchWifi: ready'] if candidate else []
                 if self.boots in self.fail_boots: extra.append('Guru Meditation')
                 return '\n'.join((*_NORMAL_BOOT_MARKERS, 'USB input ready: /dev/secondary', *frames, *extra))
-        self.runner = NetworkRunner(plan.snapshot)
+        # boot_log fills the boot, device and image fields from the fake Flash.
+        hello = dict(schema=device_link.SCHEMA, message_type='hello', firmware=dict(edition='E3b'),
+            hardware=dict(chip='esp32s3', board='esp_vocat', flash_bytes=app.FLASH, psram_bytes=16 * 1024 * 1024),
+            capabilities=['device_identity'], transport='usb_console', controls_available=False, catalog_id=None,
+            limits=dict(max_frame_bytes=device_link.MAX_FRAME_BYTES, hello_interval_ms=device_link.HELLO_INTERVAL_MS))
+        self.runner = NetworkRunner(plan.snapshot, hello=hello)
         self.device = self.device_type(self.folder, self.reviewed.IDENTITY_SHA, self.plan)
         self.device.runner = self.runner
 
@@ -74,6 +82,63 @@ class WifiDeploymentTests(unittest.TestCase):
         end = app.START + len(self.plan.candidate)
         self.assertEqual(bytes(self.runner.data[:app.START]), self.plan.snapshot[:app.START])
         self.assertEqual(bytes(self.runner.data[end:]), self.plan.snapshot[end:])
+
+    def invoke_install(self, *, display_lab, regression):
+        build = ROOT / self.pins['profile'] / 'build/report.json'
+        report = json.loads(build.read_bytes())
+        raw = app.canonical({**report, 'display_lab': display_lab, 'frame_timing': display_lab})
+        build.write_bytes(raw)
+        self.pins['build_report_sha256'] = app.sha(raw)
+        (self.folder / 'wifi-pins.json').write_bytes(app.canonical(self.pins))
+        base = self.parent.parent.entry.base
+        output = io.StringIO()
+        with (patch.object(self.module, 'inside', return_value=self.folder),
+              patch.object(self.module, 'configure', return_value=(self.parent, self.device_type)),
+              patch.object(base, 'validate_saved'),
+              patch.object(base, 'MenuTestDevice', return_value=self.device),
+              patch('scripts.display_menu_observation.run_install_regression', side_effect=regression),
+              redirect_stdout(output)):
+            status = self.module.main(['install', '--run', 'e3c-live-20261206-wifi-test'])
+        return status, json.loads(output.getvalue())
+
+    def test_ordinary_install_skips_display_regression(self):
+        status, result = self.invoke_install(display_lab=False, regression=AssertionError('diagnostic touch'))
+        self.assertEqual(status, 0)
+        self.assertEqual(result['result'], 'candidate_installed')
+        self.assertNotIn('display_regression', result)
+
+    def test_diagnostic_regression_runs_after_commit_and_can_fail_independently(self):
+        def fail_regression(folder, *, plan_id, hello, require_install_boot, frame_timing, suite):
+            self.assertEqual(suite, 'basic')
+            self.assertEqual((folder, plan_id), (self.folder, self.plan.id))
+            self.assertTrue(require_install_boot)
+            self.assertTrue(frame_timing)
+            state = app.Journal(folder, self.plan).load()
+            receipt = json.loads((folder / 'install-result.json').read_bytes())
+            self.assertEqual((state['phase'], receipt['result']), ('installed', 'candidate_installed'))
+            self.assertEqual(hello, state['boot']['hello'])
+            return dict(result='failed', reason='home_refresh_unconfirmed', report='display-regression/report.json')
+
+        status, result = self.invoke_install(display_lab=True, regression=fail_regression)
+        self.assertEqual(status, 1)
+        self.assertEqual(result['result'], 'candidate_installed')
+        self.assertEqual(result['display_regression']['reason'], 'home_refresh_unconfirmed')
+        self.assertEqual(self.runner.writes, [(app.START, self.plan.candidate)])
+        self.assertEqual(app.Journal(self.folder, self.plan).load()['phase'], 'installed')
+
+    def test_display_regression_requires_committed_installation(self):
+        app.Journal(self.folder, self.plan).save('candidate_verified')
+        with patch('scripts.display_menu_observation.run_install_regression') as regression:
+            with self.assertRaisesRegex(ValueError, 'verified_installed_candidate_required'):
+                self.module.verify_display(self.folder, self.reviewed, dict(frame_timing=True), require_install_boot=True)
+        regression.assert_not_called()
+
+    def test_tools_suite_rejects_an_older_build_before_accessing_the_device(self):
+        with patch('scripts.display_menu_observation.run_install_regression') as regression:
+            with self.assertRaisesRegex(ValueError, 'requires a diagnostic build'):
+                self.module.verify_display(self.folder, self.reviewed, dict(frame_timing=True),
+                                           require_install_boot=False, suite='tools')
+        regression.assert_not_called()
 
     def test_failed_boot_restores_same_run_app(self):
         self.runner.fail_boots.add(1)

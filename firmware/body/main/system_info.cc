@@ -3,6 +3,7 @@
 #include <freertos/task.h>
 #include <esp_log.h>
 #include <esp_flash.h>
+#include <esp_heap_caps.h>
 #include <esp_mac.h>
 #include <esp_system.h>
 #include <esp_partition.h>
@@ -149,3 +150,16 @@ void SystemInfo::PrintHeapStats() {
     int min_free_sram = heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL);
     ESP_LOGI(TAG, "free sram: %u minimal sram: %u", free_sram, min_free_sram);
 }
+
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+void SystemInfo::LogHeapSample(const char* field, const char* value) {
+    constexpr auto internal = MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT;
+    constexpr auto dma = internal | MALLOC_CAP_DMA;
+    const auto free = heap_caps_get_free_size(internal);
+    const auto minimum = heap_caps_get_minimum_free_size(internal);
+    const auto largest = heap_caps_get_largest_free_block(dma);
+    const auto psram = heap_caps_get_free_size(MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    ESP_LOGI("DisplayLab", "memory %s=%s internal_free=%u internal_min=%u dma_largest=%u psram_free=%u",
+             field, value, unsigned(free), unsigned(minimum), unsigned(largest), unsigned(psram));
+}
+#endif

@@ -81,10 +81,18 @@ void Protocol::SendMcpMessage(const std::string& payload) {
 bool Protocol::IsTimeout() const {
     const int kTimeoutSeconds = 120;
     auto now = std::chrono::steady_clock::now();
-    auto duration = std::chrono::duration_cast<std::chrono::seconds>(now - last_incoming_time_);
+    const auto last = std::chrono::steady_clock::duration(last_incoming_tick_.load());
+    auto duration = std::chrono::duration_cast<std::chrono::seconds>(now.time_since_epoch() - last);
     bool timeout = duration.count() > kTimeoutSeconds;
     if (timeout) {
         ESP_LOGE(TAG, "Channel timeout %ld seconds", (long)duration.count());
     }
     return timeout;
+}
+
+void Protocol::NoteIncomingMessage() {
+    // MQTT control and UDP audio can arrive on different tasks.
+    const auto now = std::chrono::steady_clock::now().time_since_epoch().count();
+    auto last = last_incoming_tick_.load();
+    while (now > last && !last_incoming_tick_.compare_exchange_weak(last, now)) {}
 }

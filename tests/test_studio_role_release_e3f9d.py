@@ -44,7 +44,7 @@ def set_app_profile():
 
 class FakeRunner:
     """Memory-backed esptool/capture boundary; no real process or serial port."""
-    def __init__(self, data=None, *, mac="02:00:00:43:c2:01"):
+    def __init__(self, data=None, *, mac="02:00:00:43:c2:01", hello=None):
         self.data = bytearray(data or b"")
         self.mac = mac
         self.calls, self.writes = [], []
@@ -52,10 +52,12 @@ class FakeRunner:
         self.boots = 0
         self.boot_extra = ""
         self.transfer_log = TRANSFER_LOG
-        saved = next(line.split("DeskBotLink: ", 1)[1]
-                     for line in BOOT_REFERENCE.read_text(encoding="utf-8").splitlines()
-                     if "DeskBotLink: " in line)
-        self.hello = json.loads(saved)
+        if hello is None:
+            saved = next(line.split("DeskBotLink: ", 1)[1]
+                         for line in BOOT_REFERENCE.read_text(encoding="utf-8").splitlines()
+                         if "DeskBotLink: " in line)
+            hello = json.loads(saved)
+        self.hello = hello
 
     def boot_log(self):
         self.boots += 1

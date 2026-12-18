@@ -17,6 +17,9 @@
 #include "dev_tools.h"
 #include "touch_sensor.h"
 #include "ui_bridge.h"
+#if DESKBOT_N32R16_PROFILE && defined(DESKBOT_DISPLAY_LAB_ENABLE)
+#include "studio_display_lab.h"
+#endif
 
 #include <wifi_station.h>
 #include <esp_log.h>
@@ -131,12 +134,18 @@ void EspS3Cat::InitializeI2c()
 
 void EspS3Cat::InitializeSpi()
 {
+#if DESKBOT_N32R16_PROFILE
+    // Match the accepted QSPI descriptor size for direct PSRAM DMA.
+    constexpr int dma_chunk_bytes = 4092;
+#else
+    constexpr int dma_chunk_bytes = DISPLAY_WIDTH * 8 * sizeof(uint16_t);
+#endif
     const spi_bus_config_t bus_config = TAIJIPI_ST77916_PANEL_BUS_QSPI_CONFIG(QSPI_PIN_NUM_LCD_PCLK,
                                                                               QSPI_PIN_NUM_LCD_DATA0,
                                                                               QSPI_PIN_NUM_LCD_DATA1,
                                                                               QSPI_PIN_NUM_LCD_DATA2,
                                                                               QSPI_PIN_NUM_LCD_DATA3,
-                                                                              DISPLAY_WIDTH * 8 * sizeof(uint16_t));
+                                                                              dma_chunk_bytes);
     ESP_ERROR_CHECK(spi_bus_initialize(QSPI_LCD_HOST, &bus_config, SPI_DMA_CH_AUTO));
 }
 
@@ -175,7 +184,11 @@ void start_lvgl(esp_lcd_panel_io_handle_t panel_io, esp_lcd_panel_handle_t panel
                                                          static_cast<uint16_t>(height),
                                                          ESP_LV_ADAPTER_ROTATE_0);
     display_config.profile.use_psram = true;
-    // display_config.profile.buffer_height = 20;
+#if DESKBOT_N32R16_PROFILE
+    // Keep the two LVGL buffers in PSRAM and overlap 60 rows of rendering
+    // with the previous stripe's QSPI transfer.
+    display_config.profile.buffer_height = 60;
+#endif
     display_config.profile.require_double_buffer = true;
 
     lv_display_t *display_ = esp_lv_adapter_register_display(&display_config);
@@ -187,6 +200,10 @@ void start_lvgl(esp_lcd_panel_io_handle_t panel_io, esp_lcd_panel_handle_t panel
     if (offset_x != 0 || offset_y != 0) {
         lv_display_set_offset(display_, offset_x, offset_y);
     }
+#if DESKBOT_N32R16_PROFILE && defined(DESKBOT_DISPLAY_LAB_ENABLE)
+    lv_display_add_event_cb(display_, [](lv_event_t*) { deskbot_display_lab::LvglRenderStart(); },
+                            LV_EVENT_RENDER_START, nullptr);
+#endif
 
     ESP_LOGI(TAG, "Starting LVGL adapter");
     esp_lv_adapter_set_dummy_draw(display_, true);
@@ -205,6 +222,13 @@ void EspS3Cat::Initializest77916Display()
 
     esp_lcd_panel_io_spi_config_t io_config = ST77916_PANEL_IO_QSPI_CONFIG(QSPI_PIN_NUM_LCD_CS, NULL, NULL);
     io_config.trans_queue_depth = 2;
+#if DESKBOT_N32R16_PROFILE
+    io_config.pclk_hz = 30 * 1000 * 1000;
+    // The ST77916 QSPI path can underflow when large PSRAM frames are sent
+    // directly while the procedural face and audio tasks are active. Let the
+    // ESP-IDF SPI driver stage color data in its internal DMA buffer instead.
+    io_config.flags.psram_dma_direct = false;
+#endif
     ESP_ERROR_CHECK(esp_lcd_new_panel_io_spi((esp_lcd_spi_bus_handle_t)QSPI_LCD_HOST, &io_config, &panel_io));
     st77916_vendor_config_t vendor_config = {
         .init_cmds = vendor_specific_init_yysj,

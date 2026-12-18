@@ -2,19 +2,24 @@
 param(
     [ValidateSet('Offline', 'Build', 'Flash')]
     [string]$Mode = 'Build',
-    [string]$Port
+    [string]$Port,
+    [string]$ComponentProject,
+    [switch]$RegistryComponents
 )
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$idfPython = 'D:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe'
-$idfPath = 'D:\Espressif\frameworks\esp-idf-v5.5.5'
+$idfPath = if ($env:IDF_PATH) { $env:IDF_PATH } else { 'D:\Espressif\frameworks\esp-idf-v5.5.5' }
+$toolRoot = if ($env:IDF_TOOLS_PATH) { $env:IDF_TOOLS_PATH } else { Split-Path -Parent (Split-Path -Parent $idfPath) }
+$idfPython = if ($env:IDF_PYTHON_ENV_PATH) {
+    Join-Path $env:IDF_PYTHON_ENV_PATH 'Scripts\python.exe'
+} else { Join-Path $toolRoot 'python_env\idf5.5_py3.11_env\Scripts\python.exe' }
 $offlinePython = 'D:\Program Files (x86)\Python\Python 3.13.0\python.exe'
-$cmake = 'D:\Espressif\tools\cmake\3.30.2\bin\cmake.exe'
-$ninja = 'D:\Espressif\tools\ninja\1.12.1\ninja.exe'
-$gcc = 'D:\Espressif\tools\xtensa-esp-elf\esp-14.2.0_20260121\xtensa-esp-elf\bin\xtensa-esp32s3-elf-gcc.exe'
-$nm = 'D:\Espressif\tools\xtensa-esp-elf\esp-14.2.0_20260121\xtensa-esp-elf\bin\xtensa-esp32s3-elf-nm.exe'
-$donor = Join-Path $repoRoot 'tmp\e139-octal-20261030\p'
+$cmake = Join-Path $toolRoot 'tools\cmake\3.30.2\bin\cmake.exe'
+$ninja = Join-Path $toolRoot 'tools\ninja\1.12.1\ninja.exe'
+$gcc = Join-Path $toolRoot 'tools\xtensa-esp-elf\esp-14.2.0_20260121\xtensa-esp-elf\bin\xtensa-esp32s3-elf-gcc.exe'
+$nm = Join-Path $toolRoot 'tools\xtensa-esp-elf\esp-14.2.0_20260121\xtensa-esp-elf\bin\xtensa-esp32s3-elf-nm.exe'
+$donor = if ($ComponentProject) { $ComponentProject } else { Join-Path $repoRoot 'tmp\e139-octal-20261030\p' }
 
 function Require-File([string]$Path, [string]$Purpose) {
     if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) {
@@ -73,7 +78,7 @@ if ($Mode -eq 'Build') {
     Require-File $gcc 'ESP32-S3 compiler'
     Require-File $nm 'ESP32-S3 symbol audit tool'
     $env:IDF_PATH = $idfPath
-    $env:IDF_TOOLS_PATH = 'D:\Espressif'
+    $env:IDF_TOOLS_PATH = $toolRoot
     $env:IDF_PYTHON_ENV_PATH = Split-Path -Parent (Split-Path -Parent $idfPython)
     $env:IDF_COMPONENT_CHECK_NEW_VERSION = '0'
     $idfVersion = Run-Text $idfPython @((Join-Path $idfPath 'tools\idf.py'), '--version')
@@ -97,16 +102,19 @@ if ($Mode -eq 'Build') {
     $nmVersion = ($nmOutput -split "`r?`n")[0]
     if ($nmVersion -notmatch '^GNU nm \(crosstool-NG esp-14\.2\.0_20260121\) 2\.43\.1$') { throw "Unexpected ESP32-S3 nm: $nmVersion" }
     $result.build_tools.nm = [ordered]@{ path = $nm; version = $nmVersion }
+    $result.tool_paths = [ordered]@{ cmake = $cmake; ninja = $ninja; gcc = $gcc }
     Require-File (Join-Path $repoRoot 'firmware\body\dependencies.lock') 'locked ESP-IDF dependencies'
-    Require-File (Join-Path $donor 'dependencies.lock') 'locked component donor'
-    if (-not (Test-Path -LiteralPath $donor -PathType Container)) { throw "Missing locked component donor: $donor" }
-    $managedComponents = Join-Path $donor 'managed_components'
-    if (-not (Test-Path -LiteralPath $managedComponents -PathType Container)) {
-        throw "Missing locked managed components in donor: $managedComponents"
+    $result.tools_path = $toolRoot
+    if (-not $RegistryComponents) {
+        Require-File (Join-Path $donor 'dependencies.lock') 'locked component donor'
+        $managedComponents = Join-Path $donor 'managed_components'
+        if (-not (Test-Path -LiteralPath $managedComponents -PathType Container)) {
+            throw "Missing locked managed components in donor: $managedComponents"
+        }
+        $result.donor.path = $donor
+        $result.donor.lock_present = $true
+        $result.donor.managed_components_present = $true
     }
-    $result.donor.path = $donor
-    $result.donor.lock_present = $true
-    $result.donor.managed_components_present = $true
 }
 
 if ($Mode -eq 'Flash') {

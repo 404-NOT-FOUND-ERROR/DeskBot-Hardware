@@ -1,691 +1,532 @@
 /*
  * SPDX-FileCopyrightText: 2024-2025 Espressif Systems (Shanghai) CO LTD
- *
  * SPDX-License-Identifier: CC0-1.0
  */
 
-#include "lvgl.h"
-#include "esp_log.h"
-#include <stdio.h>
-#include <math.h>
-#include <time.h>
-#include <string.h>  /* For strcmp */
-#include "alarm_manager.h"
-#include "alarm_api.h"
+#include "alarm_sleep_24h.h"
 #include "alarm_end.h"
-#include "alarm_state.h"
+#include "alarm_manager.h"
+#include "clock_face.h"
+#include "clock_state.h"
 #include "settings.h"
+#include "system_info.h"
+#include "src/core/lv_obj_event_private.h"
+#include <array>
+#include <cmath>
+#include <ctime>
+#include <esp_log.h>
+#include <nvs_flash.h>
 
-#define DAY_SECONDS           (24 * 60 * 60)
-#define DEFAULT_START_HOUR    22
-#define DEFAULT_END_HOUR      8
+namespace {
+namespace face = deskbot_clock_face;
+namespace scene = deskbot_tool_scene;
+using deskbot_clock::Alarm;
+using deskbot_clock::Due;
+constexpr int kCount = DESKBOT_CLOCK_ALARM_COUNT;
+static_assert(kCount == deskbot_clock::kAlarmCount);
+constexpr int kAccent = DESKBOT_TOOL_CLOCK_ALARM_ACCENT;
+constexpr int kDayLength = deskbot_clock::kMinutesPerDay;
+constexpr unsigned kFormat = 1;
 
-static const char *TAG = "sleep_24h";
+struct AlarmStorage {
+    uint32_t format = kFormat;
+    struct Record {
+        int64_t next_at, snooze_at;
+        int32_t minute, last_day;
+        uint32_t flags;
+        uint32_t reserved;
+    } rows[kCount]{};
+};
 
-typedef struct {
-    lv_obj_t *container;
-    lv_obj_t *bg_arc;
-    lv_obj_t *range_arc;
-    lv_obj_t *time_container;
-    lv_obj_t *start_hour_label;
-    lv_obj_t *start_colon_label;
-    lv_obj_t *start_min_label;
-    lv_obj_t *start_ampm_label;
-    lv_obj_t *center_sep_label;
-    lv_obj_t *end_hour_label;
-    lv_obj_t *end_colon_label;
-    lv_obj_t *end_min_label;
-    lv_obj_t *end_ampm_label;
-    lv_obj_t *duration_label;
-    lv_obj_t *center_btn;
-    lv_obj_t *start_knob_img;
-    lv_obj_t *end_knob_img;
-    lv_timer_t *time_update_timer;
-    int32_t start_angle;
-    int32_t end_angle;
-    bool show_duration;
-    bool has_jumped_to_time_up;  /* Flag to prevent repeated jumps */
-} alarm_sleep_24h_ui_t;
+std::array<Alarm, kCount> alarms{{{480}, {750, false, true}}};
+lv_obj_t *page, *status, *toggle, *toggle_track, *toggle_knob;
+struct AlarmPoint {
+    lv_obj_t* touch;
+    lv_obj_t* outline;
+    lv_obj_t* dot;
+};
+AlarmPoint points[kCount]{};
+face::Readout readout{};
+face::Modes modes{};
+face::Adjustment adjust;
+int selected = 0;
+bool minutes_field = false;
+bool draft_minutes_field = false;
+bool visible = false;
+int draft = -1;
 
-static alarm_sleep_24h_ui_t s_sleep_24h_ui;
+struct AlarmView {
+    int selected = -1;
+    int minute;
+    bool minutes_field;
+    bool once;
+    std::array<int, kCount> times;
+    std::array<bool, kCount> active;
+};
+AlarmView rendered{};
 
-/* Internal storage for sleep end time */
-static int32_t s_sleep_end_hour = 8;  /* Default end hour */
-static int32_t s_sleep_end_min = 0;   /* Default end minute */
-static deskbot_alarm::Daily s_daily;
-
-static void save_alarm()
-{
-    Settings settings("deskbot_alarm", true);
-    settings.SetInt("minute", s_daily.hour*60+s_daily.minute);
-    settings.SetBool("enabled", s_daily.enabled);
-    settings.SetInt("schema", 1);
+bool Save() {
+    AlarmStorage data;
+    for (int i = 0; i < kCount; ++i) {
+        const auto& alarm = alarms[i];
+        data.rows[i] = {alarm.next_at, alarm.snooze_at, alarm.minute, alarm.last_day,
+                        unsigned(alarm.enabled) | (unsigned(alarm.once) << 1), 0};
+    }
+    nvs_handle_t handle;
+    esp_err_t result = nvs_open("deskbot_alarm", NVS_READWRITE, &handle);
+    if (result == ESP_OK) {
+        result = nvs_set_blob(handle, "clock_records", &data, sizeof(data));
+        if (result == ESP_OK) result = nvs_commit(handle);
+        nvs_close(handle);
+    }
+    if (result != ESP_OK) ESP_LOGW("clock_alarm", "Save failed: %s", esp_err_to_name(result));
+    return result == ESP_OK;
 }
 
-static void get_current_time(int32_t *hour, int32_t *min)
-{
-    time_t now;
-    struct tm timeinfo;
-
-    time(&now);
-    localtime_r(&now, &timeinfo);
-
-    *hour = timeinfo.tm_hour;
-    *min = timeinfo.tm_min;
-}
-
-static float calculate_angle_from_center(lv_coord_t center_x, lv_coord_t center_y,
-                                         lv_coord_t point_x, lv_coord_t point_y)
-{
-    float dx = point_x - center_x;
-    float dy = center_y - point_y;
-    float angle_rad = atan2f(dy, dx);
-    float angle_deg = angle_rad * 180.0f / (float)M_PI;
-
-    angle_deg = 90.0f - angle_deg;
-
-    if (angle_deg < 0) {
-        angle_deg += 360.0f;
-    } else if (angle_deg >= 360.0f) {
-        angle_deg -= 360.0f;
-    }
-
-    return angle_deg;
-}
-
-static void update_knob_positions(alarm_sleep_24h_ui_t *ui)
-{
-    if (!ui->range_arc) {
-        return;
-    }
-
-    lv_coord_t arc_size = lv_obj_get_width(ui->range_arc);
-    lv_coord_t arc_width = 30;
-    lv_coord_t radius = arc_size / 2 - arc_width / 2;
-    lv_coord_t center_x = arc_size / 2;
-    lv_coord_t center_y = arc_size / 2;
-
-    lv_coord_t arc_x = lv_obj_get_x(ui->range_arc);
-    lv_coord_t arc_y = lv_obj_get_y(ui->range_arc);
-
-    /* Update start knob position (current time indicator) */
-    if (ui->start_knob_img) {
-        lv_coord_t start_w = lv_obj_get_width(ui->start_knob_img);
-        lv_coord_t start_h = lv_obj_get_height(ui->start_knob_img);
-        float start_rad = (90.0f - (float)ui->start_angle) * (float)M_PI / 180.0f;
-        lv_coord_t start_x = arc_x + center_x + (lv_coord_t)(radius * cosf(start_rad)) - start_w / 2;
-        lv_coord_t start_y = arc_y + center_y - (lv_coord_t)(radius * sinf(start_rad)) - start_h / 2;
-        lv_obj_set_pos(ui->start_knob_img, start_x, start_y);
-    }
-
-    /* Update end knob position */
-    if (ui->end_knob_img) {
-        lv_coord_t end_w   = lv_obj_get_width(ui->end_knob_img);
-        lv_coord_t end_h   = lv_obj_get_height(ui->end_knob_img);
-        float end_rad   = (90.0f - (float)ui->end_angle)   * (float)M_PI / 180.0f;
-        lv_coord_t end_x   = arc_x + center_x + (lv_coord_t)(radius * cosf(end_rad))   - end_w / 2;
-        lv_coord_t end_y   = arc_y + center_y - (lv_coord_t)(radius * sinf(end_rad))   - end_h / 2;
-        lv_obj_set_pos(ui->end_knob_img, end_x, end_y);
-    }
-}
-
-static void update_start_time_display(alarm_sleep_24h_ui_t *ui)
-{
-    /* Get current time */
-    int32_t start_hour_24, start_min;
-
-    get_current_time(&start_hour_24, &start_min);
-
-    /* Update start angle based on current time */
-    int32_t start_total_sec = start_hour_24 * 3600 + start_min * 60;
-    ui->start_angle = (start_total_sec * 360) / DAY_SECONDS;
-
-    /* Format for display */
-    int32_t start_hour_12 = start_hour_24 % 12;
-    if (start_hour_12 == 0) {
-        start_hour_12 = 12;
-    }
-    const char *start_ampm = (start_hour_24 < 12) ? "AM" : "PM";
-
-    /* Update labels */
-    if (ui->start_hour_label && ui->start_min_label && ui->start_ampm_label) {
-        lv_label_set_text_fmt(ui->start_hour_label, "%ld", (long)start_hour_12);
-        lv_label_set_text_fmt(ui->start_min_label, "%02ld", (long)start_min);
-        lv_label_set_text(ui->start_ampm_label, start_ampm);
-    }
-}
-
-static void update_range_from_angles(alarm_sleep_24h_ui_t *ui, bool sync_from_storage)
-{
-    /* Start time is always current time */
-    update_start_time_display(ui);
-
-    int32_t end_hour, end_min;
-    int32_t end_total_sec;
-
-    if (sync_from_storage) {
-        /* Get stored end time from internal storage and sync to angle */
-        end_hour = s_sleep_end_hour;
-        end_min = s_sleep_end_min;
-        end_total_sec = end_hour * 3600 + end_min * 60;
-        ui->end_angle = (end_total_sec * 360) / DAY_SECONDS;
-    } else {
-        /* Calculate end time from current angle and update global storage */
-        end_total_sec = (ui->end_angle * DAY_SECONDS) / 360;
-        end_hour = end_total_sec / 3600;
-        end_min = (end_total_sec % 3600) / 60;
-        
-        /* Validate and update internal storage */
-        if (end_hour < 0 || end_hour >= 24) {
-            end_hour = DEFAULT_END_HOUR;
+void Load() {
+    nvs_handle_t handle;
+    if (nvs_open("deskbot_alarm", NVS_READONLY, &handle) != ESP_OK) return;
+    AlarmStorage data;
+    std::size_t size = sizeof(data);
+    const auto result = nvs_get_blob(handle, "clock_records", &data, &size);
+    nvs_close(handle);
+    if (result == ESP_OK && size == sizeof(data) && data.format == kFormat) {
+        for (int i = 0; i < kCount; ++i) {
+            const auto& row = data.rows[i];
+            if (row.minute < 0 || row.minute >= kDayLength || row.flags > 3 ||
+                row.next_at < 0 || row.snooze_at < 0) continue;
+            alarms[i] = {row.minute, bool(row.flags & 1), bool(row.flags & 2), row.last_day,
+                         row.next_at, row.snooze_at};
         }
-        if (end_min < 0 || end_min >= 60) {
-            end_min = 0;
-        }
-        
-        /* Update internal storage */
-        s_sleep_end_hour = end_hour;
-        s_sleep_end_min = end_min;
-        
-        ESP_LOGD(TAG, "End time updated from drag: %02ld:%02ld", (long)end_hour, (long)end_min);
-    }
-
-    int32_t start_total_sec = (ui->start_angle * DAY_SECONDS) / 360;
-
-    int32_t duration_sec;
-    if (end_total_sec >= start_total_sec) {
-        duration_sec = end_total_sec - start_total_sec;
-    } else {
-        duration_sec = (DAY_SECONDS - start_total_sec) + end_total_sec;
-    }
-    float duration_hours = duration_sec / 3600.0f;
-
-    int32_t end_hour_12 = end_hour % 12;
-    if (end_hour_12 == 0) {
-        end_hour_12 = 12;
-    }
-    const char *end_ampm = (end_hour < 12) ? "AM" : "PM";
-
-    if (ui->show_duration) {
-        if (ui->time_container) {
-            lv_obj_add_flag(ui->time_container, LV_OBJ_FLAG_HIDDEN);
-        }
-        if (ui->duration_label) {
-            lv_obj_clear_flag(ui->duration_label, LV_OBJ_FLAG_HIDDEN);
-            lv_label_set_text_fmt(ui->duration_label, "%.1f hr", duration_hours);
+    } else if (result == ESP_ERR_NVS_NOT_FOUND) {
+        Settings legacy("deskbot_alarm");
+        const int minutes = legacy.GetInt("minute", 480);
+        if (legacy.GetInt("schema", 0) >= 1 && minutes >= 0 && minutes < kDayLength) {
+            alarms[0].Edit(minutes, legacy.GetBool("enabled", false), false, 0);
         }
     } else {
-        if (ui->duration_label) {
-            lv_obj_add_flag(ui->duration_label, LV_OBJ_FLAG_HIDDEN);
-        }
-        if (ui->time_container) {
-            lv_obj_clear_flag(ui->time_container, LV_OBJ_FLAG_HIDDEN);
-        }
-
-        /* Start time is already updated by update_start_time_display() */
-        /* Only update end time display */
-        if (ui->center_sep_label && ui->end_hour_label && ui->end_min_label && ui->end_ampm_label) {
-            lv_label_set_text(ui->center_sep_label, "|");
-
-            lv_label_set_text_fmt(ui->end_hour_label, "%ld", (long)end_hour_12);
-            lv_label_set_text_fmt(ui->end_min_label, "%02ld", (long)end_min);
-            lv_label_set_text(ui->end_ampm_label, end_ampm);
-        }
+        ESP_LOGW("clock_alarm", "Alarm records unavailable: %s", esp_err_to_name(result));
     }
-
-    lv_arc_set_angles(ui->range_arc, (int16_t)ui->start_angle, (int16_t)ui->end_angle);
-    update_knob_positions(ui);
 }
 
-static void get_arc_center_abs(lv_obj_t *arc, lv_coord_t *center_x, lv_coord_t *center_y)
-{
-    lv_coord_t x = 0;
-    lv_coord_t y = 0;
-    lv_obj_t *obj = arc;
+int LocalDay(const std::tm& local) {
+    return local.tm_year * 366 + local.tm_yday;
+}
 
-    while (obj != NULL) {
-        x += lv_obj_get_x(obj);
-        y += lv_obj_get_y(obj);
-        obj = lv_obj_get_parent(obj);
-        if (obj == lv_scr_act()) {
-            break;
+int64_t NextAt(time_t now, int minute, int last_day = -1, bool allow_current_minute = false) {
+    if (now < deskbot_clock::kValidEpoch) return 0;
+    std::tm local{};
+    if (!localtime_r(&now, &local)) return 0;
+    const int current_minute = local.tm_hour * 60 + local.tm_min;
+    if (last_day == LocalDay(local) || minute < current_minute ||
+        (minute == current_minute && !allow_current_minute)) {
+        ++local.tm_mday;
+    }
+    local.tm_hour = minute / 60;
+    local.tm_min = minute % 60;
+    local.tm_sec = 0;
+    local.tm_isdst = -1;
+    const auto next = mktime(&local);
+    return next >= deskbot_clock::kValidEpoch ? next : 0;
+}
+
+deskbot_clock_alarm_info_t Describe(const Alarm& record, time_t now) {
+    int64_t scheduled = 0;
+    if (record.enabled && now >= deskbot_clock::kValidEpoch) {
+        if (record.once) {
+            scheduled = record.next_at ? record.next_at : NextAt(now, record.minute);
+        } else {
+            scheduled = NextAt(now, record.minute, record.last_day, true);
         }
     }
-
-    x += lv_obj_get_width(arc) / 2;
-    y += lv_obj_get_height(arc) / 2;
-
-    *center_x = x;
-    *center_y = y;
+    const bool snoozed = record.snooze_at != 0;
+    const bool snooze_first = now >= deskbot_clock::kValidEpoch && snoozed &&
+        (!scheduled || record.snooze_at <= scheduled);
+    return {record.minute / 60, record.minute % 60, record.enabled, record.once, snoozed,
+            snooze_first ? record.snooze_at : scheduled, snooze_first};
 }
 
-static void time_update_timer_cb(lv_timer_t *timer)
-{
-    alarm_sleep_24h_ui_t *ui = (alarm_sleep_24h_ui_t *)lv_timer_get_user_data(timer);
-    if (!ui || !ui->container) {
-        return;
-    }
-
-    /* Check if end time equals current time (check regardless of page visibility) */
-    int32_t current_hour, current_min;
-    get_current_time(&current_hour, &current_min);
-    int32_t current_total_sec = current_hour * 3600 + current_min * 60;
-
-    int32_t end_hour = s_sleep_end_hour;
-    int32_t end_min = s_sleep_end_min;
-    int32_t end_total_sec = end_hour * 3600 + end_min * 60;
-
-    time_t now=time(nullptr);
-    struct tm local;
-    localtime_r(&now,&local);
-    if (s_daily.Due(local.tm_year+1900,local.tm_yday,current_hour,current_min)) {
-        ESP_LOGI(TAG, "Time up, end time: %02ld:%02ld", (long)end_hour, (long)end_min);
-        ui->has_jumped_to_time_up = true;
-        alarm_time_up_set_origin(PAGE_SLEEP);
-        main_ui_switch_page(PAGE_TIME_UP);
-        return;
-    }
-
-    /* Log every minute when minute changes */
-    static int32_t last_logged_min = -1;
-    if (current_min != last_logged_min) {
-        last_logged_min = current_min;
-        ESP_LOGI(TAG, "range: start=%ld° -> %02ld:%02ld, end=%ld° -> %02ld:%02ld",
-                 (long)ui->start_angle, (long)current_hour, (long)current_min,
-                 (long)ui->end_angle, (long)end_hour, (long)end_min);
-    }
-
-    /* Check if container is visible */
-    if (lv_obj_has_flag(ui->container, LV_OBJ_FLAG_HIDDEN)) {
-        return;
-    }
-
-    update_start_time_display(ui);
-    update_range_from_angles(ui, true);  /* Sync from storage */
+void Highlight(lv_obj_t* field, bool active) {
+    lv_obj_set_style_text_color(lv_obj_get_child(field, 0), lv_color_hex(active ? kAccent : DESKBOT_TOOL_TEXT), 0);
 }
 
-static void center_btn_event_handler(lv_event_t *e)
-{
-    lv_event_code_t code = lv_event_get_code(e);
-    alarm_sleep_24h_ui_t *ui = (alarm_sleep_24h_ui_t *)lv_event_get_user_data(e);
-
-    if (code == LV_EVENT_CLICKED) {
-        ui->show_duration = !ui->show_duration;
-        ESP_LOGI(TAG, "Toggled duration display: %s", ui->show_duration ? "ON" : "OFF");
-        update_range_from_angles(ui, true);  /* Display toggle must not arm an alarm. */
+void PositionPoints(const AlarmView& view) {
+    const auto [first, second] = view.times;
+    const int separation = face::Wrap(second - first + kDayLength / 2, kDayLength) - kDayLength / 2;
+    // Keep both touch targets reachable when their times cluster, including around midnight.
+    constexpr int minimum_separation = 96;  // 24 degrees on the 24-hour dial.
+    float offset = 0;
+    if (std::abs(separation) < minimum_separation) {
+        const int sign = separation < 0 ? -1 : 1;
+        offset = sign * (minimum_separation - std::abs(separation)) / 2.0f;
     }
-}
-
-static void end_knob_event_handler(lv_event_t *e)
-{
-    lv_event_code_t code = lv_event_get_code(e);
-    alarm_sleep_24h_ui_t *ui = (alarm_sleep_24h_ui_t *)lv_event_get_user_data(e);
-
-    if (code == LV_EVENT_PRESSED) {
-        lv_obj_t *knob = (lv_obj_t *)lv_event_get_target(e);
-        lv_obj_set_style_transform_scale(knob, 280, 0);
-    } else if (code == LV_EVENT_RELEASED || code == LV_EVENT_PRESS_LOST) {
-        lv_obj_t *knob = (lv_obj_t *)lv_event_get_target(e);
-        lv_obj_set_style_transform_scale(knob, 256, 0);
-        if (code == LV_EVENT_RELEASED) {
-            s_daily.Set(s_sleep_end_hour,s_sleep_end_min);
-            save_alarm();
+    const float positions[kCount] = {first - offset, second + offset};
+    for (int i = 0; i < kCount; ++i) {
+        constexpr float radians_per_minute = 6.28318530718f / kDayLength;
+        constexpr int center = DESKBOT_DISPLAY_SCREEN_WIDTH / 2;
+        const float angle = positions[i] * radians_per_minute;
+        const float x = std::sin(angle);
+        const float y = -std::cos(angle);
+        const auto place = [x, y](lv_obj_t* object, int radius, int size) {
+            lv_obj_set_pos(object, center + std::lround(x * radius) - size / 2,
+                           center + std::lround(y * radius) - size / 2);
+        };
+        const auto& point = points[i];
+        const bool current = i == view.selected;
+        const int outline = current ? 20 : 14;
+        if (rendered.selected < 0 || current != (i == rendered.selected)) {
+            const int size = current ? 11 : 8;
+            lv_obj_set_size(point.outline, outline, outline);
+            lv_obj_set_size(point.dot, size, size);
+            lv_obj_set_style_border_width(point.outline, current ? 2 : 0, 0);
         }
-    }
-
-    if (code == LV_EVENT_PRESSING || code == LV_EVENT_PRESSED) {
-        lv_indev_t *indev = lv_indev_get_act();
-        if (indev == NULL) {
-            return;
-        }
-
-        lv_point_t point;
-        lv_indev_get_point(indev, &point);
-
-        lv_coord_t cx = 0;
-        lv_coord_t cy = 0;
-        get_arc_center_abs(ui->range_arc, &cx, &cy);
-
-        float angle = calculate_angle_from_center(cx, cy, point.x, point.y);
-        if (angle < 0.0f) {
-            angle = 0.0f;
-        } else if (angle > 360.0f) {
-            angle = 360.0f;
-        }
-
-        ui->end_angle = (int32_t)angle;
-        /* Update from angle (don't sync from storage, update storage from angle) */
-        update_range_from_angles(ui, false);
+        place(point.outline, DESKBOT_TOOL_CLOCK_RADIUS, outline);
+        place(point.touch, DESKBOT_TOOL_CLOCK_POINT_RADIUS, DESKBOT_TOOL_CLOCK_TOUCH_SIZE);
     }
 }
 
-lv_obj_t *alarm_sleep_24h_create_with_parent(lv_obj_t *parent)
-{
-    Settings settings("deskbot_alarm", true);
-    const bool migrated=s_daily.RestoreOrMigrate(settings.GetInt("schema",0),
-        settings.GetInt("minute",480),settings.GetBool("enabled",false));
-    if (migrated) {
-        settings.SetInt("minute",480);
-        settings.SetBool("enabled",false);
-        settings.SetInt("schema",1);
-        ESP_LOGI(TAG,"Migrated legacy alarms: all existing alarms disabled");
+void Update() {
+    if (!visible || !toggle) return;
+    const auto& alarm = alarms[selected];
+    const int minute = draft >= 0 ? draft : alarm.minute;
+    AlarmView next{selected, minute, minutes_field, alarm.once,
+                   {alarms[0].minute, alarms[1].minute}, {alarms[0].Active(), alarms[1].Active()}};
+    next.times[selected] = minute;
+    const bool first_draw = rendered.selected < 0;
+    if (first_draw || next.minute != rendered.minute) readout.Set(minute / 60, minute % 60);
+    if (first_draw || next.minutes_field != rendered.minutes_field) {
+        Highlight(readout.left, !minutes_field);
+        Highlight(readout.right, minutes_field);
     }
-    s_sleep_end_hour=s_daily.hour;s_sleep_end_min=s_daily.minute;
-    ESP_LOGI(TAG,"Alarm state: enabled=%d time=%02d:%02d",s_daily.enabled,s_daily.hour,s_daily.minute);
-    s_sleep_24h_ui.start_angle = (DEFAULT_START_HOUR * 360) / 24;
-    s_sleep_24h_ui.end_angle   = (DEFAULT_END_HOUR   * 360) / 24;
-    s_sleep_24h_ui.has_jumped_to_time_up = false;
-
-    s_sleep_24h_ui.container = lv_obj_create(parent);
-    lv_obj_set_size(s_sleep_24h_ui.container, SCREEN_WIDTH, SCREEN_HEIGHT);
-    lv_obj_set_style_bg_color(s_sleep_24h_ui.container, lv_color_black(), 0);
-    lv_obj_set_style_border_width(s_sleep_24h_ui.container, 0, 0);
-    lv_obj_set_style_pad_all(s_sleep_24h_ui.container, 0, 0);
-    lv_obj_clear_flag(s_sleep_24h_ui.container, LV_OBJ_FLAG_SCROLLABLE);
-
-    lv_coord_t arc_size = LV_MIN(SCREEN_WIDTH, SCREEN_HEIGHT) - 20;
-
-    s_sleep_24h_ui.bg_arc = lv_arc_create(s_sleep_24h_ui.container);
-    lv_obj_set_size(s_sleep_24h_ui.bg_arc, arc_size + 20, arc_size + 20);
-    lv_obj_center(s_sleep_24h_ui.bg_arc);
-    lv_arc_set_rotation(s_sleep_24h_ui.bg_arc, 270);
-    lv_arc_set_bg_angles(s_sleep_24h_ui.bg_arc, 0, 360);
-    lv_obj_remove_style(s_sleep_24h_ui.bg_arc, NULL, LV_PART_KNOB);
-    lv_obj_clear_flag(s_sleep_24h_ui.bg_arc, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_set_style_arc_width(s_sleep_24h_ui.bg_arc, 50, LV_PART_MAIN);
-    lv_obj_set_style_arc_color(s_sleep_24h_ui.bg_arc, lv_color_make(0x56, 0x56, 0x56), LV_PART_MAIN);
-    lv_obj_set_style_arc_width(s_sleep_24h_ui.bg_arc, 0, LV_PART_INDICATOR);
-    lv_arc_set_value(s_sleep_24h_ui.bg_arc, 0);
-
-    s_sleep_24h_ui.range_arc = lv_arc_create(s_sleep_24h_ui.container);
-    lv_obj_set_size(s_sleep_24h_ui.range_arc, arc_size, arc_size);
-    lv_obj_center(s_sleep_24h_ui.range_arc);
-    lv_arc_set_rotation(s_sleep_24h_ui.range_arc, 270);
-    lv_arc_set_mode(s_sleep_24h_ui.range_arc, LV_ARC_MODE_NORMAL);
-    lv_arc_set_bg_angles(s_sleep_24h_ui.range_arc, 0, 360);
-    lv_arc_set_range(s_sleep_24h_ui.range_arc, 0, 360);
-
-    lv_arc_set_angles(s_sleep_24h_ui.range_arc,
-                      (int16_t)s_sleep_24h_ui.start_angle,
-                      (int16_t)s_sleep_24h_ui.end_angle);
-
-    lv_obj_set_style_arc_image_src(s_sleep_24h_ui.range_arc, &time_arc_texture, LV_PART_INDICATOR);
-    lv_obj_remove_style(s_sleep_24h_ui.range_arc, NULL, LV_PART_KNOB);
-    lv_obj_clear_flag(s_sleep_24h_ui.range_arc, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_set_style_arc_width(s_sleep_24h_ui.range_arc, 0, LV_PART_MAIN);
-    lv_obj_set_style_arc_width(s_sleep_24h_ui.range_arc, 30, LV_PART_INDICATOR);
-    lv_obj_set_style_arc_rounded(s_sleep_24h_ui.range_arc, false, LV_PART_INDICATOR);
-    lv_obj_set_style_arc_color(s_sleep_24h_ui.range_arc, lv_color_make(0x56, 0x56, 0x56), LV_PART_INDICATOR);
-
-    lv_obj_t *watch_bg_img = lv_img_create(s_sleep_24h_ui.container);
-    lv_img_set_src(watch_bg_img, &watch_bg);
-    lv_obj_center(watch_bg_img);
-    lv_obj_clear_flag(watch_bg_img, LV_OBJ_FLAG_SCROLLABLE);
-
-    s_sleep_24h_ui.time_container = lv_obj_create(s_sleep_24h_ui.container);
-    lv_obj_set_size(s_sleep_24h_ui.time_container, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-    lv_obj_set_style_bg_opa(s_sleep_24h_ui.time_container, LV_OPA_TRANSP, 0);
-    lv_obj_set_style_border_width(s_sleep_24h_ui.time_container, 0, 0);
-    lv_obj_set_style_pad_all(s_sleep_24h_ui.time_container, 0, 0);
-    lv_obj_center(s_sleep_24h_ui.time_container);
-
-    static const int32_t col_dsc[] = {
-        20,
-        4,
-        30,
-        35,
-        LV_GRID_TEMPLATE_LAST
-    };
-    static const int32_t row_dsc[] = {
-        LV_GRID_CONTENT, LV_GRID_CONTENT, LV_GRID_CONTENT, LV_GRID_TEMPLATE_LAST
-    };
-    lv_obj_set_grid_dsc_array(s_sleep_24h_ui.time_container, col_dsc, row_dsc);
-
-    s_sleep_24h_ui.start_hour_label = lv_label_create(s_sleep_24h_ui.time_container);
-    lv_label_set_text(s_sleep_24h_ui.start_hour_label, "10");
-    lv_obj_set_size(s_sleep_24h_ui.start_hour_label, 20, LV_SIZE_CONTENT);
-    lv_obj_set_grid_cell(s_sleep_24h_ui.start_hour_label,
-                         LV_GRID_ALIGN_END, 0, 1,
-                         LV_GRID_ALIGN_CENTER, 0, 1);
-
-    s_sleep_24h_ui.start_colon_label = lv_label_create(s_sleep_24h_ui.time_container);
-    lv_label_set_text(s_sleep_24h_ui.start_colon_label, ":");
-    lv_obj_set_grid_cell(s_sleep_24h_ui.start_colon_label,
-                         LV_GRID_ALIGN_CENTER, 1, 1,
-                         LV_GRID_ALIGN_CENTER, 0, 1);
-    lv_obj_set_style_text_font(s_sleep_24h_ui.start_colon_label, &lv_font_montserrat_20, 0);
-    lv_obj_set_style_text_color(s_sleep_24h_ui.start_colon_label, lv_color_white(), 0);
-
-    s_sleep_24h_ui.start_min_label = lv_label_create(s_sleep_24h_ui.time_container);
-    lv_label_set_text(s_sleep_24h_ui.start_min_label, "00");
-    lv_obj_set_size(s_sleep_24h_ui.start_min_label, 30, LV_SIZE_CONTENT);
-    lv_obj_set_grid_cell(s_sleep_24h_ui.start_min_label,
-                         LV_GRID_ALIGN_START, 2, 1,
-                         LV_GRID_ALIGN_CENTER, 0, 1);
-
-    s_sleep_24h_ui.start_ampm_label = lv_label_create(s_sleep_24h_ui.time_container);
-    lv_label_set_text(s_sleep_24h_ui.start_ampm_label, "PM");
-    lv_obj_set_size(s_sleep_24h_ui.start_ampm_label, 35, LV_SIZE_CONTENT);
-    lv_label_set_long_mode(s_sleep_24h_ui.start_ampm_label, LV_LABEL_LONG_WRAP);
-    lv_obj_set_grid_cell(s_sleep_24h_ui.start_ampm_label,
-                         LV_GRID_ALIGN_START, 3, 1,
-                         LV_GRID_ALIGN_CENTER, 0, 1);
-
-    s_sleep_24h_ui.center_sep_label = lv_label_create(s_sleep_24h_ui.time_container);
-    lv_label_set_text(s_sleep_24h_ui.center_sep_label, "|");
-    lv_obj_set_grid_cell(s_sleep_24h_ui.center_sep_label,
-                         LV_GRID_ALIGN_CENTER, 1, 1,
-                         LV_GRID_ALIGN_CENTER, 1, 1);
-
-    s_sleep_24h_ui.end_hour_label = lv_label_create(s_sleep_24h_ui.time_container);
-    lv_label_set_text(s_sleep_24h_ui.end_hour_label, "7");
-    lv_obj_set_size(s_sleep_24h_ui.end_hour_label, 20, LV_SIZE_CONTENT);
-    lv_obj_set_grid_cell(s_sleep_24h_ui.end_hour_label,
-                         LV_GRID_ALIGN_END, 0, 1,
-                         LV_GRID_ALIGN_CENTER, 2, 1);
-
-    s_sleep_24h_ui.end_colon_label = lv_label_create(s_sleep_24h_ui.time_container);
-    lv_label_set_text(s_sleep_24h_ui.end_colon_label, ":");
-    lv_obj_set_grid_cell(s_sleep_24h_ui.end_colon_label,
-                         LV_GRID_ALIGN_CENTER, 1, 1,
-                         LV_GRID_ALIGN_CENTER, 2, 1);
-    lv_obj_set_style_text_font(s_sleep_24h_ui.end_colon_label, &lv_font_montserrat_20, 0);
-    lv_obj_set_style_text_color(s_sleep_24h_ui.end_colon_label, lv_color_white(), 0);
-
-    s_sleep_24h_ui.end_min_label = lv_label_create(s_sleep_24h_ui.time_container);
-    lv_label_set_text(s_sleep_24h_ui.end_min_label, "30");
-    lv_obj_set_size(s_sleep_24h_ui.end_min_label, 30, LV_SIZE_CONTENT);
-    lv_obj_set_grid_cell(s_sleep_24h_ui.end_min_label,
-                         LV_GRID_ALIGN_START, 2, 1,
-                         LV_GRID_ALIGN_CENTER, 2, 1);
-
-    s_sleep_24h_ui.end_ampm_label = lv_label_create(s_sleep_24h_ui.time_container);
-    lv_label_set_text(s_sleep_24h_ui.end_ampm_label, "AM");
-    lv_obj_set_size(s_sleep_24h_ui.end_ampm_label, 35, LV_SIZE_CONTENT);
-    lv_label_set_long_mode(s_sleep_24h_ui.end_ampm_label, LV_LABEL_LONG_WRAP);
-    lv_obj_set_grid_cell(s_sleep_24h_ui.end_ampm_label,
-                         LV_GRID_ALIGN_START, 3, 1,
-                         LV_GRID_ALIGN_CENTER, 2, 1);
-
-    lv_obj_set_style_text_font(s_sleep_24h_ui.start_hour_label, &lv_font_montserrat_20, 0);
-    lv_obj_set_style_text_font(s_sleep_24h_ui.start_min_label, &lv_font_montserrat_20, 0);
-    lv_obj_set_style_text_font(s_sleep_24h_ui.start_ampm_label, &lv_font_montserrat_20, 0);
-    lv_obj_set_style_text_font(s_sleep_24h_ui.center_sep_label, &lv_font_montserrat_20, 0);
-    lv_obj_set_style_text_font(s_sleep_24h_ui.end_hour_label, &lv_font_montserrat_20, 0);
-    lv_obj_set_style_text_font(s_sleep_24h_ui.end_min_label, &lv_font_montserrat_20, 0);
-    lv_obj_set_style_text_font(s_sleep_24h_ui.end_ampm_label, &lv_font_montserrat_20, 0);
-
-    lv_obj_set_style_text_color(s_sleep_24h_ui.start_hour_label, lv_color_white(), 0);
-    lv_obj_set_style_text_color(s_sleep_24h_ui.start_min_label, lv_color_white(), 0);
-    lv_obj_set_style_text_color(s_sleep_24h_ui.start_ampm_label, lv_color_white(), 0);
-    lv_obj_set_style_text_color(s_sleep_24h_ui.center_sep_label, lv_color_white(), 0);
-    lv_obj_set_style_text_color(s_sleep_24h_ui.end_hour_label, lv_color_white(), 0);
-    lv_obj_set_style_text_color(s_sleep_24h_ui.end_min_label, lv_color_white(), 0);
-    lv_obj_set_style_text_color(s_sleep_24h_ui.end_ampm_label, lv_color_white(), 0);
-
-    lv_obj_set_style_text_align(s_sleep_24h_ui.start_ampm_label, LV_TEXT_ALIGN_LEFT, 0);
-    lv_obj_set_style_text_align(s_sleep_24h_ui.end_ampm_label, LV_TEXT_ALIGN_LEFT, 0);
-
-    s_sleep_24h_ui.duration_label = lv_label_create(s_sleep_24h_ui.container);
-    lv_label_set_text(s_sleep_24h_ui.duration_label, "9.5 hr");
-    lv_obj_set_style_text_font(s_sleep_24h_ui.duration_label, &lv_font_montserrat_32, 0);
-    lv_obj_set_style_text_color(s_sleep_24h_ui.duration_label, lv_color_white(), 0);
-    lv_obj_center(s_sleep_24h_ui.duration_label);
-    lv_obj_add_flag(s_sleep_24h_ui.duration_label, LV_OBJ_FLAG_HIDDEN);
-
-    s_sleep_24h_ui.center_btn = lv_btn_create(s_sleep_24h_ui.container);
-    lv_obj_set_size(s_sleep_24h_ui.center_btn, 120, 120);
-    lv_obj_center(s_sleep_24h_ui.center_btn);
-    lv_obj_set_style_bg_opa(s_sleep_24h_ui.center_btn, LV_OPA_TRANSP, 0);
-    lv_obj_set_style_border_opa(s_sleep_24h_ui.center_btn, LV_OPA_TRANSP, 0);
-    lv_obj_set_style_shadow_opa(s_sleep_24h_ui.center_btn, LV_OPA_TRANSP, 0);
-    lv_obj_add_event_cb(s_sleep_24h_ui.center_btn, center_btn_event_handler, LV_EVENT_CLICKED, &s_sleep_24h_ui);
-
-    s_sleep_24h_ui.show_duration = false;
-
-    /* Create start knob image (display only, not clickable - shows current time position) */
-    s_sleep_24h_ui.start_knob_img = lv_img_create(s_sleep_24h_ui.container);
-    lv_img_set_src(s_sleep_24h_ui.start_knob_img, &time_start);
-    lv_obj_clear_flag(s_sleep_24h_ui.start_knob_img, LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_clear_flag(s_sleep_24h_ui.start_knob_img, LV_OBJ_FLAG_CLICKABLE);  /* Not clickable - read-only indicator */
-
-    s_sleep_24h_ui.end_knob_img = lv_img_create(s_sleep_24h_ui.container);
-    lv_img_set_src(s_sleep_24h_ui.end_knob_img, &time_sleep);
-    lv_obj_clear_flag(s_sleep_24h_ui.end_knob_img, LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_add_flag(s_sleep_24h_ui.end_knob_img, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_add_event_cb(s_sleep_24h_ui.end_knob_img, end_knob_event_handler, LV_EVENT_ALL, &s_sleep_24h_ui);
-
-    lv_obj_update_layout(s_sleep_24h_ui.container);
-    update_range_from_angles(&s_sleep_24h_ui, true);  /* Sync from storage */
-
-    /* Create timer to update start time (current time) every minute */
-    s_sleep_24h_ui.time_update_timer = lv_timer_create(time_update_timer_cb, 500, &s_sleep_24h_ui);  /* Update every minute */
-    lv_timer_set_repeat_count(s_sleep_24h_ui.time_update_timer, -1);  /* Repeat indefinitely */
-
-    ESP_LOGI(TAG, "Sleep 24h UI created: start=%ld° (current time), end=%ld°",
-             (long)s_sleep_24h_ui.start_angle, (long)s_sleep_24h_ui.end_angle);
-
-    lv_obj_add_flag(s_sleep_24h_ui.container, LV_OBJ_FLAG_HIDDEN);
-
-    return s_sleep_24h_ui.container;
-}
-
-void alarm_sleep_24h_trigger_center_btn(void)
-{
-    if (s_sleep_24h_ui.center_btn) {
-        esp_lv_adapter_lock(-1);
-        lv_obj_send_event(s_sleep_24h_ui.center_btn, LV_EVENT_CLICKED, NULL);
-        esp_lv_adapter_unlock();
+    if (first_draw || next.once != rendered.once) modes.Set(alarm.once, kAccent);
+    face::SetText(status, alarm.snooze_at ? "稍后提醒已设置" : "");
+    const bool enabled = next.active[selected];
+    if (first_draw || enabled != rendered.active[rendered.selected]) {
+        face::SetText(toggle, enabled ? "已开启" : "已关闭");
+        lv_obj_set_style_bg_color(toggle_track, lv_color_hex(enabled ? kAccent : DESKBOT_TOOL_CLOCK_TRACK), 0);
+        lv_obj_set_style_bg_color(toggle_knob, lv_color_hex(enabled ? DESKBOT_TOOL_CLOCK_INK : DESKBOT_TOOL_TEXT), 0);
+        lv_obj_align(toggle_knob, enabled ? LV_ALIGN_RIGHT_MID : LV_ALIGN_LEFT_MID, enabled ? -3 : 3, 0);
     }
-}
-
-/* Internal function to update UI only (no global storage) */
-void alarm_sleep_24h_update_ui_internal(int32_t end_hour, int32_t end_min)
-{
-    /* Get current time as start time */
-    int32_t start_hour, start_min;
-    get_current_time(&start_hour, &start_min);
-
-    /* Calculate total seconds from midnight */
-    int32_t start_total_sec = start_hour * 3600 + start_min * 60;
-    int32_t end_total_sec = end_hour * 3600 + end_min * 60;
-
-    /* Convert to angles (0-360 degrees) */
-    s_sleep_24h_ui.start_angle = (start_total_sec * 360) / DAY_SECONDS;
-    s_sleep_24h_ui.end_angle = (end_total_sec * 360) / DAY_SECONDS;
-    s_sleep_24h_ui.has_jumped_to_time_up = false;  /* Reset flag when time is set */
-
-    ESP_LOGI(TAG, "Update sleep UI: %02ld:%02ld (current) -> %02ld:%02ld (start=%ld°, end=%ld°)",
-             (long)start_hour, (long)start_min, (long)end_hour, (long)end_min,
-             (long)s_sleep_24h_ui.start_angle, (long)s_sleep_24h_ui.end_angle);
-
-    /* Update UI if container exists */
-    if (s_sleep_24h_ui.container) {
-        esp_lv_adapter_lock(-1);
-        update_range_from_angles(&s_sleep_24h_ui, true);  /* Sync from storage */
-        esp_lv_adapter_unlock();
+    if (next.selected != rendered.selected || next.times != rendered.times) PositionPoints(next);
+    for (int i = 0; i < kCount; ++i) {
+        if (first_draw || next.active[i] != rendered.active[i])
+            lv_obj_set_style_bg_color(points[i].dot, lv_color_hex(next.active[i] ? kAccent : DESKBOT_TOOL_MUTED), 0);
     }
+    rendered = next;
 }
 
-void alarm_sleep_24h_set_end_time(int32_t end_hour, int32_t end_min)
-{
-    esp_lv_adapter_lock(-1);
-    if (!s_daily.Set(end_hour,end_min)) { esp_lv_adapter_unlock();return; }
-
-    /* Store end time internally */
-    s_sleep_end_hour = end_hour;
-    s_sleep_end_min = end_min;
-    save_alarm();
-
-    ESP_LOGI(TAG, "Set sleep end time: %02ld:%02ld", (long)end_hour, (long)end_min);
-    esp_lv_adapter_unlock();
-
-    /* Update UI after releasing the lock; the helper acquires it when needed. */
-    alarm_sleep_24h_update_ui_internal(end_hour, end_min);
-}
-
-bool alarm_sleep_24h_is_enabled(void)
-{
-    esp_lv_adapter_lock(-1);
-    const bool enabled=s_daily.enabled;
-    esp_lv_adapter_unlock();return enabled;
-}
-
-void alarm_sleep_24h_cancel(void)
-{
-    esp_lv_adapter_lock(-1);
-    s_daily.Cancel();save_alarm();
-    ESP_LOGI(TAG,"All sleep alarms cancelled");
-    esp_lv_adapter_unlock();
-}
-
-bool alarm_sleep_24h_get_end_time(int32_t *end_hour, int32_t *end_min)
-{
-    if (end_hour == NULL || end_min == NULL) {
+bool Commit(int index, const Alarm& updated, bool replace_schedule) {
+    auto& record = alarms[index];
+    const Alarm previous = record;
+    record = updated;
+    if (!Save()) {
+        record = previous;
+        Update();
+        if (visible && status) face::SetText(status, "保存失败");
         return false;
     }
-
-    esp_lv_adapter_lock(-1);
-    *end_hour = s_sleep_end_hour;
-    *end_min = s_sleep_end_min;
-    esp_lv_adapter_unlock();
-
-    return true;
-}
-
-bool alarm_sleep_24h_get_state(int32_t *end_hour, int32_t *end_min, bool *enabled)
-{
-    if (!end_hour || !end_min || !enabled) return false;
-    esp_lv_adapter_lock(-1);
-    *end_hour=s_sleep_end_hour;
-    *end_min=s_sleep_end_min;
-    *enabled=s_daily.enabled;
-    esp_lv_adapter_unlock();
-    return true;
-}
-
-void alarm_sleep_24h_snooze(int32_t minutes)
-{
-    if (minutes <= 0) {
-        minutes = 5;  /* Default to 5 minutes */
+    if (replace_schedule) alarm_time_up_cancel_clock(index);
+    if (selected == index) {
+        adjust.Cancel();
+        draft = -1;
     }
+    Update();
+    return true;
+}
 
-    /* Get current time */
-    int32_t current_hour, current_min;
-    get_current_time(&current_hour, &current_min);
+bool Edit(int index, int minute, bool enabled, bool once, time_t now = time(nullptr)) {
+    auto record = alarms[index];
+    record.Edit(minute, enabled, once, enabled && once ? NextAt(now, minute) : 0);
+    return Commit(index, record, true);
+}
 
-    /* Calculate current time + minutes */
-    int32_t current_min_total = current_hour * 60 + current_min;
-    int32_t new_min_total = current_min_total + minutes;
-    int32_t new_hour = new_min_total / 60;
-    int32_t new_min = new_min_total % 60;
+bool ChangeRepeat(int index, bool once, time_t now) {
+    auto record = alarms[index];
+    if (record.once == once) return true;
+    record.enabled = record.Active();
+    record.once = once;
+    record.next_at = once && record.enabled ? NextAt(now, record.minute) : 0;
+    return Commit(index, record, false);
+}
 
-    /* Handle day overflow (24-hour format) */
-    new_hour = new_hour % 24;
+void Tick(lv_timer_t*) {
+    const auto now = time(nullptr);
+    if (now < deskbot_clock::kValidEpoch) return;
+    std::tm local{};
+    if (!localtime_r(&now, &local)) return;
+    const int minute = local.tm_hour * 60 + local.tm_min;
+    const int day = LocalDay(local);
+    Due due[kCount]{};
+    bool dirty = false;
+    for (int i = 0; i < kCount; ++i) {
+        auto& record = alarms[i];
+        if (record.enabled && record.once && !record.next_at) {
+            record.next_at = NextAt(now, record.minute);
+            dirty = true;
+        }
+        due[i] = record.Poll(now, day, minute);
+        dirty |= due[i] != Due::None;
+    }
+    if (!dirty) return;
+    Save();
+    Update();
+    for (int i = 0; i < kCount; ++i) {
+        if (due[i] != Due::None) {
+            alarm_time_up_queue_clock(i, due[i] == Due::Snoozed ? minute : alarms[i].minute, due[i] == Due::Snoozed);
+        }
+    }
+}
 
-    ESP_LOGI(TAG, "Snooze timer: %02ld:%02ld -> %02ld:%02ld (+%ld min)",
-             (long)current_hour, (long)current_min, (long)new_hour, (long)new_min, (long)minutes);
+void Toggle(lv_event_t*) {
+    const auto& alarm = alarms[selected];
+    Edit(selected, alarm.minute, !alarm.Active(), alarm.once);
+}
 
-    /* Update end time */
-    alarm_sleep_24h_set_end_time(new_hour, new_min);
+void Repeat(lv_event_t* event) {
+    const bool once = lv_event_get_user_data(event) != nullptr;
+    ChangeRepeat(selected, once, time(nullptr));
+}
+
+void Adjust(lv_event_t* event) {
+    if (!visible) return;
+    const auto code = lv_event_get_code(event);
+    if (code != LV_EVENT_PRESSED && code != LV_EVENT_PRESSING &&
+        code != LV_EVENT_RELEASED && code != LV_EVENT_PRESS_LOST) return;
+    const auto* target = lv_event_get_current_target_obj(event);
+    const bool circular = target != readout.left && target != readout.right;
+    const auto point = face::Point(event);
+    if (code == LV_EVENT_PRESSED) {
+        const int value = alarms[selected].minute;
+        draft_minutes_field = circular ? minutes_field : target == readout.right;
+        adjust.Begin(point, value);
+        if (circular) ui_bridge_claim_touch_gesture();
+    }
+    if (!adjust.active) return;
+    const int range = draft_minutes_field ? 60 : 24;
+    const int current = draft_minutes_field ? adjust.initial % 60 : adjust.initial / 60;
+    if (code != LV_EVENT_PRESS_LOST) {
+        const int value = circular ? (face::Angle(point) * range + 180) / 360 : current + adjust.Steps(point);
+        const int next = face::Wrap(value, range);
+        const int minute = draft_minutes_field ? (adjust.initial / 60) * 60 + next : next * 60 + adjust.initial % 60;
+        if (code == LV_EVENT_PRESSING && draft == minute && minutes_field == draft_minutes_field) return;
+        draft = minute;
+        minutes_field = draft_minutes_field;
+    }
+    if (code == LV_EVENT_RELEASED || code == LV_EVENT_PRESS_LOST) {
+        const int proposed = draft;
+        draft = -1;
+        adjust.Cancel();
+        if (code == LV_EVENT_RELEASED && proposed != alarms[selected].minute) {
+            const auto& alarm = alarms[selected];
+            Edit(selected, proposed, alarm.enabled, alarm.once);
+            return;
+        }
+    }
+    Update();
+}
+
+lv_obj_t* Dot(lv_obj_t* parent, int size) {
+    auto* dot = lv_obj_create(parent);
+    lv_obj_remove_style_all(dot);
+    lv_obj_remove_flag(dot, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_remove_flag(dot, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_set_size(dot, size, size);
+    lv_obj_set_style_radius(dot, LV_RADIUS_CIRCLE, 0);
+    lv_obj_center(dot);
+    return dot;
+}
+
+void CreateWidgets() {
+    SystemInfo::LogHeapPhase("alarm-widgets-before");
+    face::Frame(page, face::Kind::Alarm, "闹钟", true);
+    auto* ring = face::RingTouch(page, scene::kAlarmRing);
+    DESKBOT_BIND_ALARM_RING(ring, page);
+    readout = face::Time(page);
+    for (auto* field : {readout.left, readout.right}) {
+        lv_obj_add_flag(field, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_add_flag(field, LV_OBJ_FLAG_PRESS_LOCK);
+
+    }
+    deskbot_tool_face::Place(readout.left, scene::kAlarmHour);
+    deskbot_tool_face::Place(readout.right, scene::kAlarmMinute);
+    DESKBOT_BIND_ALARM_HOUR(readout.left, page);
+    DESKBOT_BIND_ALARM_MINUTE(readout.right, page);
+    status = face::Status(page);
+    modes = {face::Button(page, scene::kAlarmModeLeft), face::Button(page, scene::kAlarmModeRight)};
+    DESKBOT_BIND_ALARM_MODE_LEFT(modes.left, page);
+    DESKBOT_BIND_ALARM_MODE_RIGHT(modes.right, page);
+    auto* control = face::Button(page, scene::kAlarmToggle);
+    DESKBOT_BIND_ALARM_TOGGLE(control, page);
+    toggle = lv_obj_get_child(control, 1);
+    lv_obj_align(toggle, LV_ALIGN_RIGHT_MID, 0, 0);
+    lv_obj_add_flag(lv_obj_get_child(control, 0), LV_OBJ_FLAG_HIDDEN);
+    toggle_track = Dot(control, 22);
+    lv_obj_set_width(toggle_track, 39);
+    lv_obj_set_style_bg_opa(toggle_track, LV_OPA_COVER, 0);
+    lv_obj_align(toggle_track, LV_ALIGN_LEFT_MID, 0, 0);
+    toggle_knob = Dot(toggle_track, 16);
+    lv_obj_set_style_bg_opa(toggle_knob, LV_OPA_COVER, 0);
+    for (int i = 0; i < kCount; ++i) {
+        auto& point = points[i];
+        auto* button = point.touch = Dot(page, DESKBOT_TOOL_CLOCK_TOUCH_SIZE);
+        lv_obj_add_flag(button, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_add_flag(button, LV_OBJ_FLAG_ADV_HITTEST);
+        lv_obj_add_event_cb(button, [](lv_event_t* event) {
+            auto* hit = lv_event_get_hit_test_info(event);
+            lv_area_t box;
+            lv_obj_get_coords(lv_event_get_current_target_obj(event), &box);
+            constexpr int radius = DESKBOT_TOOL_CLOCK_TOUCH_SIZE / 2;
+            const int x = hit->point->x - box.x1 - radius;
+            const int y = hit->point->y - box.y1 - radius;
+            hit->res = x * x + y * y <= radius * radius;
+        }, LV_EVENT_HIT_TEST, nullptr);
+        point.outline = Dot(page, 20);
+        lv_obj_set_style_bg_color(point.outline, lv_color_hex(DESKBOT_TOOL_SURFACE), 0);
+        lv_obj_set_style_bg_opa(point.outline, LV_OPA_COVER, 0);
+        lv_obj_set_style_border_color(point.outline, lv_color_hex(DESKBOT_TOOL_CLOCK_TRACK), 0);
+        point.dot = Dot(point.outline, 11);
+        lv_obj_set_style_bg_opa(point.dot, LV_OPA_COVER, 0);
+        lv_obj_add_event_cb(button, [](lv_event_t* event) {
+            // The input handler may have navigated on release before dispatching this click.
+            if (!visible) return;
+            auto* item = lv_event_get_current_target_obj(event);
+            selected = item == points[0].touch ? 0 : 1;
+            Update();
+        }, LV_EVENT_SHORT_CLICKED, nullptr);
+    }
+    SystemInfo::LogHeapPhase("alarm-widgets-after");
+}
+}  // namespace
+
+lv_obj_t* alarm_sleep_24h_create_with_parent(lv_obj_t* parent) {
+    Load();
+    page = lv_obj_create(parent);
+    deskbot_tool_face::Surface(page);
+    lv_obj_add_flag(page, LV_OBJ_FLAG_HIDDEN);
+    lv_timer_create(Tick, 1000, nullptr);
+    return page;
+}
+
+void alarm_sleep_24h_visible(lv_obj_t*, bool active) {
+    visible = active;
+    draft = -1;
+    adjust.Cancel();
+    if (!active) return;
+    if (!toggle) CreateWidgets();
+    Update();
+}
+
+bool alarm_sleep_24h_set_end_time(int32_t hour, int32_t minute) {
+    if (hour < 0 || hour > 23 || minute < 0 || minute > 59 || esp_lv_adapter_lock(-1) != ESP_OK) return false;
+    selected = 0;
+    adjust.Cancel();
+    draft = -1;
+    const bool saved = Edit(0, hour * 60 + minute, true, false);
+    esp_lv_adapter_unlock();
+    return saved;
+}
+
+bool alarm_sleep_24h_list(deskbot_clock_alarm_info_t* records) {
+    if (!records || esp_lv_adapter_lock(-1) != ESP_OK) return false;
+    const auto now = time(nullptr);
+    for (int i = 0; i < kCount; ++i) {
+        records[i] = Describe(alarms[i], now);
+    }
+    esp_lv_adapter_unlock();
+    return true;
+}
+
+deskbot_clock_alarm_result_t alarm_sleep_24h_add(int32_t hour, int32_t minute, bool once,
+                                               int* index, deskbot_clock_alarm_info_t* info) {
+    if (hour < 0 || hour > 23 || minute < 0 || minute > 59 || !index || !info) {
+        return CLOCK_ALARM_INVALID;
+    }
+    if (esp_lv_adapter_lock(-1) != ESP_OK) return CLOCK_ALARM_UNAVAILABLE;
+    const auto now = time(nullptr);
+    const int at = hour * 60 + minute;
+    int available = -1;
+    for (int i = 0; i < kCount; ++i) {
+        const auto& record = alarms[i];
+        // A repeated request returns the existing alarm, including any snooze.
+        if (record.enabled && record.minute == at && record.once == once) {
+            *index = i;
+            *info = Describe(record, now);
+            esp_lv_adapter_unlock();
+            return CLOCK_ALARM_OK;
+        }
+        if (available < 0 && !record.Active() && !alarm_time_up_clock_pending(i)) available = i;
+    }
+    auto result = CLOCK_ALARM_FULL;
+    if (available >= 0) {
+        if (Edit(available, at, true, once, now)) {
+            *index = available;
+            *info = Describe(alarms[available], now);
+            result = CLOCK_ALARM_OK;
+        } else {
+            result = CLOCK_ALARM_SAVE_FAILED;
+        }
+    }
+    esp_lv_adapter_unlock();
+    return result;
+}
+
+deskbot_clock_alarm_result_t alarm_sleep_24h_update(int index, int32_t hour, int32_t minute,
+                                                  deskbot_clock_repeat_t repeat,
+                                                  deskbot_clock_alarm_info_t* info) {
+    if (index < 0 || index >= kCount || hour < -1 || hour > 23 || minute < -1 || minute > 59 ||
+        repeat < CLOCK_ALARM_KEEP || repeat > CLOCK_ALARM_ONCE || !info) {
+        return CLOCK_ALARM_INVALID;
+    }
+    if (esp_lv_adapter_lock(-1) != ESP_OK) return CLOCK_ALARM_UNAVAILABLE;
+    auto result = CLOCK_ALARM_INACTIVE;
+    const auto& record = alarms[index];
+    if (record.Active()) {
+        const auto now = time(nullptr);
+        const int at = (hour < 0 ? record.minute / 60 : hour) * 60 +
+            (minute < 0 ? record.minute % 60 : minute);
+        const bool once = repeat == CLOCK_ALARM_KEEP ? record.once : repeat == CLOCK_ALARM_ONCE;
+        const bool saved = at == record.minute ? ChangeRepeat(index, once, now)
+                                              : Edit(index, at, true, once, now);
+        result = saved ? CLOCK_ALARM_OK : CLOCK_ALARM_SAVE_FAILED;
+        if (saved) *info = Describe(record, now);
+    }
+    esp_lv_adapter_unlock();
+    return result;
+}
+
+bool alarm_sleep_24h_cancel(int index) {
+    if (index < -1 || index >= kCount || esp_lv_adapter_lock(-1) != ESP_OK) return false;
+    const auto previous = alarms;
+    for (int i = 0; i < kCount; ++i) {
+        auto& record = alarms[i];
+        if (index < 0 || index == i) record.Edit(record.minute, false, record.once, 0);
+    }
+    const bool saved = Save();
+    if (saved) {
+        alarm_time_up_cancel_clock(index);
+        adjust.Cancel();
+        draft = -1;
+        Update();
+    } else {
+        alarms = previous;
+    }
+    esp_lv_adapter_unlock();
+    return saved;
+}
+
+bool alarm_sleep_24h_snooze(int index) {
+    if (index < 0 || index >= kCount || esp_lv_adapter_lock(-1) != ESP_OK) return false;
+    auto& record = alarms[index];
+    const auto original = record.snooze_at;
+    const auto now = time(nullptr);
+    if (now < deskbot_clock::kValidEpoch) {
+        esp_lv_adapter_unlock();
+        return false;
+    }
+    record.snooze_at = now + 60 * deskbot_clock::kSnoozeMinutes;
+    const bool saved = Save();
+    if (!saved) record.snooze_at = original;
+    Update();
+    esp_lv_adapter_unlock();
+    return saved;
 }

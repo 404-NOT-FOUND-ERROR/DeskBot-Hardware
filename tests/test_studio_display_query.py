@@ -1,9 +1,9 @@
 """Compile production display snapshot/session code and validate native replies."""
 from copy import deepcopy
+import difflib
 import importlib.util
 import json
 from pathlib import Path
-import re
 import struct
 import subprocess
 import tempfile
@@ -12,7 +12,7 @@ import unittest
 import jsonschema
 from protocol import studio_display_query as display
 from protocol import studio_usb_session as session
-from tests.studio_source_config import legacy_emote_owner
+from tests.studio_source_config import select_config_branch
 
 ROOT = Path(__file__).resolve().parents[1]
 MAIN = ROOT / "firmware/body/main"
@@ -251,14 +251,19 @@ inline void portEXIT_CRITICAL(portMUX_TYPE* mux) {
     def test_production_adapter_and_concurrent_copies(self):
         subprocess.run([str(self.exe), "adapter"], check=True, timeout=20)
 
-    def test_owner_logic_preserved(self):
-        old = json.loads((ROOT / "artifacts/deskbot-studio-e3c3-20261105/firmware-build-report.json").read_bytes())["source_sha256"]
-        import hashlib
+    def test_query_switch_only_adds_lifecycle_observation(self):
         source = (MAIN / "display/emote_display.cc").read_text(encoding="utf-8")
-        source = legacy_emote_owner(source)
-        stripped = re.sub(r"#if CONFIG_DESKBOT_STUDIO_DISPLAY_QUERY_ENABLE\n.*?#endif\n", "", source, flags=re.S)
-        self.assertIn(old["main/display/emote_display.cc"],
-            {hashlib.sha256(v.encode()).hexdigest() for v in (stripped, stripped.replace("\n", "\r\n"))})
+        off = select_config_branch(source, "DESKBOT_STUDIO_DISPLAY_QUERY_ENABLE", False)
+        on = select_config_branch(source, "DESKBOT_STUDIO_DISPLAY_QUERY_ENABLE", True)
+        diff = list(difflib.unified_diff(off.splitlines(), on.splitlines(), n=0))[2:]
+        self.assertFalse(any(row.startswith("-") for row in diff))
+        added = " ".join(" ".join(row[1:].split()) for row in diff if row.startswith("+"))
+        self.assertEqual(added,
+            '#include "studio_runtime_state.h" '
+            'deskbot_studio_runtime::ObservePlayer(emote_handle_ ? deskbot_studio_display::Player::Initialized '
+            ': deskbot_studio_display::Player::Unavailable); '
+            'deskbot_studio_runtime::ObservePlayer(deskbot_studio_display::Player::Stopping); '
+            'deskbot_studio_runtime::ObservePlayer(deskbot_studio_display::Player::Unavailable);')
 
     def test_default_off_and_no_control_calls(self):
         text = (MAIN / "Kconfig.projbuild").read_text(encoding="utf-8").split("config DESKBOT_STUDIO_DISPLAY_QUERY_ENABLE", 1)[1].split("\nconfig ", 1)[0]

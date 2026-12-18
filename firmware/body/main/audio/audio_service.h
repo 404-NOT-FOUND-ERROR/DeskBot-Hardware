@@ -1,6 +1,8 @@
 #ifndef AUDIO_SERVICE_H
 #define AUDIO_SERVICE_H
 
+#include <array>
+#include <atomic>
 #include <memory>
 #include <deque>
 #include <condition_variable>
@@ -37,7 +39,11 @@
 
 #define OPUS_FRAME_DURATION_MS 60
 #define MAX_ENCODE_TASKS_IN_QUEUE 2
+#if DESKBOT_N32R16_PROFILE
+#define MAX_PLAYBACK_TASKS_IN_QUEUE 6
+#else
 #define MAX_PLAYBACK_TASKS_IN_QUEUE 2
+#endif
 #define MAX_DECODE_PACKETS_IN_QUEUE (2400 / OPUS_FRAME_DURATION_MS)
 #define MAX_SEND_PACKETS_IN_QUEUE (2400 / OPUS_FRAME_DURATION_MS)
 #define AUDIO_TESTING_MAX_DURATION_MS 10000
@@ -71,6 +77,8 @@ struct AudioTask {
     AudioTaskType type;
     std::vector<int16_t> pcm;
     uint32_t timestamp;
+    int64_t reply_ready_us = 0;
+    bool reply_concealment = false;
 };
 
 struct DebugStatistics {
@@ -105,6 +113,11 @@ public:
     void SetCallbacks(AudioServiceCallbacks& callbacks);
 
     bool PushPacketToDecodeQueue(std::unique_ptr<AudioStreamPacket> packet, bool wait = false);
+    void SetReplySession(uint32_t session);
+    bool BeginReply(uint32_t session);
+    bool PushReplyPacket(uint32_t session, std::unique_ptr<AudioStreamPacket> packet, int64_t received_us);
+    void MarkReplyEnd(uint32_t session, int64_t stopped_us);
+    bool FinishReply();
     std::unique_ptr<AudioStreamPacket> PopPacketFromSendQueue();
     void PlaySound(const std::string_view& sound);
     bool ReadAudioData(std::vector<int16_t>& data, int sample_rate, int samples);
@@ -136,18 +149,50 @@ private:
     TaskHandle_t opus_codec_task_handle_ = nullptr;
     std::mutex audio_queue_mutex_;
     std::condition_variable audio_queue_cv_;
+    uint32_t decode_generation_ = 0;  // Guarded by audio_queue_mutex_.
+    uint32_t reply_session_ = 0;
+    bool decoding_ = false;
+    bool writing_audio_ = false;
+    struct ReplyPlayback {
+        int64_t started_us = 0;
+        int64_t stopped_us = 0;
+        int64_t last_receive_us = 0;
+        int64_t last_write_us = 0;
+        int64_t first_receive_delay_us = 0;
+        int64_t first_write_delay_us = 0;
+        int64_t prebuffer_wait_us = 0;
+        int64_t max_receive_gap_us = 0;
+        int64_t max_decode_wait_us = 0;
+        int64_t max_decode_us = 0;
+        int64_t max_pcm_wait_us = 0;
+        int64_t max_write_gap_us = 0;
+        int64_t max_write_us = 0;
+        unsigned received = 0;
+        unsigned rejected = 0;
+        unsigned decoded = 0;
+        unsigned decode_failed = 0;
+        unsigned written = 0;
+        unsigned starting_pcm_frames = 0;
+        unsigned missing_frames = 0;
+        unsigned concealed_frames = 0;
+        unsigned empty_pcm_with_input = 0;
+        unsigned empty_pcm_without_input = 0;
+    } reply_;
     std::deque<std::unique_ptr<AudioStreamPacket>> audio_decode_queue_;
     std::deque<std::unique_ptr<AudioStreamPacket>> audio_send_queue_;
     std::deque<std::unique_ptr<AudioStreamPacket>> audio_testing_queue_;
     std::deque<std::unique_ptr<AudioTask>> audio_encode_queue_;
     std::deque<std::unique_ptr<AudioTask>> audio_playback_queue_;
+    // PCM storage returned by the speaker task after a synchronous codec write.
+    std::array<std::unique_ptr<AudioTask>, MAX_PLAYBACK_TASKS_IN_QUEUE> playback_spares_;
+    size_t playback_spare_count_ = 0;
     // For server AEC
     std::deque<uint32_t> timestamp_queue_;
 
     bool wake_word_initialized_ = false;
     bool audio_processor_initialized_ = false;
     bool voice_detected_ = false;
-    bool service_stopped_ = true;
+    std::atomic<bool> service_stopped_{true};
     bool audio_input_need_warmup_ = false;
 
     esp_timer_handle_t audio_power_timer_ = nullptr;
@@ -158,7 +203,8 @@ private:
     void AudioOutputTask();
     void OpusCodecTask();
     void PushTaskToEncodeQueue(AudioTaskType type, std::vector<int16_t>&& pcm);
-    void SetDecodeSampleRate(int sample_rate, int frame_duration);
+    bool SetDecodeSampleRate(int sample_rate, int frame_duration);
+    void ResetDecoderLocked();
     void CheckAndUpdateAudioPowerState();
 };
 

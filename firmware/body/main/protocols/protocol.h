@@ -5,6 +5,7 @@
 #include <string>
 #include <functional>
 #include <chrono>
+#include <atomic>
 #include <vector>
 
 struct AudioStreamPacket {
@@ -12,6 +13,8 @@ struct AudioStreamPacket {
     int frame_duration = 0;
     uint32_t timestamp = 0;
     std::vector<uint8_t> payload;
+    int64_t reply_received_us = 0;
+    uint32_t missing_before = 0;
 };
 
 struct BinaryProtocol2 {
@@ -65,7 +68,7 @@ public:
 
     virtual bool Start() = 0;
     virtual bool OpenAudioChannel() = 0;
-    virtual void CloseAudioChannel() = 0;
+    virtual void CloseAudioChannel(bool notify_peer = true) = 0;
     virtual bool IsAudioChannelOpened() const = 0;
     virtual bool SendAudio(std::unique_ptr<AudioStreamPacket> packet) = 0;
     virtual void SendWakeWordDetected(const std::string& wake_word);
@@ -85,13 +88,14 @@ protected:
 
     int server_sample_rate_ = 24000;
     int server_frame_duration_ = 60;
-    bool error_occurred_ = false;
+    std::atomic<bool> error_occurred_{false};
     std::string session_id_;
-    std::chrono::time_point<std::chrono::steady_clock> last_incoming_time_;
+    std::atomic<std::chrono::steady_clock::duration::rep> last_incoming_tick_{0};
 
     virtual bool SendText(const std::string& text) = 0;
     virtual void SetError(const std::string& message);
     virtual bool IsTimeout() const;
+    void NoteIncomingMessage();
 };
 
 #endif // PROTOCOL_H

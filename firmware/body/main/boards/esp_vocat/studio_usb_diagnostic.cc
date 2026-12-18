@@ -3,6 +3,9 @@
 #if CONFIG_DESKBOT_STUDIO_USB_DIAGNOSTIC_ENABLE
 #include "studio_usb_diagnostic.h"
 #include "studio_usb_session.h"
+#if DESKBOT_FRAME_TIMING
+#include "studio_frame_timing.h"
+#endif
 #if CONFIG_DESKBOT_ROLE_ACTIVATION_ENABLE
 #include "studio_role_activation.h"
 #endif
@@ -17,6 +20,9 @@
 #endif
 #include <cerrno>
 #include <driver/usb_serial_jtag.h>
+#if CONFIG_DESKBOT_STUDIO_CATALOG_ENABLE
+#include <esp_attr.h>
+#endif
 #include <esp_log.h>
 #include <esp_timer.h>
 #include <fcntl.h>
@@ -28,7 +34,8 @@ namespace deskbot_studio_session {
 namespace {
 Endpoint endpoint;
 #if CONFIG_DESKBOT_STUDIO_CATALOG_ENABLE
-char catalog_reply[deskbot_studio_catalog::kReplyBytes];
+// Only DiagnosticTask uses this CPU-only response buffer.
+EXT_RAM_BSS_ATTR char catalog_reply[deskbot_studio_catalog::kReplyBytes];
 #endif
 #if CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG
 constexpr char kUsbDevice[] = "/dev/secondary";
@@ -87,6 +94,16 @@ void DiagnosticTask(void*) {
 #endif
         }
         connected = online;
+#if DESKBOT_FRAME_TIMING
+        if (online) {
+            deskbot_frame_trace_poll();
+            deskbot_frame_timing_print_slow_frames();
+            deskbot_frame_timing_print_report();
+        }
+#endif
+#if defined(DESKBOT_DISPLAY_LAB_ENABLE) && DESKBOT_N32R16_PROFILE
+        deskbot_display_lab::PollTiming();
+#endif
 #if CONFIG_DESKBOT_STUDIO_EXPRESSION_REQUEST_ENABLE
         if (deskbot_studio_expression::Poll(reply, sizeof(reply)))
             ESP_LOGI("DeskBotSession", "%s", reply);

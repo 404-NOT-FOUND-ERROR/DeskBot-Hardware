@@ -1,0 +1,244 @@
+{
+  "schema": "deskbot.display_menu_layout/v7",
+  "screen": { "width": 360, "height": 360 },
+  "tool_ui": {
+    "surface": { "color_token": "surface" }, "text": "#f5f5f7", "muted": "#b8bac7",
+    "track": "#292b32", "memo": "#baafff", "timer": "#ff9e85",
+    "alarm": "#8ec5ff", "fish": "#efd595", "shell": "#8cdecb",
+    "title_y": 46, "memo_top": 112, "memo_width": 232,
+    "memo_height": 192, "row_height": 48, "action_y": 251,
+    "clock": {
+      "title_y": 42, "compact_title_y": 68, "title_icon": 20, "title_gap": 8,
+      "readout_y": 102, "readout_height": 76, "field_width": 80, "colon_width": 20,
+      "status_y": 178, "mode_y": 194, "action_y": 242,
+      "mode_width": 80, "action_width": 104, "switch_width": 92, "touch_size": 48,
+      "surface_height": 34, "gap": 8, "drag_step": 12,
+      "radius": 164, "ring_inner": 124, "ring_outer": 172, "arc_width": 6, "half_angle": 134,
+      "point_radius": 144, "focus_minutes": 25, "rest_minutes": 5, "max_minutes": 60,
+      "track": "#292d37", "ink": "#141519",
+      "timer": { "accent": "#83c5ff", "edge": "#4389bf", "glow": "#1d4c76" },
+      "alarm": { "accent": "#ffc487", "edge": "#bc7848", "glow": "#713d24" }
+    },
+    "woodfish": {
+      "edge": "#a7823e", "glow": "#624b22",
+      "x": 99, "y": 91, "width": 162, "height": 150, "count_y": 247, "caption_y": 293,
+      "mallet_x": 88, "mallet_y": 11, "pivot_x": 54, "pivot_y": 13,
+      "pulse_y": 183, "press_scale": 244, "strike_ms": 260, "tap_slop": 8, "save_ms": 2000
+    },
+    "shell_face": {
+      "edge": "#418e7e", "glow": "#1d5046",
+      "figure_y": 88, "name_y": 190, "intro_y": 222, "action_y": 272,
+      "confidence_y": 83, "status_y": 131, "progress_y": 158,
+      "readings_y": 190, "axes_y": 216, "details_y": 260,
+      "archive_head_y": 100, "archive_values_y": 150, "archive_row_height": 29,
+      "refresh_ms": 500
+    },
+    "memo_face": {
+      "edge": "#7b69aa", "glow": "#403263", "track": "#292d37",
+      "title_y": 42, "title_icon_size": 20, "title_gap": 8, "summary_y": 89,
+      "body_px": 15, "caption_px": 12, "check_size": 21,
+      "row_inset": 8, "row_gap": 12, "empty_inset": 53,
+      "scroll_radius": 164, "scroll_half_angle": 38, "scroll_stroke": 6,
+      "confirm_gap": 10, "confirm_inset": 11
+    }
+  },
+  "tool_scenes": {
+    "memo": {
+      "list": {"type": "panel", "rect": ["screen.width // 2 - tool_ui.memo_width // 2", "tool_ui.memo_top", "tool_ui.memo_width", "tool_ui.memo_height"], "bind": "notes"},
+      "empty": {"type": "label", "rect": ["screen.width // 2 - tool_ui.memo_width // 2", "tool_ui.memo_top + memo_face.empty_inset", "tool_ui.memo_width", 18], "text": "暂无备忘"},
+      "detail": {"type": "label", "rect": ["screen.width // 2 - tool_ui.memo_width // 2 + 4", "tool_ui.memo_top + 5", "tool_ui.memo_width - 8", "tool_ui.memo_height - 61"], "bind": "selected_note"},
+      "cancel": {"type": "button", "rect": ["screen.width // 2 - tool_ui.memo_width // 2 + memo_face.confirm_inset", "tool_ui.memo_top + tool_ui.memo_height - 48", "(tool_ui.memo_width - 2 * memo_face.confirm_inset - memo_face.confirm_gap) // 2", 48], "text": "取消", "event": {"handler": "CancelDelete", "code": "clicked", "user": "none"}},
+      "remove": {"type": "button", "rect": ["screen.width // 2 - tool_ui.memo_width // 2 + memo_face.confirm_inset + (tool_ui.memo_width - 2 * memo_face.confirm_inset - memo_face.confirm_gap) // 2 + memo_face.confirm_gap", "tool_ui.memo_top + tool_ui.memo_height - 48", "(tool_ui.memo_width - 2 * memo_face.confirm_inset - memo_face.confirm_gap) // 2", 48], "text": "删除", "event": {"handler": "ConfirmDelete", "code": "clicked", "user": "none"}, "primary": true}
+    },
+    "clock": {
+      "left": {"type": "label", "rect": ["screen.width // 2 - clock.colon_width // 2 - clock.field_width", "clock.readout_y", "clock.field_width", "clock.readout_height"], "bind": "first"},
+      "colon": {"type": "label", "rect": ["screen.width // 2 - (clock.colon_width) // 2 + (0)", "clock.readout_y", "clock.colon_width", "clock.readout_height"], "text": ":"},
+      "right": {"type": "label", "rect": ["screen.width // 2 + clock.colon_width // 2", "clock.readout_y", "clock.field_width", "clock.readout_height"], "bind": "second"},
+      "status": {"type": "label", "rect": ["screen.width // 2 - (240) // 2 + (0)", "clock.status_y", 240, 18], "bind": "status"}
+    },
+    "timer": {
+      "ring": {"type": "touch", "rect": [0, 0, 360, 360], "event": {"handler": "Adjust", "code": "all", "user": "none"}, "show": ["ready"]},
+      "readout": {"type": "touch", "rect": ["screen.width // 2 - (clock.field_width * 2 + clock.colon_width) // 2 + (0)", "clock.readout_y", "clock.field_width * 2 + clock.colon_width", "clock.readout_height"], "event": {"handler": "Adjust", "code": "all", "user": "none"}, "show": ["ready"]},
+      "mode_left": {"type": "button", "rect": ["screen.width // 2 - (clock.mode_width) // 2 + (0 - (clock.mode_width + clock.gap) // 2)", "clock.mode_y", "clock.mode_width", "clock.touch_size"], "text": "专注", "event": {"handler": "Mode", "code": "short_clicked", "user": "none"}},
+      "mode_right": {"type": "button", "rect": ["screen.width // 2 - (clock.mode_width) // 2 + ((clock.mode_width + clock.gap) // 2)", "clock.mode_y", "clock.mode_width", "clock.touch_size"], "text": "休息", "event": {"handler": "Mode", "code": "short_clicked", "user": "page"}},
+      "run": {"type": "button", "rect": ["screen.width // 2 - (clock.action_width) // 2 + (0)", "clock.action_y", "clock.action_width", "clock.touch_size"], "bind": "run_label", "event": {"handler": "Control", "code": "short_clicked", "user": "none"}, "primary": true},
+      "reset": {"type": "button", "rect": ["screen.width // 2 - (clock.touch_size) // 2 + ((clock.action_width + clock.touch_size) // 2 + clock.gap)", "clock.action_y", "clock.touch_size", "clock.touch_size"], "text": "", "event": {"handler": "Control", "code": "short_clicked", "user": "page"}, "show": ["running", "paused"]}
+    },
+    "alarm": {
+      "ring": {"type": "touch", "rect": [0, 0, 360, 360], "event": {"handler": "Adjust", "code": "all", "user": "none"}},
+      "hour": {"type": "touch", "rect": ["screen.width // 2 - clock.colon_width // 2 - clock.field_width", "clock.readout_y", "clock.field_width", "clock.readout_height"], "event": {"handler": "Adjust", "code": "all", "user": "none"}},
+      "minute": {"type": "touch", "rect": ["screen.width // 2 + clock.colon_width // 2", "clock.readout_y", "clock.field_width", "clock.readout_height"], "event": {"handler": "Adjust", "code": "all", "user": "none"}},
+      "mode_left": {"type": "button", "rect": ["screen.width // 2 - (clock.mode_width) // 2 + (0 - (clock.mode_width + clock.gap) // 2)", "clock.mode_y", "clock.mode_width", "clock.touch_size"], "text": "每天", "event": {"handler": "Repeat", "code": "short_clicked", "user": "none"}},
+      "mode_right": {"type": "button", "rect": ["screen.width // 2 - (clock.mode_width) // 2 + ((clock.mode_width + clock.gap) // 2)", "clock.mode_y", "clock.mode_width", "clock.touch_size"], "text": "单次", "event": {"handler": "Repeat", "code": "short_clicked", "user": "page"}},
+      "toggle": {"type": "button", "rect": ["screen.width // 2 - (clock.switch_width) // 2 + (0)", "clock.action_y", "clock.switch_width", "clock.touch_size"], "event": {"handler": "Toggle", "code": "short_clicked", "user": "none"}}
+    },
+    "reminder": {
+      "dismiss": {"type": "button", "rect": ["screen.width // 2 - (clock.action_width) // 2 + (0 - (clock.action_width + clock.gap) // 2)", "clock.action_y", "clock.action_width", "clock.touch_size"], "text": "停止", "event": {"handler": "Stop", "code": "short_clicked", "user": "none"}, "primary": true},
+      "snooze": {"type": "button", "rect": ["screen.width // 2 - (clock.action_width) // 2 + ((clock.action_width + clock.gap) // 2)", "clock.action_y", "clock.action_width", "clock.touch_size"], "text": "5 分钟后", "event": {"handler": "Snooze", "code": "short_clicked", "user": "none"}}
+    },
+    "woodfish": {
+      "title": {"type": "label", "rect": ["screen.width // 2 - (240) // 2 + (0)", "clock.title_y", 240, 20], "text": "敲木鱼"},
+      "body": {"type": "image", "rect": ["woodfish.x", "woodfish.y", 162, 138]},
+      "mallet": {"type": "image", "rect": ["woodfish.x + woodfish.mallet_x", "woodfish.y + woodfish.mallet_y", 64, 62]},
+      "strike": {"type": "touch", "rect": ["woodfish.x", "woodfish.y", "woodfish.width", "woodfish.height"], "event": {"handler": "HandleTap", "code": "all", "user": "none"}},
+      "count": {"type": "label", "rect": ["screen.width // 2 - (246) // 2 + (0)", "woodfish.count_y", 246, 44], "bind": "count"},
+      "caption": {"type": "label", "rect": ["screen.width // 2 - (240) // 2 + (0)", "woodfish.caption_y", 240, 18], "text": "敲击次数"}
+    },
+    "shell_home": {
+      "title": {"type": "label", "rect": ["screen.width // 2 - (240) // 2 + (0)", "clock.title_y", 240, 20], "text": "形象工作台"},
+      "figure": {"type": "image", "rect": ["screen.width // 2 - (128) // 2 + (0)", "shell_face.figure_y", 128, 102]},
+      "role": {"type": "label", "rect": ["screen.width // 2 - (240) // 2 + (0)", "shell_face.name_y", 240, 18], "text": "暂无角色", "bind": "role"},
+      "intro": {"type": "label", "rect": ["screen.width // 2 - (240) // 2 + (0)", "shell_face.intro_y", 240, 18], "text": "连接电脑确认换壳"},
+      "recognition": {"type": "button", "rect": ["screen.width // 2 - (120) // 2 + (0)", "shell_face.action_y", 120, "clock.touch_size"], "text": "外壳识别", "event": {"handler": "OpenLive", "code": "short_clicked", "user": "none"}, "primary": true, "next": "shell_live"}
+    },
+    "shell_live": {
+      "title": {"type": "label", "rect": ["screen.width // 2 - (240) // 2 + (0)", "clock.title_y", 240, 20], "text": "外壳识别"},
+      "score": {"type": "label", "rect": ["screen.width // 2 - (200) // 2 + (0)", "shell_face.confidence_y", 200, 46], "text": "--", "bind": "confidence"},
+      "state": {"type": "label", "rect": ["screen.width // 2 - (240) // 2 + (0)", "shell_face.status_y", 240, 18], "bind": "recognition_status"},
+      "progress": {"type": "bar", "rect": ["screen.width // 2 - (132) // 2 + (0)", "shell_face.progress_y", 132, 3], "bind": "confidence"},
+      "readings": {"type": "label", "rect": ["screen.width // 2 - (240) // 2 + (0)", "shell_face.readings_y", 240, 18], "text": "实时地磁"},
+      "axes": {"type": "label", "rect": ["screen.width // 2 - (240) // 2 + (0)", "shell_face.axes_y", 240, 18], "bind": "axes"},
+      "home": {"type": "button", "rect": ["screen.width // 2 - (96) // 2 + (-55)", "shell_face.details_y", 96, "clock.touch_size"], "text": "返回形象", "event": {"handler": "OpenHome", "code": "short_clicked", "user": "none"}, "next": "shell_home"},
+      "archive": {"type": "button", "rect": ["screen.width // 2 - (96) // 2 + (55)", "shell_face.details_y", 96, "clock.touch_size"], "text": "登记档案", "event": {"handler": "OpenArchive", "code": "short_clicked", "user": "none"}, "next": "shell_archive"}
+    },
+    "shell_archive": {
+      "title": {"type": "label", "rect": ["screen.width // 2 - (240) // 2 + (0)", "clock.title_y", 240, 20], "text": "登记档案"},
+      "current_head": {"type": "label", "rect": ["screen.width // 2 - (90) // 2 + (-35)", "shell_face.archive_head_y", 90, 18], "text": "最近识别"},
+      "previous_head": {"type": "label", "rect": ["screen.width // 2 - (90) // 2 + (62)", "shell_face.archive_head_y", 90, 18], "text": "上一个"},
+      "current_name": {"type": "label", "rect": ["screen.width // 2 - (90) // 2 + (-35)", "shell_face.archive_head_y + 20", 90, 18], "text": "未登记", "bind": "current_name"},
+      "previous_name": {"type": "label", "rect": ["screen.width // 2 - (90) // 2 + (62)", "shell_face.archive_head_y + 20", 90, 18], "text": "暂无", "bind": "previous_name"},
+      "status": {"type": "label", "rect": ["screen.width // 2 - (240) // 2 + (0)", 235, 240, 18], "bind": "archive_status"},
+      "recognition": {"type": "button", "rect": ["screen.width // 2 - (120) // 2 + (0)", "shell_face.details_y", 120, "clock.touch_size"], "text": "返回识别", "event": {"handler": "OpenLive", "code": "short_clicked", "user": "none"}, "next": "shell_live"},
+      "x_head": {"type": "label", "rect": ["screen.width // 2 - (24) // 2 + (-111)", "shell_face.archive_values_y + 0 * shell_face.archive_row_height", 24, 18], "text": "X"},
+      "current_x": {"type": "label", "rect": ["screen.width // 2 - (90) // 2 + (-35)", "shell_face.archive_values_y + 0 * shell_face.archive_row_height", 90, 18], "text": "--", "bind": "current_x"},
+      "previous_x": {"type": "label", "rect": ["screen.width // 2 - (90) // 2 + (62)", "shell_face.archive_values_y + 0 * shell_face.archive_row_height", 90, 18], "text": "--", "bind": "previous_x"},
+      "y_head": {"type": "label", "rect": ["screen.width // 2 - (24) // 2 + (-111)", "shell_face.archive_values_y + 1 * shell_face.archive_row_height", 24, 18], "text": "Y"},
+      "current_y": {"type": "label", "rect": ["screen.width // 2 - (90) // 2 + (-35)", "shell_face.archive_values_y + 1 * shell_face.archive_row_height", 90, 18], "text": "--", "bind": "current_y"},
+      "previous_y": {"type": "label", "rect": ["screen.width // 2 - (90) // 2 + (62)", "shell_face.archive_values_y + 1 * shell_face.archive_row_height", 90, 18], "text": "--", "bind": "previous_y"},
+      "z_head": {"type": "label", "rect": ["screen.width // 2 - (24) // 2 + (-111)", "shell_face.archive_values_y + 2 * shell_face.archive_row_height", 24, 18], "text": "Z"},
+      "current_z": {"type": "label", "rect": ["screen.width // 2 - (90) // 2 + (-35)", "shell_face.archive_values_y + 2 * shell_face.archive_row_height", 90, 18], "text": "--", "bind": "current_z"},
+      "previous_z": {"type": "label", "rect": ["screen.width // 2 - (90) // 2 + (62)", "shell_face.archive_values_y + 2 * shell_face.archive_row_height", 90, 18], "text": "--", "bind": "previous_z"}
+    }
+  },
+  "backgrounds": {"policy": "startup", "max_bytes": 1296000, "resources": [{"id": "woodfish", "theme": "woodfish", "source_size": 90}, {"id": "memo", "theme": "memo_face", "source_size": 120}, {"id": "timer", "theme": "clock.timer", "source_size": 90}, {"id": "alarm", "theme": "clock.alarm", "source_size": 90}, {"id": "shell", "theme": "shell_face", "source_size": 90}]},
+  "shared": {
+    "colors": {
+      "surface": "#08090b",
+      "time_text": "#ffffff"
+    },
+    "components": {
+      "pill_button": {
+        "type": "button",
+        "style": { "pressed_opacity": 178 }
+      }
+    }
+  },
+  "swipe": { "min_distance": 30, "edge_depth": 30, "center_half_range": 50 },
+  "home": {
+    "chat_width": 100,
+    "chat_height": 100,
+    "chat_offset_x": 0,
+    "chat_offset_y": 0
+  },
+  "muyu": {
+    "image_offset_x": 0,
+    "image_offset_y": -11,
+    "image_scale": 150,
+    "strike_scale": 120,
+    "strike_ms": 300,
+    "count_limit": 50,
+    "increment_offset_x": -54,
+    "increment_offset_y": -50,
+    "increment_rise": 100,
+    "increment_ms": 400
+  },
+  "pomodoro": {
+    "background_color": { "color_token": "surface" },
+    "track": { "diameter": 310, "stroke": 5, "color": "#292b32" },
+    "progress": {
+      "diameter": 310, "stroke": 5, "rotation": 270,
+      "color": "#ff9e85"
+    },
+    "time_label": {
+      "width": 160, "height": 70, "offset_x": 0, "top": 113,
+      "color": { "color_token": "time_text" }, "font": "lv_font_montserrat_40"
+    },
+    "start_knob": { "asset": "time_start" },
+    "end_knob": { "asset": "time_end", "on_drag": "end_knob_event_handler" },
+    "pause_resume": { "width": 110, "height": 48, "offset_x": 0, "offset_y": 95, "on_click": "toggle_btn_event_handler" }
+  },
+  "sleep": {
+    "background_color": { "color_token": "surface" },
+    "track": { "diameter": 310, "stroke": 5, "color": "#292b32" },
+    "range": {
+      "diameter": 310, "stroke": 5, "rotation": 270,
+      "color": "#8ec5ff"
+    },
+    "time_labels": {
+      "offset_x": 0, "offset_y": 0,
+      "hour_width": 20, "separator_width": 4, "minute_width": 30, "period_width": 35,
+      "column_gap": 10, "row_gap": 10,
+      "color": { "color_token": "time_text" }, "font": "lv_font_montserrat_20"
+    },
+    "duration_label": {
+      "offset_x": 0, "offset_y": 0, "color": { "color_token": "time_text" }, "font": "lv_font_montserrat_32"
+    },
+    "center_toggle": {
+      "width": 120, "height": 120, "offset_x": 0, "offset_y": 0, "on_click": "center_btn_event_handler"
+    },
+    "start_knob": { "asset": "time_start" },
+    "end_knob": { "asset": "time_sleep", "pressed_scale": 280, "on_drag": "end_knob_event_handler" }
+  },
+  "time_up": {
+    "background_color": { "color_token": "surface" },
+    "origin_time": {
+      "offset_x": 0, "offset_y": -75, "color": { "color_token": "time_text" }, "font": "lv_font_montserrat_40"
+    },
+    "control_labels": { "color": "#ffffff", "font": "lv_font_montserrat_20" },
+    "snooze": {
+      "width": 200, "height": 50, "offset_x": 0, "offset_y": -5,
+      "radius": 25, "color": "#989898", "label": "Snooze 5 min", "on_click": "remind_later_btn_event_handler"
+    },
+    "stop_slider": {
+      "container_width": 260, "container_height": 80, "width": 200, "height": 50,
+      "offset_x": 0, "offset_y": 71, "radius": 25, "track_color": "#3f3f3f",
+      "progress_color": "#989898", "touch_padding": 7, "asset": "time_sleep",
+      "label": "Slide to Stop", "on_slide": "slider_event_handler"
+    }
+  },
+  "home_overlays": {
+    "resource_image": "artifacts/layered-face-20261124-r8/assets-8m.bin",
+    "layout_member": "index.json",
+    "listening": {
+      "object": "listen_anim", "asset": "listen.eaf", "fps": 15, "status_asset": "icon_mic.bin",
+      "source": "display/emote_display.cc", "entry": "EmoteDisplay::SetStatus", "event": "EMOTE_MGR_EVT_LISTEN"
+    },
+    "caption": {
+      "object": "toast_label", "font_asset": "font_puhui_common_20_4.bin", "status_asset": "icon_speaker.bin",
+      "source": "display/emote_display.cc", "entry": "EmoteDisplay::SetChatMessage", "event": "EMOTE_MGR_EVT_SPEAK"
+    },
+    "status_bar": {
+      "status_object": "status_icon", "charge_object": "charge_icon", "battery_object": "battery_label",
+      "clock_object": "clock_label", "clock_timer": "clock_timer",
+      "battery_asset": "battery_bg.bin", "charge_asset": "battery_charge.bin",
+      "source": "display/emote_display.cc", "entry": "EmoteDisplay::SetStatus", "event": "EMOTE_MGR_EVT_IDLE"
+    },
+    "notification": {
+      "object": "toast_label", "status_asset": "icon_tips.bin",
+      "source": "display/emote_display.cc", "entry": "EmoteDisplay::ShowNotification", "event": "EMOTE_MGR_EVT_SYS"
+    },
+    "wifi_setup": {
+      "object": "toast_label", "source": "boards/common/wifi_board.cc",
+      "entry": "WifiBoard::EnterWifiConfigMode", "event": "EMOTE_MGR_EVT_SPEAK"
+    }
+  },
+  "scenes": [
+    { "id": "DUMMY", "label": "主页", "source": "ui_bridge.cc", "layout": "home", "overlays": "home_overlays", "in_swipe_cycle": true },
+    { "id": "MUYU", "label": "木鱼", "source": "customer_ui/alarm_muyu.cc", "layout": "muyu", "in_swipe_cycle": true },
+    { "id": "MEMO", "label": "备忘录", "source": "customer_ui/memo_page.cc", "layout": "tool_ui", "in_swipe_cycle": true },
+    { "id": "SLEEP", "label": "闹钟", "source": "customer_ui/alarm_sleep_24h.cc", "layout": "sleep", "in_swipe_cycle": true },
+    { "id": "POMODORO", "label": "番茄钟", "source": "customer_ui/alarm_pomodoro.cc", "layout": "pomodoro", "in_swipe_cycle": true },
+    { "id": "SHELL", "label": "形象工作台", "source": "customer_ui/shell_page.cc", "layout": "tool_ui", "in_swipe_cycle": true },
+    { "id": "TIME_UP", "label": "到时提醒", "source": "customer_ui/alarm_end.cc", "layout": "time_up", "in_swipe_cycle": false }
+  ]
+}

@@ -1,0 +1,1949 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151517">
+  <title>桌宠圆屏 · 设计规范</title>
+<style>
+:root {
+  color-scheme: dark;
+  --screen-size: 360px;
+  --safe-radius: 172px;
+  --control-size: 48px;
+  --memo-limit: 8;
+  --timer-max-minutes: 60;
+  --time-ring-radius: 164px;
+  --timer-half-angle: 134;
+  --time-drag-step: 12px;
+  --arc-width: 6px;
+  --dial-title-y: 42px;
+  --dial-title-compact-y: 68px;
+  --time-readout-y: 102px;
+  --time-readout-height: 76px;
+  --time-field-width: 80px;
+  --time-colon-width: 20px;
+  --time-status-y: 178px;
+  --mode-row-y: 194px;
+  --action-row-y: 242px;
+  --mode-pill-width: 80px;
+  --main-pill-width: 104px;
+  --switch-width: 92px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --pill: 999px;
+  --screen-bg: #08090b;
+  --text-strong: #f5f5f7;
+  --text-muted: #b8bac7;
+  --action-fill: #f5f5f7;
+  --action-ink: #141519;
+  --memo-accent: #baafff;
+  --timer-accent: #83c5ff;
+  --alarm-accent: #ffc487;
+  --memo-glow: #403263;
+  --timer-glow: #1d4c76;
+  --alarm-glow: #713d24;
+  --memo-edge: #7b69aa;
+  --timer-edge: #4389bf;
+  --alarm-edge: #bc7848;
+  --woodfish-accent: #efd595;
+  --woodfish-glow: #624b22;
+  --woodfish-edge: #a7823e;
+  --moss-accent: #b9d88d;
+  --moss-glow: #354e25;
+  --moss-edge: #6f8e44;
+  --teal-accent: #8cdecb;
+  --teal-glow: #1d5046;
+  --teal-edge: #418e7e;
+  --mist-accent: #a8bddb;
+  --mist-glow: #313e59;
+  --mist-edge: #5e7595;
+  --rose-accent: #f1aabb;
+  --rose-glow: #603042;
+  --rose-edge: #a45d75;
+  --plum-accent: #d9a9ed;
+  --plum-glow: #4e2a62;
+  --plum-edge: #8a549e;
+  --silver-accent: #d4d6dc;
+  --silver-glow: #40434c;
+  --silver-edge: #777d88;
+  --hairline: rgb(255 255 255 / 15%);
+  --panel-fill: rgb(20 21 26 / 72%);
+  --panel-pressed: rgb(255 255 255 / 16%);
+  --ring-track: #292d37;
+  --type-label: 14px;
+  --type-body: 15px;
+  --type-caption: 12px;
+  --type-readout: 72px;
+  --press-time: 110ms;
+  --state-time: 260ms;
+  --entry-time: 240ms;
+  --ease-arrive: cubic-bezier(.22, 1, .36, 1);
+  --font-ui: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+[data-theme="memo"] { --accent: var(--memo-accent); --glow: var(--memo-glow); --edge: var(--memo-edge); }
+[data-theme="timer"] { --accent: var(--timer-accent); --glow: var(--timer-glow); --edge: var(--timer-edge); }
+[data-theme="alarm"] { --accent: var(--alarm-accent); --glow: var(--alarm-glow); --edge: var(--alarm-edge); }
+[data-theme="woodfish"] { --accent: var(--woodfish-accent); --glow: var(--woodfish-glow); --edge: var(--woodfish-edge); }
+[data-theme="moss"] { --accent: var(--moss-accent); --glow: var(--moss-glow); --edge: var(--moss-edge); }
+[data-theme="teal"] { --accent: var(--teal-accent); --glow: var(--teal-glow); --edge: var(--teal-edge); }
+[data-theme="mist"] { --accent: var(--mist-accent); --glow: var(--mist-glow); --edge: var(--mist-edge); }
+[data-theme="rose"] { --accent: var(--rose-accent); --glow: var(--rose-glow); --edge: var(--rose-edge); }
+[data-theme="plum"] { --accent: var(--plum-accent); --glow: var(--plum-glow); --edge: var(--plum-edge); }
+[data-theme="silver"] { --accent: var(--silver-accent); --glow: var(--silver-glow); --edge: var(--silver-edge); }
+
+.device {
+  position: relative;
+  width: min(100%, var(--screen-size));
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.device > .dial { position: absolute; }
+
+.dial {
+  position: relative;
+  width: var(--screen-size);
+  height: var(--screen-size);
+  transform: scale(var(--screen-scale, 1));
+  transform-origin: top left;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 50%;
+  color: var(--text-strong);
+  box-shadow: inset 0 0 0 1px var(--hairline), inset 0 -1px 4px rgb(255 255 255 / 20%);
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dial[data-screen] { touch-action: pan-y; }
+.dial[data-screen]:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+
+.dial, .palette-swatch {
+  background:
+    radial-gradient(ellipse 70% 48% at 50% 112%, var(--edge), transparent 100%),
+    radial-gradient(ellipse 82% 49% at 50% 105%, var(--glow), transparent 100%),
+    radial-gradient(ellipse 65% 31% at 38% 0%, #13151a, transparent 100%),
+    var(--screen-bg);
+}
+
+.dial::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 12%), inset 0 0 18px rgb(0 0 0 / 38%);
+  content: "";
+  pointer-events: none;
+}
+
+.dial button, .dial input { font: inherit; }
+.dial button { touch-action: manipulation; }
+.dial :is(button, input, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dial [hidden] { display: none; }
+.dial-face { position: absolute; inset: 0; animation: face-in var(--entry-time) var(--ease-arrive) both; }
+.dial-face-static { animation: none; }
+@keyframes face-in { from { opacity: 0; translate: 0 5px; } }
+.dial-face[data-slide="1"] { --slide-offset: 24px; animation-name: slide-in; }
+.dial-face[data-slide="-1"] { --slide-offset: -24px; animation-name: slide-in; }
+@keyframes slide-in { from { opacity: .25; translate: var(--slide-offset) 0; } }
+.dial-title {
+  position: absolute;
+  inset: var(--dial-title-y) 0 auto;
+  width: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0 auto;
+  color: var(--text-strong);
+  font-size: var(--type-label);
+  font-weight: 600;
+  line-height: 18px;
+}
+.dial-title svg { color: var(--accent); }
+.dial-title[data-compact] { top: var(--dial-title-compact-y); height: 20px; flex-direction: row; }
+.dial-readout {
+  position: absolute;
+  inset: 118px 47px auto;
+  margin: 0;
+  text-align: center;
+  font-size: var(--type-readout);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.075em;
+  padding-right: .075em;
+}
+.time-readout {
+  inset: var(--time-readout-y) 0 auto;
+  width: max-content;
+  height: var(--time-readout-height);
+  margin-inline: auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: var(--time-field-width) var(--time-colon-width) var(--time-field-width);
+  align-items: center;
+}
+.time-readout > * { text-align: center; }
+.time-colon { text-indent: .075em; }
+.dial-caption {
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+  font-weight: 500;
+  line-height: 16px;
+}
+.dial-status { position: absolute; inset: 190px 72px auto; text-align: center; margin: 0; }
+.dial-status.time-status { top: var(--time-status-y); }
+.dial-arc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.arc-track { stroke: var(--ring-track); }
+.arc-amount { transition: stroke-dashoffset var(--state-time) var(--ease-arrive); }
+.arc-ticks { stroke: rgb(232 234 243 / 21%); }
+.arc-ticks line:nth-child(5n + 1) { stroke: rgb(232 234 243 / 43%); }
+.arc-track, .arc-amount { stroke-width: var(--arc-width); }
+.time-handle { fill: var(--accent); stroke: var(--screen-bg); stroke-width: 1.5px; }
+.time-input { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; touch-action: none; outline: none; }
+.time-input [data-ring-hit] { fill: none; stroke: transparent; pointer-events: stroke; touch-action: none; cursor: grab; }
+.dial[data-tuning] [data-ring-hit] { cursor: grabbing; }
+.dial[data-tuning] .arc-amount { transition: none; }
+.dial [data-value-drag] { touch-action: none; cursor: ns-resize; }
+.dial [data-value-drag]:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; border-radius: 12px; }
+.time-input .ring-focus { fill: none; stroke: var(--accent); stroke-width: 1.5px; opacity: 0; }
+.time-input:focus-visible .ring-focus { opacity: 1; }
+
+.dial .pill, .dial .icon-key {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: var(--control-size);
+  min-width: var(--control-size);
+  padding: 0 var(--space-lg);
+  border: 0;
+  border-radius: var(--pill);
+  background: transparent;
+  color: var(--action-ink);
+  text-decoration: none;
+  font-size: var(--type-label);
+  font-weight: 650;
+  cursor: pointer;
+  transition: opacity var(--press-time), transform var(--press-time) var(--ease-arrive);
+}
+.dial .pill::before, .dial .icon-key::before {
+  position: absolute;
+  z-index: -1;
+  inset: 7px 0;
+  border-radius: inherit;
+  background: var(--action-fill);
+  content: "";
+}
+.dial .pill[data-kind="quiet"], .dial .icon-key { color: var(--text-strong); }
+.dial .pill[data-kind="quiet"]::before, .dial .icon-key::before {
+  border: 1px solid var(--hairline);
+  background: var(--panel-fill);
+}
+.dial .icon-key { width: var(--control-size); padding: 0; }
+.dial .icon-key::before { inset: 5px; }
+.dial .pill::before, .dial .icon-key::before, .memo-check { transition: transform var(--press-time) var(--ease-arrive); }
+.dial :is(.pill, .icon-key):active:not(:disabled)::before, .memo-row:active .memo-check { transform: scale(.93); }
+.dial :is(.pill, .icon-key):disabled { opacity: .42; cursor: default; }
+.dial :is(.pill, .icon-key)[hidden] { display: none; }
+.dial .actions {
+  position: absolute;
+  inset: var(--action-row-y) 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+.dial .actions .pill { width: var(--main-pill-width); padding-inline: var(--space-md); white-space: nowrap; }
+
+.shell-figure {
+  position: absolute;
+  inset: 88px 0 auto;
+  width: 128px;
+  height: 102px;
+  margin-inline: auto;
+  pointer-events: none;
+}
+.shell-greeting { position: absolute; inset: 190px 54px auto; text-align: center; }
+.shell-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 22px;
+}
+.shell-intro {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  width: 208px;
+  margin: var(--space-xs) auto 0;
+  font-size: 13px;
+  line-height: 16px;
+  text-wrap: balance;
+}
+.dial .shell-home-actions { top: 272px; }
+.dial .shell-detail-actions { top: 260px; }
+.shell-confidence {
+  position: absolute;
+  inset: 99px 66px auto;
+  text-align: center;
+}
+.shell-confidence p {
+  margin: var(--space-xs) 0 var(--space-sm);
+}
+.shell-confidence strong {
+  display: block;
+  color: var(--accent);
+  font-size: 42px;
+  font-weight: 500;
+  letter-spacing: -.055em;
+  font-variant-numeric: tabular-nums;
+  line-height: 48px;
+}
+.shell-confidence[data-pending] strong { color: var(--text-strong); font-size: 22px; letter-spacing: 0; }
+.shell-confidence-track {
+  width: 72px;
+  height: 2px;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--pill);
+  background: var(--hairline);
+}
+.shell-confidence-track span {
+  display: block;
+  width: var(--shell-score, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width var(--state-time) var(--ease-arrive);
+}
+.shell-live {
+  position: absolute;
+  inset: 195px 66px auto;
+  text-align: center;
+}
+.shell-live p { margin: 0 0 var(--space-xs); }
+.shell-live dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+.shell-live dl > div + div { border-inline-start: 1px solid var(--hairline); }
+.shell-live dt { color: var(--text-muted); font-size: var(--type-caption); line-height: 14px; }
+.shell-live dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  line-height: 22px;
+}
+.shell-readings {
+  position: absolute;
+  inset: 105px 64px auto;
+  width: calc(100% - 128px);
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--type-body);
+}
+.shell-readings thead td { width: 24px; }
+.shell-readings thead th { height: 43px; padding: 0 var(--space-xs) var(--space-sm); vertical-align: top; line-height: 18px; }
+.shell-readings thead strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shell-readings thead th:nth-child(2) .dial-caption { color: var(--accent); }
+.shell-readings tbody tr { border-top: 1px solid var(--hairline); }
+.shell-readings tbody :is(th, td) { height: 29px; padding: 0; }
+.shell-readings tbody th, .shell-readings tbody td:last-child { color: var(--text-muted); }
+.shell-readings tbody th { font-size: var(--type-caption); font-weight: 500; }
+
+.memo-count { position: absolute; inset: 89px 64px auto; margin: 0; color: var(--accent); text-align: center; }
+.memo-scroll { position: absolute; inset: 112px 64px 56px; overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; scrollbar-width: none; touch-action: none; }
+.memo-scroll::-webkit-scrollbar { display: none; }
+.memo-scroll:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+.memo-list { margin: 0; padding: 0; list-style: none; }
+.memo-scrollbar .arc-amount { transition: none; }
+.memo-row {
+  display: flex;
+  width: 100%;
+  height: var(--control-size);
+  align-items: center;
+  gap: var(--space-md);
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  padding: 0 var(--space-sm);
+  color: var(--text-strong);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: transform var(--press-time) var(--ease-arrive);
+}
+.memo-row .note { overflow-wrap: anywhere; font-size: var(--type-body); font-weight: 500; line-height: 18px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.memo-row[aria-pressed="true"] .note { color: var(--text-muted); text-decoration: line-through; }
+.memo-check { display: grid; place-items: center; flex: 0 0 21px; height: 21px; border: 1px solid var(--hairline); border-radius: 50%; color: var(--screen-bg); }
+.memo-row[aria-pressed="true"] .memo-check { background: var(--accent); border-color: var(--accent); }
+.memo-row[aria-pressed="false"] .memo-check svg { visibility: hidden; }
+.memo-empty { margin-top: 53px; text-align: center; }
+
+.mode-row { position: absolute; display: flex; gap: var(--space-sm); justify-content: center; inset: var(--mode-row-y) 0 auto; }
+.timer-face[data-phase="done"] .arc-amount, .timer-face:not([data-phase="ready"]) .time-handle { visibility: hidden; }
+.timer-face .actions .icon-key { position: absolute; inset-inline-start: calc(50% + var(--main-pill-width) / 2 + var(--space-sm)); }
+.dial .mode-row .pill { min-width: var(--mode-pill-width); padding-inline: var(--space-md); }
+.dial .mode-row .pill[aria-pressed="true"] { color: var(--accent); }
+.dial .mode-row .pill[aria-pressed="true"]::before { border-color: var(--accent); }
+.dial .mode-row .pill:disabled[aria-pressed="true"] { opacity: 1; }
+
+.dial .alarm-switch {
+  width: var(--switch-width);
+  height: var(--control-size);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--pill);
+  font-size: var(--type-label);
+  cursor: pointer;
+}
+.switch-track { width: 39px; height: 22px; border-radius: var(--pill); background: var(--ring-track); padding: 3px; }
+.switch-track::after {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text-strong);
+  content: "";
+  transition: transform var(--state-time) var(--ease-arrive);
+}
+[aria-checked="true"] .switch-track { background: var(--accent); }
+[aria-checked="true"] .switch-track::after { transform: translateX(17px); background: var(--action-ink); }
+.dial .clock-column { display: grid; place-items: center; min-height: var(--time-readout-height); padding: 0; border: 0; border-radius: var(--space-md); background: transparent; color: inherit; letter-spacing: inherit; }
+.dial .clock-column[aria-pressed="true"] { color: var(--accent); }
+.alarm-point { position: absolute; z-index: 1; width: var(--control-size); height: var(--control-size); padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.alarm-point span { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; translate: -50% -50%; transform: translate(var(--point-x), var(--point-y)); border-radius: 50%; background: var(--accent); opacity: .7; box-shadow: 0 0 0 3px var(--screen-bg); }
+.alarm-point[aria-pressed="true"] span { width: 11px; height: 11px; opacity: 1; box-shadow: 0 0 0 3px var(--screen-bg), 0 0 0 5px var(--hairline); }
+.alarm-point[data-enabled="false"] span { background: var(--text-muted); }
+.alarm-point:focus-visible { outline-offset: -3px !important; }
+.alarm-ringing .dial-readout { color: var(--accent); }
+
+.dial .woodfish-key {
+  position: absolute;
+  inset: 91px 99px auto;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--accent);
+  background: radial-gradient(ellipse 54% 53% at 48% 60%, color-mix(in srgb, var(--glow), transparent 44%), transparent 90%);
+  cursor: pointer;
+  transition: transform var(--press-time) var(--ease-arrive);
+}
+.dial .woodfish-key:active { transform: scale(.965); }
+.woodfish-key svg { pointer-events: none; }
+.woodfish-grain { opacity: .25; }
+.woodfish-shadow { opacity: .52; }
+.woodfish-mallet { transform-box: fill-box; transform-origin: 90% 10%; }
+.woodfish-pulse { position: absolute; inset: 12px 9px 3px; border: 1px solid var(--accent); border-radius: 50%; opacity: 0; pointer-events: none; }
+.dial-readout.woodfish-count { top: 247px; font-size: 38px; letter-spacing: -.035em; }
+.woodfish-caption { position: absolute; inset: 293px 100px auto; margin: 0; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dial, .dial *, .dial *::before, .dial *::after { transition: none !important; animation: none !important; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 280px;
+  color: var(--text-strong);
+  background: #151517;
+  font: 15px/1.55 var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+button { font: inherit; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--timer-accent); outline-offset: 4px; }
+.catalog-header { border-bottom: 1px solid #303034; }
+.catalog-bar, .catalog-content { width: min(1200px, calc(100% - 64px)); margin-inline: auto; }
+.catalog-bar { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.catalog-mark { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 650; text-decoration: none; white-space: nowrap; }
+.mark-symbol { width: 24px; height: 24px; border-radius: 50%; border: 1px solid #888995; background: radial-gradient(ellipse at 50% 105%, var(--memo-accent), #242237 55%, #0a0a0c 83%); }
+.catalog-nav { display: flex; gap: 24px; align-items: center; }
+.catalog-nav a { color: #bdbdc6; font-size: 13px; text-decoration: none; }
+.catalog-nav a:hover { color: var(--text-strong); }
+.catalog-control { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #414149; border-radius: var(--pill); background: #212126; color: var(--text-strong); padding: 0 14px; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.catalog-control:hover { background: #303038; }
+.catalog-control[data-primary] { color: var(--action-ink); background: var(--action-fill); border-color: var(--action-fill); }
+.hero { padding: 50px 0 28px; }
+.hero-rail { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.eyebrow { color: #bdbdc6; font-size: 12px; font-weight: 600; letter-spacing: .11em; }
+.hero h1 { margin: 8px 0 8px; font-size: clamp(32px, 5.3vw, 66px); letter-spacing: -.055em; font-weight: 520; line-height: 1.06; }
+.hero p { margin: 0; color: #c5c5ce; font-size: 15px; }
+.hero-actions { display: flex; align-items: center; gap: var(--space-sm); padding-bottom: 3px; }
+.live-board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  padding: 26px 22px 13px;
+  border: 1px solid #38383c;
+  border-radius: 26px;
+  background: radial-gradient(ellipse 76% 90% at 50% 0%, #28282b, transparent), #1c1c1e;
+}
+.sample { min-width: 0; padding: 0 3px; }
+.sample .dial { box-shadow: inset 0 0 0 1px var(--hairline), 0 0 0 1px #09090a, 0 14px 23px #0007; }
+.sample-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: min(100%, 338px); margin: 14px auto 0; min-height: 40px; }
+.sample-label strong { font-size: 14px; font-weight: 650; }
+.sample-label small { margin-left: 7px; color: #adadb9; font-size: 11px; }
+.sample-label a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #d6d6df; }
+.sample-label a:hover { background: #ffffff15; }
+.catalog-footnote { color: #b4b4bf; font-size: 12px; margin: 12px 2px 0; }
+.catalog-section { padding: 42px 0 0; scroll-margin-top: 12px; }
+.catalog-section h2 { margin: 0 0 18px; font-size: 26px; font-weight: 550; letter-spacing: -.03em; }
+.catalog-section p { margin: 0; color: #c4c4ce; }
+.foundation-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+.foundation-card { min-width: 0; display: grid; align-content: start; gap: 12px; padding: 20px; background: #1b1b1f; border: 1px solid #33333b; border-radius: 18px; }
+.foundation-card h3 { font-size: 14px; margin: 0; font-weight: 650; }
+.foundation-card p { font-size: 13px; }
+.catalog-section .palette-intro { margin: -10px 0 18px; font-size: 14px; }
+.palette-board { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: var(--space-xl); align-items: center; padding: var(--space-xl); border: 1px solid #38383c; border-radius: 24px; background: #1b1b1e; }
+.palette-device { width: min(100%, 260px); }
+.palette-dial .dial-readout { top: 129px; }
+.palette-dial .dial-status { top: 211px; color: var(--accent); font-size: var(--type-body); }
+.palette-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
+.palette-option { display: flex; align-items: center; gap: var(--space-md); min-height: 52px; padding: 6px var(--space-md); text-align: left; color: var(--text-strong); background: #222225; border: 1px solid #353539; border-radius: 12px; cursor: pointer; }
+.palette-option:hover { background: #2a2a2f; }
+.palette-option[aria-pressed="true"] { border-color: #d1d2da; background: #2c2c31; }
+.palette-swatch { position: relative; display: grid; place-items: center; flex: 0 0 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--hairline); }
+.palette-swatch::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.palette-name { font-size: var(--type-label); line-height: 1.2; }
+.palette-name small { display: block; margin-top: var(--space-xs); font-size: var(--type-caption); color: var(--text-muted); }
+.type-sample { color: var(--text-strong) !important; font-size: 46px !important; font-weight: 500; letter-spacing: -.07em; font-variant-numeric: tabular-nums; line-height: 52px; }
+.measure { display: flex; gap: 12px; align-items: center; height: 52px; color: var(--text-muted); font-size: 12px; }
+.measure span { display: grid; place-items: center; width: var(--control-size); height: var(--control-size); border: 1px dashed var(--timer-accent); border-radius: 10px; color: var(--timer-accent); font-variant-numeric: tabular-nums; }
+.space-samples { display: flex; gap: var(--space-sm); align-items: end; height: 34px; }
+.space-samples i { background: var(--memo-accent); border-radius: var(--pill); height: var(--size); width: var(--size); }
+.space-samples i:nth-child(1) { --size: var(--space-xs); }
+.space-samples i:nth-child(2) { --size: var(--space-sm); }
+.space-samples i:nth-child(3) { --size: var(--space-md); }
+.space-samples i:nth-child(4) { --size: var(--space-lg); }
+.space-samples i:nth-child(5) { --size: var(--space-xl); }
+.shape-sample { width: 82px; height: 34px; border: 1px solid var(--hairline); border-radius: var(--pill); background: var(--panel-fill); }
+.dial.component-demo { width: auto; height: auto; border-radius: 12px; box-shadow: none; background: none; display: flex; flex-wrap: wrap; gap: var(--space-sm); overflow: visible; }
+.component-demo::after { content: none; }
+.dial.component-demo .pill[aria-pressed="true"]::before { background: var(--accent); }
+.dial.component-demo .pill[aria-pressed="true"] { color: var(--action-ink); }
+.source-label { color: #adadba; font: 12px/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
+.spec-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.spec-heading h2 { margin-bottom: 0; }
+.spec-controls { display: flex; gap: var(--space-sm); }
+.spec-files { display: flex; gap: var(--space-sm); margin-top: var(--space-lg); }
+.spec-files .catalog-control[aria-pressed="true"] { color: var(--action-ink); background: var(--action-fill); border-color: var(--action-fill); }
+.catalog-section .source-language { margin-top: var(--space-md); font-size: 12px; }
+.language-control { white-space: nowrap; }
+.spec-source { min-height: 80px; border: 1px solid #33333b; border-radius: 18px; background: #111114; padding: 22px; margin-top: 16px; }
+.spec-source pre { max-height: 480px; overflow: auto; white-space: pre-wrap; word-break: break-word; margin: 0; color: #dadbe3; font: 13px/1.65 ui-monospace, "Microsoft YaHei", monospace; }
+.catalog-footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 40px; border-top: 1px solid #333338; padding: 20px 0 30px; color: #bdbdc6; font-size: 12px; }
+.device-workbench { display: grid; grid-template-rows: auto auto auto; gap: 16px; min-height: 100svh; align-content: center; padding: 16px; }
+.device-workbench > .device { grid-row: 2; }
+.device-workbench-bar { width: min(100%, var(--screen-size)); margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.device-workbench-bar a { color: #c5c5ce; font-size: 13px; text-decoration: none; }
+.device-workbench-bar a:hover { text-decoration: underline; }
+.device-workbench-bar span { color: #bdbdc6; font-size: 12px; }
+.device-workbench-note { margin: 0; color: #bdbdc6; font-size: 12px; text-align: center; }
+.device-workbench .device-nav { display: none; }
+.shell-simulator { display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: center; }
+.shell-simulator > p { flex-basis: 100%; }
+.shell-simulator[hidden] { display: none; }
+.shell-simulator button:disabled { opacity: .46; cursor: default; }
+@media (max-width: 1060px) {
+  .live-board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 880px) {
+  .catalog-bar, .catalog-content { width: min(1200px, calc(100% - 36px)); }
+  .catalog-bar { flex-wrap: wrap; gap: 0 8px; padding: 10px 0 5px; }
+  .catalog-nav { order: 2; width: 100%; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); min-height: 36px; }
+  .hero { padding-top: 34px; }
+  .live-board { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 18px 12px 10px; gap: 12px; }
+}
+@media (max-width: 720px) {
+  .hero-rail { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .palette-board { grid-template-columns: minmax(0, 1fr); padding: var(--space-lg); }
+  .foundation-grid { grid-template-columns: 1fr; }
+  .catalog-section { padding-top: 30px; }
+  .spec-heading { flex-wrap: wrap; }
+}
+@media (max-width: 530px) {
+  .live-board { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .sample { border-bottom: 1px solid #37373c; padding-bottom: 10px; }
+  .sample:last-child { border-bottom: 0; padding-bottom: 0; }
+}
+@media (max-width: 380px) and (max-height: 400px) {
+  .device-workbench { padding: 0; gap: 0; align-content: start; }
+  .device-workbench > .device { grid-row: 1; }
+  .device-workbench-bar, .device-workbench-note, .shell-simulator { display: none; }
+  body:has(.device-workbench) { background: var(--screen-bg); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+</style>
+</head>
+<body>
+  <div id="app"></div>
+  <noscript>请启用 JavaScript 查看触控示例。</noscript>
+  <script id="design-source-data" type="application/json">{"DESIGN.md":"---\nname: ESP 桌宠圆屏\nversion: \"2.1\"\ncanvas: \"360 × 360 px, circular\"\n---\n\n# ESP 桌宠 · 圆屏设计规范\n\n中段放用户最常看的读数、列表或可触摸对象。圆边显示进度、位置或可选项。底部安排模式、开关和主要动作。每页用一种低位色晕标识当前工具。\n\n**规范索引** · [几何](#01-几何与层级) · [色彩](#02-色彩与渐变) · [排版](#03-排版与间距) · [组件](#04-组件) · [交互](#05-触控与动效) · [工具规范](TOOLS.md)\n\n## 00. 使用方式\n\n本文件定义圆屏的共享视觉、控件、触控和动效。五个工具的页面、行为、数据规则及验收见 [工具规范](TOOLS.md)。\n\n文中的尺寸、坐标和时序是当前设计基线。按设备的显示、触控和刷新表现调整时，优先复用共享样式与控件，并重新验证安全圆、操作命中和文字可读性。\n\n网页原型在圆屏外提供「English／中文」。两种语言复用同一套版式和交互，按钮使用简短的本地化标签。规范原文仍以中文下载。\n\n## 01. 几何与层级\n\n- 逻辑画布 360 × 360，圆心 (180, 180)，直径 360。用半径 172px 的安全圆校核文字、触控矩形的四角与焦点环。外圈圆点使用直径 48px 的圆形触区。\n- 坐标以画布左上为原点，单位为逻辑像素。圆心轴为 x=180。五个工具使用同一标题组件和中央轴。\n- 矩形触区按四角验算，圆形触区按圆心距离加自身半径验算。时间外圈命中带半径为 124–172px，显示弧半径为 164px。圆边的装饰及状态图形可跨出文字区域。\n- 预览空间允许整体等比缩放。设备布局使用固定逻辑坐标，360px 实屏保持 1:1。\n\n### 共用版式网格\n\n| 区域 | 位置和尺寸 | 应用 |\n| --- | --- | --- |\n| 标题带 | y=42–88，20px 图标，14px 标题 | 默认上下排列。闹钟主屏用 y=68–88 的横排变体，为顶部圆点留出触区 |\n| 时间读数 | y=102–178，水平居中。列宽为 80／20／80px | 番茄钟、闹钟主屏及响铃共用 |\n| 时间状态 | y=178–194 | 按状态显示计时或提醒反馈 |\n| 模式行 | y=194–242，两个 80×48px 胶囊水平居中，间隔 8px | 专注／休息与每天／单次共用 |\n| 操作行 | 默认 y=242–290，操作区高 48px，同行控件间隔 8px | 番茄钟主键和重置、闹钟开关与响铃。工具的专属布局见工具规范 |\n\n时间页的底部行以上沿 y=242 对齐，为闹钟下沿圆点留出独立触区。备忘录的列表与木鱼敲击目标占用各自的内容区，共享标题带与安全圆。\n\n### 新工具如何排布\n\n1. **先定用户上屏要做的事。** 浏览多条内容用列表，调整数值用大读数，反复触发用可直接点按的对象。每页让一项内容成为视觉中心。\n2. **再分配圆边。** 连续数量用弧长，长列表用位置弧，有限个可选项用圆点。只有承载明确含义的圆边元素才响应操作。\n3. **最后安排动作。** 用点按选择或切换状态，用纵划浏览或调节数值，用横划切换工具。高频操作尽量在当前页完成。标题和状态只保留识别当前工具与理解下一步所需的字。\n4. **用全状态校核圆形空间。** 在最小值、最大值、空列表、控件显隐和选项密集时检查读数、触区和相邻动作。按现有圆盘、色盘、胶囊、轨道和触区复用组件。\n\n## 02. 色彩与渐变\n\n| 用途 | Token | 值 |\n| --- | --- | --- |\n| 屏幕画布 | `--screen-bg` | #08090b |\n| 读数与主文字 | `--text-strong` | #f5f5f7 |\n| 辅助文字 | `--text-muted` | #b8bac7 |\n| 主动作 | `--action-fill` / `--action-ink` | #f5f5f7 / #141519 |\n\n每套主题包含高亮色 `--accent`、贴底光 `--edge` 和扩散光 `--glow`。在 `tokens.css` 中用 `data-theme` 选择一整套色值。为新工具选色时，优先与相邻工具拉开色相，同时用图标和标题标识功能。关键提醒配合文案或图形表达。\n\n| 主题 | `data-theme` | 高亮色 | 贴底光 | 扩散光 | 当前用法 |\n| --- | --- | --- | --- | --- | --- |\n| 紫藤 | `memo` | #baafff | #7b69aa | #403263 | 备忘录 |\n| 晴蓝 | `timer` | #83c5ff | #4389bf | #1d4c76 | 番茄钟 |\n| 蜜橙 | `alarm` | #ffc487 | #bc7848 | #713d24 | 闹钟 |\n| 檀金 | `woodfish` | #efd595 | #a7823e | #624b22 | 敲木鱼 |\n| 苔绿 | `moss` | #b9d88d | #6f8e44 | #354e25 | 可选 |\n| 潮青 | `teal` | #8cdecb | #418e7e | #1d5046 | 形象工作台 |\n| 雾蓝 | `mist` | #a8bddb | #5e7595 | #313e59 | 可选 |\n| 暮玫 | `rose` | #f1aabb | #a45d75 | #603042 | 可选 |\n| 梅紫 | `plum` | #d9a9ed | #8a549e | #4e2a62 | 可选 |\n| 月灰 | `silver` | #d4d6dc | #777d88 | #40434c | 可选 |\n\n色晕由底部椭圆径向渐变叠加一层低亮度径向光。亮区靠近 y=360，约在 y=190–220 融入黑底。文字所在区域保留暗部。组件使用固色、低透明度表面和细描边。弧的高亮段使用 SVG 渐变笔划。所有表面、光、图标、弧和刻度均由 CSS 或内联 SVG 生成。\n\n## 03. 排版与间距\n\n- 两个时间页使用同一读数组件。数字和冒号均为 72px / 1 / 500，数字使用等宽字形，字号和垂直位置在调整与响铃状态中固定。番茄钟可在整块读数调分钟，闹钟的时、分为独立触区，当前字段着主题色。\n- 屏内标题 14px / 600，列表 15px / 500，动作标签 14px / 650，次文 12px / 500。使用系统无衬线字体与中文回退。\n- 基础间距为 4、8、12、16、24px。同类并排控件通常留 8px。主按钮、开关、时间字段和整行待办的命中区至少 48px。\n- 胶囊底部主动作保留 48px 命中高度，视觉表面 34px。圆按钮的命中区 48px，符号约 18px。矢量描边 1.5–1.75px。\n\n## 04. 组件\n\n| 组件 | 用法和状态 | 交互 |\n| --- | --- | --- |\n| 圆盘 | 360px，单色光晕、内侧轮廓与统一安全区 | 独立接收本页动作，可切换应用 |\n| 主胶囊 | 操作行中为 104×48px。白色为主动作，暗底细描边为次动作 | 番茄钟开始、暂停、继续和完成后再来一次共用同一个按钮及布局，更新图标、文字和动作 |\n| 圆形图标键 | 48×48px。番茄钟重置位于主键右侧 8px | 重置键显隐时主键保持居中 |\n| 分段胶囊 | 等宽的次级胶囊，选中项带主题色文字和描边 | 同组单选，番茄钟用于专注／休息，闹钟用于每天／单次 |\n| 时间弧 | 番茄钟以 60 分钟为满刻度，顶部为中线，左右各 134° | 两侧对称显示当前剩余量，待机时端点可用于定位，完成时彩色段消失 |\n| 滚动弧 | 备忘录右侧复用圆弧轨道和高亮笔划 | 滑块长度反映可见内容占比，位置跟随列表。内容可完整显示时隐藏滚动弧 |\n| 闹钟圆点 | 按时刻分布，密集时沿圆边错开。选中圆点增大并加环，关闭项使用灰色 | 点按切换当前闹钟，读数、重复方式和开关同步更新 |\n| 待办行 | 文字和圆形勾选组成整行目标 | 点按切换完成状态，勾选和文字变化同时反馈 |\n| 闹钟开关 | 轨道与滑块，旁边显示“已开启 / 已关闭” | 点按切换并保存，辅助技术获取开关状态 |\n| 圆心点击区 | 木鱼图形复用 `木鱼.svg` 的轮廓，加檀金渐变、木纹和木槌。敲击区为 162 × 150px | 点按压缩，释放触发木槌回弹和短波纹，计数立即更新 |\n\n## 05. 触控与动效\n\n主要控件以 48×48 逻辑像素为触区下限，图标和圆点允许更小的可见尺寸。状态可结合形状、色彩和必要文字表达。以指尖操作为准，浏览器同时提供可见焦点和键盘路径。\n\n| 起手区域 | 点按 | 纵向或沿弧拖动 | 横向滑动 |\n| --- | --- | --- | --- |\n| 备忘录列表 | 勾选或撤销 | 上下连续滚动，右弧跟随 | 切换工具 |\n| 番茄钟读数 | — | 待机时整块读数调分钟 | 切换工具 |\n| 闹钟时／分 | 选择外圈调值字段 | 调整起手所在字段 | 切换工具 |\n| 可调时间外圈 | 定位到对应刻度 | 捕获手势并按角度调值 | 由表盘接管 |\n| 闹钟圆点 | 切换当前闹钟 | — | 切换工具 |\n| 胶囊、开关、木鱼 | 执行对应操作 | — | 切换工具 |\n\n- 左滑按备忘录 → 番茄钟 → 闹钟 → 敲木鱼 → 形象工作台循环，右滑返回上一项。响铃时保留当前提醒，直到用户停止或选择稍后提醒。\n- 纵向位移达到 8 个逻辑像素，且大于横向的 1.2 倍时锁定。时间每 12 个逻辑像素变化一格。横滑在 360px 实屏的提交门槛约为 43px，横向位移需超过纵向的 1.4 倍。\n- 调值时即时更新读数及相应图形，松手保存最终值。系统取消手势时恢复起始值。已识别为拖动的手势只执行拖动对应的操作。\n- 预览支持鼠标拖动。时间字段可用上下方向键调值，外圈接收方向键和 Home／End。圆盘接收左右方向键切页。\n\n按压 110ms，状态变化 260ms，页面进入 240ms，缓动为 `cubic-bezier(.22,1,.36,1)`。左滑时下一页从右侧入场，右滑时上一页从左侧入场。拖动中的数值、弧和列表贴手更新。减少动态时直接展示目标状态。\n\n## 06. 工具规范索引\n\n- [备忘录](TOOLS.md#01-备忘录)\n- [番茄钟](TOOLS.md#02-番茄钟)\n- [闹钟](TOOLS.md#03-闹钟)\n- [敲木鱼](TOOLS.md#04-敲木鱼)\n- [形象工作台](TOOLS.md#05-形象工作台)\n\n## 07. 共享源码与固件\n\n颜色、几何和动效由 `design-system/tokens.css` 提供；`design-system/round.css` 与 `src/components.js` 定义共享样式、控件及可复用组合。\n\n运行 `npm run build` 生成离线 Gallery、两份规范及 LVGL 样式头文件。固件复用共享样式对象，通过控件状态切换内容与样式。工具专属的配置和接入方式由 [工具规范](TOOLS.md#06-固件接入) 维护。\n\n## 08. 参考\n\n- 用户提供的圆屏图。使用黑底圆形构图、边缘光、刻度和居中动作的位置关系。\n- 用户提供的 `木鱼.svg`。使用其轮廓和开口形状绘制顶部图标与中央敲击图形。\n- 用户提供的云鲸形象参考图。提取云朵、圆形面罩、侧鳍和双眼绘制角色剪影。\n- Cohere，参考颜色、字号、组件、布局的分章节展示。https://getdesign.md/cohere/design-md\n- ElevenLabs，参考局部柔光、单一主动作和原文切换。https://getdesign.md/elevenlabs/design-md\n- WCAG 2.2 Target Size (Enhanced)，用于参考 Web 触控目标尺寸。48px 为本项目设计值。https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html\n","TOOLS.md":"---\nname: ESP 桌宠工具规范\nversion: \"2.1\"\ncanvas: \"360 × 360 px, circular\"\n---\n\n# ESP 桌宠 · 工具规范\n\n配合 [DESIGN.md](DESIGN.md) 使用。本文定义五个工具的交互、状态、数据规则、原型基线和验收。\n\n**索引** · [备忘录](#01-备忘录) · [番茄钟](#02-番茄钟) · [闹钟](#03-闹钟) · [敲木鱼](#04-敲木鱼) · [形象工作台](#05-形象工作台) · [固件接入](#06-固件接入)\n\n## 交接时怎么用\n\n以各工具的交互、数据规则和验收场景为移植依据。Gallery 与截图展示的是示例数据和当时的画面状态，不代表功能全集、列表容量或真机限制。\n\n- **保留的行为**：用户已确认的操作方式、状态流转与数据语义。换控件或改实现时，仍要让用户完成同样的操作并得到同样的结果。\n- **当前原型基线**：文中的坐标、尺寸、时长、容量、样例条数与动效参数用于复现当前网页。它们是实现起点，不是不可变的固件常量。\n- **真机可调项**：接手实现时根据显示和触控、可用内存、存储写入及实测体验调整。优先把参数集中到设备配置或共享样式；改动后记录实际取值与原因，重新验证本节对应的边界场景。涉及排序、自动删除、提醒触发等用户可感知规则的改变，先对齐产品要求。\n\n## 01. 备忘录\n\n**界面任务** · 快速找到下一条待办，做完后点一下。\n\n| 区域 | 版位与内容 |\n| --- | --- |\n| 顶部 | 备忘录图标与标题，y=89 起显示「N 项待办」或「暂无待办」 |\n| 列表 | 当前原型为 232×192px，x=64、y=112，单行 48px，因此同屏约 4 行。视口之外的记录上下滑动可见 |\n| 右侧 | 52° 至 128° 的位置弧，沿半径 164px 绘制，共用 6px 圆头轨道 |\n\n- **保留的行为** · 上下连续滚动，右侧位置弧跟随列表，仅在内容超出视口时显示。点整行完成或撤销，拖动不触发勾选。完成项仍可查看，重排尽量保持浏览位置。文本由语音或外部入口提供，屏上不用键盘，也不设新增按钮。\n- **时间与顺序** · 未完成的在前，已完成的在后；组内按录入时间从早到晚，同一时刻按稳定录入序号。完成、撤销或修改文字不改原始录入时间。网页以数组录入顺序模拟，不要求屏上显示日期。真机可使用创建时间或可靠的持久录入序号排序，避免受设备校时影响。\n- **存储与清理** · 预览默认 8 条示例：6 条待办、2 条已完成。约 4 行是视口显示量，8 条是当前原型总容量（`--memo-limit`），两者独立。默认超限时逐条淘汰：先删最早录入的已完成项；没有已完成项时，再删最早录入的待办。空列表显示「暂无备忘」；无待办不等于无记录，已完成项仍可滚动浏览和撤销。\n- **真机可调** · 根据文字换行、触控及存储实测调整行高、可见行数、可存条数及位置弧样式。保留完整列表的纵向浏览与“完成后还能撤销”；容量变化时以配置值执行清理，不按一屏行数裁切数据。\n- **验收** · 至少构造空列表、超过一屏、全部完成、混合状态超限和全待办超限。滑到最后一条、返回顶部，验证滚动位置指示；点按完成与撤销，验证计数和重新分组；刷新后验证顺序和结果。以默认 8 条测试时，输入 10 条应按清理规则保留 8 条。\n\n## 02. 番茄钟\n\n**界面任务** · 设定这一轮的分钟数，随时查看还剩多久。\n\n| 区域 | 版位与内容 |\n| --- | --- |\n| 中部 | 共用时间读数显示 `MM:SS`，待机时 180×76px 整块读数均为分钟调节区 |\n| 外圈 | 顶部为 0°，从顶部向左右各展开至 134°，两段弧以 60 分钟为满刻度 |\n| 下部 | 共用模式行放专注／休息，共用操作行放居中的主键，右侧预留重置位 |\n\n- **保留的行为** · 专注和休息分别保存设定。待机时在整块读数上划增加、下划减少；也可拖外圈设定。只调分钟，秒位用于倒数显示。外圈两侧从顶部对称展开，设定时弧长反映时长占满刻度的比例，运行后随剩余时间同步收缩。切页不重置计时。\n- **当前原型基线** · 专注 25 分钟、休息 5 分钟，可调 1–60 分钟。每侧高亮角度为「半弧满刻度角 × 剩余秒数 ÷ 满刻度秒数」；原型满刻度为 134° 和 3,600 秒，所以设定 30 分钟时每侧为 67°。\n\n| 状态 | 读数、圆弧和操作 |\n| --- | --- |\n| 待机 | 设定时长、对称弧与端点。「开始」启动当前模式 |\n| 计时中 | 按秒更新剩余量，显示「进行中」。主键为「暂停」，显示重置，锁定模式和调时 |\n| 已暂停 | 保留读数和弧，显示「已暂停」。主键为「继续」，重置可回到当前模式设定值 |\n| 本轮完成 | 显示 `00:00` 与「本轮完成」，收起高亮和重置。同一主键显示「再来一次」，可点模式进入相应待机态 |\n\n- **真机可调** · 默认时长、分钟上限、表盘的弧度和手势灵敏度可按需求实测调整。时长上限改动时，同步更新表盘映射、显示约束和验收边界。主键复用同一个 LVGL 对象，通过状态切换动作。\n- **验收** · 两种模式互不改写，两种手势均能达到配置上下限。检查暂停、继续、重置、完成与再来一轮，计时中切页再返回按实际经过时间更新。设定变化和运行倒计时都保持左右对称；主键位置不跳。\n\n## 03. 闹钟\n\n**界面任务** · 一眼找到要改的闹钟，在当前页完成校时和启用。\n\n| 区域 | 版位与内容 |\n| --- | --- |\n| 顶部 | 共用标题带内使用横排标题变体 |\n| 中部 | 共用时间读数显示 `HH:MM`，小时和分钟各占 80×76px |\n| 外圈 | 每条闹钟一个圆点，视觉轨道半径 164px，圆点触区直径 48px。正上方为 00:00，顺时针分布 24 小时 |\n| 下部 | 共用模式行放每天／单次，共用操作行放居中的 92×48px 开关，含「已开启／已关闭」 |\n\n- **查看与切换** · 点圆点只切换当前记录。普通圆点直径 8px，选中为 11px 并加外环，关闭的记录用灰色。相近记录沿表盘错开，校验跨午夜和同一时刻的记录均可独立点选。中央精确读数作为时刻依据。\n- **校时** · 上下划左侧改小时，划右侧改分钟。两个字段均循环，小时 `23 ↔ 00`、分钟 `59 ↔ 00`，彼此独立。点字段可切换外圈调值对象，当前字段使用主题色。圆点优先响应点选，圆点之间的环带用于调值。\n- **每天与单次** · 当前记录的时刻、启用状态、重复方式和稍后提醒独立保存。每天以本地时钟触发，同一日的常规响铃去重。单次设到下一个对应时刻，停止后自动关闭。\n- **响铃** · 保持时间读数和状态带的位置，突出该条时刻和「时间到」。操作行显示「停止」「5 分钟后」两枚同宽胶囊。选择稍后提醒时，当前记录显示「稍后提醒已设置」，再次触发显示「稍后提醒时间到」。同一时段到期的其他记录依次展示。\n- **原型基线与真机可调** · 预览默认 2 条：07:30 每天（启用）与 12:30 单次（关闭）。示例数量不是闹钟上限。“稍后提醒”原型为 5 分钟，真机可按需求配置。最大条数、密集圆点的错位与选取方案按真机验证，确保每条闹钟仍可独立选中。提醒由设备时钟与调度负责，网页示例的运行条件不作为固件约束。\n- **验收** · 切换圆点后时分、重复方式和开关同步更新；编辑一条不改动其他条目。在午夜附近与同一时刻设置多条，确认可独立选中，触发时依次处理。停止单次时关闭该条，每天的记录继续启用；稍后提醒到期再次响铃。旧版单条记录以每日闹钟迁移。\n\n## 04. 敲木鱼\n\n**界面任务** · 手指点在木鱼上，立即得到一次回应。\n\n| 区域 | 版位与内容 |\n| --- | --- |\n| 顶部 | 与备忘录和番茄钟同位的图标与标题，图标取自木鱼轮廓 |\n| 中部 | x=99、y=91 起的 162×150px 整体触区。主体、木槌和木纹由矢量路径和檀金渐变绘制 |\n| 下部 | y=247 起显示 38px 等宽累计值，y=293 为「敲击次数」 |\n\n- **点按与反馈** · 按下轻压木鱼，松手时累计值加一，木槌回弹并出现短波纹。连续点按更新同一数字，木槌与波纹从最新一次点击重新起效。减少动态时直接更新数值。\n- **计数与导航** · 初始为 0，返回页面时读取累计值。从木鱼上横滑仍可切换工具，手势划过木鱼时保持计数。\n- **原型基线与真机可调** · 中央的木槌、波纹和累计值是当前示范。按刷新预算调整动画时长、振幅与绘制方式，也可按设备能力加入音效或触感；动画降级不影响计数。连续敲击可合并存储写入，写入时机及断电恢复行为由设备验证。\n- **验收** · 点按一次计一次，快速连续点按按次数累计，刷新后恢复数值。横滑和纵向划过木鱼时计数保持。\n\n## 05. 形象工作台\n\n**界面任务** · 查看当前佩戴的外壳，取名后认出角色，查看识别置信度、实时地磁和登记档案。\n\n| 状态 | 中央区 | 操作行 |\n| --- | --- | --- |\n| 新外壳 | 通用轮廓、「好像是一件新衣服呢」及语音取名提示 | 外壳识别 |\n| 已登记 | 专属矢量剪影、问候语和一到两句自我介绍 | 外壳识别 |\n| 外壳识别 | 居中的置信度百分比和细进度条。下方横排实时 X、Y、Z | 返回形象、登记档案 |\n| 登记档案 | 当前与上一个外壳的名称并排，同一轴读数放在同一行 | 返回识别 |\n\n- **版位** · 使用潮青主题与默认标题带。剪影框为 128×102px，顶边 y=88。问候从 y=190 开始，20px、行高 22px，最多两行。自我介绍使用 13px、行高 16px，在 208px 内排至两行。形象页操作行顶边为 y=272。两张详情页的操作行顶边为 y=260，识别页以 48px 图标按键返回形象，以文字胶囊进入登记档案。\n- **读数层级** · 识别页以 42px 置信度为主读数，实时地磁从 y=195 起横排三轴并使用 18px 等宽数字。当前与上一个外壳的登记快照移入独立档案页，从 y=105 起并排显示，每行一个轴。分开呈现实时读数与档案数据。\n- **状态切换** · 未登记外壳的置信度显示「待登记」，实时读数继续刷新，档案轴值显示「—」。没有上一个外壳时显示「暂无」。语音登记成功后展示角色名、剪影和角色介绍。重新戴上已登记外壳时读取原档案。\n- **素材交付** · 每个角色交付一份透明 SVG 与一段第一人称介绍。SVG 统一使用 `viewBox=\"0 0 160 128\"`，轮廓居中，保留云朵、鳍或眼睛等关键特征。用路径、基础形状及代码渐变绘制。通过外壳 ID 绑定剪影与介绍。\n- **网页示范** · 圆屏外可切换两个示例外壳并模拟语音登记。打开识别页后，每 500ms 更新一次模拟读数与置信度，后台暂停更新。形象、识别、登记档案三种状态之间可通过屏幕按钮往返。登记档案与最近佩戴顺序存入浏览器本地存储。\n- **真机可调** · 500ms 是预览更新节奏，不是地磁传感器采样率。采样、滤波、界面刷新、读数单位及置信度由设备侧确定。置信度取自识别结果，未取得有效分数时显示相应状态；实时读数不能覆盖登记快照。\n- **验收** · 新外壳仍可看实时 X、Y、Z，登记后显示匹配角色的剪影、名字和介绍。切回已登记外壳复用原档案，仅在稳定外壳 ID 变化时更新「上一个」。打开登记档案时能逐轴比较，实时读数变化不改登记值。\n\n## 06. 固件接入\n\n### 共用样式与对象\n\n`npm run build` 从 `tokens.css` 生成 `dist/esp_round_styles.h`。其中包含 10 套主题、底色、胶囊、按压、禁用、辅助字色、轨道和高亮弧样式，以及圆屏、计时和备忘录容量常量。一次初始化一套 `esp_round_styles_t`，其生命周期覆盖使用它的对象。用 `lv_obj_add_style` 将共享样式绑定到部件与状态选择器，例如主键默认态绑定 `action`，按下态绑定 `pressed`，禁用态绑定 `disabled`。\n\n| 页面 | LVGL 对象复用 | 刷新与存储 |\n| --- | --- | --- |\n| 备忘录 | 一个滚动容器与一组行对象。位置弧和计时弧共用 `arc_track`、`arc_value` | 滚动只更新可见区域和位置弧。勾选更新该行、数量及排序，并保存 |\n| 番茄钟 | 复用一个主按钮、一个标签、一个图标位与两段高亮弧 | 越过步进阈值时刷新，松手保存设定。运行中按秒刷新读数与弧，阶段切换保存状态 |\n| 闹钟 | 复用一组时分字段、两个胶囊、一个开关及同样式的圆点 | 切换记录只换显示数据。松手保存校时，点按保存开关与重复方式 |\n| 敲木鱼 | 复用一个触区、一组矢量对象及一个计数标签 | 每次点按立即显示累计值。固件可合并连续敲击的存储写入，提交最新累计值 |\n| 形象工作台 | 复用标题和底部胶囊。形象页加介绍标签，识别页使用三个轴值标签和一组置信度控件，档案页使用两列静态数值 | 识别页只更新变化的数值与进度。登记成功时写入档案 |\n\n`ESP_ROUND_MEMO_LIMIT`、`ESP_ROUND_TIMER_MAX_MINUTES`、`ESP_ROUND_TIME_DRAG_STEP` 由网页 token 导出，作为固件接入基线。设备若需调整，在固件配置或共享 token 的源头修改，不手改生成头文件。将状态、选中项等瞬时显示数据与需要持久化的设置分别管理。\n\n标题锚点、时间读数尺寸、状态行和控件行的坐标也从 token 导出。固件按同一模板构建番茄钟和闹钟，以当前功能决定控件行为和高亮状态。\n\n### 外壳识别与登记\n\n桌宠内部两枚磁铁和外壳上的磁铁共同影响地磁传感器的 X、Y、Z。页面读取最新的三轴采样值和识别层给出的当前匹配置信度，置信度按 0–100% 显示。识别层输出新的稳定外壳 ID 时更新「上一个」。登记时将角色名、当时的 X／Y／Z 快照和剪影索引绑定到该 ID，两个档案列读取这些快照。量程、单位、采样、匹配条件和置信度标定由设备侧确定。\n\n### 绘制与时钟\n\n可用 `lv_arc` 或绘制线段承载刻度和对称弧。底部径向光用程序生成色带或逐行插值，在页面或主题变化时绘制。按实际经过时间驱动计时，固件使用单调时钟。闹钟按本地时刻触发，固件使用设备实时时钟。ESP 实机验收检查中文字体占用、触摸命中率、刷新时间和存储写入频率。\n\n| 源码 | 职责 |\n| --- | --- |\n| `design-system/tokens.css` | 颜色、字号、尺寸和动效参数 |\n| `design-system/round.css` | 圆屏、几何、安全区、色晕和控件 |\n| `src/components.js` | 图标、按钮、刻度、圆盘组合 |\n| `src/pages.js` | 五个工具页面和交互 |\n| `src/gallery.js` | 可视化规范、样例和原文入口 |\n| `scripts/export-lvgl.mjs` | 从同一份 token 生成固件共用头文件 |\n\n运行 `npm run dev` 查看五个工具和色盘。运行 `npm run build` 生成离线 HTML、两份规范和 LVGL 共享样式。首页的备忘录卡片直接载入八条示例，闹钟卡片直接载入两个示例。卡片和通过右侧箭头打开的单屏共用预览记录。中英文切换沿用这些记录，内置文案随语言切换。网页样例使用浏览器本地数据和时钟，闹钟提醒由 Gallery 或闹钟单屏运行。\n"}</script>
+<script>
+(() => {
+const pageQuery = new URLSearchParams(location.search);
+const english = pageQuery.get('lang') === 'en';
+const previewMode = !pageQuery.get('screen') || pageQuery.get('preview') === '1';
+
+function previewLink(screen) {
+  const params = new URLSearchParams();
+  if (screen) {
+    params.set('screen', screen);
+    if (previewMode) params.set('preview', '1');
+  }
+  if (english) params.set('lang', 'en');
+  return '?' + params.toString();
+}
+
+function languageLink() {
+  const params = new URLSearchParams(location.search);
+  if (english) params.delete('lang');
+  else params.set('lang', 'en');
+  return '?' + params.toString() + location.hash;
+}
+
+const translations = {
+  '桌宠圆屏设计规范': 'Desk Pet Design System',
+  '桌宠圆屏': 'Desk Pet',
+  '目录': 'Navigation',
+  '示范页面': 'Demos',
+  '五个触控示范页面': 'Five touch demos',
+  '圆屏色盘': 'Color palettes',
+  '色盘': 'Palettes',
+  '设计要素': 'Foundations',
+  '控件': 'Controls',
+  '规范原文': 'Specifications',
+  '给备忘、专注和提醒留一块清晰的圆屏。': 'A round touch display for five desk tools.',
+  '体验圆屏': 'Explore demos',
+  '点箭头打开单屏，左右滑动切换工具。键盘可在圆屏上按左右方向键。': 'Open any tool in full view. Swipe left or right to move between tools.',
+  '点选主题，在同一块圆屏上比较渐变、刻度和读数。': 'Preview each theme on the same round display.',
+  '圆屏色彩预览': 'Round display color preview',
+  '色彩预览': 'Theme preview',
+  '可选主题': 'Themes',
+  '可选配色': 'Alternate palette',
+  '低位色晕': 'Low glow',
+  '每个主题包含高亮色、贴底光和扩散光，中央读数沿用统一的白色。': 'Each theme pairs an accent with a base glow and a soft spread. Readouts stay white.',
+  '查看全部配色 ↑': 'Explore palettes ↑',
+  '居中读数': 'Centered readouts',
+  '实屏读数 72px，等宽数字。': '72 px readouts with tabular figures.',
+  '触控尺寸': 'Touch targets',
+  '主要控件至少 48px。圆边承载光晕、刻度和进度。': 'Primary targets measure at least 48 px. The rim carries glow, ticks and progress.',
+  '间距': 'Spacing',
+  '按 4、8、12、16、24px 拉开层级。': 'Spacing scale: 4, 8, 12, 16 and 24 px.',
+  '--space-xs 至 --space-xl': '--space-xs to --space-xl',
+  '圆角': 'Shape',
+  '短标签放在胶囊控件内。': 'Pill controls carry short labels.',
+  '动效': 'Motion',
+  '按压 110ms，状态 260ms，进场 240ms。': 'Press 110 ms, state 260 ms, entry 240 ms.',
+  '重置计时（禁用样例）': 'Reset timer (disabled demo)',
+  '白色胶囊承载主操作。次级操作使用暗底描边，图标按钮配合明确用途。': 'Light pills are primary. Outlined pills are secondary. Icon buttons have accessible names.',
+  '规范文件': 'Specification files',
+  '设计系统': 'Design system',
+  '工具规范': 'Tool specifications',
+  '载入中…': 'Loading…',
+  '复制': 'Copy',
+  '下载': 'Download',
+  '已复制': 'Copied',
+  '已选中原文': 'Text selected',
+  '可从项目目录打开 DESIGN.md 和 TOOLS.md。': 'Open DESIGN.md and TOOLS.md from the project folder.',
+  '← 设计规范': '← Design system',
+  '左右滑动切换工具': 'Swipe to switch tools',
+  '左右滑动或按方向键切换应用': 'Swipe or use the arrow keys to switch tools',
+  '形象工作台模拟输入': 'Shell Studio simulation',
+  '模拟输入 · 示例地磁读数': 'Simulation · Sample magnetic readings',
+  '切换示例外壳': 'Swap shell',
+  '模拟语音登记': 'Simulate voice registration',
+  '备忘录': 'Memo', '番茄钟': 'Focus Timer', '闹钟': 'Alarm',
+  '敲木鱼': 'Woodfish', '形象工作台': 'Shell Studio',
+  '整理桌面': 'Tidy the desk', '给绿植浇水': 'Water the plants',
+  '读完新的一章': 'Read a chapter', '傍晚散步': 'Take an evening walk',
+  '收好今天的笔记': 'Put away today’s notes', '给耳机充电': 'Charge headphones',
+  '查看今日安排': 'Review today’s plans', '拿好门口的快递': 'Pick up the parcel',
+  '暂无待办': 'Nothing to do', '暂无备忘': 'No memos', '备忘列表': 'Memo list',
+  '开始': 'Start', '暂停': 'Pause', '继续': 'Resume', '再来一次': 'Restart',
+  '进行中': 'Running', '已暂停': 'Paused', '本轮完成': 'Complete',
+  '专注': 'Focus', '休息': 'Break', '计时模式': 'Timer mode', '重置计时': 'Reset timer',
+  '计时分钟': 'Timer minutes', '分钟': 'min', '小时': 'Hours', '点': 'h', '分': 'min',
+  '闹钟时间': 'Alarm time', '闹钟小时': 'Alarm hours', '闹钟分钟': 'Alarm minutes',
+  '每天': 'Daily', '单次': 'Once', '重复方式': 'Repeat', '闹钟开关': 'Alarm switch',
+  '已开启': 'On', '已关闭': 'Off', '停止': 'Stop', '5 分钟后': '5 min',
+  '稍后提醒已设置': 'Snoozed', '稍后提醒时间到': 'Snooze ended', '时间到': 'Alarm ringing',
+  '敲一下': 'Tap the woodfish', '敲击次数': 'Taps',
+  '外壳识别': 'Shell ID', '登记档案': 'Records',
+  '外壳登记时的地磁读数': 'Magnetic readings at registration',
+  '当前': 'Current', '上一个': 'Previous', '未登记': 'Unregistered', '暂无': 'None',
+  '返回识别': 'Back to ID', '返回形象': 'Back to character', '待登记': 'New shell',
+  '识别置信度': 'ID confidence', '实时地磁 · 模拟': 'Live magnetic field · Simulated',
+  'Hi，我是': 'Hi, I’m ',
+  '好像是一件新衣服呢': 'Looks like a new outfit!',
+  '用语音给它取个名字': 'Give it a name by voice',
+  '云鲸领航员': 'Cloud Pilot', '星环旅人': 'Ring Voyager',
+  '我从云海来，最擅长给迷路的云指方向。': 'I guide lost clouds back home.',
+  '我绕着星环旅行，喜欢收集路上的新鲜事。': 'I orbit the rings and collect little discoveries.',
+  '很高兴认识你，今天也一起探索吧。': 'Nice to meet you. Let’s explore together.',
+  '紫藤': 'Wisteria', '晴蓝': 'Sky', '蜜橙': 'Amber', '檀金': 'Sandalwood',
+  '苔绿': 'Moss', '潮青': 'Tide', '雾蓝': 'Mist', '暮玫': 'Dusk Rose',
+  '梅紫': 'Plum', '月灰': 'Moonstone',
+};
+
+const tr = value => english ? (translations[value] ?? value) : value;
+
+// Only static application templates pass through here. User data is assigned as text.
+const translatable = new RegExp(Object.keys(translations).sort((a, b) => b.length - a.length)
+  .map(value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+const localizedMarkup = value => english ? value.replace(translatable, tr) : value;
+
+function pendingLabel(count) {
+  return count ? english ? `${count} to do` : `${count} 项待办` : tr('暂无待办');
+}
+
+
+const screens = {
+  memo: { name: '备忘录', icon: 'note', subtitle: 'Memo' },
+  timer: { name: '番茄钟', icon: 'timer', subtitle: 'Focus' },
+  alarm: { name: '闹钟', icon: 'alarm', subtitle: 'Alarm' },
+  woodfish: { name: '敲木鱼', icon: 'woodfish', subtitle: 'Woodfish' },
+  shell: { name: '形象工作台', icon: 'shell', subtitle: 'Shell Studio', theme: 'teal' },
+};
+
+const glyphs = {
+  note: '<path d="M8 3h7l5 5v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v6h6M8 13h8M8 17h6"/>',
+  timer: '<circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 5V2m0 7v4l2 2m4-8 2-2"/>',
+  alarm: '<circle cx="12" cy="13" r="7.5"/><path d="m3 6 4-3m10 0 4 3M7 19l-2 2m12-2 2 2m-7-12v4l2 1"/>',
+  shell: '<path d="M8 5 4 7l-2 5 4 2 2-2v8h8v-8l2 2 4-2-2-5-4-2a4 4 0 0 1-8 0Z"/>',
+  compare: '<path d="M12 4v16M4 7h4M4 12h4M4 17h4m8-10h4m-4 5h4m-4 5h4"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  minus: '<path d="M5 12h14"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  reset: '<path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/>',
+  play: '<path d="m9 5 11 7-11 7Z"/>',
+  pause: '<path d="M9 5v14m6-14v14"/>',
+  left: '<path d="m14 6-6 6 6 6"/>',
+  right: '<path d="m10 6 6 6-6 6"/>',
+  grid: '<rect x="4" y="4" width="5" height="5" rx="1"/><rect x="15" y="4" width="5" height="5" rx="1"/><rect x="4" y="15" width="5" height="5" rx="1"/><rect x="15" y="15" width="5" height="5" rx="1"/>',
+  arrow: '<path d="M6 18 18 6M6 6h12v12"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+};
+
+// Contours from the supplied 木鱼.svg. Keep the opening visible at icon size.
+const woodfishOutline = 'M1012.266667 508.16c-6.044444-40.888889-33.137778-63.573333-72.888889-70.684444-35.982222-6.471111-71.182222-1.706667-105.671111 7.253333-74.524444 19.413333-141.937778 52.408889-196.693334 109.013333-15.928889 16.497778-44.16 20.693333-62.933333 10.382222-16.64-9.102222-23.537778-24.604444-22.542222-42.595555 1.208889-21.831111 18.488889-38.257778 43.804444-43.591111 8.177778-1.706667 16.64-2.346667 25.031111-2.204445 37.76 0.355556 75.093333-2.56 111.36-13.653333 60.871111-18.702222 121.102222-38.897778 169.315556-83.911111 37.617778-35.128889 49.635556-80.853333 30.435555-118.257778-9.244444-18.062222-20.124444-35.2-33.493333-50.56-64.995556-74.595556-150.186667-103.04-244.622222-105.173333-127.431111-2.844444-241.92 38.755556-343.822222 115.2-92.942222 69.688889-159.928889 158.08-184.462223 275.342222-3.2 15.36-6.684444 30.648889-12.444444 45.368889-12.942222 33.351111-34.915556 59.235556-61.368889 82.346667-33.351111 29.226667-52.977778 65.351111-43.377778 111.217777 11.591111 55.395556 50.204444 84.337778 102.115556 95.146667 37.12 7.68 75.52 7.111111 111.431111 22.897778 46.293333 20.266667 94.506667 36.053333 143.431111 48 62.435556 15.288889 126.364444 20.48 190.577778 20.408889 25.955556 0.284444 51.697778-1.137778 77.582222-3.555556 76.871111-7.182222 150.613333-25.031111 218.666667-62.933333 75.022222-41.671111 130.346667-100.622222 155.377778-185.457778 15.573333-52.977778 13.084444-106.808889 5.191111-160z m-173.084445 313.884444c-67.128889 38.542222-140.657778 55.822222-216.96 61.724445-21.902222 1.706667-43.804444 5.475556-64.071111 3.626667-123.733333-1.208889-240.924444-23.822222-351.644444-77.511112-17.564444-8.533333-37.76-8.32-57.173334-9.244444-20.195556-0.924444-39.822222-4.408889-58.382222-13.084444-59.591111-28.088889-70.897778-94.506667-20.764444-137.457778 51.057778-43.662222 79.644444-97.635556 91.733333-163.697778 11.377778-62.08 42.808889-115.555556 83.911111-162.062222 104.106667-117.902222 234.88-181.475556 390.897778-187.022222 66.915556-2.346667 131.271111 12.728889 188.444444 51.271111 37.191111 25.031111 64.142222 58.666667 82.844445 99.555555 4.266667 9.315556 3.271111 17.706667-0.568889 26.453334-13.44 30.577778-35.413333 53.333333-64.426667 68.551111-71.608889 37.546667-146.417778 63.502222-228.622222 59.377777-15.146667-0.782222-29.653333 1.777778-43.591111 7.751112-32.071111 13.866667-51.271111 37.617778-52.053333 73.671111-0.711111 33.422222 14.862222 57.955556 44.373333 72.533333 28.16 13.937778 70.542222 7.111111 92.8-15.004444 67.84-67.626667 149.475556-104.248889 243.768889-113.066667 44.373333-4.124444 73.813333 12.515556 80.071111 47.004444 3.2 17.351111 4.622222 35.128889 5.262222 52.764445 4.48 115.697778-48.782222 198.115556-145.848889 253.866666z';
+const woodfishInset = 'M839.182222 822.044444c-67.128889 38.542222-140.657778 55.822222-216.96 61.724445-21.902222 1.706667-43.804444 5.475556-64.071111 3.626667-123.733333-1.208889-240.924444-23.822222-351.644444-77.511112-17.564444-8.533333-37.76-8.32-57.173334-9.244444-20.195556-0.924444-39.822222-4.408889-58.382222-13.084444-59.591111-28.088889-70.897778-94.506667-20.764444-137.457778 51.057778-43.662222 79.644444-97.635556 91.733333-163.697778 11.377778-62.08 42.808889-115.555556 83.911111-162.062222 104.106667-117.902222 234.88-181.475556 390.897778-187.022222 66.915556-2.346667 131.271111 12.728889 188.444444 51.271111 37.191111 25.031111 64.142222 58.666667 82.844445 99.555555 4.266667 9.315556 3.271111 17.706667-0.568889 26.453334-13.44 30.577778-35.413333 53.333333-64.426667 68.551111-71.608889 37.546667-146.417778 63.502222-228.622222 59.377777-15.146667-0.782222-29.653333 1.777778-43.591111 7.751112-32.071111 13.866667-51.271111 37.617778-52.053333 73.671111-0.711111 33.422222 14.862222 57.955556 44.373333 72.533333 28.16 13.937778 70.542222 7.111111 92.8-15.004444 67.84-67.626667 149.475556-104.248889 243.768889-113.066667 44.373333-4.124444 73.813333 12.515556 80.071111 47.004444 3.2 17.351111 4.622222 35.128889 5.262222 52.764445 4.48 115.697778-48.782222 198.115556-145.848889 253.866666z';
+
+function icon(name, size = 18) {
+  if (name === 'woodfish') {
+    return `<svg width="${size}" height="${size}" viewBox="0 12 1024 1000" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${woodfishOutline}"/></svg>`;
+  }
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[name]}</svg>`;
+}
+
+function woodfishFigure() {
+  return `<svg class="woodfish-figure" width="162" height="138" viewBox="0 0 176 150" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="fish-shell" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="var(--accent)"/><stop offset=".51" stop-color="var(--edge)"/><stop offset="1" stop-color="var(--glow)"/>
+      </linearGradient>
+      <linearGradient id="fish-face" x1="0" y1="0" x2=".4" y2="1">
+        <stop stop-color="var(--edge)"/><stop offset=".56" stop-color="var(--glow)"/><stop offset="1" stop-color="var(--screen-bg)"/>
+      </linearGradient>
+    </defs>
+    <ellipse class="woodfish-shadow" cx="80" cy="137" rx="61" ry="8" fill="var(--screen-bg)"/>
+    <g transform="translate(11 16) scale(.139)">
+      <path fill="url(#fish-face)" d="${woodfishInset}"/>
+      <path fill="url(#fish-shell)" fill-rule="evenodd" d="${woodfishOutline}"/>
+    </g>
+    <path class="woodfish-grain" d="M30 93c5-16 19-29 37-36m-28 39c7-12 18-21 31-27m-27 46c22 8 51 8 74-2" stroke="var(--accent)" stroke-linecap="round"/>
+    <g class="woodfish-mallet">
+      <path d="m112 57 43-40" stroke="var(--glow)" stroke-width="7" stroke-linecap="round"/>
+      <path d="m112 55 43-40" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="111" cy="57" rx="9" ry="7" transform="rotate(-43 111 57)" fill="url(#fish-shell)" stroke="var(--accent)" stroke-width=".8"/>
+    </g>
+  </svg>`;
+}
+
+function shellFigure(figure) {
+  const outfits = {
+    whale: `<path fill="var(--accent)" d="M59 29a10 10 0 0 1 9-9 14 14 0 0 1 25 1 10 10 0 0 1 11 10H59Z"/>
+      <path fill="url(#shell-figure-tone)" d="M62 85c-19 5-28 21-27 31 1 5 6 7 14 7h62c8 0 13-2 14-7 1-10-8-26-27-31Z"/>
+      <path fill="url(#shell-figure-tone)" d="M80 27c21 0 34 8 46 20 6 6 12 9 20 13 5 3 4 7-2 8-8 1-14-2-21-5-1 22-17 36-43 36S38 85 37 63c-7 3-13 6-21 5-6-1-7-5-2-8 8-4 14-7 20-13 12-12 25-20 46-20Z"/>
+      <path d="M66 98h28c-2 8-7 12-14 12s-12-4-14-12Z" fill="var(--accent)" opacity=".6"/>
+      <circle cx="80" cy="63" r="30" fill="var(--screen-bg)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="72" cy="63" r="2.8" fill="var(--accent)"/><circle cx="88" cy="63" r="2.8" fill="var(--accent)"/>`,
+    orbit: `<circle cx="80" cy="59" r="34" fill="url(#shell-figure-tone)"/>
+      <ellipse cx="80" cy="64" rx="64" ry="11" transform="rotate(-17 80 64)" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <path d="M61 87h38l12 25a6 6 0 0 1-5 8H54a6 6 0 0 1-5-8Z" fill="url(#shell-figure-tone)"/>
+      <rect x="56" y="45" width="48" height="32" rx="16" fill="var(--screen-bg)"/>
+      <circle cx="72" cy="61" r="2.8" fill="var(--accent)"/><circle cx="88" cy="61" r="2.8" fill="var(--accent)"/>`,
+  };
+  return `<svg class="shell-figure" viewBox="0 0 160 128" aria-hidden="true">
+    <defs><linearGradient id="shell-figure-tone" x2="0" y2="1">
+      <stop stop-color="var(--accent)"/><stop offset="1" stop-color="var(--edge)"/>
+    </linearGradient></defs>
+    ${Object.hasOwn(outfits, figure) ? outfits[figure] : `<g transform="translate(36 25) scale(3.65)" fill="var(--glow)" fill-opacity=".32" stroke="var(--accent)" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round">${glyphs.shell}</g>
+      <path d="M121 22v14m-7-7h14m-3 13v8m-4-4h8" stroke="var(--accent)" stroke-width="1.3" stroke-linecap="round"/>`}
+  </svg>`;
+}
+
+function pill(label, action, { glyph, kind = 'primary', pressed, disabled } = {}) {
+  return `<button type="button" class="pill" data-kind="${kind}" data-action="${action}"${pressed === undefined ? '' : ` aria-pressed="${pressed}"`}${disabled ? ' disabled' : ''}>${glyph ? icon(glyph, 16) : ''}<span>${label}</span></button>`;
+}
+
+function iconButton(glyph, label, action, disabled = false) {
+  return `<button type="button" class="icon-key" data-action="${action}" aria-label="${label}"${disabled ? ' disabled' : ''}>${icon(glyph)}</button>`;
+}
+
+function faceTitle(label, glyph, { compact = false } = {}) {
+  return `<h2 class="dial-title"${compact ? ' data-compact' : ''}>${icon(glyph, 20)}<span>${label}</span></h2>`;
+}
+
+function timeReadout(value, { kind, field } = {}) {
+  const [left, right] = value.split(':');
+  const colon = '<span class="time-colon">:</span>';
+  if (kind === 'clock') {
+    const column = (key, label, digits) =>
+      `<button type="button" class="clock-column" data-action="${key}" data-value-drag="${key}" aria-label="${label}" aria-pressed="${field === key}"><span class="time-digits" data-clock-value="${key}">${digits}</span></button>`;
+    return `<div class="dial-readout time-readout" role="group" aria-label="闹钟时间">${column('hour', '小时', left)}${colon}${column('minute', '分钟', right)}</div>`;
+  }
+  const attributes = kind === 'timer' ? ' role="timer" data-value-drag tabindex="0" aria-label="计时分钟"' : '';
+  return `<p class="dial-readout time-readout"${attributes}><span class="time-digits">${left}</span>${colon}<span class="time-digits">${right}</span></p>`;
+}
+
+function modeRow(label, choices, selected) {
+  return `<div class="mode-row" role="group" aria-label="${label}">${choices.map(([action, text]) =>
+    pill(text, action, { kind: 'quiet', pressed: action === selected })).join('')}</div>`;
+}
+
+function device(screen, content = '') {
+  return `<div class="device"><div class="dial" data-theme="${screens[screen].theme ?? screen}" data-screen="${screen}" role="region" tabindex="0" aria-label="${dialLabel(screen)}" aria-description="${tr('左右滑动或按方向键切换应用')}">${content}</div></div>`;
+}
+
+function dialLabel(screen) {
+  return english ? `${tr(screens[screen].name)} display` : `${screens[screen].name}圆屏`;
+}
+
+function scaleDevices(root) {
+  const resize = new ResizeObserver(entries => {
+    for (const { target, contentRect } of entries) {
+      target.style.setProperty('--screen-scale', contentRect.width / 360);
+    }
+  });
+  for (const box of root.querySelectorAll('.device')) resize.observe(box);
+}
+
+function polar(angle, radius) {
+  const radians = angle * Math.PI / 180;
+  return [180 + Math.sin(radians) * radius, 180 - Math.cos(radians) * radius].map(value => value.toFixed(2));
+}
+
+const layoutTokens = name => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(`--${name}`));
+
+function arc({ progress, ticks = 60, id, adjustable = false }) {
+  const radius = layoutTokens('time-ring-radius');
+  const sweep = layoutTokens('timer-half-angle');
+  const top = 180 - radius;
+  const lines = Array.from({ length: ticks }, (_, index) => {
+    const angle = index * 360 / ticks;
+    const [x1, y1] = polar(angle, index % 5 === 0 ? 147 : 150);
+    const [x2, y2] = polar(angle, 154);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  }).join('');
+  const left = polar(-sweep, radius).join(' ');
+  const right = polar(sweep, radius).join(' ');
+  const track = `M ${left} A ${radius} ${radius} 0 1 1 ${right}`;
+  const halves = [left, right].map((end, direction) =>
+    `M 180 ${top} A ${radius} ${radius} 0 0 ${direction} ${end}`);
+  const markers = [-sweep * progress, sweep * progress];
+  return `<svg class="dial-arc" viewBox="0 0 360 360" aria-hidden="true">
+    <g class="arc-ticks" fill="none">${lines}</g>
+    ${progress === undefined ? `<circle class="clock-track" cx="180" cy="180" r="${radius}" fill="none" stroke="var(--hairline)"/>` : `
+      <defs><linearGradient id="${id}" x1="180" y1="296" x2="180" y2="16" gradientUnits="userSpaceOnUse"><stop stop-color="var(--edge)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs>
+      <path class="arc-track" d="${track}" fill="none" stroke-width="6" stroke-linecap="round"/>
+      ${halves.map(half => `<path class="arc-amount" d="${half}" pathLength="100" fill="none" stroke="url(#${id})" stroke-width="6" stroke-linecap="round" stroke-dasharray="100 102" stroke-dashoffset="${100 - progress * 100}"/>`).join('')}`}
+    ${adjustable ? markers.map(angle => {
+      const [x, y] = polar(angle, radius);
+      return `<circle class="time-handle" cx="${x}" cy="${y}" r="5"/>`;
+    }).join('') : ''}
+  </svg>`;
+}
+
+function updateTimeHandles(face, angles) {
+  const radius = layoutTokens('time-ring-radius');
+  face.querySelectorAll('.time-handle').forEach((handle, index) => {
+    const [x, y] = polar(angles[index], radius);
+    handle.setAttribute('cx', x);
+    handle.setAttribute('cy', y);
+  });
+}
+
+function scrollArc() {
+  const radius = layoutTokens('time-ring-radius');
+  const path = `M ${polar(52, radius).join(' ')} A ${radius} ${radius} 0 0 1 ${polar(128, radius).join(' ')}`;
+  return `<svg class="dial-arc memo-scrollbar" viewBox="0 0 360 360" aria-hidden="true">
+    <path class="arc-track" d="${path}" fill="none" stroke-linecap="round"/>
+    <path class="arc-amount" data-scroll-thumb d="${path}" pathLength="100" fill="none" stroke="var(--accent)" stroke-linecap="round"/>
+  </svg>`;
+}
+
+
+const themes = {
+  memo: '紫藤', timer: '晴蓝', alarm: '蜜橙', woodfish: '檀金',
+  moss: '苔绿', teal: '潮青', mist: '雾蓝', rose: '暮玫', plum: '梅紫', silver: '月灰',
+};
+
+function languageControl() {
+  const href = languageLink().replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+  return `<a class="catalog-control language-control" href="${href}" lang="${english ? 'zh-CN' : 'en'}">${english ? '&#20013;&#25991;' : 'English'}</a>`;
+}
+
+function paletteMarkup() {
+  return `<div class="palette-board">
+    <div class="device palette-device">
+      <div class="dial palette-dial" data-theme="woodfish" aria-label="圆屏色彩预览">
+        ${arc({ progress: .72, id: 'palette-gradient' })}
+        ${faceTitle('色彩预览', 'grid')}
+        <p class="dial-readout">08:30</p>
+        <p class="dial-status dial-caption" data-theme-name role="status">${themes.woodfish}</p>
+      </div>
+    </div>
+    <div class="palette-options" role="group" aria-label="可选主题">
+      ${Object.entries(themes).map(([key, name]) => `<button class="palette-option" type="button" data-preview-theme="${key}" aria-pressed="${key === 'woodfish'}">
+        <span class="palette-swatch" data-theme="${key}" aria-hidden="true"></span>
+        <span class="palette-name">${name}<small>${Object.values(screens).find(screen => screen.theme === key)?.name ?? screens[key]?.name ?? '可选配色'}</small></span>
+      </button>`).join('')}
+    </div>
+  </div>`;
+}
+
+function galleryMarkup() {
+  return `<header class="catalog-header">
+    <div class="catalog-bar">
+      <a class="catalog-mark" href="${previewLink()}"><span class="mark-symbol" aria-hidden="true"></span>桌宠圆屏</a>
+      <nav class="catalog-nav" aria-label="目录"><a href="#examples">示范页面</a><a href="#palette">色盘</a><a href="#foundations">设计要素</a><a href="#components">控件</a><a href="#source">规范原文</a></nav>
+      ${languageControl()}
+    </div>
+  </header>
+  <main class="catalog-content">
+    <section class="hero" aria-labelledby="catalog-title">
+      <div class="hero-rail">
+        <div><div class="eyebrow">ESP · 360 × 360</div><h1 id="catalog-title">桌宠圆屏设计规范</h1><p>给备忘、专注和提醒留一块清晰的圆屏。</p></div>
+        <div class="hero-actions"><a class="catalog-control" data-primary href="#examples">体验圆屏 ${icon('arrow', 13)}</a></div>
+      </div>
+    </section>
+    <section id="examples" aria-label="五个触控示范页面">
+      <div class="live-board">
+        ${Object.entries(screens).map(([key, screen]) => `<article class="sample">${device(key)}
+          <div class="sample-label"><div><strong>${screen.name}</strong>${english ? '' : `<small>${screen.subtitle}</small>`}</div><a href="${previewLink(key)}" aria-label="${english ? `Open ${tr(screen.name)}` : `打开${screen.name}单屏`}">${icon('arrow', 16)}</a></div>
+        </article>`).join('')}
+      </div>
+      <p class="catalog-footnote">点箭头打开单屏，左右滑动切换工具。键盘可在圆屏上按左右方向键。</p>
+    </section>
+    <section id="palette" class="catalog-section" aria-labelledby="palette-title">
+      <h2 id="palette-title">圆屏色盘</h2>
+      <p class="palette-intro">点选主题，在同一块圆屏上比较渐变、刻度和读数。</p>
+      ${paletteMarkup()}
+    </section>
+    <section id="foundations" class="catalog-section" aria-labelledby="foundations-title">
+      <h2 id="foundations-title">设计要素</h2>
+      <div class="foundation-grid">
+        <article class="foundation-card" id="glow"><h3>低位色晕</h3><p>每个主题包含高亮色、贴底光和扩散光，中央读数沿用统一的白色。</p><a class="source-label" href="#palette">查看全部配色 ↑</a></article>
+        <article class="foundation-card" id="type"><h3>居中读数</h3><p class="type-sample">25:00</p><p>实屏读数 72px，等宽数字。</p><small class="source-label">--type-readout</small></article>
+        <article class="foundation-card" id="touch"><h3>触控尺寸</h3><div class="measure"><span>48</span> × 48 px</div><p>主要控件至少 48px。圆边承载光晕、刻度和进度。</p><small class="source-label">--control-size / --safe-radius</small></article>
+        <article class="foundation-card" id="spacing"><h3>间距</h3><div class="space-samples" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p>按 4、8、12、16、24px 拉开层级。</p><small class="source-label">--space-xs 至 --space-xl</small></article>
+        <article class="foundation-card" id="shape"><h3>圆角</h3><div class="shape-sample" aria-hidden="true"></div><p>短标签放在胶囊控件内。</p><small class="source-label">--pill</small></article>
+        <article class="foundation-card" id="motion"><h3>动效</h3><p>按压 110ms，状态 260ms，进场 240ms。</p><small class="source-label">--press-time / --state-time / --entry-time</small></article>
+      </div>
+    </section>
+    <section id="components" class="catalog-section" aria-labelledby="components-title">
+      <h2 id="components-title">控件</h2>
+      <div class="foundation-card">
+        <div class="dial component-demo" data-theme="timer">
+          ${pill('开始', 'sample', { glyph: 'play', pressed: false })}
+          ${pill('休息', 'sample', { kind: 'quiet', pressed: false })}
+          ${iconButton('reset', '重置计时（禁用样例）', 'sample-reset', true)}
+        </div>
+        <p>白色胶囊承载主操作。次级操作使用暗底描边，图标按钮配合明确用途。</p>
+        <small class="source-label">src/components.js · DESIGN.md §04–05</small>
+      </div>
+    </section>
+    <section id="source" class="catalog-section" aria-labelledby="source-title">
+      <div class="spec-heading">
+        <h2 id="source-title">规范原文</h2>
+        <div class="spec-controls"><button type="button" class="catalog-control" data-copy>${icon('copy', 14)}<span>复制</span></button><a class="catalog-control" href="./DESIGN.md" data-source-download download="DESIGN.md">${icon('download', 15)} 下载</a></div>
+      </div>
+      <div class="spec-files" role="group" aria-label="规范文件">
+        <button type="button" class="catalog-control" data-source-file="DESIGN.md" aria-pressed="true">设计系统</button>
+        <button type="button" class="catalog-control" data-source-file="TOOLS.md" aria-pressed="false">工具规范</button>
+      </div>
+      ${english ? '<p class="source-language">Original specifications in Chinese</p>' : ''}
+      <div class="spec-source"><pre lang="zh-CN" tabindex="0" aria-label="Markdown">载入中…</pre></div>
+    </section>
+    <footer class="catalog-footer"><span>桌宠圆屏设计规范</span><span>360 × 360 · v2.1</span></footer>
+  </main>`;
+}
+
+function singleMarkup(screen) {
+  const name = screens[screen].name;
+  return `<main class="device-workbench" aria-label="${english ? `${tr(name)} preview` : `${name}预览`}">
+    <div class="device-workbench-bar"><a href="${previewLink()}">← 设计规范</a>${languageControl()}</div>
+    ${device(screen)}
+    <p class="device-workbench-note">左右滑动切换工具</p>
+    <div class="shell-simulator" data-shell-simulator role="group" aria-label="形象工作台模拟输入"${screen === 'shell' ? '' : ' hidden'}>
+      <p class="device-workbench-note">模拟输入 · 示例地磁读数</p>
+      <button class="catalog-control" type="button" data-shell-demo="swap">切换示例外壳</button>
+      <button class="catalog-control" type="button" data-shell-demo="name">模拟语音登记</button>
+    </div>
+  </main>`;
+}
+
+async function mountSource(root) {
+  const options = root.querySelector('.palette-options');
+  options?.addEventListener('click', event => {
+    const button = event.target.closest('[data-preview-theme]');
+    if (!button || button.getAttribute('aria-pressed') === 'true') return;
+    options.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+    button.setAttribute('aria-pressed', 'true');
+    const theme = button.dataset.previewTheme;
+    root.querySelector('.palette-dial').dataset.theme = theme;
+    root.querySelector('[data-theme-name]').textContent = tr(themes[theme]);
+  });
+  const sample = root.querySelector('.component-demo');
+  sample?.addEventListener('click', event => {
+    const button = event.target.closest('[data-action="sample"]');
+    if (button) button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
+  });
+  const pre = root.querySelector('.spec-source pre');
+  if (!pre) return;
+  const copy = root.querySelector('[data-copy]');
+  const selector = root.querySelector('.spec-files');
+  const files = [...selector.querySelectorAll('[data-source-file]')];
+  const download = root.querySelector('[data-source-download]');
+  const current = () => selector.querySelector('[aria-pressed="true"]').dataset.sourceFile;
+  const label = copy.querySelector('span');
+  let feedback;
+  try {
+    const embedded = document.querySelector('#design-source-data');
+    const sources = embedded ? JSON.parse(embedded.textContent) : Object.fromEntries(await Promise.all(files.map(async button => {
+      const file = button.dataset.sourceFile;
+      const response = await fetch(`./${file}`);
+      if (!response.ok) throw new Error(`Unavailable: ${file}`);
+      return [file, await response.text()];
+    })));
+    const urls = Object.fromEntries(Object.entries(sources).map(([file, source]) =>
+      [file, URL.createObjectURL(new Blob([source], { type: 'text/markdown;charset=utf-8' }))]));
+    function showSource(file) {
+      for (const button of files) button.setAttribute('aria-pressed', button.dataset.sourceFile === file);
+      clearTimeout(feedback);
+      label.textContent = tr('复制');
+      pre.textContent = sources[file];
+      pre.scrollTop = 0;
+      pre.setAttribute('aria-label', file);
+      download.href = urls[file];
+      download.download = file;
+    }
+    showSource(current());
+    selector.addEventListener('click', event => {
+      const button = event.target.closest('[data-source-file]');
+      if (button) showSource(button.dataset.sourceFile);
+    });
+    copy.addEventListener('click', async () => {
+      const file = current();
+      try {
+        await navigator.clipboard.writeText(sources[file]);
+        if (current() !== file) return;
+        label.textContent = tr('已复制');
+      } catch {
+        if (current() !== file) return;
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        const selection = getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        label.textContent = tr('已选中原文');
+      }
+      clearTimeout(feedback);
+      feedback = setTimeout(() => { label.textContent = tr('复制'); }, 1800);
+    });
+  } catch {
+    pre.textContent = tr('可从项目目录打开 DESIGN.md 和 TOOLS.md。');
+    copy.disabled = true;
+  }
+}
+
+
+const demoMemos = [
+  { text: '整理桌面', done: false },
+  { text: '给绿植浇水', done: false },
+  { text: '读完新的一章', done: false },
+  { text: '傍晚散步', done: false },
+  { text: '收好今天的笔记', done: false },
+  { text: '给耳机充电', done: false },
+  { text: '查看今日安排', done: true },
+  { text: '拿好门口的快递', done: true },
+];
+const storagePrefix = previewMode ? 'esp-round.preview.v1.' : 'esp-round.v1.';
+const defaultMinutes = { focus: 25, rest: 5 };
+const maxMinutes = layoutTokens('timer-max-minutes');
+const halfAngle = layoutTokens('timer-half-angle');
+const ringRadius = layoutTokens('time-ring-radius');
+const controlSize = layoutTokens('control-size');
+const dragStep = layoutTokens('time-drag-step');
+const memoLimit = layoutTokens('memo-limit');
+const timerLabels = { ready: '开始', running: '暂停', paused: '继续', done: '再来一次' };
+const timerStatus = { ready: '', running: '进行中', paused: '已暂停', done: '本轮完成' };
+const timerModes = [['focus', '专注'], ['rest', '休息']];
+const alarmModes = [['daily', '每天'], ['once', '单次']];
+const sampleShells = {
+  whale: { name: '云鲸领航员', intro: '我从云海来，最擅长给迷路的云指方向。', axes: [-36.4, 18.7, 52.1], confidence: 98 },
+  orbit: { name: '星环旅人', intro: '我绕着星环旅行，喜欢收集路上的新鲜事。', axes: [12.8, -27.5, 41.3], confidence: 96 },
+};
+const shellAxes = ['X', 'Y', 'Z'];
+const axisReading = value => Number.isFinite(value) ? value.toFixed(1).replace('-', '−') : '—';
+const arcOffset = seconds => 100 * (1 - seconds / (maxMinutes * 60));
+const pad = number => String(number).padStart(2, '0');
+const stamp = date => `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+
+function read(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(storagePrefix + key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function save(key, value) {
+  try {
+    localStorage.setItem(storagePrefix + key, JSON.stringify(value));
+  } catch {
+    // The current session can still operate when the browser blocks storage.
+  }
+}
+
+function timeText(value) {
+  return `${pad(Math.floor(value / 60))}:${pad(value % 60)}`;
+}
+
+function nextAlarmAt(time) {
+  const now = new Date();
+  const next = new Date(now);
+  next.setHours(Math.floor(time / 60), time % 60, 0, 0);
+  if (next <= now) next.setDate(next.getDate() + 1);
+  return next.getTime();
+}
+
+function loadAlarms() {
+  const legacy = read('alarm', null);
+  const stored = read('alarms', null);
+  const examples = [
+    { time: 450, enabled: true, repeat: 'daily' },
+    { time: 750, enabled: false, repeat: 'once' },
+  ];
+  const records = Array.isArray(stored) && stored.length ? stored : legacy ? [legacy] : examples;
+  const alarms = records.map(alarm => {
+    const time = Number.isFinite(alarm.time) ? Math.max(0, Math.min(1439, Math.round(alarm.time))) : 450;
+    const enabled = Boolean(alarm.enabled);
+    const repeat = alarm.repeat === 'once' ? 'once' : 'daily';
+    const snoozeUntil = Number(alarm.snoozeUntil) || 0;
+    const ringingReason = alarm.ringingReason || '';
+    return { time, enabled, repeat, snoozeUntil, ringingReason,
+      lastDay: alarm.lastDay || '',
+      nextAt: Number(alarm.nextAt) || (enabled && repeat === 'once' && !ringingReason && !snoozeUntil ? nextAlarmAt(time) : 0) };
+  });
+  if (!Array.isArray(stored)) save('alarms', alarms);
+  return alarms;
+}
+
+// Spread adjacent times along the dial so that each point has its own touch target.
+function alarmPositions(alarms) {
+  const points = alarms.map((alarm, index) => ({ index, angle: alarm.time / 4 })).sort((a, b) => a.angle - b.angle);
+  const gaps = points.map((point, index) => (points[(index + 1) % points.length].angle + (index === points.length - 1 ? 360 : 0)) - point.angle);
+  const start = (gaps.indexOf(Math.max(...gaps)) + 1) % points.length;
+  const ordered = [...points.slice(start), ...points.slice(0, start)];
+  const gap = Math.min(24, 360 / points.length);
+  const raw = ordered.map((point, index) => point.angle + (index && point.angle < ordered[0].angle ? 360 : 0));
+  const angles = [];
+  for (let index = 0; index < raw.length; index++) angles.push(Math.max(raw[index], index ? angles[index - 1] + gap : raw[index]));
+  if (angles.at(-1) - angles[0] > 360 - gap) angles.forEach((_, index) => { angles[index] = angles[0] + index * 360 / angles.length; });
+  const shift = angles.reduce((sum, value, index) => sum + value - raw[index], 0) / angles.length;
+  return ordered.map((point, index) => ({ index: point.index, angle: angles[index] - shift }));
+}
+
+function trimMemos(items) {
+  const records = items.filter(memo => typeof memo?.text === 'string' && memo.text.trim());
+  // Storage uses newest first. Evict the oldest completed entry before a pending one.
+  while (records.length > memoLimit) {
+    const done = records.findLastIndex(memo => memo.done);
+    records.splice(done < 0 ? records.length - 1 : done, 1);
+  }
+  return records;
+}
+
+function orderedMemos(state) {
+  return state.memos.map((memo, index) => ({ memo, index })).reverse()
+    .sort((a, b) => Number(Boolean(a.memo.done)) - Number(Boolean(b.memo.done)));
+}
+
+function memoMarkup(state) {
+  const remaining = state.memos.filter(memo => !memo.done).length;
+  const rows = orderedMemos(state).map(({ memo, index }) =>
+    `<li><button class="memo-row" data-action="memo-${index}" aria-pressed="${Boolean(memo.done)}"><span class="memo-check">${icon('check', 13)}</span><span class="note"></span></button></li>`
+  ).join('');
+  return `${faceTitle('备忘录', 'note')}
+    <p class="memo-count dial-caption" aria-live="polite">${pendingLabel(remaining)}</p>
+    <div class="memo-scroll" tabindex="0" role="region" aria-label="备忘列表"><ul class="memo-list">${rows || '<li class="memo-empty dial-caption">暂无备忘</li>'}</ul></div>
+    ${scrollArc()}`;
+}
+
+function ringInput(label, min, max, value, text, disabled = false) {
+  return `<svg viewBox="0 0 360 360" class="time-input" data-time-ring role="slider" tabindex="${disabled ? -1 : 0}"
+      aria-label="${label}" aria-valuemin="${min}" aria-valuemax="${max}" aria-valuenow="${value}" aria-valuetext="${text}"${disabled ? ' hidden' : ''}>
+    <circle cx="180" cy="180" r="148" stroke-width="48" data-ring-hit/>
+    <circle class="ring-focus" cx="180" cy="180" r="169"/>
+  </svg>`;
+}
+
+function timerMarkup(state) {
+  const timer = state.timer;
+  const minutes = state.minutes[timer.mode];
+  return `<div class="timer-face" data-phase="${timer.phase}">
+    ${arc({ progress: timer.remaining / (maxMinutes * 60), id: 'timer-gradient', adjustable: true })}
+    ${ringInput('计时分钟', 1, maxMinutes, minutes, `${minutes} 分钟`, timer.phase !== 'ready')}
+    ${faceTitle('番茄钟', 'timer')}
+    ${timeReadout(timeText(timer.remaining), { kind: 'timer' })}
+    <p class="dial-status time-status dial-caption" aria-live="polite">${timerStatus[timer.phase]}</p>
+    ${modeRow('计时模式', timerModes, timer.mode)}
+    <div class="actions">${pill(timerLabels[timer.phase], 'run', { glyph: timer.phase === 'running' ? 'pause' : 'play' })}${iconButton('reset', '重置计时', 'reset')}</div></div>`;
+}
+
+function alarmMarkup(state) {
+  const alarm = state.alarms[state.selectedAlarm];
+  if (state.ringing) {
+    return `<div class="alarm-ringing">${faceTitle('闹钟', 'alarm')}
+      ${timeReadout(timeText(alarm.time))}
+      <p class="dial-status time-status dial-caption" role="status">${alarm.ringingReason === 'snooze' ? '稍后提醒时间到' : '时间到'}</p>
+      <div class="actions">${pill('停止', 'dismiss')}${pill('5 分钟后', 'snooze', { kind: 'quiet' })}</div></div>`;
+  }
+  const hours = state.clockField === 'hour';
+  const value = hours ? Math.floor(alarm.time / 60) : alarm.time % 60;
+  return `<div class="alarm-face">${arc({ ticks: 60 })}
+    ${ringInput(hours ? '闹钟小时' : '闹钟分钟', 0, hours ? 23 : 59, value, `${value} ${hours ? '点' : '分'}`)}
+    <div class="alarm-points">${state.alarms.map((_, index) => `<button type="button" class="alarm-point" data-action="select-${index}"><span></span></button>`).join('')}</div>
+    ${faceTitle('闹钟', 'alarm', { compact: true })}
+    ${timeReadout(timeText(alarm.time), { kind: 'clock', field: state.clockField })}
+    <p class="dial-status time-status dial-caption" aria-live="polite">${alarm.snoozeUntil ? '稍后提醒已设置' : ''}</p>
+    ${modeRow('重复方式', alarmModes, alarm.repeat)}
+    <div class="actions"><button class="alarm-switch" type="button" role="switch" aria-checked="${alarm.enabled}" aria-label="闹钟开关" data-action="toggle-alarm"><span class="switch-track" aria-hidden="true"></span><span>${alarm.enabled ? '已开启' : '已关闭'}</span></button></div></div>`;
+}
+
+function woodfishMarkup(state) {
+  return `${faceTitle('敲木鱼', 'woodfish')}
+    <button type="button" class="woodfish-key" data-action="strike" aria-label="敲一下">
+      <span class="woodfish-pulse" aria-hidden="true"></span>
+      ${woodfishFigure()}
+    </button>
+    <p class="dial-readout woodfish-count" aria-live="polite">${state.strikes}</p>
+    <p class="dial-caption woodfish-caption">敲击次数</p>`;
+}
+
+function sampleShellFrame(state) {
+  const { axes: [x, y, z], confidence } = sampleShells[state.shell.current];
+  const step = state.shellSample;
+  const shift = [0, .2, -.3, .1, -.2, .3][step % 6];
+  return { axes: [x + shift, y - shift, z + 2 * shift], confidence: confidence - step % 3 };
+}
+
+function shellMarkup(state) {
+  const { current, previous, records } = state.shell;
+  const active = records[current];
+  const prior = records[previous];
+  if (state.shellView === 'archive') {
+    return `${faceTitle('登记档案', 'compare')}
+      <table class="shell-readings" aria-label="外壳登记时的地磁读数">
+        <thead><tr>
+          <td></td>
+          <th scope="col"><span class="dial-caption">当前</span><strong data-shell-name="current">${active ? '' : '未登记'}</strong></th>
+          <th scope="col"><span class="dial-caption">上一个</span><strong data-shell-name="previous">${prior ? '' : previous ? '未登记' : '暂无'}</strong></th>
+        </tr></thead>
+        <tbody>${shellAxes.map((axis, index) => `<tr><th scope="row">${axis}</th>
+          <td>${axisReading(active?.axes?.[index])}</td><td>${axisReading(prior?.axes?.[index])}</td></tr>`).join('')}</tbody>
+      </table>
+      <div class="actions shell-detail-actions">${pill('返回识别', 'shell-live-back', { glyph: 'left', kind: 'quiet' })}</div>`;
+  }
+  if (state.shellView === 'live') {
+    return `${faceTitle('外壳识别', 'compare')}
+      <div class="shell-confidence"${active ? '' : ' data-pending'}>
+        <strong data-shell-confidence>${active ? '' : '待登记'}</strong>
+        <p class="dial-caption">识别置信度</p>
+        <div class="shell-confidence-track" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="shell-live">
+        <p class="dial-caption">实时地磁 · 模拟</p>
+        <dl>${shellAxes.map(axis => `<div><dt>${axis}</dt><dd data-shell-axis></dd></div>`).join('')}</dl>
+      </div>
+      <div class="actions shell-detail-actions">
+        ${iconButton('left', '返回形象', 'shell-back')}
+        ${pill('登记档案', 'shell-archive', { glyph: 'compare', kind: 'quiet' })}
+      </div>`;
+  }
+  return `${faceTitle('形象工作台', 'shell')}
+    ${shellFigure(active && current)}
+    <div class="shell-greeting">
+      <p class="shell-name">${active ? 'Hi，我是<span data-shell-name="current"></span>' : '好像是一件新衣服呢'}</p>
+      <p class="shell-intro dial-caption">${active ? '' : '用语音给它取个名字'}</p>
+    </div>
+    <div class="actions shell-home-actions">${pill('外壳识别', 'shell-recognition', { glyph: 'compare' })}</div>`;
+}
+
+const renderPage = { memo: memoMarkup, timer: timerMarkup, alarm: alarmMarkup, woodfish: woodfishMarkup, shell: shellMarkup };
+
+function mountDial(dial, { direction = 0 } = {}) {
+  const screen = dial.dataset.screen;
+  const listeners = new AbortController();
+  const { signal } = listeners;
+  const state = {
+    memos: [],
+    timer: read('timer', { mode: 'focus', phase: 'ready', remaining: 1500, until: 0 }),
+    minutes: { ...defaultMinutes, ...read('timer-minutes', {}) },
+    alarms: screen === 'alarm' ? loadAlarms() : [],
+    strikes: screen === 'woodfish' ? read('woodfish', 0) : 0,
+    shell: screen === 'shell' ? read('shells', {
+      current: 'whale', previous: 'orbit', records: { orbit: sampleShells.orbit },
+    }) : null,
+    shellView: 'home', shellSample: 0,
+    selectedAlarm: 0, ringing: false, clockField: 'hour', memoOffset: 0,
+  };
+  function loadMemos() {
+    const stored = read('memos', demoMemos.map(memo => ({ ...memo, example: true })).reverse());
+    state.memos = trimMemos(Array.isArray(stored) ? stored : []);
+    if (Array.isArray(stored) && stored.length !== state.memos.length) save('memos', state.memos);
+  }
+  if (screen === 'memo') loadMemos();
+  if (screen === 'timer' && state.timer.phase === 'ready') {
+    for (const mode of Object.keys(defaultMinutes)) state.minutes[mode] = Math.max(1, Math.min(maxMinutes, Math.round(Number(state.minutes[mode])) || defaultMinutes[mode]));
+    state.timer.remaining = state.minutes[state.timer.mode] * 60;
+  }
+  const control = action => dial.querySelector(`[data-action="${action}"]`);
+
+  function render({ animate = false, focus, slide = 0 } = {}) {
+    const focused = dial.contains(document.activeElement) ? document.activeElement.dataset.action : '';
+    dial.toggleAttribute('data-gesture-locked', Boolean(state.ringing));
+    dial.innerHTML = `<div class="${animate ? 'dial-face' : 'dial-face dial-face-static'}"${slide ? ` data-slide="${slide}"` : ''}>
+      ${localizedMarkup(renderPage[screen](state))}
+    </div>`;
+    if (screen === 'memo') {
+      for (const node of dial.querySelectorAll('.memo-row .note')) {
+        const memo = state.memos[Number(node.closest('button').dataset.action.slice(5))];
+        node.textContent = memo.example === true ? tr(memo.text) : memo.text;
+        node.title = node.textContent;
+      }
+      const list = dial.querySelector('.memo-scroll');
+      list.scrollTop = state.memoOffset;
+      list.addEventListener('scroll', updateMemoScroll, { signal, passive: true });
+      updateMemoScroll();
+    }
+    if (screen === 'timer') updateTimerFace();
+    if (screen === 'alarm' && !state.ringing) updateAlarmFace();
+    if (screen === 'shell') {
+      if (state.shellView === 'live') updateShellReadout();
+      const intro = dial.querySelector('.shell-intro');
+      if (intro && Object.hasOwn(state.shell.records, state.shell.current)) {
+        intro.textContent = tr(sampleShells[state.shell.current]?.intro ?? '很高兴认识你，今天也一起探索吧。');
+      }
+      for (const label of dial.querySelectorAll('[data-shell-name]')) {
+        const id = state.shell[label.dataset.shellName];
+        const record = state.shell.records[id];
+        if (record) label.textContent = record.name === sampleShells[id]?.name ? tr(record.name) : record.name;
+      }
+      const nameButton = dial.closest('.device-workbench')?.querySelector('[data-shell-demo="name"]');
+      if (nameButton) nameButton.disabled = Object.hasOwn(state.shell.records, state.shell.current);
+    }
+    const action = focus ?? focused;
+    if (!action) return;
+    const target = control(action);
+    const fallback = dial.querySelector('.memo-row');
+    (target && !target.disabled ? target : fallback ?? dial).focus({ preventScroll: true });
+  }
+
+  function updateMemoScroll() {
+    const list = dial.querySelector('.memo-scroll');
+    const overflow = list.scrollHeight - list.clientHeight;
+    state.memoOffset = list.scrollTop;
+    const thumb = dial.querySelector('[data-scroll-thumb]');
+    const length = Math.max(16, list.clientHeight / list.scrollHeight * 100);
+    thumb.setAttribute('stroke-dasharray', `${length} 100`);
+    thumb.setAttribute('stroke-dashoffset', overflow ? -list.scrollTop / overflow * (100 - length) : 0);
+    dial.querySelector('.memo-scrollbar').toggleAttribute('hidden', overflow <= 0);
+  }
+
+  function updateTimer() {
+    const timer = state.timer;
+    if (timer.phase !== 'running') return false;
+    timer.remaining = Math.max(0, Math.ceil((timer.until - Date.now()) / 1000));
+    if (timer.remaining === 0) {
+      timer.phase = 'done';
+      timer.until = 0;
+      save('timer', timer);
+      return true;
+    }
+    return false;
+  }
+
+  function updateAlarm() {
+    if (tuning) return false;
+    const now = new Date();
+    const minute = now.getHours() * 60 + now.getMinutes();
+    const today = stamp(now);
+    let changed = false;
+    for (const alarm of state.alarms) {
+      if (!alarm.enabled || alarm.ringingReason) continue;
+      const due = alarm.snoozeUntil ? now.getTime() >= alarm.snoozeUntil
+        : alarm.repeat === 'once' ? alarm.nextAt && now.getTime() >= alarm.nextAt
+        : alarm.time === minute && alarm.lastDay !== today;
+      if (!due) continue;
+      alarm.ringingReason = alarm.snoozeUntil ? 'snooze' : 'scheduled';
+      if (!alarm.snoozeUntil) alarm.lastDay = today;
+      alarm.snoozeUntil = 0;
+      alarm.nextAt = 0;
+      changed = true;
+    }
+    if (changed) save('alarms', state.alarms);
+    if (state.ringing) return false;
+    const index = state.alarms.findIndex(alarm => alarm.enabled && alarm.ringingReason);
+    if (index < 0) return false;
+    state.selectedAlarm = index;
+    state.ringing = true;
+    return true;
+  }
+
+  function onTick() {
+    if (screen === 'timer' && state.timer.phase === 'running') {
+      const previous = state.timer.remaining;
+      const completed = updateTimer();
+      if (completed) updateTimerFace();
+      else if (previous !== state.timer.remaining) updateTimerReadout();
+    }
+    if (screen === 'alarm' && updateAlarm()) render({ animate: true, focus: 'dismiss' });
+  }
+
+  function updateTimerReadout() {
+    const [minutes, seconds] = timeText(state.timer.remaining).split(':');
+    const [left, right] = dial.querySelectorAll('.time-digits');
+    if (left.textContent !== minutes) left.textContent = minutes;
+    if (right.textContent !== seconds) right.textContent = seconds;
+    for (const half of dial.querySelectorAll('.arc-amount')) {
+      half.setAttribute('stroke-dashoffset', arcOffset(state.timer.remaining));
+    }
+    if (state.timer.phase === 'ready') {
+      const angle = halfAngle * state.timer.remaining / (maxMinutes * 60);
+      updateTimeHandles(dial, [-angle, angle]);
+    }
+  }
+
+  function updateTimerFace() {
+    const timer = state.timer;
+    const ready = timer.phase === 'ready';
+    const busy = timer.phase === 'running' || timer.phase === 'paused';
+    dial.querySelector('.timer-face').dataset.phase = timer.phase;
+    const status = dial.querySelector('.dial-status');
+    const statusLabel = tr(timerStatus[timer.phase]);
+    if (status.textContent !== statusLabel) status.textContent = statusLabel;
+    const run = control('run');
+    const runLabel = tr(timerLabels[timer.phase]);
+    if (run.lastElementChild.textContent !== runLabel) {
+      run.firstElementChild.outerHTML = icon(timer.phase === 'running' ? 'pause' : 'play', 16);
+      run.lastElementChild.textContent = runLabel;
+    }
+    control('reset').toggleAttribute('hidden', !busy);
+    for (const mode of Object.keys(defaultMinutes)) {
+      control(mode).disabled = busy;
+      control(mode).setAttribute('aria-pressed', timer.mode === mode);
+    }
+    const ring = dial.querySelector('[data-time-ring]');
+    ring.toggleAttribute('hidden', !ready);
+    ring.setAttribute('tabindex', ready ? '0' : '-1');
+    const readout = dial.querySelector('.dial-readout');
+    readout.toggleAttribute('data-value-drag', ready);
+    readout.tabIndex = ready ? 0 : -1;
+    setRingValue(ring, state.minutes[timer.mode], '分钟');
+    updateTimerReadout();
+  }
+
+  function updateAlarmFace() {
+    const alarm = state.alarms[state.selectedAlarm];
+    const hour = Math.floor(alarm.time / 60);
+    const minute = alarm.time % 60;
+    const hours = state.clockField === 'hour';
+    for (const [field, value] of Object.entries({ hour, minute })) {
+      control(field).setAttribute('aria-pressed', state.clockField === field);
+      control(field).firstElementChild.textContent = pad(value);
+    }
+    const ring = dial.querySelector('[data-time-ring]');
+    ring.setAttribute('aria-label', tr(hours ? '闹钟小时' : '闹钟分钟'));
+    ring.setAttribute('aria-valuemax', hours ? 23 : 59);
+    setRingValue(ring, hours ? hour : minute, hours ? '点' : '分');
+    for (const { index, angle } of alarmPositions(state.alarms)) {
+      const point = control(`select-${index}`);
+      const record = state.alarms[index];
+      const radians = angle * Math.PI / 180;
+      const x = Math.sin(radians);
+      const y = -Math.cos(radians);
+      const inset = 20;
+      point.style.left = `${180 - controlSize / 2 + x * (ringRadius - inset)}px`;
+      point.style.top = `${180 - controlSize / 2 + y * (ringRadius - inset)}px`;
+      point.style.setProperty('--point-x', `${x * inset}px`);
+      point.style.setProperty('--point-y', `${y * inset}px`);
+      point.setAttribute('aria-label', `${tr('闹钟')} ${timeText(record.time)}`);
+      point.setAttribute('aria-pressed', state.selectedAlarm === index);
+      point.dataset.enabled = record.enabled;
+    }
+    const toggle = control('toggle-alarm');
+    toggle.setAttribute('aria-checked', alarm.enabled);
+    toggle.lastElementChild.textContent = tr(alarm.enabled ? '已开启' : '已关闭');
+    for (const repeat of ['daily', 'once']) control(repeat).setAttribute('aria-pressed', alarm.repeat === repeat);
+    dial.querySelector('.dial-status').textContent = alarm.snoozeUntil ? tr('稍后提醒已设置') : '';
+  }
+
+  function setRingValue(ring, value, unit) {
+    ring.setAttribute('aria-valuenow', value);
+    ring.setAttribute('aria-valuetext', `${value} ${tr(unit)}`);
+  }
+
+  function timerAction(action) {
+    const timer = state.timer;
+    if (action === 'focus' || action === 'rest') {
+      timer.mode = action;
+      timer.remaining = state.minutes[action] * 60;
+      timer.phase = 'ready';
+    } else if (action === 'reset') {
+      timer.phase = 'ready';
+      timer.remaining = state.minutes[timer.mode] * 60;
+      timer.until = 0;
+    } else if (action === 'run') {
+      updateTimer();
+      if (timer.phase === 'running') {
+        timer.phase = 'paused';
+        timer.until = 0;
+      } else {
+        if (timer.phase === 'done') timer.remaining = state.minutes[timer.mode] * 60;
+        timer.phase = 'running';
+        timer.until = Date.now() + timer.remaining * 1000;
+      }
+    } else {
+      return;
+    }
+    save('timer', timer);
+    updateTimerFace();
+    if (action === 'reset') control('run').focus({ preventScroll: true });
+  }
+
+  function memoAction(action) {
+    if (!action.startsWith('memo-')) return;
+    const memo = state.memos[Number(action.slice(5))];
+    const button = control(action);
+    const focused = button === document.activeElement;
+    const list = dial.querySelector('.memo-list');
+    memo.done = !memo.done;
+    button.setAttribute('aria-pressed', memo.done);
+    const remaining = state.memos.filter(item => !item.done).length;
+    dial.querySelector('.memo-count').textContent = pendingLabel(remaining);
+    for (const { index } of orderedMemos(state)) list.append(control(`memo-${index}`).parentNode);
+    list.parentNode.scrollTop = state.memoOffset;
+    if (focused) button.focus({ preventScroll: true });
+    save('memos', state.memos);
+  }
+
+  function alarmAction(action) {
+    const alarm = state.alarms[state.selectedAlarm];
+    if (action.startsWith('select-')) {
+      state.selectedAlarm = Number(action.slice(7));
+      updateAlarmFace();
+      return;
+    }
+    if (action === 'daily' || action === 'once') {
+      if (alarm.repeat === action) return;
+      alarm.repeat = action;
+      alarm.nextAt = alarm.enabled ? nextAlarmAt(alarm.time) : 0;
+    } else if (action === 'toggle-alarm') {
+      alarm.enabled = !alarm.enabled;
+      if (!alarm.enabled) alarm.snoozeUntil = 0;
+      alarm.nextAt = alarm.enabled ? nextAlarmAt(alarm.time) : 0;
+    } else if (action === 'dismiss' || action === 'snooze') {
+      alarm.snoozeUntil = action === 'snooze' ? Date.now() + 5 * 60 * 1000 : 0;
+      if (action === 'dismiss' && alarm.repeat === 'once') alarm.enabled = false;
+      alarm.ringingReason = '';
+      state.ringing = false;
+    } else if (action === 'hour' || action === 'minute') {
+      if (state.clockField === action) return;
+      state.clockField = action;
+      updateAlarmFace();
+      return;
+    } else {
+      return;
+    }
+    save('alarms', state.alarms);
+    if (action === 'dismiss' || action === 'snooze') {
+      const nextRinging = updateAlarm();
+      render({ focus: nextRinging ? 'dismiss' : 'toggle-alarm' });
+    }
+    else updateAlarmFace();
+  }
+
+  function woodfishAction(action) {
+    if (action !== 'strike') return;
+    state.strikes += 1;
+    save('woodfish', state.strikes);
+    dial.querySelector('.woodfish-count').textContent = state.strikes;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const pulse = dial.querySelector('.woodfish-pulse');
+    const timing = getComputedStyle(dial);
+    const mallet = dial.querySelector('.woodfish-mallet');
+    for (const part of [pulse, mallet]) {
+      for (const animation of part.getAnimations()) animation.cancel();
+    }
+    pulse.animate([
+      { opacity: .82, transform: 'scale(.75)' },
+      { opacity: 0, transform: 'scale(1.22)' },
+    ], { duration: parseFloat(timing.getPropertyValue('--state-time')), easing: timing.getPropertyValue('--ease-arrive').trim() });
+    mallet.animate([
+      { transform: 'rotate(-11deg) translate(-1px, 3px)' },
+      { transform: 'rotate(3deg) translate(0, -2px)', offset: .48 },
+      { transform: 'none' },
+    ], { duration: 270, easing: timing.getPropertyValue('--ease-arrive').trim() });
+  }
+
+  function updateShellReadout() {
+    const { axes, confidence } = sampleShellFrame(state);
+    dial.querySelectorAll('[data-shell-axis]').forEach((cell, index) => {
+      cell.textContent = axisReading(axes[index]);
+    });
+    const meter = dial.querySelector('.shell-confidence');
+    if (meter.hasAttribute('data-pending')) return;
+    const score = `${confidence}%`;
+    meter.querySelector('[data-shell-confidence]').textContent = score;
+    meter.style.setProperty('--shell-score', score);
+  }
+
+  function shellAction(action) {
+    const keyboardFocus = dial.querySelector('button:focus-visible');
+    const routes = {
+      'shell-recognition': ['live', 'shell-back'],
+      'shell-archive': ['archive', 'shell-live-back'],
+      'shell-live-back': ['live', 'shell-archive'],
+      'shell-back': ['home', 'shell-recognition'],
+    };
+    const [view, focus] = routes[action];
+    state.shellView = view;
+    render({ animate: true, focus: keyboardFocus ? focus : '' });
+  }
+
+  if (screen === 'shell') {
+    const simulator = dial.closest('.device-workbench')?.querySelector('[data-shell-simulator]');
+    simulator?.addEventListener('click', event => {
+      const action = event.target.closest('[data-shell-demo]')?.dataset.shellDemo;
+      const model = state.shell;
+      if (action === 'name' && !Object.hasOwn(model.records, model.current)) {
+        const { name } = sampleShells[model.current];
+        model.records[model.current] = { name, axes: sampleShellFrame(state).axes };
+        state.shellView = 'home';
+      } else if (action === 'swap') {
+        const next = model.current === 'whale' ? 'orbit' : 'whale';
+        model.previous = model.current;
+        model.current = next;
+        state.shellSample = 0;
+      } else {
+        return;
+      }
+      save('shells', model);
+      render({ animate: true });
+    }, { signal });
+    const ticker = setInterval(() => {
+      if (state.shellView !== 'live' || document.hidden) return;
+      state.shellSample += 1;
+      updateShellReadout();
+    }, 500);
+    signal.addEventListener('abort', () => clearInterval(ticker), { once: true });
+  }
+
+  const actions = { memo: memoAction, timer: timerAction, alarm: alarmAction, woodfish: woodfishAction, shell: shellAction };
+  let tuning;
+  const wrap = (value, period) => (value % period + period) % period;
+
+  function valueFor(field) {
+    if (screen === 'timer') return state.minutes[state.timer.mode];
+    const { time } = state.alarms[state.selectedAlarm];
+    return field === 'hour' ? Math.floor(time / 60) : time % 60;
+  }
+
+  function changeValue(field, value) {
+    const previous = valueFor(field);
+    const next = screen === 'timer' ? Math.max(1, Math.min(maxMinutes, value)) : wrap(value, field === 'hour' ? 24 : 60);
+    if (next === previous) return;
+    if (screen === 'timer') {
+      state.minutes[state.timer.mode] = next;
+      state.timer.remaining = next * 60;
+      setRingValue(dial.querySelector('[data-time-ring]'), next, '分钟');
+      updateTimerReadout();
+    } else {
+      state.alarms[state.selectedAlarm].time += (next - previous) * (field === 'hour' ? 60 : 1);
+      updateAlarmFace();
+    }
+  }
+
+  function commitValue(field, initial) {
+    if (valueFor(field) === initial) return;
+    if (screen === 'timer') {
+      save('timer-minutes', state.minutes);
+    } else {
+      const alarm = state.alarms[state.selectedAlarm];
+      alarm.lastDay = '';
+      alarm.snoozeUntil = 0;
+      alarm.nextAt = alarm.enabled ? nextAlarmAt(alarm.time) : 0;
+      save('alarms', state.alarms);
+      updateAlarmFace();
+    }
+  }
+
+  function dragRing(event, field) {
+    const { left, top, width, height } = dial.getBoundingClientRect();
+    const dx = (event.clientX - left) / width - .5;
+    const dy = (event.clientY - top) / height - .5;
+    if (Math.hypot(dx, dy) < .24) return;
+    const angle = Math.atan2(dx, -dy) * 180 / Math.PI;
+    const steps = field === 'hour' ? 24 : 60;
+    const requested = screen === 'timer'
+      ? Math.round(Math.abs(angle) / halfAngle * maxMinutes)
+      : Math.round(angle * steps / 360);
+    changeValue(field, requested);
+  }
+
+  dial.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || state.ringing) return;
+    const ring = event.target.closest('[data-time-ring]');
+    const value = event.target.closest('[data-value-drag]');
+    const list = event.target.closest('.memo-scroll');
+    if (!ring && !value && !list) return;
+    const field = screen === 'timer' ? 'minutes' : value?.dataset.valueDrag || state.clockField;
+    tuning = { id: event.pointerId, field, ring, list, start: list ? list.scrollTop : valueFor(field),
+      x: event.clientX, y: event.clientY, scale: dial.getBoundingClientRect().width / 360, active: Boolean(ring) };
+    if (ring) {
+      event.preventDefault();
+      dial.setAttribute('data-tuning', '');
+      dial.setPointerCapture(event.pointerId);
+      dragRing(event, field);
+    }
+  }, { signal });
+  dial.addEventListener('pointermove', event => {
+    if (tuning?.id !== event.pointerId) return;
+    const dy = (tuning.y - event.clientY) / tuning.scale;
+    const dx = (tuning.x - event.clientX) / tuning.scale;
+    if (!tuning.active) {
+      if (Math.abs(dx) >= 10 && Math.abs(dx) > 1.4 * Math.abs(dy)) {
+        tuning = undefined;
+        return;
+      }
+      if (Math.abs(dy) < 8 || Math.abs(dy) <= 1.2 * Math.abs(dx)) return;
+      tuning.active = true;
+      dial.setAttribute('data-tuning', '');
+      dial.setPointerCapture(event.pointerId);
+      if (screen === 'alarm') state.clockField = tuning.field;
+    }
+    if (tuning.ring) dragRing(event, tuning.field);
+    else if (tuning.list) tuning.list.scrollTop = tuning.start + dy;
+    else changeValue(tuning.field, tuning.start + Math.trunc(dy / dragStep));
+  }, { signal });
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    dial.addEventListener(type, event => {
+      if (type === 'lostpointercapture' && event.target !== dial) return;
+      if (tuning?.id !== event.pointerId) return;
+      const { ring, list, field, start, active } = tuning;
+      tuning = undefined;
+      if (!active) return;
+      // Let the app-level gesture handler see which drag consumed this release.
+      if (type === 'pointerup') event.preventDefault();
+      dial.removeAttribute('data-tuning');
+      if (list) {
+        updateMemoScroll();
+        return;
+      }
+      if (type === 'pointerup') {
+        if (ring) dragRing(event, field);
+        commitValue(field, start);
+      } else changeValue(field, start);
+    }, { signal });
+  }
+  dial.addEventListener('click', event => {
+    const action = event.target.closest('[data-action]')?.dataset.action;
+    if (action) actions[screen](action);
+  }, { signal });
+  dial.addEventListener('keydown', event => {
+    const ring = event.target.closest('[data-time-ring]');
+    const value = event.target.closest('[data-value-drag]');
+    const step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[event.key];
+    if (!ring && (!value || !['ArrowUp', 'ArrowDown'].includes(event.key))) return;
+    if (!step && event.key !== 'Home' && event.key !== 'End') return;
+    event.preventDefault();
+    const field = screen === 'timer' ? 'minutes' : value?.dataset.valueDrag || state.clockField;
+    const initial = valueFor(field);
+    if (screen === 'alarm') state.clockField = field;
+    const next = step ? initial + step
+      : Number(ring.getAttribute(event.key === 'Home' ? 'aria-valuemin' : 'aria-valuemax'));
+    changeValue(field, next);
+    commitValue(field, initial);
+  }, { signal });
+  if (screen === 'memo') {
+    window.addEventListener('storage', event => {
+      if (event.key !== storagePrefix + 'memos') return;
+      loadMemos();
+      render();
+    }, { signal });
+  }
+
+  if (screen === 'timer') updateTimer();
+  if (screen === 'alarm') updateAlarm();
+  render({ animate: true, slide: direction });
+  if (screen === 'timer' || screen === 'alarm') {
+    const ticker = setInterval(onTick, 250);
+    document.addEventListener('visibilitychange', onTick, { signal });
+    signal.addEventListener('abort', () => clearInterval(ticker), { once: true });
+  }
+  return () => listeners.abort();
+}
+
+
+const root = document.querySelector('#app');
+const requested = new URLSearchParams(location.search).get('screen');
+const screen = Object.hasOwn(screens, requested) ? requested : null;
+const order = Object.keys(screens);
+
+document.documentElement.lang = english ? 'en' : 'zh-CN';
+root.innerHTML = localizedMarkup(screen ? singleMarkup(screen) : galleryMarkup());
+document.title = screen ? `${tr(screens[screen].name)} · ${tr('桌宠圆屏')}` : tr('桌宠圆屏设计规范');
+scaleDevices(root);
+let unmount;
+for (const dial of root.querySelectorAll('.dial[data-screen]')) {
+  const dispose = mountDial(dial);
+  if (screen) unmount = dispose;
+}
+mountSource(root);
+
+function switchScreen(dial, direction, keyboard = false) {
+  if (dial.hasAttribute('data-gesture-locked')) return;
+  const index = order.indexOf(dial.dataset.screen);
+  const next = order[(index + direction + order.length) % order.length];
+  const target = previewLink(next);
+  if (!screen) {
+    location.assign(target);
+    return;
+  }
+  try {
+    history.replaceState(null, '', target);
+  } catch {
+    // Local file URLs can prohibit query changes through the history API.
+    location.replace(target);
+    return;
+  }
+  unmount();
+  dial.dataset.screen = next;
+  dial.dataset.theme = screens[next].theme ?? next;
+  dial.setAttribute('aria-label', dialLabel(next));
+  root.querySelector('.device-workbench').setAttribute('aria-label', english ? `${tr(screens[next].name)} preview` : `${screens[next].name}预览`);
+  root.querySelector('[data-shell-simulator]').hidden = next !== 'shell';
+  root.querySelector('.language-control').href = languageLink();
+  document.title = `${tr(screens[next].name)} · ${tr('桌宠圆屏')}`;
+  unmount = mountDial(dial, { direction });
+  if (keyboard) dial.focus({ preventScroll: true });
+}
+
+window.addEventListener('hashchange', () => {
+  root.querySelector('.language-control').href = languageLink();
+});
+
+let gesture;
+let suppressClick = false;
+root.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  suppressClick = false;
+  if (event.defaultPrevented || event.target.closest('[data-time-ring]')) return;
+  const dial = event.target.closest('.dial[data-screen]');
+  if (!dial) return;
+  const button = event.pointerType === 'touch' ? event.target.closest('button:not(:disabled)') : null;
+  gesture = { dial, button, id: event.pointerId, x: event.clientX, y: event.clientY };
+});
+root.addEventListener('pointermove', event => {
+  if (gesture?.id !== event.pointerId || gesture.captured || gesture.dial.matches('[data-gesture-locked], [data-tuning]')) return;
+  const dx = Math.abs(event.clientX - gesture.x);
+  const dy = Math.abs(event.clientY - gesture.y);
+  if (dx < 12 || dx <= 1.4 * dy) return;
+  gesture.captured = true;
+  root.setPointerCapture(event.pointerId);
+});
+root.addEventListener('pointerup', event => {
+  if (gesture?.id !== event.pointerId) return;
+  const { dial, button, x, y, captured } = gesture;
+  gesture = undefined;
+  const dx = event.clientX - x;
+  const dy = event.clientY - y;
+  if (event.defaultPrevented) {
+    suppressClick = true;
+    return;
+  }
+  suppressClick = Boolean(captured || button);
+  if (!dial.hasAttribute('data-gesture-locked') && Math.abs(dx) >= Math.max(28, dial.getBoundingClientRect().width * .12) && Math.abs(dx) > 1.4 * Math.abs(dy)) {
+    suppressClick = true;
+    switchScreen(dial, dx < 0 ? 1 : -1);
+  } else if (!captured && button && Math.hypot(dx, dy) < 10 && button.contains(document.elementFromPoint(event.clientX, event.clientY))) {
+    // Dispatch once on touch release. The subsequent compatibility click is suppressed.
+    button.click();
+  }
+});
+root.addEventListener('pointercancel', () => { gesture = undefined; });
+root.addEventListener('click', event => {
+  if (!suppressClick || event.detail === 0) return;
+  suppressClick = false;
+  event.stopImmediatePropagation();
+  event.preventDefault();
+}, { capture: true });
+root.addEventListener('keydown', event => {
+  if (event.defaultPrevented) return;
+  const dial = event.target.closest('.dial[data-screen]');
+  if (!dial || dial.hasAttribute('data-gesture-locked') || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  switchScreen(dial, event.key === 'ArrowRight' ? 1 : -1, true);
+});
+
+})();
+</script>
+</body>
+</html>

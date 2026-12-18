@@ -471,7 +471,7 @@ bool Assets::EmoteStrategy::Apply(Assets* assets) {
         if (loaded == ESP_OK) {
             // The fixed-size owner snapshot releases its critical section
             // before Configure enters Emote; no UI object/lock is accessed.
-            const auto blocked = deskbot_role::OwnerBlockers(deskbot_studio_runtime::Read());
+            const auto owners = deskbot_role::ReadOwners(deskbot_studio_runtime::Read());
             const auto result = deskbot_role::Configure(emote_display->GetEmoteHandle(), [](uint64_t ticket) {
                 // GFX invokes completion while holding its render lock. Queue
                 // scalar work only; playback runs after that callback returns.
@@ -484,7 +484,7 @@ bool Assets::EmoteStrategy::Apply(Assets* assets) {
 #endif
                     }
                 });
-            }, blocked);
+            }, owners);
 #if CONFIG_DESKBOT_ROLE_ACTIVATION_ENABLE
             deskbot_role_activation::Mounted(emote_display->GetEmoteHandle());
 #endif

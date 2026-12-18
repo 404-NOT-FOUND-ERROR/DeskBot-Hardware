@@ -66,6 +66,8 @@ void AfeAudioProcessor::Initialize(AudioCodec* codec, int frame_duration_ms, srm
 
     afe_iface_ = esp_afe_handle_from_config(afe_config);
     afe_data_ = afe_iface_->create_from_config(afe_config);
+    // ESP-SR keeps its own configuration and channel index arrays.
+    afe_config_free(afe_config);
     
     xTaskCreate([](void* arg) {
         auto this_ = (AfeAudioProcessor*)arg;

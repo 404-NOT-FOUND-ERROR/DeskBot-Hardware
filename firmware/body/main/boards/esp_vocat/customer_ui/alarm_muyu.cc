@@ -4,196 +4,182 @@
  * SPDX-License-Identifier: CC0-1.0
  */
 
-#include "lvgl.h"
-#include "lv_eaf.h"
-#include "esp_log.h"
-#include <stdio.h>
-#include <math.h>
-#include <string.h>  /* For strcmp */
-#include "application.h"
-#include "assets/lang_config.h"
+#define DESKBOT_INCLUDE_WOODFISH_ART
 #include "alarm_api.h"
 #include "alarm_manager.h"
-#include "ui_helpers.h"
+#include "application.h"
+#include "assets/lang_config.h"
+#include "clock_face.h"
+#include "esp_log.h"
+#include "nvs.h"
+#include "tool_face.h"
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+#include "studio_display_lab.h"
+#endif
+#include <cinttypes>
+#include <cstdlib>
+#include <cstring>
+#include <limits>
 
-#define GONGDE_THRESHOLD        50
-#define LOTTIE_SIZE_HOR_MIN             (90)
-#define LOTTIE_SIZE_VER_MIN             (90)
+namespace {
+namespace face = deskbot_tool_face;
+namespace scene = deskbot_tool_scene;
+constexpr char kTag[] = "muyu";
+constexpr char kStorage[] = "deskbot_muyu";
+constexpr char kCountKey[] = "strikes";
+constexpr auto kBody = face::Art(kWoodfishPixels, kWoodfishWidth, kWoodfishHeight, LV_COLOR_FORMAT_RGB565A8);
+constexpr auto kMallet = face::Art(kMalletPixels, kMalletWidth, kMalletHeight, LV_COLOR_FORMAT_RGB565A8);
+constexpr auto kIcon = face::Art(kWoodfishIconPixels, kWoodfishIconWidth, kWoodfishIconHeight, LV_COLOR_FORMAT_RGB565A8);
 
-static const char *TAG = "muyu";
 
-typedef struct {
-    lv_obj_t *container;
-    lv_obj_t *muyu_img;
-    lv_obj_t *gongde_txt;
-    lv_obj_t *gongde_sum;
-    int gongde_sum_value;
-} muyuplay_ui_t;
+lv_obj_t* body;
+lv_obj_t* mallet;
+lv_obj_t* ripple;
+lv_obj_t* count_label;
+lv_timer_t* save_timer;
+uint32_t count;
+lv_point_t press_start;
+bool tap_candidate;
 
-typedef struct {
-    lv_obj_t *container;
-    lv_obj_t *fish_canvas;
-} fish_ui_t;
-
-static muyuplay_ui_t s_muyuplay_ui;
-static bool screen_change_next = false;
-
-static void gongde_anim_finish_cb(lv_anim_t * a)
-{
-    lv_obj_set_style_text_opa(s_muyuplay_ui.gongde_txt, LV_OPA_TRANSP, 0);
-    //lv_obj_add_flag(s_muyuplay_ui.muyu_img, LV_OBJ_FLAG_CLICKABLE);
-}
-
-static lv_anim_t * Anime1_Animation(lv_obj_t * TargetObject, int delay)
-{
-    lv_anim_t * out_anim;
-    ui_anim_user_data_t * PropertyAnimation_0_user_data = (ui_anim_user_data_t *)lv_malloc(sizeof(ui_anim_user_data_t));
-    PropertyAnimation_0_user_data->target = TargetObject;
-    PropertyAnimation_0_user_data->val = -1;
-    lv_anim_t PropertyAnimation_0;
-    lv_anim_init(&PropertyAnimation_0);
-    lv_anim_set_time(&PropertyAnimation_0, 400);
-    lv_anim_set_user_data(&PropertyAnimation_0, PropertyAnimation_0_user_data);
-    lv_anim_set_custom_exec_cb(&PropertyAnimation_0, _ui_anim_callback_set_y);
-    lv_anim_set_values(&PropertyAnimation_0, 0, -100);
-    lv_anim_set_path_cb(&PropertyAnimation_0, lv_anim_path_linear);
-    lv_anim_set_delay(&PropertyAnimation_0, delay + 0);
-    lv_anim_set_deleted_cb(&PropertyAnimation_0, _ui_anim_callback_free_user_data);
-    lv_anim_set_playback_time(&PropertyAnimation_0, 0);
-    lv_anim_set_playback_delay(&PropertyAnimation_0, 0);
-    lv_anim_set_repeat_count(&PropertyAnimation_0, 0);
-    lv_anim_set_repeat_delay(&PropertyAnimation_0, 0);
-    lv_anim_set_early_apply(&PropertyAnimation_0, false);
-    lv_anim_set_get_value_cb(&PropertyAnimation_0, &_ui_anim_callback_get_y);
-    out_anim = lv_anim_start(&PropertyAnimation_0);
-    ui_anim_user_data_t * PropertyAnimation_1_user_data = (ui_anim_user_data_t *)lv_malloc(sizeof(ui_anim_user_data_t));
-    PropertyAnimation_1_user_data->target = TargetObject;
-    PropertyAnimation_1_user_data->val = -1;
-    lv_anim_t PropertyAnimation_1;
-    lv_anim_init(&PropertyAnimation_1);
-    lv_anim_set_time(&PropertyAnimation_1, 400);
-    lv_anim_set_user_data(&PropertyAnimation_1, PropertyAnimation_1_user_data);
-    lv_anim_set_custom_exec_cb(&PropertyAnimation_1, _ui_anim_callback_set_opacity);
-    lv_anim_set_values(&PropertyAnimation_1, 255, 0);
-    lv_anim_set_path_cb(&PropertyAnimation_1, lv_anim_path_linear);
-    lv_anim_set_delay(&PropertyAnimation_1, delay + 0);
-    lv_anim_set_ready_cb(&PropertyAnimation_1, gongde_anim_finish_cb);
-    lv_anim_set_deleted_cb(&PropertyAnimation_1, _ui_anim_callback_free_user_data);
-    lv_anim_set_playback_time(&PropertyAnimation_1, 0);
-    lv_anim_set_playback_delay(&PropertyAnimation_1, 0);
-    lv_anim_set_repeat_count(&PropertyAnimation_1, 0);
-    lv_anim_set_repeat_delay(&PropertyAnimation_1, 0);
-    lv_anim_set_early_apply(&PropertyAnimation_1, false);
-    lv_anim_set_get_value_cb(&PropertyAnimation_1, &_ui_anim_callback_get_opacity);
-    out_anim = lv_anim_start(&PropertyAnimation_1);
-
-    return out_anim;
-}
-
-static void muyushow_Animation(lv_obj_t *TargetObject, int delay)
-{
-    ui_anim_user_data_t *PropertyAnimation_0_user_data = (ui_anim_user_data_t *)lv_malloc(sizeof(ui_anim_user_data_t));;
-    PropertyAnimation_0_user_data->target = TargetObject;
-    lv_anim_t PropertyAnimation_0;
-    lv_anim_init(&PropertyAnimation_0);
-    lv_anim_set_time(&PropertyAnimation_0, 300);
-    lv_anim_set_user_data(&PropertyAnimation_0, PropertyAnimation_0_user_data);
-    lv_anim_set_custom_exec_cb(&PropertyAnimation_0, _ui_anim_callback_set_image_zoom);
-    lv_anim_set_values(&PropertyAnimation_0, 120, 150);
-    lv_anim_set_path_cb(&PropertyAnimation_0, lv_anim_path_overshoot);
-    lv_anim_set_delay(&PropertyAnimation_0, delay);
-    lv_anim_set_deleted_cb(&PropertyAnimation_0, _ui_anim_callback_free_user_data);
-    lv_anim_start(&PropertyAnimation_0);
-
-}
-
-void muyu_click_event(){
-    auto& app = Application::GetInstance();
-    ESP_LOGI(TAG, "Muyu clicked - switching start/pause");
-    lv_obj_set_style_text_opa(s_muyuplay_ui.gongde_txt, LV_OPA_MAX, 0);
-    lv_obj_align(s_muyuplay_ui.gongde_txt, LV_ALIGN_CENTER, -54, -50); 
-    app.PlaySound(Lang::Sounds::OGG_MUYU);
-    Anime1_Animation(s_muyuplay_ui.gongde_txt, 0);
-    s_muyuplay_ui.gongde_sum_value = (s_muyuplay_ui.gongde_sum_value < GONGDE_THRESHOLD) ?  s_muyuplay_ui.gongde_sum_value + 1 : GONGDE_THRESHOLD;
-    if (s_muyuplay_ui.gongde_sum_value >= GONGDE_THRESHOLD && !screen_change_next) {
-        muyushow_Animation(s_muyuplay_ui.muyu_img, 0);
-        lv_label_set_text_fmt(s_muyuplay_ui.gongde_sum, "#f1c40f 功德圆满: %d#", s_muyuplay_ui.gongde_sum_value);
-        screen_change_next = true;
-    } else if (s_muyuplay_ui.gongde_sum_value >= GONGDE_THRESHOLD && screen_change_next) {
-        //_ui_screen_change(&ui_fish, LV_SCR_LOAD_ANIM_NONE, 0, 0, &ui_fish_screen_init);
-        lv_label_set_text_fmt(s_muyuplay_ui.gongde_sum, "#f1c40f 功德圆满: %d#", s_muyuplay_ui.gongde_sum_value);
-    } else {
-        muyushow_Animation(s_muyuplay_ui.muyu_img, 0);
-        lv_label_set_text_fmt(s_muyuplay_ui.gongde_sum, "#f1c40f 今日功德: %d#", s_muyuplay_ui.gongde_sum_value);
+void LoadCount() {
+    nvs_handle_t handle;
+    if (nvs_open(kStorage, NVS_READONLY, &handle) == ESP_OK) {
+        nvs_get_u32(handle, kCountKey, &count);
+        nvs_close(handle);
     }
 }
 
-void lvgl_muyu_click() 
-{
-    esp_lv_adapter_lock(-1);
-    muyu_click_event(); 
+void SaveCount(lv_timer_t* timer) {
+    lv_timer_pause(timer);
+    Application::GetInstance().Schedule([value = count] {
+        nvs_handle_t handle;
+        auto result = nvs_open(kStorage, NVS_READWRITE, &handle);
+        if (result == ESP_OK) {
+            result = nvs_set_u32(handle, kCountKey, value);
+            if (result == ESP_OK) result = nvs_commit(handle);
+            nvs_close(handle);
+        }
+        if (result != ESP_OK) ESP_LOGW(kTag, "Could not save strikes: %s", esp_err_to_name(result));
+    });
+}
+
+void UpdateCount() {
+    lv_label_set_text_fmt(count_label, "%" PRIu32, count);
+}
+
+void AnimateStrike(void*, int32_t progress) {
+    const int remaining = 256 - progress;
+    lv_image_set_rotation(mallet, -remaining * 180 / 256);
+    lv_image_set_scale_y(body, 256 - remaining * (256 - DESKBOT_TOOL_WOODFISH_PRESS_SCALE) / 256);
+    lv_obj_set_size(ripple, 26 + progress * 88 / 256, 10 + progress * 33 / 256);
+    lv_obj_align(ripple, LV_ALIGN_TOP_MID, 0, DESKBOT_TOOL_WOODFISH_PULSE_Y);
+    lv_obj_set_style_border_opa(ripple, remaining * LV_OPA_60 / 256, 0);
+}
+}  // namespace
+
+void muyu_click_event() {
+    if (!count_label) return;
+    ESP_LOGI(kTag, "Muyu clicked - switching start/pause");
+    if (count < std::numeric_limits<uint32_t>::max()) {
+        ++count;
+        UpdateCount();
+        if (save_timer) {
+            lv_timer_reset(save_timer);
+            lv_timer_resume(save_timer);
+        }
+    }
+    Application::GetInstance().PlaySound(Lang::Sounds::OGG_MUYU);
+    lv_anim_t strike;
+    lv_anim_init(&strike);
+    lv_anim_set_var(&strike, body);
+    lv_anim_set_exec_cb(&strike, AnimateStrike);
+    lv_anim_set_values(&strike, 0, 256);
+    lv_anim_set_duration(&strike, DESKBOT_TOOL_WOODFISH_STRIKE_MS);
+    lv_anim_set_path_cb(&strike, lv_anim_path_ease_out);
+    lv_anim_start(&strike);
+#if defined(DESKBOT_DISPLAY_LAB_ENABLE) && DESKBOT_N32R16_PROFILE
+    deskbot_display_lab::PageReady(PAGE_MUYU);
+#endif
+}
+
+void lvgl_muyu_click() {
+    if (esp_lv_adapter_lock(-1) != ESP_OK) return;
+    if (const char* current = ui_bridge_get_current_page(); current && strcmp(current, PAGE_MUYU) == 0)
+        muyu_click_event();
     esp_lv_adapter_unlock();
 }
 
-static void muyu_img_event_handler(lv_event_t *e)
-{   
-    lv_event_code_t code = lv_event_get_code(e);
-    if (code == LV_EVENT_CLICKED) {
-        muyu_click_event();
+namespace {
+void HandleTap(lv_event_t* event) {
+    switch (lv_event_get_code(event)) {
+    case LV_EVENT_PRESSED:
+        press_start = deskbot_clock_face::Point(event);
+        tap_candidate = true;
+        lv_anim_delete(body, AnimateStrike);
+        AnimateStrike(body, 256);
+        lv_image_set_scale_y(body, DESKBOT_TOOL_WOODFISH_PRESS_SCALE);
+        break;
+    case LV_EVENT_PRESSING: {
+        const auto point = deskbot_clock_face::Point(event);
+        if (std::abs(point.x - press_start.x) > DESKBOT_TOOL_WOODFISH_TAP_SLOP ||
+            std::abs(point.y - press_start.y) > DESKBOT_TOOL_WOODFISH_TAP_SLOP) {
+            tap_candidate = false;
+            lv_image_set_scale_y(body, 256);
+        }
+        break;
+    }
+    case LV_EVENT_PRESS_LOST:
+        tap_candidate = false;
+        lv_image_set_scale_y(body, 256);
+        break;
+    case LV_EVENT_RELEASED:
+        lv_image_set_scale_y(body, 256);
+        break;
+    case LV_EVENT_SHORT_CLICKED:
+        if (tap_candidate) muyu_click_event();
+        tap_candidate = false;
+        break;
+    default:
+        break;
     }
 }
+}  // namespace
 
-lv_obj_t *alarm_muyu_create_with_parent(lv_obj_t *parent)
-{
-    // 初始化状态
-    s_muyuplay_ui.gongde_sum_value = 0;
+lv_obj_t* alarm_muyu_create_with_parent(lv_obj_t* parent) {
+    auto* page = lv_obj_create(parent);
+    face::Surface(page);
+    face::Background(page, face::BackgroundKind::Woodfish);
+    face::IllustratedTitle(page, scene::kWoodfishTitle, DESKBOT_TOOL_FISH, &kIcon);
 
-    s_muyuplay_ui.container = lv_obj_create(parent);
-    lv_obj_set_size(s_muyuplay_ui.container, SCREEN_WIDTH, SCREEN_HEIGHT);
-    lv_obj_set_style_bg_color(s_muyuplay_ui.container, lv_color_hex(0x000000), 0);
-    lv_obj_set_style_border_width(s_muyuplay_ui.container, 0, 0);
-    lv_obj_set_style_pad_all(s_muyuplay_ui.container, 0, 0);
-    lv_obj_clear_flag(s_muyuplay_ui.container, LV_OBJ_FLAG_SCROLLABLE);
+    ripple = lv_obj_create(page);
+    lv_obj_remove_style_all(ripple);
+    lv_obj_remove_flag(ripple, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_remove_flag(ripple, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_style_radius(ripple, LV_RADIUS_CIRCLE, 0);
+    lv_obj_set_style_border_width(ripple, 1, 0);
+    lv_obj_set_style_border_color(ripple, lv_color_hex(DESKBOT_TOOL_FISH), 0);
+    lv_obj_set_style_border_opa(ripple, LV_OPA_TRANSP, 0);
 
-    /* ================= 木鱼图片 ================= */
-    s_muyuplay_ui.muyu_img = lv_img_create(s_muyuplay_ui.container);
-    lv_img_set_src(s_muyuplay_ui.muyu_img, &muyu_white);
-    lv_obj_align(s_muyuplay_ui.muyu_img, LV_ALIGN_CENTER, 0, 40);
-    lv_obj_add_flag(s_muyuplay_ui.muyu_img, LV_OBJ_FLAG_CLICKABLE); 
-    lv_obj_add_flag(s_muyuplay_ui.muyu_img, LV_OBJ_FLAG_ADV_HITTEST);
-    lv_obj_clear_flag(s_muyuplay_ui.muyu_img, LV_OBJ_FLAG_SCROLLABLE);
-    lv_img_set_zoom(s_muyuplay_ui.muyu_img, 150);
+    body = face::Image(page, &kBody);
+    lv_obj_set_pos(body, scene::kWoodfishBody.x, scene::kWoodfishBody.y);
+    mallet = face::Image(page, &kMallet);
+    lv_obj_set_pos(mallet, scene::kWoodfishMallet.x, scene::kWoodfishMallet.y);
+    lv_image_set_pivot(mallet, DESKBOT_TOOL_WOODFISH_PIVOT_X, DESKBOT_TOOL_WOODFISH_PIVOT_Y);
 
-    /* ================= “功德+1” 文本 ================= */
-    s_muyuplay_ui.gongde_txt = lv_label_create(s_muyuplay_ui.container);
-    lv_label_set_text(s_muyuplay_ui.gongde_txt, "功德+1");
-    lv_obj_align(s_muyuplay_ui.gongde_txt, LV_ALIGN_CENTER, -54, -50);
+    auto* target = lv_obj_create(page);
+    lv_obj_remove_style_all(target);
+    lv_obj_add_flag(target, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_remove_flag(target, LV_OBJ_FLAG_SCROLLABLE);
+    face::Place(target, scene::kWoodfishStrike);
+    DESKBOT_BIND_WOODFISH_STRIKE(target, page);
 
-    lv_obj_set_style_text_color(s_muyuplay_ui.gongde_txt, lv_color_hex(0xFFFFFF), 0);
-    lv_obj_set_style_text_opa(s_muyuplay_ui.gongde_txt, LV_OPA_TRANSP, 0);
-    lv_obj_set_style_text_font(s_muyuplay_ui.gongde_txt,
-                               &ui_font_Heiti24, 0);
-    lv_obj_set_style_blend_mode(s_muyuplay_ui.gongde_txt,
-                                LV_BLEND_MODE_NORMAL, 0);
-
-    /* ================= 今日功德 ================= */
-    s_muyuplay_ui.gongde_sum = lv_label_create(s_muyuplay_ui.container);
-    lv_label_set_recolor(s_muyuplay_ui.gongde_sum, true);
-    lv_label_set_text_fmt(
-        s_muyuplay_ui.gongde_sum,
-        "#f1c40f 今日功德: %d#",
-        s_muyuplay_ui.gongde_sum_value
-    );
-    lv_obj_set_style_text_font(s_muyuplay_ui.gongde_sum,
-                               &ui_font_Heiti18, 0);
-    lv_obj_align_to(s_muyuplay_ui.gongde_sum,
-                    s_muyuplay_ui.muyu_img,
-                    LV_ALIGN_TOP_RIGHT, 10, 15);
-
-    lv_obj_add_event_cb(s_muyuplay_ui.muyu_img, muyu_img_event_handler, LV_EVENT_CLICKED, NULL);
-    lv_obj_update_layout(s_muyuplay_ui.container);
-
-    lv_obj_add_flag(s_muyuplay_ui.container, LV_OBJ_FLAG_HIDDEN);
-
-    return s_muyuplay_ui.container;
+    count_label = face::Label(page, "0", DESKBOT_TOOL_TEXT, &lv_font_montserrat_40);
+    face::Place(count_label, scene::kWoodfishCount);
+    face::Place(face::Label(page, scene::kWoodfishCaption.text, DESKBOT_TOOL_MUTED), scene::kWoodfishCaption);
+    LoadCount();
+    UpdateCount();
+    save_timer = lv_timer_create(SaveCount, DESKBOT_TOOL_WOODFISH_SAVE_MS, nullptr);
+    if (save_timer) lv_timer_pause(save_timer);
+    lv_obj_add_flag(page, LV_OBJ_FLAG_HIDDEN);
+    return page;
 }

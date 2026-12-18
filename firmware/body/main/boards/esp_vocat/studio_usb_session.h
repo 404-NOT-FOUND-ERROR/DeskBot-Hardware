@@ -24,6 +24,12 @@
 #if CONFIG_DESKBOT_STUDIO_DISPLAY_QUERY_ENABLE
 #include "studio_display_readiness.h"
 #endif
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+#if !CONFIG_DESKBOT_STUDIO_DISPLAY_QUERY_ENABLE
+#error "Display lab requires the USB display query"
+#endif
+#include "studio_display_lab.h"
+#endif
 
 namespace deskbot_studio_session {
 constexpr char kSchema[] = "deskbot.studio_session/v1";
@@ -178,6 +184,9 @@ public:
     }
     void Disconnect() {
         active_ = false; expired_ = false;
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+        deskbot_display_lab::CancelTouch();
+#endif
 #if CONFIG_DESKBOT_ROLE_ACTIVATION_ENABLE
         if (roles_.disconnect) roles_.disconnect();
 #endif
@@ -196,9 +205,15 @@ public:
         last_time_ = now;
         if (active_ && now - last_activity_ >= kLeaseMs) {
             active_ = false; expired_ = true;
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+            deskbot_display_lab::CancelTouch();
+#endif
         }
         const char* state = "rejected";
         const char* reason = "unsupported_operation";
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+        const auto touch = deskbot_display_lab::Parse(request.operation);
+#endif
 #if CONFIG_DESKBOT_STUDIO_CATALOG_ENABLE
         uint16_t cursor = 0;
         const bool catalog_query = deskbot_studio_catalog::Cursor(request.operation, cursor);
@@ -215,6 +230,10 @@ public:
                 ++epoch_;
                 std::snprintf(session_, sizeof(session_), "session-%s-%" PRIu32, boot_ + 5, epoch_);
                 std::memcpy(nonce_, request.client_nonce, std::strlen(request.client_nonce) + 1);
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+                deskbot_display_lab::CancelTouch();
+                touch_queued_ = false;
+#endif
                 last_activity_ = now;
                 active_ = true; expired_ = false;
                 state = "ready"; reason = "session_opened";
@@ -231,6 +250,9 @@ public:
 #if CONFIG_DESKBOT_STUDIO_DISPLAY_QUERY_ENABLE
                    || !std::strcmp(request.operation, "display")
 #endif
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+                   || touch != deskbot_display_lab::Action::None
+#endif
 #if CONFIG_DESKBOT_ROLE_ACTIVATION_ENABLE
                    || deskbot_role_activation::Operation(request.operation)
 #endif
@@ -240,8 +262,24 @@ public:
             else if (!active_) reason = expired_ ? "lease_expired" : "session_closed";
             else if (!std::strcmp(request.operation, "close")) {
                 active_ = false; expired_ = false;
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+                deskbot_display_lab::CancelTouch();
+#endif
                 state = "closed"; reason = "session_closed";
             }
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+            else if (touch != deskbot_display_lab::Action::None) {
+                if (touch_queued_) {
+                    reason = "touch_already_queued";
+                } else if (deskbot_display_lab::QueueTouch(touch, request.request_id)) {
+                    touch_queued_ = true;
+                    last_activity_ = now;
+                    state = "ready"; reason = "touch_queued";
+                } else {
+                    reason = "touch_unavailable";
+                }
+            }
+#endif
             else if (deskbot_body_network::Operation(request.operation)) {
                 deskbot_body_network::Reply row;
                 if (!network_ || !network_(request.operation, row)) reason = "network_settings_unavailable";
@@ -307,6 +345,9 @@ public:
                 else {
                     const auto snapshot = display_provider_();
                     last_activity_ = now;
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+                    deskbot_display_lab::LogMemory(request.request_id);
+#endif
                     return deskbot_studio_display::Format(request.request_id, target_, boot_,
                         session_, ++sequence_, now, kLeaseMs, snapshot, output, capacity);
                 }
@@ -346,6 +387,9 @@ private:
     deskbot_studio_runtime_query::Provider provider_ = nullptr;
 #endif
     char target_[40]{}, boot_[38]{}, session_[64]{}, nonce_[97]{};
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+    bool touch_queued_ = false;
+#endif
     uint32_t epoch_ = 0, sequence_ = 0;
     uint64_t last_activity_ = 0, last_time_ = 0;
     bool active_ = false, expired_ = false;

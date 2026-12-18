@@ -15,6 +15,7 @@
 #include <string>
 #include <map>
 #include <mutex>
+#include <optional>
 
 #define MQTT_PING_INTERVAL_SECONDS 90
 #define MQTT_RECONNECT_INTERVAL_MS 60000
@@ -29,7 +30,7 @@ public:
     bool Start() override;
     bool SendAudio(std::unique_ptr<AudioStreamPacket> packet) override;
     bool OpenAudioChannel() override;
-    void CloseAudioChannel() override;
+    void CloseAudioChannel(bool notify_peer = true) override;
     bool IsAudioChannelOpened() const override;
 
 private:
@@ -37,15 +38,21 @@ private:
 
     std::string publish_topic_;
 
+    // Session IDs are read by the MQTT task as the application opens/closes UDP.
+    std::mutex session_mutex_;
+    bool awaiting_server_hello_ = false;
+
     std::mutex channel_mutex_;
     std::unique_ptr<Mqtt> mqtt_;
     std::unique_ptr<Udp> udp_;
+    std::atomic<bool> mqtt_connected_{false};
+    std::atomic<bool> udp_connected_{false};
     mbedtls_aes_context aes_ctx_;
     std::string aes_nonce_;
     std::string udp_server_;
     int udp_port_;
     uint32_t local_sequence_;
-    uint32_t remote_sequence_;
+    std::optional<uint32_t> remote_sequence_;
     esp_timer_handle_t reconnect_timer_;
 
     bool StartMqttClient(bool report_error=false);

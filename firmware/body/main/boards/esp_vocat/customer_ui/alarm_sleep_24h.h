@@ -1,79 +1,52 @@
 /*
  * SPDX-FileCopyrightText: 2024-2025 Espressif Systems (Shanghai) CO LTD
- *
  * SPDX-License-Identifier: CC0-1.0
  */
 
 #pragma once
-
 #include "lvgl.h"
 
-#define PAGE_SLEEP      "SLEEP"
+#define PAGE_SLEEP "SLEEP"
+#define DESKBOT_CLOCK_ALARM_COUNT 2
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-/**
- * @brief Create 24h sleep timer UI with parent container
- *
- * @param parent  Parent object to create the UI in
- * @return Created container object
- */
-lv_obj_t *alarm_sleep_24h_create_with_parent(lv_obj_t *parent);
+typedef struct {
+    int32_t hour, minute;
+    bool enabled, once, snoozed;
+    int64_t next_at;
+    bool next_is_snooze;
+} deskbot_clock_alarm_info_t;
 
-/**
- * @brief Trigger center button click event
- *
- * Simulates a click on the center button to toggle duration display
- */
-void alarm_sleep_24h_trigger_center_btn(void);
+typedef enum {
+    CLOCK_ALARM_KEEP = -1,
+    CLOCK_ALARM_DAILY,
+    CLOCK_ALARM_ONCE,
+} deskbot_clock_repeat_t;
 
-/**
- * @brief Set end time only
- *
- * Sets only the end time for the sleep timer, precise to minutes.
- * The start time is automatically set to current time.
- *
- * @param end_hour End hour (0-23)
- * @param end_min  End minute (0-59)
- */
-void alarm_sleep_24h_set_end_time(int32_t end_hour, int32_t end_min);
+typedef enum {
+    CLOCK_ALARM_OK,
+    CLOCK_ALARM_INVALID,
+    CLOCK_ALARM_UNAVAILABLE,
+    CLOCK_ALARM_FULL,
+    CLOCK_ALARM_INACTIVE,
+    CLOCK_ALARM_SAVE_FAILED,
+} deskbot_clock_alarm_result_t;
 
-/**
- * @brief Get end time
- *
- * Gets the end time for the sleep timer.
- *
- * @param end_hour Pointer to store end hour (0-23), can be NULL
- * @param end_min  Pointer to store end minute (0-59), can be NULL
- * @return true if successful, false otherwise
- */
-bool alarm_sleep_24h_get_end_time(int32_t *end_hour, int32_t *end_min);
-
-/** Enable state is separate from the displayed default end time. */
-bool alarm_sleep_24h_is_enabled(void);
-void alarm_sleep_24h_cancel(void);
-bool alarm_sleep_24h_get_state(int32_t *end_hour, int32_t *end_min, bool *enabled);
-
-/**
- * @brief Snooze sleep timer by adding minutes to current time
- *
- * Updates the end time to current time + specified minutes.
- *
- * @param minutes Number of minutes to add (default: 5)
- */
-void alarm_sleep_24h_snooze(int32_t minutes);
-
-/**
- * @brief Update sleep UI internal
- *
- * Updates the sleep UI internal.
- *
- * @param end_hour End hour (0-23)
- * @param end_min  End minute (0-59)
- */
-void alarm_sleep_24h_update_ui_internal(int32_t end_hour, int32_t end_min);
+lv_obj_t* alarm_sleep_24h_create_with_parent(lv_obj_t* parent);
+void alarm_sleep_24h_visible(lv_obj_t* page, bool active);
+bool alarm_sleep_24h_set_end_time(int32_t hour, int32_t minute);
+bool alarm_sleep_24h_list(deskbot_clock_alarm_info_t* records);
+deskbot_clock_alarm_result_t alarm_sleep_24h_add(int32_t hour, int32_t minute, bool once,
+                                               int* index, deskbot_clock_alarm_info_t* info);
+// Pass -1 for either time field to keep its existing value.
+deskbot_clock_alarm_result_t alarm_sleep_24h_update(int index, int32_t hour, int32_t minute,
+                                                  deskbot_clock_repeat_t repeat,
+                                                  deskbot_clock_alarm_info_t* info);
+bool alarm_sleep_24h_cancel(int index);
+bool alarm_sleep_24h_snooze(int index);
 
 #ifdef __cplusplus
 }

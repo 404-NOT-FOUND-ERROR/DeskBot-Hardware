@@ -194,7 +194,11 @@ void BaseControl::HandleCommand(uint8_t cmd, uint8_t *data, int data_len)
 
             if (was_offline) {
                 ESP_LOGI(TAG, "Echo base connected (reinserted)");
+#if DESKBOT_N32R16_PROFILE
+                emote_display->ReplayEmotion("insert");
+#else
                 emote_display->InsertAnimDialog("insert", 3000);
+#endif
             }
             break;
         }

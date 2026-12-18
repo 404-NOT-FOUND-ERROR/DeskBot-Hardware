@@ -2,6 +2,7 @@
 #include "board.h"
 #include "application.h"
 #include "settings.h"
+#include "system_info.h"
 
 #include <esp_log.h>
 #include <cstring>
@@ -21,7 +22,11 @@ MqttProtocol::MqttProtocol() {
             if (app.GetDeviceState() == kDeviceStateIdle) {
                 ESP_LOGI(TAG, "Reconnecting to MQTT server");
                 app.Schedule([protocol]() {
-                    protocol->StartMqttClient(false);
+                    auto& app = Application::GetInstance();
+                    if (app.GetDeviceState() == kDeviceStateIdle &&
+                        !protocol->mqtt_connected_) {
+                        protocol->StartMqttClient(false);
+                    }
                 });
             }
         },
@@ -50,6 +55,8 @@ bool MqttProtocol::Start() {
 }
 
 bool MqttProtocol::StartMqttClient(bool report_error) {
+    SystemInfo::LogHeapPhase("mqtt-start");
+    mqtt_connected_ = false;
     if (mqtt_ != nullptr) {
         ESP_LOGW(TAG, "Mqtt client already started");
         mqtt_.reset();
@@ -76,14 +83,19 @@ bool MqttProtocol::StartMqttClient(bool report_error) {
     mqtt_->SetKeepAlive(keepalive_interval);
 
     mqtt_->OnDisconnected([this]() {
-        if (on_disconnected_ != nullptr) {
-            on_disconnected_();
+        SystemInfo::LogHeapPhase("mqtt-disconnected");
+        mqtt_connected_ = false;
+        {
+            std::lock_guard<std::mutex> lock(session_mutex_);
+            if (!session_id_.empty() && on_disconnected_) on_disconnected_();
         }
         ESP_LOGI(TAG, "MQTT disconnected, schedule reconnect in %d seconds", MQTT_RECONNECT_INTERVAL_MS / 1000);
         esp_timer_start_once(reconnect_timer_, MQTT_RECONNECT_INTERVAL_MS * 1000);
     });
 
     mqtt_->OnConnected([this]() {
+        SystemInfo::LogHeapPhase("mqtt-connected");
+        mqtt_connected_ = true;
         if (on_connected_ != nullptr) {
             on_connected_();
         }
@@ -103,21 +115,32 @@ bool MqttProtocol::StartMqttClient(bool report_error) {
             return;
         }
 
-        if (strcmp(type->valuestring, "hello") == 0) {
+        NoteIncomingMessage();
+        const char* message_type = type->valuestring;
+        const auto* method = strcmp(message_type, "mcp") == 0
+            ? cJSON_GetObjectItem(cJSON_GetObjectItem(root, "payload"), "method") : nullptr;
+        const bool tool_call = cJSON_IsString(method) && strcmp(method->valuestring, "tools/call") == 0;
+        if (strcmp(message_type, "hello") == 0) {
             ParseServerHello(root);
-        } else if (strcmp(type->valuestring, "goodbye") == 0) {
-            auto session_id = cJSON_GetObjectItem(root, "session_id");
-            ESP_LOGI(TAG, "Received goodbye message, session_id: %s", session_id ? session_id->valuestring : "null");
-            if (session_id == nullptr || session_id_ == session_id->valuestring) {
-                Application::GetInstance().Schedule([this]() {
-                    CloseAudioChannel();
-                });
+        } else if (strcmp(message_type, "goodbye") == 0 || strcmp(message_type, "tts") == 0 ||
+                   strcmp(message_type, "stt") == 0 || strcmp(message_type, "llm") == 0 || tool_call) {
+            // Keep this check and dispatch together when the control connection
+            // outlives the audio session whose message arrived late.
+            std::lock_guard<std::mutex> lock(session_mutex_);
+            const auto* session_id = cJSON_GetObjectItem(root, "session_id");
+            const bool current_session = !session_id_.empty() && cJSON_IsString(session_id) &&
+                session_id_ == session_id->valuestring;
+            if (current_session) {
+                if (strcmp(message_type, "goodbye") == 0) {
+                    if (on_audio_channel_closed_) on_audio_channel_closed_();
+                } else if (on_incoming_json_) {
+                    on_incoming_json_(root);
+                }
             }
         } else if (on_incoming_json_ != nullptr) {
             on_incoming_json_(root);
         }
         cJSON_Delete(root);
-        last_incoming_time_ = std::chrono::steady_clock::now();
     });
 
     ESP_LOGI(TAG, "Connecting to endpoint %s", endpoint.c_str());
@@ -141,7 +164,7 @@ bool MqttProtocol::StartMqttClient(bool report_error) {
 }
 
 bool MqttProtocol::SendText(const std::string& text) {
-    if (publish_topic_.empty()) {
+    if (!mqtt_ || publish_topic_.empty()) {
         return false;
     }
     if (!mqtt_->Publish(publish_topic_, text)) {
@@ -178,25 +201,29 @@ bool MqttProtocol::SendAudio(std::unique_ptr<AudioStreamPacket> packet) {
     return udp_->Send(encrypted) > 0;
 }
 
-void MqttProtocol::CloseAudioChannel() {
+void MqttProtocol::CloseAudioChannel(bool notify_peer) {
+    udp_connected_ = false;
+    std::string closing_session;
+    {
+        std::lock_guard<std::mutex> lock(session_mutex_);
+        awaiting_server_hello_ = false;
+        session_id_.swap(closing_session);
+    }
     {
         std::lock_guard<std::mutex> lock(channel_mutex_);
+        if (!udp_) return;
         udp_.reset();
     }
 
-    std::string message = "{";
-    message += "\"session_id\":\"" + session_id_ + "\",";
-    message += "\"type\":\"goodbye\"";
-    message += "}";
-    SendText(message);
-
-    if (on_audio_channel_closed_ != nullptr) {
-        on_audio_channel_closed_();
+    if (notify_peer && !error_occurred_ && mqtt_connected_ && !publish_topic_.empty()) {
+        const std::string message = "{\"session_id\":\"" + closing_session + "\",\"type\":\"goodbye\"}";
+        // The audio channel is closed even if the peer cannot receive goodbye.
+        mqtt_->Publish(publish_topic_, message);
     }
 }
 
 bool MqttProtocol::OpenAudioChannel() {
-    if (mqtt_ == nullptr || !mqtt_->IsConnected()) {
+    if (!mqtt_connected_) {
         ESP_LOGI(TAG, "MQTT is not connected, try to connect now");
         if (!StartMqttClient(true)) {
             return false;
@@ -204,11 +231,18 @@ bool MqttProtocol::OpenAudioChannel() {
     }
 
     error_occurred_ = false;
-    session_id_ = "";
     xEventGroupClearBits(event_group_handle_, MQTT_PROTOCOL_SERVER_HELLO_EVENT);
+    {
+        std::lock_guard<std::mutex> lock(session_mutex_);
+        session_id_.clear();
+        awaiting_server_hello_ = true;
+    }
 
     auto message = GetHelloMessage();
     if (!SendText(message)) {
+        // Retry on a fresh broker connection so a delayed hello has no receiver.
+        mqtt_connected_ = false;
+        mqtt_.reset();
         return false;
     }
 
@@ -216,6 +250,8 @@ bool MqttProtocol::OpenAudioChannel() {
     EventBits_t bits = xEventGroupWaitBits(event_group_handle_, MQTT_PROTOCOL_SERVER_HELLO_EVENT, pdTRUE, pdFALSE, pdMS_TO_TICKS(10000));
     if (!(bits & MQTT_PROTOCOL_SERVER_HELLO_EVENT)) {
         ESP_LOGE(TAG, "Failed to receive server hello");
+        mqtt_connected_ = false;
+        mqtt_.reset();
         SetError(Lang::Strings::SERVER_TIMEOUT);
         return false;
     }
@@ -229,7 +265,8 @@ bool MqttProtocol::OpenAudioChannel() {
          * |type 1u|flags 1u|payload_len 2u|ssrc 4u|timestamp 4u|sequence 4u|
          * |payload payload_len|
          */
-        if (data.size() < sizeof(aes_nonce_)) {
+        constexpr size_t kAudioHeaderSize = 16;
+        if (aes_nonce_.size() != kAudioHeaderSize || data.size() <= kAudioHeaderSize) {
             ESP_LOGE(TAG, "Invalid audio packet size: %u", data.size());
             return;
         }
@@ -237,21 +274,27 @@ bool MqttProtocol::OpenAudioChannel() {
             ESP_LOGE(TAG, "Invalid audio packet type: %x", data[0]);
             return;
         }
-        uint32_t timestamp = ntohl(*(uint32_t*)&data[8]);
-        uint32_t sequence = ntohl(*(uint32_t*)&data[12]);
-        if (sequence < remote_sequence_) {
-            ESP_LOGW(TAG, "Received audio packet with old sequence: %lu, expected: %lu", sequence, remote_sequence_);
-            return;
-        }
-        if (sequence != remote_sequence_ + 1) {
-            ESP_LOGW(TAG, "Received audio packet with wrong sequence: %lu, expected: %lu", sequence, remote_sequence_ + 1);
+        uint32_t timestamp;
+        uint32_t sequence;
+        std::memcpy(&timestamp, data.data() + 8, sizeof(timestamp));
+        std::memcpy(&sequence, data.data() + 12, sizeof(sequence));
+        timestamp = ntohl(timestamp);
+        sequence = ntohl(sequence);
+
+        uint32_t missing_before = 0;
+        if (remote_sequence_) {
+            // Unsigned subtraction keeps the comparison valid across sequence wraparound.
+            const uint32_t distance = sequence - *remote_sequence_;
+            if (distance == 0 || distance >= (uint32_t{1} << 31)) return;
+            missing_before = distance - 1;
         }
 
-        size_t decrypted_size = data.size() - aes_nonce_.size();
+        const size_t decrypted_size = data.size() - kAudioHeaderSize;
         size_t nc_off = 0;
-        uint8_t stream_block[16] = {0};
-        auto nonce = (uint8_t*)data.data();
-        auto encrypted = (uint8_t*)data.data() + aes_nonce_.size();
+        uint8_t stream_block[16] = {};
+        uint8_t nonce[kAudioHeaderSize];
+        std::memcpy(nonce, data.data(), sizeof(nonce));
+        const auto* encrypted = reinterpret_cast<const uint8_t*>(data.data()) + kAudioHeaderSize;
         auto packet = std::make_unique<AudioStreamPacket>();
         packet->sample_rate = server_sample_rate_;
         packet->frame_duration = server_frame_duration_;
@@ -262,14 +305,24 @@ bool MqttProtocol::OpenAudioChannel() {
             ESP_LOGE(TAG, "Failed to decrypt audio data, ret: %d", ret);
             return;
         }
+        if (missing_before) {
+            ESP_LOGW(TAG, "Received audio packet with wrong sequence: %lu, expected: %lu",
+                     sequence, sequence - missing_before);
+        }
+        remote_sequence_ = sequence;
+        packet->missing_before = missing_before;
         if (on_incoming_audio_ != nullptr) {
             on_incoming_audio_(std::move(packet));
         }
-        remote_sequence_ = sequence;
-        last_incoming_time_ = std::chrono::steady_clock::now();
+        NoteIncomingMessage();
     });
 
-    udp_->Connect(udp_server_, udp_port_);
+    if (!udp_->Connect(udp_server_, udp_port_)) {
+        udp_.reset();
+        SetError(Lang::Strings::SERVER_NOT_CONNECTED);
+        return false;
+    }
+    udp_connected_ = true;
 
     if (on_audio_channel_opened_ != nullptr) {
         on_audio_channel_opened_();
@@ -303,16 +356,18 @@ std::string MqttProtocol::GetHelloMessage() {
 }
 
 void MqttProtocol::ParseServerHello(const cJSON* root) {
+    std::lock_guard<std::mutex> lock(session_mutex_);
+    if (!awaiting_server_hello_) return;
     auto transport = cJSON_GetObjectItem(root, "transport");
-    if (transport == nullptr || strcmp(transport->valuestring, "udp") != 0) {
-        ESP_LOGE(TAG, "Unsupported transport: %s", transport->valuestring);
+    if (!cJSON_IsString(transport) || strcmp(transport->valuestring, "udp") != 0) {
+        ESP_LOGE(TAG, "Expected UDP transport in server hello");
         return;
     }
 
     auto session_id = cJSON_GetObjectItem(root, "session_id");
-    if (cJSON_IsString(session_id)) {
-        session_id_ = session_id->valuestring;
-        ESP_LOGI(TAG, "Session ID: %s", session_id_.c_str());
+    if (!cJSON_IsString(session_id) || session_id->valuestring[0] == '\0') {
+        ESP_LOGE(TAG, "Missing session ID in server hello");
+        return;
     }
 
     // Get sample rate from hello message
@@ -344,7 +399,9 @@ void MqttProtocol::ParseServerHello(const cJSON* root) {
     mbedtls_aes_init(&aes_ctx_);
     mbedtls_aes_setkey_enc(&aes_ctx_, (const unsigned char*)DecodeHexString(key).c_str(), 128);
     local_sequence_ = 0;
-    remote_sequence_ = 0;
+    remote_sequence_.reset();
+    session_id_ = session_id->valuestring;
+    awaiting_server_hello_ = false;
     xEventGroupSetBits(event_group_handle_, MQTT_PROTOCOL_SERVER_HELLO_EVENT);
 }
 
@@ -368,5 +425,5 @@ std::string MqttProtocol::DecodeHexString(const std::string& hex_string) {
 }
 
 bool MqttProtocol::IsAudioChannelOpened() const {
-    return udp_ != nullptr && !error_occurred_ && !IsTimeout();
+    return udp_connected_ && mqtt_connected_ && !error_occurred_ && !IsTimeout();
 }

@@ -14,7 +14,14 @@
 #include <esp_timer.h>
 #include <cstdio>
 #include <cstring>
+#include <ctime>
+#include <iterator>
+#include <string>
 #include "customer_ui/alarm_api.h"
+#include "customer_ui/alarm_sleep_24h.h"
+#if DESKBOT_DEVICE_MEMO_ENABLE
+#include "customer_ui/memo_tools.h"
+#endif
 #include "ui_bridge.h"
 #include "system_info.h"
 #if CONFIG_DESKBOT_STUDIO_IDENTITY_ENABLE
@@ -35,6 +42,69 @@
 #define TAG "DevTools"
 
 namespace {
+
+constexpr const char* kClockAlarmIds[] = {"sleep", "sleep2"};
+static_assert(std::size(kClockAlarmIds) == DESKBOT_CLOCK_ALARM_COUNT);
+
+bool ParseAlarmRepeat(const std::string& value, deskbot_clock_repeat_t& repeat) {
+    if (value == "daily") repeat = CLOCK_ALARM_DAILY;
+    else if (value == "once") repeat = CLOCK_ALARM_ONCE;
+    else if (value == "keep") repeat = CLOCK_ALARM_KEEP;
+    else return false;
+    return true;
+}
+
+cJSON* ClockAlarmJson(int index, const deskbot_clock_alarm_info_t& record) {
+    auto* alarm = cJSON_CreateObject();
+    if (!alarm) return nullptr;
+    cJSON_AddStringToObject(alarm, "id", kClockAlarmIds[index]);
+    cJSON_AddStringToObject(alarm, "repeat", record.once ? "once" : "daily");
+    cJSON_AddNumberToObject(alarm, "hour", record.hour);
+    cJSON_AddNumberToObject(alarm, "minute", record.minute);
+    cJSON_AddBoolToObject(alarm, "enabled", record.enabled);
+    cJSON_AddBoolToObject(alarm, "snoozed", record.snoozed);
+    const auto next = static_cast<time_t>(record.next_at);
+    std::tm local{};
+    char date[16]{};
+    char time[8]{};
+    if (next && localtime_r(&next, &local) &&
+        std::strftime(date, sizeof(date), "%Y-%m-%d", &local) &&
+        std::strftime(time, sizeof(time), "%H:%M", &local)) {
+        cJSON_AddStringToObject(alarm, "next_date", date);
+        cJSON_AddStringToObject(alarm, "next_time", time);
+        cJSON_AddBoolToObject(alarm, "next_is_snooze", record.next_is_snooze);
+    } else {
+        cJSON_AddNullToObject(alarm, "next_date");
+        cJSON_AddNullToObject(alarm, "next_time");
+    }
+    return alarm;
+}
+
+ReturnValue ClockAlarmResult(deskbot_clock_alarm_result_t outcome, int index = -1,
+                             const deskbot_clock_alarm_info_t& record = {}) {
+    auto* result = cJSON_CreateObject();
+    if (!result) return false;
+    cJSON_AddBoolToObject(result, "ok", outcome == CLOCK_ALARM_OK);
+    if (outcome == CLOCK_ALARM_OK) {
+        auto* alarm = ClockAlarmJson(index, record);
+        if (!alarm) {
+            cJSON_Delete(result);
+            return false;
+        }
+        cJSON_AddItemToObject(result, "alarm", alarm);
+    } else {
+        const char* error = "invalid_request";
+        switch (outcome) {
+            case CLOCK_ALARM_UNAVAILABLE: error = "alarm_unavailable"; break;
+            case CLOCK_ALARM_FULL: error = "both_alarm_slots_occupied"; break;
+            case CLOCK_ALARM_INACTIVE: error = "alarm_inactive"; break;
+            case CLOCK_ALARM_SAVE_FAILED: error = "save_failed"; break;
+            default: break;
+        }
+        cJSON_AddStringToObject(result, "error", error);
+    }
+    return result;
+}
 
 constexpr size_t kExpectedPhysicalFlashBytes = 32 * 1024 * 1024;
 constexpr uint32_t kFlashBoundary = 16 * 1024 * 1024;
@@ -380,6 +450,9 @@ void DevTools::Initialize(EspS3Cat* board)
     auto &mcp_server = McpServer::GetInstance();
     char buffer[1024];
     const bool is_zh = (std::strncmp(Lang::CODE, "zh", 2) == 0);
+#if DESKBOT_DEVICE_MEMO_ENABLE
+    deskbot_memo::RegisterTools(mcp_server, is_zh);
+#endif
 
     // AI-visible but bounded: unlike self.get_system_info, this omits device
     // identifiers and application hashes and does not imply upper-half mmap.
@@ -598,18 +671,28 @@ void DevTools::Initialize(EspS3Cat* board)
     });
 
     mcp_server.AddTool("self.alarm.list",
-    is_zh ? "查询桌宠所有闹钟，包括每日睡眠提醒和番茄钟。回答哪些已启用、时间、运行或暂停状态；未启用的默认时间不是有效闹钟。"
-          : "List device daily sleep alarm and pomodoro timer, including enabled state, time and remaining seconds.",
+    is_zh ? "查询已启用的闹钟、稍后提醒和番茄钟。闹钟返回编号、时刻、单次或每天、下次响铃的本地日期和时间。日期为空时，告知尚无法确定。"
+          : "List active clock alarms, snoozes and the pomodoro timer. Clock alarms report repeat mode and the next local date/time, or null when unavailable.",
     PropertyList(), [](const PropertyList&) -> ReturnValue {
-        int32_t hour=0,minute=0,seconds=0;bool enabled=false,running=false;
-        if (!alarm_get_sleep_state(&hour,&minute,&enabled) || !alarm_get_pomodoro_state(&seconds,&running)) return false;
-        cJSON *result=cJSON_CreateObject(),*alarms=cJSON_CreateArray();
-        cJSON_AddItemToObject(result,"alarms",alarms);
-        if (enabled) {
-            auto *sleep=cJSON_CreateObject();cJSON_AddStringToObject(sleep,"id","sleep");
-            cJSON_AddStringToObject(sleep,"repeat","daily");cJSON_AddNumberToObject(sleep,"hour",hour);
-            cJSON_AddNumberToObject(sleep,"minute",minute);cJSON_AddBoolToObject(sleep,"enabled",true);
-            cJSON_AddItemToArray(alarms,sleep);
+        deskbot_clock_alarm_info_t records[DESKBOT_CLOCK_ALARM_COUNT]{};
+        int32_t seconds = 0;
+        bool running = false;
+        if (!alarm_sleep_24h_list(records) || !alarm_get_pomodoro_state(&seconds, &running)) return false;
+        auto* result = cJSON_CreateObject();
+        auto* alarms = cJSON_AddArrayToObject(result, "alarms");
+        if (!alarms) {
+            cJSON_Delete(result);
+            return false;
+        }
+        for (int i = 0; i < DESKBOT_CLOCK_ALARM_COUNT; ++i) {
+            const auto& record = records[i];
+            if (!record.enabled && !record.snoozed) continue;
+            auto* alarm = ClockAlarmJson(i, record);
+            if (!alarm) {
+                cJSON_Delete(result);
+                return false;
+            }
+            cJSON_AddItemToArray(alarms, alarm);
         }
         if (seconds>0) {
             auto *pomodoro=cJSON_CreateObject();cJSON_AddStringToObject(pomodoro,"id","pomodoro");
@@ -617,20 +700,57 @@ void DevTools::Initialize(EspS3Cat* board)
             cJSON_AddItemToArray(alarms,pomodoro);
         }
         cJSON_AddNumberToObject(result,"count",cJSON_GetArraySize(alarms));
-        ESP_LOGI(TAG,"Alarm query: sleep=%d pomodoro_seconds=%ld",enabled,(long)seconds);
+        ESP_LOGI(TAG, "Alarm query: count=%d", cJSON_GetArraySize(alarms));
         return result;
     });
+    mcp_server.AddTool("self.alarm.set",
+    is_zh ? "新增闹钟。hour、minute 用 24 小时制。repeat=once（默认）在下一个匹配时刻响一次，daily 每天响。用返回的日期和时间确认；两条都占用时请告知用户。修改已有闹钟用 self.alarm.update。"
+          : "Add a clock alarm at hour:minute (24-hour). repeat=once (default) rings at the next matching time, daily repeats. Confirm the returned next date/time. For an existing alarm use self.alarm.update.",
+    PropertyList({
+        Property("hour", kPropertyTypeInteger, 0, 23),
+        Property("minute", kPropertyTypeInteger, 0, 0, 59),
+        Property("repeat", kPropertyTypeString, std::string("once")),
+    }), [](const PropertyList& properties) -> ReturnValue {
+        deskbot_clock_repeat_t repeat;
+        if (!ParseAlarmRepeat(properties["repeat"].value<std::string>(), repeat) ||
+            repeat == CLOCK_ALARM_KEEP) return ClockAlarmResult(CLOCK_ALARM_INVALID);
+        int index = -1;
+        deskbot_clock_alarm_info_t record{};
+        const auto result = alarm_sleep_24h_add(properties["hour"].value<int>(), properties["minute"].value<int>(),
+                                                repeat == CLOCK_ALARM_ONCE, &index, &record);
+        return ClockAlarmResult(result, index, record);
+    });
+    mcp_server.AddTool("self.alarm.update",
+    is_zh ? "修改指定闹钟的时刻或重复方式。先用 self.alarm.list 找到 sleep 或 sleep2，指代不清就询问用户。改时刻时传 hour 和 minute，整点的 minute 为 0。只改重复方式时传 repeat=once 或 daily，省略 hour 和 minute。"
+          : "Update an existing clock alarm by its sleep/sleep2 ID from self.alarm.list. Clarify ambiguous requests. Use once or daily for repeat. Omitted fields keep their values.",
+    PropertyList({
+        Property("alarm_id", kPropertyTypeString),
+        Property("hour", kPropertyTypeInteger, -1, -1, 23),
+        Property("minute", kPropertyTypeInteger, -1, -1, 59),
+        Property("repeat", kPropertyTypeString, std::string("keep")),
+    }), [](const PropertyList& properties) -> ReturnValue {
+        const auto id = properties["alarm_id"].value<std::string>();
+        const int index = id == kClockAlarmIds[0] ? 0 : id == kClockAlarmIds[1] ? 1 : -1;
+        deskbot_clock_repeat_t repeat;
+        if (!ParseAlarmRepeat(properties["repeat"].value<std::string>(), repeat)) {
+            return ClockAlarmResult(CLOCK_ALARM_INVALID);
+        }
+        deskbot_clock_alarm_info_t record{};
+        const auto result = alarm_sleep_24h_update(index, properties["hour"].value<int>(),
+                                                   properties["minute"].value<int>(), repeat, &record);
+        return ClockAlarmResult(result, index, record);
+    });
     mcp_server.AddTool("self.alarm.cancel",
-    is_zh ? "取消或关闭闹钟。alarm_id 为 sleep（每日睡眠提醒）、pomodoro（番茄钟）或 all（取消全部）；会真实关闭设备提醒。"
-          : "Cancel device alarms. alarm_id: sleep, pomodoro or all.",
+    is_zh ? "取消闹钟。用查询返回的 sleep（第一条）、sleep2（第二条）、pomodoro（番茄钟），或用 all 取消全部。"
+          : "Cancel an alarm by ID: sleep, sleep2, pomodoro, or all.",
     PropertyList({Property("alarm_id",kPropertyTypeString)}), [](const PropertyList& properties) -> ReturnValue {
         return alarm_cancel(properties["alarm_id"].value<std::string>().c_str());
     });
 
     // Sleep timer control
     mcp_server.AddTool("self.sleep.start",
-    is_zh ? "设置或修改每日睡眠闹钟（24小时制），设置后启用并保存，重启后保留。参数：end_hour(0-23), end_min(0-59)；查询用 self.alarm.list，关闭用 self.alarm.cancel。"
-          : "Set sleep timer from current time to specified end time (24h). params: end_hour(0-23), end_min(0-59).",
+    is_zh ? "兼容接口：设定并启用第一条每日睡眠闹钟。一般新增用 self.alarm.set，修改用 self.alarm.update。"
+          : "Legacy control for setting and enabling the first daily sleep alarm. Use self.alarm.set to add or self.alarm.update to edit clock alarms.",
     PropertyList({
         Property("end_hour", kPropertyTypeInteger, 8, 0, 23),
         Property("end_min", kPropertyTypeInteger, 0, 0, 59),
@@ -649,7 +769,6 @@ void DevTools::Initialize(EspS3Cat* board)
         }
         
         ESP_LOGI(TAG, "Setting sleep timer: current time -> %02d:%02d", end_hour, end_min);
-        alarm_start_sleep(end_hour, end_min);
-        return true;
+        return alarm_start_sleep(end_hour, end_min);
     });
 }

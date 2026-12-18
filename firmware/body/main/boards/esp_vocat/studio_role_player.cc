@@ -8,14 +8,67 @@
 #include <new>
 #if DESKBOT_LAYERED_FACE
 #include "studio_layered_face.inc"
+#if DESKBOT_PROCEDURAL_FACE
+#include "studio_procedural_face.inc"
+#endif
 #include "studio_layered_gfx.h"
 #include "studio_role_json.h"
 #include <mbedtls/sha256.h>
 #include <esp_timer.h>
 #include <esp_log.h>
+#if DESKBOT_FACE_RASTER
+#include <atomic>
+#include "application.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/idf_additions.h"
+#include "freertos/semphr.h"
+#include "freertos/task.h"
+#if DESKBOT_EFC_HAPPY_TRIAL
+#include "esp_efc_codec.h"
+extern const uint8_t deskbot_happy_efc_start[] asm("_binary_deskbot_happy_efc_start");
+extern const uint8_t deskbot_happy_efc_end[] asm("_binary_deskbot_happy_efc_end");
+#endif
+#endif
+#if DESKBOT_FRAME_TIMING
+#include "studio_frame_timing.h"
+#endif
 #endif
 
 namespace deskbot_role {
+#if DESKBOT_LAYERED_FACE
+#if DESKBOT_PROCEDURAL_FACE
+using ActiveFace = deskbot_face::ProceduralFace;
+using ActiveFacePose = deskbot_face::ProceduralPose;
+static constexpr size_t kActiveSnapshotBytes = 0;
+#else
+using ActiveFace = deskbot_face::Player;
+using ActiveFacePose = deskbot_face::Pose;
+static constexpr size_t kActiveSnapshotBytes = deskbot_face::kSnapshotBytes;
+#endif
+#endif
+#if DESKBOT_FACE_RASTER
+static std::atomic<uint32_t> gaze_point{0};
+// Publish the target and its clock in one atomic snapshot.
+static std::atomic<uint64_t> voice_gaze{0};
+static constexpr unsigned kGazePointBits = 18;
+static constexpr uint32_t kGazePointMask = (1u << kGazePointBits) - 1u;
+
+void SetGazePoint(int x, int y) {
+    gaze_point.store(deskbot_face::EncodeGaze(x, y), std::memory_order_relaxed);
+}
+
+void ReleaseGaze() {
+    gaze_point.store(0, std::memory_order_relaxed);
+}
+
+void SetVoiceGaze(uint32_t point, int64_t sampled_us) {
+    voice_gaze.store((uint64_t(sampled_us) << kGazePointBits) | point, std::memory_order_relaxed);
+}
+
+void ClearVoiceGaze() {
+    voice_gaze.store(0, std::memory_order_relaxed);
+}
+#endif
 namespace {
 #if DESKBOT_LAYERED_FACE
 struct Layered;
@@ -36,6 +89,7 @@ struct Runtime {
     bool completed = false, queued = false, paused = false;
 #if DESKBOT_LAYERED_FACE
     Layered* face = nullptr;
+    bool listening = false;
 #endif
 };
 Runtime* state = nullptr;  // One mounted display; owned under its recursive Emote lock.
@@ -117,18 +171,18 @@ void Clear(Runtime& runtime) {
 #endif
 }
 }  // namespace
-LoadResult Configure(emote_handle_t handle, Schedule schedule, uint8_t initial_blocked) {
+LoadResult Configure(emote_handle_t handle, Schedule schedule, Owners owners) {
     Lock lock(handle);
     if (!lock.held) return LoadResult::Invalid;
     constexpr uint8_t mask = static_cast<uint8_t>(Block::Menu) | static_cast<uint8_t>(Block::Listening) |
                              static_cast<uint8_t>(Block::Sleep);
-    if (initial_blocked & static_cast<uint8_t>(~mask)) return LoadResult::Invalid;
+    if (owners.blocked & static_cast<uint8_t>(~mask)) return LoadResult::Invalid;
     Reset(handle);
     if (state || !schedule) return LoadResult::Invalid;
     auto* memory = heap_caps_malloc(sizeof(Runtime), MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
     if (!memory) return LoadResult::Invalid;
     auto* candidate = new (memory) Runtime{};
-    candidate->handle = handle; candidate->schedule = schedule; candidate->blocked = initial_blocked;
+    candidate->handle = handle; candidate->schedule = schedule; candidate->blocked = owners.blocked;
 #if DESKBOT_LAYERED_FACE
     auto result = LoadFace(*candidate);
     if (result == LoadResult::Absent) result = LoadGraph(handle, candidate->graph);
@@ -136,9 +190,9 @@ LoadResult Configure(emote_handle_t handle, Schedule schedule, uint8_t initial_b
     const auto result = LoadGraph(handle, candidate->graph);
 #endif
     if (result != LoadResult::Applied) { candidate->~Runtime(); heap_caps_free(candidate); return result; }
-    candidate->handle = handle; candidate->schedule = schedule; candidate->blocked = initial_blocked;
     candidate->ticket = ++serial; candidate->selected = candidate->graph.initial;
     state = candidate;
+    if (owners.listening) SetListening(handle, true);
     return result;
 }
 void Reset(emote_handle_t handle) {
@@ -183,7 +237,7 @@ bool Cancel(emote_handle_t handle) {
     Lock lock(handle);
     if (lock.held && Match(handle) && state->face) {
         auto& face=*state->face;
-        face.player.Cancel();face.tick_us=esp_timer_get_time();face.clock_valid=true;
+        CancelFace(face);
         return true;
     }
 #endif
@@ -232,14 +286,33 @@ void SetBlocked(emote_handle_t handle, Block reason, bool value) {
     if (Blocked(*state)) Pause(*state);
     else Resume(*state);
 }
-void SyncOwners(emote_handle_t handle, uint8_t owner_blocked) {
+void SetListening(emote_handle_t handle, bool listening) {
     Lock lock(handle);
     if (!lock.held || !Match(handle)) return;
-    constexpr uint8_t owners = static_cast<uint8_t>(Block::Menu) | static_cast<uint8_t>(Block::Listening);
-    state->blocked = (state->blocked & static_cast<uint8_t>(~owners)) | (owner_blocked & owners);
 #if DESKBOT_LAYERED_FACE
-    if (state->face) { PollFace(*state); return; }
+    if (state->face) {
+        state->blocked &= static_cast<uint8_t>(~static_cast<uint8_t>(Block::Listening));
+        if (SetFaceListening(*state, listening)) return;
+        PollFace(*state);
+        return;
+    }
 #endif
+    SetBlocked(handle, Block::Listening, listening);
+}
+void SyncOwners(emote_handle_t handle, Owners owners) {
+    Lock lock(handle);
+    if (!lock.held || !Match(handle)) return;
+    constexpr auto listening_bit = static_cast<uint8_t>(Block::Listening);
+    constexpr uint8_t mask = static_cast<uint8_t>(Block::Menu) | listening_bit;
+    state->blocked = (state->blocked & static_cast<uint8_t>(~mask)) | (owners.blocked & mask);
+#if DESKBOT_LAYERED_FACE
+    if (state->face) {
+        if ((owners.blocked & listening_bit) == 0 && SetFaceListening(*state, owners.listening)) return;
+        PollFace(*state);
+        return;
+    }
+#endif
+    if (owners.listening) state->blocked |= listening_bit;
     if (Blocked(*state)) Pause(*state);
     else Resume(*state);
 }
@@ -326,7 +399,7 @@ Snapshot Read(emote_handle_t handle) {
     Lock lock(handle);
     if (!lock.held || !Match(handle)) return {};
 #if DESKBOT_LAYERED_FACE
-    if (state->face) return {true, 0, state->blocked, FacePhase(*state), uint16_t(state->face->player.Clock()/40)};
+    if (state->face) return {true, 0, state->blocked, FacePhase(*state), uint16_t(FaceClock(*state->face)/40)};
 #endif
     return {true, state->selected, state->blocked, state->sequence.GetPhase(), state->cursor};
 }

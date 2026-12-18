@@ -4,6 +4,10 @@
 #include "beat_detection.h"
 #include "beat_detection_config.h"
 #include "audio_doa_app.h"
+#if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE && DESKBOT_FACE_RASTER
+#include "studio_live_gaze.h"
+#include <atomic>
+#endif
 #include <sys/socket.h>
 #include <netinet/in.h>
 
@@ -55,6 +59,12 @@ private:
     // Audio DOA
     audio_doa_app_handle_t doa_app_handle_;
     static void DoaTrackerResultCallback(float angle, void *ctx);
+#if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE && DESKBOT_FACE_RASTER
+    static void VoiceDirectionCallback(float angle, void *ctx);
+    deskbot_face::VoiceGaze voice_gaze_;
+    // Odd epochs mean VAD is active. The DOA task owns the direction filter.
+    std::atomic<uint32_t> voice_epoch_{0};
+#endif
 
     // Internal handlers
     void OnAfeDataProcessed(const int16_t* audio_data, size_t total_bytes);

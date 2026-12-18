@@ -1,6 +1,9 @@
 #pragma once
 #include <cstddef>
 #include <cstdint>
+#if DESKBOT_FACE_RASTER
+#include "studio_live_gaze.h"
+#endif
 
 // Pure decoder/compositor, also compiled by the native pixel/state tests.
 // Its caller owns serialization, mapped resource lifetime and PSRAM allocation.
@@ -47,15 +50,25 @@ public:
     bool Request(const char* semantic,bool replay=false);
     void Cancel();
     void Advance(uint32_t elapsed_ms);
+    static constexpr uint32_t kMaxMotionSampleMs = 120;
+    void DiscardMotionSample();
     bool Draw(int x,int y,int width,int height,uint16_t* out,int stride,bool swap=false);
     // Up to three local rectangles cover every changed pixel, including the
     // previous positions. A changed background requires one full-screen area.
     unsigned Damage(const Pose& previous,Region* regions) const;
+#if DESKBOT_FACE_RASTER
+    static unsigned Damage(const Pose& previous,const Pose& current,Region* regions);
+    bool AcceptsGaze() const;
+    void SetGaze(GazeOffset gaze);
+#endif
     Phase GetPhase() const { return phase_; }
     unsigned Current() const { return current_; }
     unsigned BodyCycles() const { return body_cycles_; }
     uint32_t Clock() const { return clock_; }
     const Pose& CurrentPose() const { return pose_; }
+#if DESKBOT_EFC_HAPPY_TRIAL
+    void UseSampledBody(unsigned semantic) { sampled_body_=semantic; }
+#endif
 private:
     struct Axis { uint16_t a=0,b=0,w=0; };
     struct Plan {
@@ -81,11 +94,24 @@ private:
     uint8_t* snapshots_=nullptr;
     Source frozen_[5]{};
     Pose pose_{};
+    struct EyeMotion {
+        float x=0,y=0,half_width=0,half_height=0;
+    };
+    Rect previous_eyes_[4]{};
+    EyeMotion eye_velocity_[4]{};
+    uint32_t sample_ms_=0;
+#if DESKBOT_FACE_RASTER
+    GazeOffset gaze_{};
+    int listening_ = -1;
+#endif
     uint8_t from_color_[3]{};
     Phase phase_=Phase::Idle;
     unsigned current_=0,idle_=0,wanted_=0,body_cycles_=0;
     uint32_t clock_=0;
     uint8_t bank_=0;
+#if DESKBOT_EFC_HAPPY_TRIAL
+    unsigned sampled_body_=~0U;
+#endif
     void Evaluate();
     Source OrientedRef(const Clip& clip,unsigned frame,unsigned layer) const;
     void BodyPose(float progress);

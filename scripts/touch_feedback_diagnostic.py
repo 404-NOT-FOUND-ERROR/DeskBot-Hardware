@@ -88,6 +88,10 @@ def patch_touch(raw: bytes) -> bytes:
     """Require the exact retained source before adding observation."""
     if hashlib.sha256(raw).hexdigest() != BASE_SOURCE_SHA:
         raise ValueError("retained touch source changed")
+    return add_probe(raw, threshold=5).replace(b"\n", b"\r\n")
+
+
+def add_probe(raw: bytes, *, threshold: int) -> bytes:
     source = raw.replace(b"\r\n", b"\n")
     before = b"// Touch button event callback\n"
     driver_start = b"    touch_sensor_lowlevel_start();\n"
@@ -96,5 +100,5 @@ def patch_touch(raw: bytes) -> bytes:
         raise ValueError("touch diagnostic insertion point changed")
     return (source.replace(before, PROBE.encode() + before)
             .replace(driver_start, REGISTER.encode() + driver_start)
-            .replace(task_start, START.encode() + task_start)
-            .replace(b"\n", b"\r\n"))
+            .replace(task_start, START.replace("threshold_percent=5", f"threshold_percent={threshold}").encode()
+                     + task_start))

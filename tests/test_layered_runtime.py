@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import tempfile
 import unittest
 from protocol import studio_resource_package as p
 
@@ -13,10 +14,17 @@ BOARD=ROOT/'firmware/body/main/boards/esp_vocat'
 VENDOR=ROOT/'tests/vendor/studio_catalog'
 
 
-class LayeredRuntimeTests(unittest.TestCase):
+class LayeredRuntimeHarness(unittest.TestCase):
+    daily_inputs = False
+    extra_defines = ()
+
     @classmethod
     def setUpClass(cls):
-        cls.out=ROOT/'tmp'/ASSET.name/'runtime-tests';cls.out.mkdir(parents=True,exist_ok=True)
+        scratch = ROOT / 'tmp'
+        scratch.mkdir(exist_ok=True)
+        folder = tempfile.TemporaryDirectory(dir=scratch, prefix='face-runtime-')
+        cls.addClassCleanup(folder.cleanup)
+        cls.out = Path(folder.name)
         spec=importlib.util.spec_from_file_location('face_compiler',ROOT/'scripts/test-expression-e1-26-cpp.py')
         helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
         command,kind=helper.find_compiler()
@@ -24,6 +32,11 @@ class LayeredRuntimeTests(unittest.TestCase):
                '-DCONFIG_DESKBOT_ASSET_LAYOUT_ENABLE=1','-DCONFIG_DESKBOT_ASSET_REFLOW_ENABLE=1',
                '-DCONFIG_DESKBOT_ASSET_LAYOUT_MANIFEST_ENABLE=1','-DCONFIG_DESKBOT_ROLE_PLAYER_ENABLE=1',
                '-DCONFIG_DESKBOT_ROLE_ACTIVATION_ENABLE=1']
+        flags += list(cls.extra_defines)
+        if cls.daily_inputs:
+            from tests.daily_interaction_sources import write_inputs
+            write_inputs(ROOT, cls.out)
+            flags += ['-DDESKBOT_TEST_DAILY_INTERACTION=1', '-DCONFIG_USE_AFE_WAKE_WORD=1']
         for path in (ROOT/'tests/cpp/face_stubs',ROOT/'tests/cpp/layout_stubs',ROOT/'tests/cpp/catalog_stubs',BOARD,
                      ROOT/'firmware/body/main',VENDOR/'cjson',VENDOR/'mbedtls/include',cls.out): flags+=['-I',str(path)]
         import hashlib
@@ -52,11 +65,13 @@ class LayeredRuntimeTests(unittest.TestCase):
         cls.fixture=cls.out/'fixture';cls.fixture.mkdir(exist_ok=True)
         for name,raw in cls.members.items(): (cls.fixture/name).write_bytes(raw)
 
-    def run_player(self,commands,env=None):
-        r=subprocess.run([str(self.exe),str(self.fixture),commands],capture_output=True,text=True,timeout=90,env={**os.environ,**(env or {})})
+    def run_player(self,commands,env=None,*,fixture=None):
+        r=subprocess.run([str(self.exe),str(fixture or self.fixture),commands],capture_output=True,text=True,timeout=90,env={**os.environ,**(env or {})})
         self.assertEqual(r.returncode,0,r.stdout+r.stderr)
         return [json.loads(line) for line in r.stdout.splitlines()]
 
+
+class LayeredRuntimeTests(LayeredRuntimeHarness):
     def test_mount_activation_and_owned_frame(self):
         rows=self.run_player('role:airboat-face-v1,tick,tick')
         self.assertTrue(rows[-1]['loaded']);self.assertEqual(rows[-1]['active'],0)
@@ -73,12 +88,37 @@ class LayeredRuntimeTests(unittest.TestCase):
         self.assertFalse(rows[-1]['listen_mask'])
 
     def test_pause_resume_each_owner_and_reload(self):
-        for reason in ('menu','listen','sleep','overlay'):
+        for reason in ('menu','sleep','overlay'):
             with self.subTest(reason=reason):
                 rows=self.run_player('happy,tick,'+reason+'-on,tick,'+reason+'-off,tick,reset,configure,happy,tick')
                 self.assertFalse(rows[2]['playing']);self.assertEqual(rows[3]['cursor'],rows[1]['cursor'])
                 self.assertTrue(rows[4]['playing']);self.assertGreater(rows[5]['cursor'],rows[4]['cursor'])
                 self.assertTrue(rows[-1]['loaded']);self.assertFalse(rows[-1]['failed'])
+
+    def test_listening_animates_through_neutral_request_and_owner_sync(self):
+        rows=self.run_player('idle,tick,listen-on,neutral,tick,owners:listening,tick,'
+                             'menu-on,tick,menu-off,tick,owners:speaking,happy,tick')
+        self.assertEqual(rows[2]['phase'],2)
+        self.assertEqual(rows[3]['phase'],2)
+        self.assertTrue(rows[3]['listen_mask'])
+        self.assertGreater(rows[4]['cursor'],rows[3]['cursor'])
+        self.assertGreater(rows[6]['cursor'],rows[4]['cursor'])
+        self.assertFalse(rows[7]['playing'])
+        self.assertEqual(rows[8]['cursor'],rows[6]['cursor'])
+        self.assertGreater(rows[10]['cursor'],rows[8]['cursor'])
+        self.assertEqual(rows[11]['phase'],4)
+        self.assertEqual(rows[13]['phase'],2)
+        self.assertTrue(rows[13]['playing'])
+
+    def test_reload_during_listening_and_unknown_state(self):
+        rows=self.run_player('owners:listening,reset,configure,neutral,tick,'
+                             'owners:transitioning,tick,owners:listening,tick')
+        self.assertEqual(rows[4]['phase'],2)
+        self.assertGreater(rows[4]['cursor'],0)
+        self.assertFalse(rows[5]['playing'])
+        self.assertEqual(rows[6]['cursor'],rows[4]['cursor'])
+        self.assertTrue(rows[7]['playing'])
+        self.assertGreater(rows[8]['cursor'],rows[6]['cursor'])
 
     def test_repeat_refresh_cancel(self):
         rows=self.run_player('happy,tick,happy,replay:happy,tick,cancel,tick')
@@ -92,6 +132,36 @@ class LayeredRuntimeTests(unittest.TestCase):
         self.assertGreater(rows[2]['dirty_pixels'],0)
         self.assertEqual(rows[6]['dirty_pixels'],360*360)
         self.assertLess(rows[7]['dirty_pixels'],360*360//2)
+
+    def test_replaced_expression_resumes_after_menu(self):
+        from protocol.expression_pipeline import decode, repack, replace_clips
+        from tests.expression_pipeline_fixture import sample_gif
+
+        frames, info = decode(sample_gif(), '.gif')
+        # Match the two bindings exercised by the browser check.
+        flipped, _ = decode(sample_gif(), '.gif', mirror=True)
+        binary = replace_clips(self.members['face-motion.dfm'], {'happy': (frames, False), 'sad': (flipped, False)})
+        files, _ = repack(ASSET, binary, 'a' * 32, 4)
+        parser, _ = p.load_legacy_tools()
+        members = parser.parse_package_bytes(p.extract_package(files['assets-8m.bin'], 0x800000),
+                                             modern=False)['members']
+        with tempfile.TemporaryDirectory(dir=self.out, prefix='replacement-') as folder:
+            fixture = Path(folder)
+            for name, raw in members.items():
+                (fixture/name).write_bytes(raw)
+            rows = self.run_player(
+                f'replay:happy,wait:360,tick,owners:menu,wait:2000,tick,owners:home,tick,'
+                f'wait:{info["duration_ms"]-120},tick,wait:320,tick', fixture=fixture)
+        self.assertEqual(rows[2]['phase'], 3)  # The GIF body has started.
+        self.assertFalse(rows[3]['playing'])
+        self.assertEqual(rows[5]['cursor'], rows[2]['cursor'])
+        self.assertEqual(rows[5]['dirty_pixels'], 0)
+        self.assertTrue(rows[6]['playing'])
+        self.assertEqual(rows[7]['phase'], 3)
+        self.assertGreater(rows[7]['cursor'], rows[5]['cursor'])
+        self.assertEqual(rows[7]['dirty_pixels'], 360*360)
+        self.assertEqual(rows[9]['phase'], 4)
+        self.assertEqual(rows[11]['phase'], 3)  # The exit completed into the idle loop.
 
     def test_system_fallback_and_actual_patched_timer(self):
         rows=self.run_player('role:airboat-face-v1,tick,system:system_test,owners:speaking,tick')
@@ -143,7 +213,7 @@ class LayeredRuntimeTests(unittest.TestCase):
         self.assertEqual(rows[8]['source'], '')
 
     def test_pause_and_new_requests_reset_timing(self):
-        for owner in ('menu','listen','sleep','overlay'):
+        for owner in ('menu','sleep','overlay'):
             with self.subTest(owner=owner):
                 rows=self.run_player('replay:happy,tick,'+owner+'-on,wait:5000,'+owner+'-off,tick')
                 self.assertEqual(rows[-1]['cursor'],2)  # Only two active 40 ms ticks.

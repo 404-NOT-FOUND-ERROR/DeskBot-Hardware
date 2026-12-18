@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeskBot 圆屏预览</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f3f7f4;
+      --ink: #1b312a;
+      --muted: #536c63;
+      --line: #dae6df;
+      --accent: #1e6d57;
+      font: 15px/1.55 "Inter", "Microsoft YaHei", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    main { width: min(100%, 1040px); margin: auto; padding: 45px 28px; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(26px, 4vw, 38px); letter-spacing: -.045em; }
+    h2 { font-size: 17px; }
+    .intro { color: var(--muted); margin: 8px 0 26px; }
+    .workspace { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; }
+    .panel { border: 1px solid var(--line); border-radius: 24px; background: white; padding: 22px; }
+    .preview { display: flex; flex-direction: column; align-items: center; background: #e7efe9; }
+    .toolbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      width: 100%; margin-bottom: 19px; font-size: 13px; color: var(--muted);
+    }
+    label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+    input { accent-color: var(--accent); }
+    .bezel {
+      width: min(100%, 374px); aspect-ratio: 1; padding: 7px; border-radius: 50%;
+      background: linear-gradient(145deg, #344742, #111b18 70%);
+      box-shadow: 0 13px 30px #173a2e30;
+    }
+    canvas { display: block; width: 100%; border-radius: 50%; touch-action: none; cursor: crosshair; }
+    .keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 20px; }
+    button {
+      padding: 6px 11px; min-width: 36px; border: 1px solid var(--line); border-radius: 9px;
+      background: white; color: var(--ink); font: inherit; cursor: pointer;
+      transition: transform .25s cubic-bezier(.2,.7,.25,1.3), background .25s;
+    }
+    button:hover { transform: translateY(-2px); background: #f6fbf7; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    button:active { transform: translateY(0); }
+    button:disabled, input:disabled { cursor: default; }
+    .scenario { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .scenario[hidden] { display: none; }
+    #memo-scenario { align-items: end; }
+    #memo-scenario label { flex: 1 0 100%; flex-direction: column; align-items: flex-start; }
+    #memo-scenario textarea { width: 100%; resize: vertical; padding: 8px; border: 1px solid var(--line); border-radius: 9px; font: inherit; }
+    select { max-width: 100%; border: 1px solid var(--line); border-radius: 9px; padding: 5px; font: inherit; }
+    .cycle { display: flex; flex-wrap: wrap; gap: 6px; margin: 11px 0 18px; padding: 0; list-style: none; }
+    .cycle li { border-radius: 15px; padding: 3px 9px; background: #eef3f0; color: var(--muted); }
+    .cycle li[aria-current="page"] { color: var(--accent); background: #dcefe2; font-weight: 650; }
+    dl { margin: 0; }
+    .fact { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+    .fact[hidden] { display: none; }
+    dt { color: var(--muted); }
+    dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+    #memo-note-row dt { flex-shrink: 0; }
+    #memo-note { min-width: 0; overflow-wrap: anywhere; }
+    .trace { padding: 11px 13px; margin-top: 11px; border-radius: 10px; background: #f0f5f1; }
+    .note { margin-top: 12px; color: var(--muted); font-size: 13px; }
+    [data-mark="home"] { color: #197a68; }
+    [data-mark="edge"] { color: #57752a; }
+    @media (max-width: 760px) {
+      main { padding: 24px 14px; }
+      .workspace { grid-template-columns: 1fr; }
+      .panel { padding: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>DeskBot 圆屏预览</h1>
+    <p class="intro">从边缘向内拖动切页。用「主页显示」查看叠层，用「模拟睡眠到时」打开提醒。</p>
+    <div class="workspace">
+      <section class="panel preview" aria-label="圆屏与手势">
+        <div class="toolbar">
+          <span id="dimensions"></span>
+          <label><input id="show-bounds" type="checkbox" disabled>显示触控范围</label>
+        </div>
+        <div class="bezel"><canvas id="scene" aria-label="圆屏交互预览"></canvas></div>
+        <nav class="keys" aria-label="模拟滑动">
+          <button data-swipe="left" aria-label="从右向左滑" disabled>←</button>
+          <button data-swipe="up" aria-label="从下向上滑" disabled>↑</button>
+          <button data-swipe="down" aria-label="从上向下滑" disabled>↓</button>
+          <button data-swipe="right" aria-label="从左向右滑" disabled>→</button>
+          <button id="home" disabled>回主页</button>
+        </nav>
+      </section>
+      <section class="panel" aria-labelledby="page-name">
+        <h2 id="page-name">准备圆屏预览</h2>
+        <ol id="cycle" class="cycle" aria-label="页面循环"></ol>
+        <dl>
+          <div class="fact"><dt>主页热区</dt><dd id="home-size"></dd></div>
+          <div class="fact"><dt>滑动最小位移</dt><dd id="swipe-distance"></dd></div>
+          <div class="fact"><dt>木鱼敲击区</dt><dd id="muyu-hit"></dd></div>
+          <div class="fact"><dt>模拟对话</dt><dd id="chat"></dd></div>
+          <div class="fact"><dt>敲击次数</dt><dd id="count"></dd></div>
+          <div class="fact" id="pomodoro-summary" hidden><dt>番茄钟</dt><dd id="pomodoro-status"></dd></div>
+          <div class="fact" id="sleep-summary" hidden><dt>闹钟</dt><dd id="sleep-status"></dd></div>
+          <div class="fact" id="sleep-mode-row" hidden><dt>当前记录</dt><dd id="sleep-mode"></dd></div>
+          <div class="fact" id="reminder-summary" hidden><dt>提醒来源</dt><dd id="reminder-origin"></dd></div>
+          <div class="fact" id="memo-summary" hidden><dt>当前备忘录</dt><dd id="memo-position"></dd></div>
+          <div class="fact" id="memo-note-row" hidden><dt>正文</dt><dd id="memo-note"></dd></div>
+        </dl>
+        <div class="scenario" id="home-scenario" hidden>
+          <label>主页显示
+            <select id="home-mode">
+              <option value="standby">待机</option>
+              <option value="listening">聆听</option>
+              <option value="caption">字幕</option>
+              <option value="notification">通知</option>
+              <option value="wifi_setup">配网提示</option>
+            </select>
+          </label>
+          <label><input id="charging" type="checkbox">充电</label>
+        </div>
+        <div class="scenario" id="alarm-scenario" hidden>
+          <button id="simulate-sleep-due">模拟本条闹钟响铃</button>
+        </div>
+        <form class="scenario" id="memo-scenario" hidden>
+          <label>模拟小智存入一条备忘录<textarea id="memo-input" rows="2"></textarea></label>
+          <button>保存</button>
+        </form>
+        <p id="status" class="trace" role="status">正在加载场景</p>
+        <p id="pomodoro-hint" class="note" hidden>上下划读数或拖动圆环调时，再点开始。</p>
+        <p id="sleep-hint" class="note" hidden>点圆点切换记录。上下划时分校时，再用开关启用。</p>
+        <p class="note">显示范围时，<span data-mark="home">青色</span>为点击区，<span data-mark="edge">绿色</span>为手势起点。</p>
+      </section>
+    </div>
+  </main>
+  <script id="scene-data" type="application/json">__SCENE_DATA__</script>
+  <script>__FACE_RENDERER__</script>
+  <script>__CLOCK_PREVIEW__</script>
+  <script>__MEMO_PREVIEW__</script>
+  <script>__HOME_PREVIEW__</script>
+  <script>__SCENE_INTERACTIONS__</script>
+</body>
+</html>

@@ -274,7 +274,7 @@ void Application::ToggleChatState() {
         Schedule([this]() {
             if (!protocol_->IsAudioChannelOpened()) {
                 SetDeviceState(kDeviceStateConnecting);
-                if (!protocol_->OpenAudioChannel()) {
+                if (!OpenAudioChannel()) {
                     return;
                 }
             }
@@ -287,7 +287,7 @@ void Application::ToggleChatState() {
         });
     } else if (device_state_ == kDeviceStateListening) {
         Schedule([this]() {
-            protocol_->CloseAudioChannel();
+            CloseAudioChannel();
         });
     }
 }
@@ -311,7 +311,7 @@ void Application::StartListening() {
         Schedule([this]() {
             if (!protocol_->IsAudioChannelOpened()) {
                 SetDeviceState(kDeviceStateConnecting);
-                if (!protocol_->OpenAudioChannel()) {
+                if (!OpenAudioChannel()) {
                     return;
                 }
             }
@@ -388,7 +388,9 @@ void Application::Start() {
     esp_timer_start_periodic(clock_timer_handle_, 1000000);
 
     /* Wait for the network to be ready */
+    SystemInfo::LogHeapPhase("wifi-before");
     board.StartNetwork();
+    SystemInfo::LogHeapPhase("wifi-after");
 
     // Update the status bar immediately to show the network state
     display->UpdateStatusBar(true);
@@ -422,12 +424,23 @@ void Application::Start() {
     });
 
     protocol_->OnNetworkError([this](const std::string& message) {
-        last_error_message_ = message;
-        xEventGroupSetBits(event_group_, MAIN_EVENT_ERROR);
+        const auto generation = audio_session_generation_.load();
+        Schedule([this, generation, message]() {
+            if (generation != audio_session_generation_.load()) return;
+            CloseAudioChannel(false);
+            Alert(Lang::Strings::ERROR, message.c_str(), "circle_xmark", Lang::Sounds::OGG_EXCLAMATION);
+        });
     });
     protocol_->OnIncomingAudio([this](std::unique_ptr<AudioStreamPacket> packet) {
-        if (device_state_ == kDeviceStateSpeaking) {
-            audio_service_.PushPacketToDecodeQueue(std::move(packet));
+        const auto generation = audio_session_generation_.load();
+        const auto received_at = esp_timer_get_time();
+        if (!IsCurrentAudioSession(generation) || packet->payload.empty()) return;
+        speech_packets_received_.fetch_add(1, std::memory_order_relaxed);
+        if (audio_service_.PushReplyPacket(generation, std::move(packet), received_at)) {
+            if (speech_packets_queued_.fetch_add(1, std::memory_order_relaxed) == 0) {
+                ESP_LOGI(TAG, "First reply packet queued");
+            }
+            speech_progress_watchdog_.Mark(received_at);
         }
     });
     protocol_->OnAudioChannelOpened([this, codec, &board]() {
@@ -437,41 +450,47 @@ void Application::Start() {
                 protocol_->server_sample_rate(), codec->output_sample_rate());
         }
     });
-    protocol_->OnAudioChannelClosed([this, &board]() {
-        board.SetPowerSaveMode(true);
-        Schedule([this]() {
-            auto display = Board::GetInstance().GetDisplay();
-            display->SetChatMessage("system", "");
-            SetDeviceState(kDeviceStateIdle);
-        });
-    });
+    const auto on_audio_closed = [this]() { OnAudioChannelClosed(); };
+    protocol_->OnAudioChannelClosed(on_audio_closed);
+    protocol_->OnDisconnected(on_audio_closed);
     protocol_->OnIncomingJson([this, display](const cJSON* root) {
         // Parse JSON data
+        const auto generation = audio_session_generation_.load();
         auto type = cJSON_GetObjectItem(root, "type");
+        if (!cJSON_IsString(type)) return;
         if (strcmp(type->valuestring, "tts") == 0) {
             auto state = cJSON_GetObjectItem(root, "state");
+            if (!cJSON_IsString(state)) return;
             if (strcmp(state->valuestring, "start") == 0) {
-                Schedule([this]() {
+                if (!IsCurrentAudioSession(generation) || !audio_service_.BeginReply(generation)) return;
+                Schedule([this, generation]() {
+                    if (!IsCurrentAudioSession(generation)) return;
                     aborted_ = false;
-                    if (device_state_ == kDeviceStateIdle || device_state_ == kDeviceStateListening) {
+                    reply_stop_pending_ = false;
+                    const auto current_state = GetDeviceState();
+                    if (current_state == kDeviceStateIdle || current_state == kDeviceStateListening) {
                         SetDeviceState(kDeviceStateSpeaking);
+                    } else if (current_state == kDeviceStateSpeaking) {
+                        speech_progress_watchdog_.Mark(esp_timer_get_time());
                     }
                 });
             } else if (strcmp(state->valuestring, "stop") == 0) {
-                Schedule([this]() {
-                    if (device_state_ == kDeviceStateSpeaking) {
-                        if (listening_mode_ == kListeningModeManualStop) {
-                            SetDeviceState(kDeviceStateIdle);
-                        } else {
-                            SetDeviceState(kDeviceStateListening);
-                        }
+                if (!IsCurrentAudioSession(generation)) return;
+                audio_service_.MarkReplyEnd(generation, esp_timer_get_time());
+                Schedule([this, generation]() {
+                    if (IsCurrentAudioSession(generation) && device_state_ == kDeviceStateSpeaking) {
+                        reply_stop_pending_ = true;
                     }
                 });
             } else if (strcmp(state->valuestring, "sentence_start") == 0) {
                 auto text = cJSON_GetObjectItem(root, "text");
                 if (cJSON_IsString(text)) {
                     ESP_LOGI(TAG, "<< %s", text->valuestring);
-                    Schedule([this, display, message = std::string(text->valuestring)]() {
+                    Schedule([this, display, generation, message = std::string(text->valuestring)]() {
+                        if (!IsCurrentAudioSession(generation)) return;
+                        if (device_state_ == kDeviceStateSpeaking) {
+                            speech_progress_watchdog_.Mark(esp_timer_get_time());
+                        }
                         display->SetChatMessage("assistant", message.c_str());
                     });
                 }
@@ -480,21 +499,23 @@ void Application::Start() {
             auto text = cJSON_GetObjectItem(root, "text");
             if (cJSON_IsString(text)) {
                 ESP_LOGI(TAG, ">> %s", text->valuestring);
-                Schedule([this, display, message = std::string(text->valuestring)]() {
-                    display->SetChatMessage("user", message.c_str());
+                Schedule([this, display, generation, message = std::string(text->valuestring)]() {
+                    if (IsCurrentAudioSession(generation)) display->SetChatMessage("user", message.c_str());
                 });
             }
         } else if (strcmp(type->valuestring, "llm") == 0) {
             auto emotion = cJSON_GetObjectItem(root, "emotion");
             if (cJSON_IsString(emotion)) {
-                Schedule([this, display, emotion_str = std::string(emotion->valuestring)]() {
-                    display->SetEmotion(emotion_str.c_str());
+                Schedule([this, display, generation, emotion_str = std::string(emotion->valuestring)]() {
+                    if (IsCurrentAudioSession(generation)) display->SetEmotion(emotion_str.c_str());
                 });
             }
         } else if (strcmp(type->valuestring, "mcp") == 0) {
             auto payload = cJSON_GetObjectItem(root, "payload");
             if (cJSON_IsObject(payload)) {
-                McpServer::GetInstance().ParseMessage(payload);
+                McpServer::GetInstance().ParseMessage(payload, [this, generation]() {
+                    return IsCurrentAudioSession(generation);
+                });
             }
         } else if (strcmp(type->valuestring, "system") == 0) {
             auto command = cJSON_GetObjectItem(root, "command");
@@ -558,6 +579,64 @@ void Application::Schedule(std::function<void()> callback) {
     xEventGroupSetBits(event_group_, MAIN_EVENT_SCHEDULE);
 }
 
+bool Application::OpenAudioChannel() {
+    if (audio_session_open_) {
+        // A previous transport can disappear before its callback is processed.
+        audio_session_open_ = false;
+        protocol_->CloseAudioChannel(false);
+    }
+    const auto generation = ++audio_session_generation_;
+    speech_packets_received_.store(0, std::memory_order_relaxed);
+    speech_packets_queued_.store(0, std::memory_order_relaxed);
+    const bool opened = protocol_->OpenAudioChannel();
+    if (opened) audio_service_.SetReplySession(generation);
+    audio_session_open_ = opened;
+    if (!audio_session_open_) {
+        // Give the transport's queued error handler first access to this attempt.
+        Schedule([this, generation]() {
+            if (generation == audio_session_generation_.load() && !audio_session_open_) {
+                CloseAudioChannel(false);
+            }
+        });
+    }
+    return audio_session_open_;
+}
+
+bool Application::IsCurrentAudioSession(uint32_t generation) const {
+    return audio_session_open_ && generation == audio_session_generation_.load();
+}
+
+void Application::CloseAudioChannel(bool notify_peer) {
+    audio_session_open_ = false;
+    audio_service_.SetReplySession(0);
+    if (protocol_) protocol_->CloseAudioChannel(notify_peer);
+    // Let callbacks from the old transport capture its identity until it is closed.
+    ++audio_session_generation_;
+    const auto state = GetDeviceState();
+    if (state == kDeviceStateConnecting || state == kDeviceStateListening || state == kDeviceStateSpeaking) {
+        SetDeviceState(kDeviceStateIdle);
+    }
+    auto& board = Board::GetInstance();
+    board.SetPowerSaveMode(true);
+    board.GetDisplay()->SetChatMessage("system", "");
+}
+
+void Application::OnAudioChannelClosed() {
+    const auto generation = audio_session_generation_.load();
+    Schedule([this, generation]() {
+        if (IsCurrentAudioSession(generation)) CloseAudioChannel(false);
+    });
+}
+
+void Application::CheckSpeechProgress() {
+    if (device_state_ == kDeviceStateSpeaking && speech_progress_watchdog_.TakeTimeout(esp_timer_get_time())) {
+        ESP_LOGW(TAG, "Speech stalled; closing session (rx=%u queued=%u)",
+                 unsigned(speech_packets_received_.load(std::memory_order_relaxed)),
+                 unsigned(speech_packets_queued_.load(std::memory_order_relaxed)));
+        CloseAudioChannel();
+    }
+}
+
 // The Main Event Loop controls the chat state and websocket connection
 // If other tasks need to access the websocket or chat state,
 // they should use Schedule to call this function
@@ -567,13 +646,8 @@ void Application::MainEventLoop() {
             MAIN_EVENT_SEND_AUDIO |
             MAIN_EVENT_WAKE_WORD_DETECTED |
             MAIN_EVENT_VAD_CHANGE |
-            MAIN_EVENT_CLOCK_TICK |
-            MAIN_EVENT_ERROR, pdTRUE, pdFALSE, portMAX_DELAY);
-
-        if (bits & MAIN_EVENT_ERROR) {
-            SetDeviceState(kDeviceStateIdle);
-            Alert(Lang::Strings::ERROR, last_error_message_.c_str(), "circle_xmark", Lang::Sounds::OGG_EXCLAMATION);
-        }
+            MAIN_EVENT_CLOCK_TICK, pdTRUE, pdFALSE,
+            reply_stop_pending_ ? pdMS_TO_TICKS(20) : portMAX_DELAY);
 
         if (bits & MAIN_EVENT_SEND_AUDIO) {
             while (auto packet = audio_service_.PopPacketFromSendQueue()) {
@@ -603,7 +677,12 @@ void Application::MainEventLoop() {
             }
         }
 
+        if (reply_stop_pending_ && audio_service_.FinishReply()) {
+            SetDeviceState(listening_mode_ == kListeningModeManualStop ? kDeviceStateIdle : kDeviceStateListening);
+        }
+
         if (bits & MAIN_EVENT_CLOCK_TICK) {
+            CheckSpeechProgress();
             clock_ticks_++;
             auto display = Board::GetInstance().GetDisplay();
             display->UpdateStatusBar();
@@ -628,7 +707,7 @@ void Application::OnWakeWordDetected() {
 
         if (!protocol_->IsAudioChannelOpened()) {
             SetDeviceState(kDeviceStateConnecting);
-            if (!protocol_->OpenAudioChannel()) {
+            if (!OpenAudioChannel()) {
                 audio_service_.EnableWakeWordDetection(true);
                 return;
             }
@@ -659,6 +738,7 @@ void Application::OnWakeWordDetected() {
 void Application::AbortSpeaking(AbortReason reason) {
     ESP_LOGI(TAG, "Abort speaking");
     aborted_ = true;
+    audio_service_.ResetDecoder();
     if (protocol_) {
         protocol_->SendAbortSpeaking(reason);
     }
@@ -670,7 +750,8 @@ void Application::SetListeningMode(ListeningMode mode) {
 }
 
 void Application::SetDeviceState(DeviceState state) {
-    if (device_state_ == state) {
+    const auto previous_state = GetDeviceState();
+    if (previous_state == state) {
         return;
     }
 #if CONFIG_DESKBOT_STUDIO_RUNTIME_SNAPSHOT_ENABLE
@@ -678,9 +759,14 @@ void Application::SetDeviceState(DeviceState state) {
 #endif
     
     clock_ticks_ = 0;
-    auto previous_state = device_state_;
+    if (state == kDeviceStateSpeaking) {
+        speech_progress_watchdog_.Start(esp_timer_get_time());
+    } else if (previous_state == kDeviceStateSpeaking) {
+        speech_progress_watchdog_.Clear();
+        reply_stop_pending_ = false;
+    }
     device_state_ = state;
-    ESP_LOGI(TAG, "STATE: %s", STATE_STRINGS[device_state_]);
+    ESP_LOGI(TAG, "STATE: %s", STATE_STRINGS[state]);
 
     // Send the state change event
     DeviceStateEventManager::GetInstance().PostStateChangeEvent(previous_state, state);
@@ -713,6 +799,7 @@ void Application::SetDeviceState(DeviceState state) {
                 audio_service_.EnableVoiceProcessing(true);
                 audio_service_.EnableWakeWordDetection(false);
             }
+            SystemInfo::LogHeapPhase("listening-ready");
             break;
         case kDeviceStateSpeaking:
             display->SetStatus(Lang::Strings::SPEAKING);
@@ -722,7 +809,6 @@ void Application::SetDeviceState(DeviceState state) {
                 // Only AFE wake word can be detected in speaking mode
                 audio_service_.EnableWakeWordDetection(audio_service_.IsAfeWakeWord());
             }
-            audio_service_.ResetDecoder();
             break;
         default:
             // Do nothing
@@ -733,8 +819,8 @@ void Application::SetDeviceState(DeviceState state) {
 void Application::Reboot() {
     ESP_LOGI(TAG, "Rebooting...");
     // Disconnect the audio channel
-    if (protocol_ && protocol_->IsAudioChannelOpened()) {
-        protocol_->CloseAudioChannel();
+    if (audio_session_open_) {
+        CloseAudioChannel();
     }
     protocol_.reset();
     audio_service_.Stop();
@@ -752,9 +838,9 @@ bool Application::UpgradeFirmware(Ota& ota, const std::string& url) {
     std::string version_info = url.empty() ? ota.GetFirmwareVersion() : "(Manual upgrade)";
     
     // Close audio channel if it's open
-    if (protocol_ && protocol_->IsAudioChannelOpened()) {
+    if (audio_session_open_) {
         ESP_LOGI(TAG, "Closing audio channel before firmware upgrade");
-        protocol_->CloseAudioChannel();
+        CloseAudioChannel();
     }
     ESP_LOGI(TAG, "Starting firmware upgrade from URL: %s", upgrade_url.c_str());
     
@@ -797,6 +883,11 @@ bool Application::UpgradeFirmware(Ota& ota, const std::string& url) {
 }
 
 void Application::WakeWordInvoke(const std::string& wake_word) {
+    // Touch and timer callers can arrive while the event loop closes a session.
+    Schedule([this, wake_word]() { HandleVoiceWake(wake_word); });
+}
+
+void Application::HandleVoiceWake(const std::string& wake_word) {
     if (!protocol_) {
         return;
     }
@@ -806,7 +897,7 @@ void Application::WakeWordInvoke(const std::string& wake_word) {
 
         if (!protocol_->IsAudioChannelOpened()) {
             SetDeviceState(kDeviceStateConnecting);
-            if (!protocol_->OpenAudioChannel()) {
+            if (!OpenAudioChannel()) {
                 audio_service_.EnableWakeWordDetection(true);
                 return;
             }
@@ -827,15 +918,9 @@ void Application::WakeWordInvoke(const std::string& wake_word) {
         audio_service_.PlaySound(Lang::Sounds::OGG_POPUP);
 #endif
     } else if (device_state_ == kDeviceStateSpeaking) {
-        Schedule([this]() {
-            AbortSpeaking(kAbortReasonNone);
-        });
-    } else if (device_state_ == kDeviceStateListening) {   
-        Schedule([this]() {
-            if (protocol_) {
-                protocol_->CloseAudioChannel();
-            }
-        });
+        AbortSpeaking(kAbortReasonNone);
+    } else if (device_state_ == kDeviceStateListening) {
+        CloseAudioChannel();
     }
 }
 
@@ -865,8 +950,11 @@ void Application::SendMcpMessage(const std::string& payload) {
     if (xTaskGetCurrentTaskHandle() == main_event_loop_task_handle_) {
         protocol_->SendMcpMessage(payload);
     } else {
-        Schedule([this, payload = std::move(payload)]() {
-            protocol_->SendMcpMessage(payload);
+        const auto generation = audio_session_generation_.load();
+        Schedule([this, generation, payload]() {
+            if (protocol_ && generation == audio_session_generation_.load()) {
+                protocol_->SendMcpMessage(payload);
+            }
         });
     }
 }
@@ -892,8 +980,8 @@ void Application::SetAecMode(AecMode mode) {
         }
 
         // If the AEC mode is changed, close the audio channel
-        if (protocol_ && protocol_->IsAudioChannelOpened()) {
-            protocol_->CloseAudioChannel();
+        if (audio_session_open_) {
+            CloseAudioChannel();
         }
     });
 }

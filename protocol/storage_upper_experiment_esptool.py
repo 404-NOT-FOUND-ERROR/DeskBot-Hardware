@@ -283,9 +283,12 @@ class Runner:
     """Subprocess boundary with no shell and retained timeout output."""
 
     def run(self, argv: Sequence[str], *, timeout: int) -> tuple[int, str]:
+        # Match the log decoder even when Windows defaults to a legacy code page.
+        environment = os.environ.copy()
+        environment["PYTHONIOENCODING"] = "utf-8"
         try:
             completed = subprocess.run(
-                list(argv), capture_output=True, timeout=timeout, check=False,
+                list(argv), capture_output=True, timeout=timeout, check=False, env=environment,
             )
         except subprocess.TimeoutExpired as error:
             output = _decode_output(error.stdout) + _decode_output(error.stderr)

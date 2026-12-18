@@ -307,6 +307,49 @@ idf_component_register(SRCS ${SOURCES}
                     WHOLE_ARCHIVE
                     )
 
+if(CONFIG_BOARD_TYPE_ESP_VOCAT)
+    set(DISPLAY_MENU_LAYOUT "${CMAKE_CURRENT_SOURCE_DIR}/boards/esp_vocat/display-menu-layout.json")
+    set(DISPLAY_MENU_GENERATOR "${PROJECT_DIR}/scripts/display_menu_layout.py")
+    set(DISPLAY_MENU_HEADER "${CMAKE_CURRENT_BINARY_DIR}/deskbot_display_menu_layout.h")
+    add_custom_command(
+        OUTPUT "${DISPLAY_MENU_HEADER}"
+        COMMAND "${PYTHON}" "${DISPLAY_MENU_GENERATOR}"
+                --layout "${DISPLAY_MENU_LAYOUT}" --output "${DISPLAY_MENU_HEADER}"
+        DEPENDS "${DISPLAY_MENU_LAYOUT}" "${DISPLAY_MENU_GENERATOR}" "${PROJECT_DIR}/scripts/display_scene.py" "${PROJECT_DIR}/scripts/tool_scenes.py"
+                "${CMAKE_CURRENT_SOURCE_DIR}/boards/esp_vocat/round-tool-art.json"
+        COMMENT "Generating DeskBot display menu layout"
+        VERBATIM
+    )
+    add_custom_target(deskbot_display_menu_layout DEPENDS "${DISPLAY_MENU_HEADER}")
+    add_dependencies(${COMPONENT_LIB} deskbot_display_menu_layout)
+    target_include_directories(${COMPONENT_LIB} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE DESKBOT_DEVICE_MEMO_ENABLE=1)
+    if(DESKBOT_N32R16_PATCH_SCRIPT)
+        target_compile_definitions(${COMPONENT_LIB} PRIVATE
+            DESKBOT_N32R16_PROFILE=1 DESKBOT_LAYERED_FACE=1 DESKBOT_FACE_RASTER=1 DESKBOT_FRAME_TIMING=1)
+        if(DESKBOT_PROCEDURAL_FACE)
+            target_compile_definitions(${COMPONENT_LIB} PRIVATE DESKBOT_PROCEDURAL_FACE=1)
+        endif()
+        if(DESKBOT_EFC_HAPPY_DIR)
+            add_prebuilt_library(deskbot_efc_core "${DESKBOT_EFC_HAPPY_DIR}/libesp_efc_codec.a")
+            target_compile_definitions(${COMPONENT_LIB} PRIVATE DESKBOT_EFC_HAPPY_TRIAL=1)
+            set_source_files_properties("${DESKBOT_EFC_HAPPY_DIR}/esp_efc_codec.c"
+                PROPERTIES COMPILE_DEFINITIONS "ESP_EFC_USE_SIMD;ESP_EFC_DECODE_4X4_ONLY")
+            target_sources(${COMPONENT_LIB} PRIVATE "${DESKBOT_EFC_HAPPY_DIR}/esp_efc_codec.c")
+            target_include_directories(${COMPONENT_LIB} PRIVATE "${DESKBOT_EFC_HAPPY_DIR}")
+            target_link_libraries(${COMPONENT_LIB} PRIVATE deskbot_efc_core)
+            target_add_binary_data(${COMPONENT_LIB} "${DESKBOT_EFC_HAPPY_DIR}/deskbot_happy.efc" BINARY)
+        endif()
+        if(DESKBOT_DISPLAY_LAB)
+            # The lab flag changes the endpoint layout across translation units.
+            target_compile_definitions(${COMPONENT_LIB} PRIVATE DESKBOT_DISPLAY_LAB_ENABLE=1)
+            if(DESKBOT_MEMO_FIRST_OPEN)
+                target_compile_definitions(${COMPONENT_LIB} PRIVATE DESKBOT_MEMO_FIRST_OPEN=1)
+            endif()
+        endif()
+    endif()
+endif()
+
 # Use target_compile_definitions to define BOARD_TYPE, BOARD_NAME
 # If BOARD_NAME is empty, use BOARD_TYPE
 if(NOT BOARD_NAME)

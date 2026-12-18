@@ -2,7 +2,16 @@
 param(
     [string]$ProjectRoot,
     [string]$BuildDirectory,
-    [string]$IdfPath = $env:IDF_PATH
+    [string]$IdfPath = $env:IDF_PATH,
+    [string]$IdfPython,
+    [ValidateSet('All', 'Configure', 'Build')]
+    [string]$Action = 'All',
+    [string]$N32R16PatchScript,
+    [string]$EfcHappyDirectory,
+    [switch]$DisplayLab,
+    [switch]$ProceduralFace,
+    [switch]$FrameDeadline,
+    [switch]$MemoFirstOpen
 )
 
 $ErrorActionPreference = 'Stop'
@@ -14,7 +23,7 @@ if ([string]::IsNullOrWhiteSpace($BuildDirectory)) {
 }
 $project = (Resolve-Path -LiteralPath $ProjectRoot).Path
 $build = [System.IO.Path]::GetFullPath($BuildDirectory)
-$toolRoot = if ($env:IDF_TOOLS_PATH) { Join-Path $env:IDF_TOOLS_PATH 'tools' } else { $null }
+$toolRoot = if (-not $IdfPython -and $env:IDF_TOOLS_PATH) { Join-Path $env:IDF_TOOLS_PATH 'tools' } else { $null }
 if ($toolRoot) {
     $toolBins = @()
     foreach ($toolName in @('cmake', 'ninja', 'xtensa-esp-elf', 'esp32ulp-elf')) {
@@ -36,7 +45,7 @@ if (-not $defaults) {
     throw "No sdkconfig defaults found under $project"
 }
 
-$idfCommand = Get-Command idf.py -ErrorAction SilentlyContinue
+$idfCommand = if (-not $IdfPython) { Get-Command idf.py -ErrorAction SilentlyContinue }
 if ($idfCommand) {
     $idfExecutable = $idfCommand
     $idfPrefix = @()
@@ -48,7 +57,9 @@ if ($idfCommand) {
     if (-not (Test-Path -LiteralPath $idfScript)) {
         throw "ESP-IDF tools/idf.py not found under $IdfPath"
     }
-    $pythonCandidate = if ($env:IDF_PYTHON_ENV_PATH) {
+    $pythonCandidate = if ($IdfPython) {
+        $IdfPython
+    } elseif ($env:IDF_PYTHON_ENV_PATH) {
         Join-Path $env:IDF_PYTHON_ENV_PATH 'Scripts\python.exe'
     } else {
         (Get-Command python -ErrorAction SilentlyContinue).Source
@@ -75,15 +86,32 @@ $idfArgs = @(
     '-D', "SDKCONFIG=$sdkconfig",
     '-D', "SDKCONFIG_DEFAULTS=$defaultsValue"
 )
+if ($N32R16PatchScript) {
+    $idfArgs += @('-D', "DESKBOT_N32R16_PATCH_SCRIPT=$N32R16PatchScript", '-D', "DESKBOT_DISPLAY_LAB=$([bool]$DisplayLab)")
+    $idfArgs += @('-D', "DESKBOT_MEMO_FIRST_OPEN=$([bool]$MemoFirstOpen)")
+    $idfArgs += @('-D', "DESKBOT_PROCEDURAL_FACE=$([bool]$ProceduralFace)")
+    $idfArgs += @('-D', "DESKBOT_FRAME_DEADLINE=$([bool]$FrameDeadline)")
+    $idfArgs += @('-D', "DESKBOT_EFC_HAPPY_DIR=$EfcHappyDirectory")
+}
 
 Push-Location $project
 try {
-    & $idfExecutable @idfPrefix @idfArgs reconfigure
-    if ($LASTEXITCODE -ne 0) { throw "idf.py reconfigure failed with exit code $LASTEXITCODE" }
-    & $idfExecutable @idfPrefix @idfArgs build
-    if ($LASTEXITCODE -ne 0) { throw "idf.py build failed with exit code $LASTEXITCODE" }
-    Write-Host "Build complete: $build"
-    Write-Host 'No flash or erase command is performed by this script.'
+    if ($Action -ne 'Build') {
+        & $idfExecutable @idfPrefix @idfArgs reconfigure
+        if ($LASTEXITCODE -ne 0) {
+            if ($Action -eq 'All') { throw "idf.py reconfigure failed with exit code $LASTEXITCODE" }
+            exit $LASTEXITCODE
+        }
+    }
+    if ($Action -ne 'Configure') {
+        & $idfExecutable @idfPrefix @idfArgs build
+        if ($LASTEXITCODE -ne 0) {
+            if ($Action -eq 'All') { throw "idf.py build failed with exit code $LASTEXITCODE" }
+            exit $LASTEXITCODE
+        }
+        Write-Host "Build complete: $build"
+        Write-Host 'No flash or erase command is performed by this script.'
+    }
 } finally {
     Pop-Location
 }

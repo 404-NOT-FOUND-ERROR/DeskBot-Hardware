@@ -13,6 +13,11 @@
 #include <errno.h>
 #include <wifi_station.h>
 #include "ui_bridge.h"
+#if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE && DESKBOT_FACE_RASTER
+#include "studio_role_player.h"
+#include "studio_runtime_state.h"
+#include <esp_timer.h>
+#endif
 
 #define TAG "AudioAnalysis"
 
@@ -47,6 +52,11 @@ void AudioAnalysis::Initialize()
 
     // Initialize audio DOA
     audio_doa_app_config_t doa_app_cfg = {
+#if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE && DESKBOT_FACE_RASTER
+        .distance = 0,
+        .audio_doa_monitor_callback = VoiceDirectionCallback,
+        .audio_doa_monitor_callback_ctx = this,
+#endif
         .audio_doa_result_callback = DoaTrackerResultCallback,
         .audio_doa_result_callback_ctx = NULL,
     };
@@ -85,6 +95,21 @@ void AudioAnalysis::DoaTrackerResultCallback(float angle, void *ctx)
     vocat_base_control_set_angle(angle);
 }
 
+#if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE && DESKBOT_FACE_RASTER
+void AudioAnalysis::VoiceDirectionCallback(float angle, void *ctx)
+{
+    auto& self = *static_cast<AudioAnalysis*>(ctx);
+    const uint32_t epoch = self.voice_epoch_.load(std::memory_order_relaxed);
+    if (!(epoch & 1u) || Application::GetInstance().GetDeviceState() != kDeviceStateListening) return;
+    const auto page = deskbot_studio_runtime::Read().page;
+    if (page.phase != deskbot_studio_runtime::Phase::Settled ||
+        page.value != static_cast<uint8_t>(deskbot_studio_runtime::Page::Home)) return;
+    const int64_t now = esp_timer_get_time();
+    const auto point = self.voice_gaze_.Sample(angle, uint32_t(now / 1000), epoch);
+    if (point) deskbot_role::SetVoiceGaze(point, now);
+}
+#endif
+
 void AudioAnalysis::SetAfeDataProcessCallback()
 {
     auto &app = Application::GetInstance();
@@ -115,6 +140,11 @@ void AudioAnalysis::OnAfeDataProcessed(const int16_t* audio_data, size_t total_b
 
 void AudioAnalysis::OnVadStateChange(bool speaking)
 {
+#if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE && DESKBOT_FACE_RASTER
+    const auto epoch = voice_epoch_.load(std::memory_order_relaxed);
+    if (bool(epoch & 1u) != speaking) voice_epoch_.store(epoch + 1, std::memory_order_relaxed);
+#endif
+    if (!doa_app_handle_) return;
     if (speaking) {
         ESP_LOGD(TAG, "active");
         audio_doa_app_set_vad_detect(doa_app_handle_, true);

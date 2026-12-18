@@ -4,8 +4,12 @@
 #include "display/emote_display.h"
 #include "customer_ui/alarm_api.h"
 #include "application.h"
+#include "system_info.h"
 #if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE
 #include "studio_role_player.h"
+#endif
+#if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE && DESKBOT_FACE_RASTER
+#include "studio_live_gaze.h"
 #endif
 #if CONFIG_DESKBOT_STUDIO_RUNTIME_SNAPSHOT_ENABLE
 #include "studio_runtime_state.h"
@@ -14,6 +18,21 @@
 #include <esp_log.h>
 #include <lvgl.h>
 #include <esp_lv_adapter.h>
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+#include "studio_display_lab.h"
+#include "studio_device_link.h"
+#include "customer_ui/alarm_muyu.h"
+#include "customer_ui/alarm_sleep_24h.h"
+#include "customer_ui/alarm_pomodoro.h"
+#include "customer_ui/alarm_end.h"
+#if DESKBOT_N32R16_PROFILE
+#include "customer_ui/shell_page.h"
+#include <esp_attr.h>
+#endif
+#include <algorithm>
+#include <esp_timer.h>
+#include <freertos/FreeRTOS.h>
+#endif
 
 #define TAG "ui_bridge"
 
@@ -40,6 +59,7 @@ typedef struct ui_bridge_page_node {
     const char *page_id;
     lv_obj_t **container;
     bool in_cycle;  /* Whether this page should be included in cycle navigation */
+    ui_bridge_page_visibility_cb_t visibility;
     struct ui_bridge_page_node *next;
 } ui_bridge_page_node_t;
 
@@ -50,7 +70,7 @@ static void *s_page_switch_user_data = NULL;
 
 /* Base emote UI container */
 static lv_obj_t *s_base_container = NULL;
-/* Center icon container for event monitoring (100x100) */
+/* Center icon container for event monitoring */
 static lv_obj_t *s_center_icon = NULL;
 
 /* Cached display pointer for emote refresh */
@@ -105,6 +125,30 @@ static bool ui_bridge_check_gesture_start_position(ui_bridge_gesture_type_t gest
     return result;
 }
 
+#if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE && DESKBOT_FACE_RASTER
+static lv_indev_read_cb_t s_touch_read = nullptr;
+static deskbot_face::GazeContact s_gaze_contact;
+
+static void ui_bridge_read_gaze(lv_indev_t *indev, lv_indev_data_t *data)
+{
+    // The DeskBot adapter reports screen coordinates with LVGL rotation at zero.
+    s_touch_read(indev, data);
+    const int x = data->point.x;
+    const int y = data->point.y;
+    const bool home = s_current_page && strcmp(s_current_page, UI_BRIDGE_PAGE_HOME) == 0;
+    const bool edge = ui_bridge_check_gesture_start_position(UI_BRIDGE_GESTURE_SWIPE_LEFT, x, y)
+                   || ui_bridge_check_gesture_start_position(UI_BRIDGE_GESTURE_SWIPE_RIGHT, x, y)
+                   || ui_bridge_check_gesture_start_position(UI_BRIDGE_GESTURE_SWIPE_UP, x, y)
+                   || ui_bridge_check_gesture_start_position(UI_BRIDGE_GESTURE_SWIPE_DOWN, x, y);
+    if (s_gaze_contact.Update(x, y, data->state == LV_INDEV_STATE_PRESSED,
+                              home, edge, UI_BRIDGE_GESTURE_SWIPE_THRESHOLD)) {
+        deskbot_role::SetGazePoint(x, y);
+    } else {
+        deskbot_role::ReleaseGaze();
+    }
+}
+#endif
+
 /* Touch gesture event callback */
 static void ui_bridge_gesture_event_cb(lv_event_t *e)
 {
@@ -127,13 +171,6 @@ static void ui_bridge_gesture_event_cb(lv_event_t *e)
             ESP_LOGW(TAG, "press but indev is NULL");
         }
         break;
-
-    case LV_EVENT_PRESSING: {
-        if (!state->active || state->handled || !indev) {
-            break;
-        }
-        break;
-    }
 
     case LV_EVENT_RELEASED:
     case LV_EVENT_PRESS_LOST: {
@@ -323,6 +360,9 @@ static void ui_bridge_base_container_event_cb(lv_event_t *e)
 {
     lv_event_code_t code = lv_event_get_code(e);
     if (code == LV_EVENT_CLICKED) {
+#if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE && DESKBOT_FACE_RASTER
+        if (lv_indev_active() && s_gaze_contact.Dragged()) return;
+#endif
         auto &app = Application::GetInstance();
         if (app.GetDeviceState() == kDeviceStateStarting &&
             !WifiStation::GetInstance().IsConnected()) {
@@ -358,11 +398,12 @@ void ui_bridge_init(Display *display)
     ui_bridge_register_page(UI_BRIDGE_PAGE_HOME, &s_base_container);
     ui_bridge_switch_page(UI_BRIDGE_PAGE_HOME);  /* Set as default page */
 
-    /* Create center icon container (100x100) for event monitoring */
+    /* Create center icon container for event monitoring */
     s_center_icon = lv_obj_create(scr);
     lv_obj_remove_style_all(s_center_icon);
-    lv_obj_set_size(s_center_icon, 100, 100);
-    lv_obj_align(s_center_icon, LV_ALIGN_CENTER, 0, 0);  /* Center the icon */
+    lv_obj_set_size(s_center_icon, DESKBOT_DISPLAY_HOME_CHAT_WIDTH, DESKBOT_DISPLAY_HOME_CHAT_HEIGHT);
+    lv_obj_align(s_center_icon, LV_ALIGN_CENTER,
+                 DESKBOT_DISPLAY_HOME_CHAT_OFFSET_X, DESKBOT_DISPLAY_HOME_CHAT_OFFSET_Y);
     lv_obj_set_style_bg_opa(s_center_icon, LV_OPA_TRANSP, 0);
     lv_obj_clear_flag(s_center_icon, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_add_flag(s_center_icon, LV_OBJ_FLAG_CLICKABLE);
@@ -370,15 +411,32 @@ void ui_bridge_init(Display *display)
     lv_obj_add_event_cb(s_center_icon, ui_bridge_base_container_event_cb, LV_EVENT_ALL, NULL);
 
     /* Create main UI (which will register its own pages) */
+    SystemInfo::LogHeapPhase("menu-before");
     alarm_create_ui();
+    SystemInfo::LogHeapPhase("menu-after");
 
     ESP_LOGI(TAG, "LVGL display bridge initialized for %dx%d", DISPLAY_WIDTH, DISPLAY_HEIGHT);
 }
 
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+#include "studio_display_lab_input.inc"
+#endif
 void ui_bridge_attach_gesture_handler(lv_indev_t *indev)
 {
     ESP_LOGI(TAG, "Attaching gesture handler to input device: %p", (void*)indev);
     lv_indev_add_event_cb(indev, ui_bridge_gesture_event_cb, LV_EVENT_ALL, NULL);
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+    deskbot_display_lab::Attach(indev);
+#endif
+#if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE && DESKBOT_FACE_RASTER
+    if (esp_lv_adapter_lock(-1) != ESP_OK) return;
+    const auto read = lv_indev_get_read_cb(indev);
+    if (read && !s_touch_read) {
+        s_touch_read = read;
+        lv_indev_set_read_cb(indev, ui_bridge_read_gaze);
+    }
+    esp_lv_adapter_unlock();
+#endif
 }
 
 bool ui_bridge_register_page(const char *page_id, lv_obj_t **container)
@@ -387,6 +445,12 @@ bool ui_bridge_register_page(const char *page_id, lv_obj_t **container)
 }
 
 bool ui_bridge_register_page_with_cycle(const char *page_id, lv_obj_t **container, bool in_cycle)
+{
+    return ui_bridge_register_page_with_visibility(page_id, container, in_cycle, nullptr);
+}
+
+bool ui_bridge_register_page_with_visibility(const char *page_id, lv_obj_t **container, bool in_cycle,
+                                             ui_bridge_page_visibility_cb_t visibility)
 {
     if (page_id == NULL) {
         ESP_LOGE(TAG, "Page ID cannot be NULL");
@@ -400,6 +464,7 @@ bool ui_bridge_register_page_with_cycle(const char *page_id, lv_obj_t **containe
             ESP_LOGW(TAG, "Page container '%s' already registered, updating", page_id);
             node->container = container;
             node->in_cycle = in_cycle;
+            node->visibility = visibility;
             return true;
         }
         node = node->next;
@@ -415,6 +480,7 @@ bool ui_bridge_register_page_with_cycle(const char *page_id, lv_obj_t **containe
     new_node->page_id = page_id;
     new_node->container = container;
     new_node->in_cycle = in_cycle;
+    new_node->visibility = visibility;
     new_node->next = s_page_list;  /* Insert at head */
     s_page_list = new_node;
 
@@ -453,6 +519,10 @@ void ui_bridge_switch_page(const char *page_id)
     });
 #endif
     esp_lv_adapter_lock(-1);
+#if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE && DESKBOT_FACE_RASTER
+    s_gaze_contact.Cancel();
+    deskbot_role::ReleaseGaze();
+#endif
 
     /* Set dummy draw mode for home page */
     lv_display_t *disp = lv_display_get_default();
@@ -463,11 +533,19 @@ void ui_bridge_switch_page(const char *page_id)
 
     /* Control visibility of all registered containers */
     ui_bridge_page_node_t *node = s_page_list;
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+    bool shown = false;
+#endif
     while (node != NULL) {
         lv_obj_t *container = *node->container;
         if (container != NULL) {
-            if (node->page_id != NULL && strcmp(node->page_id, page_id) == 0) {
+            const bool show = node->page_id != NULL && strcmp(node->page_id, page_id) == 0;
+            const bool notify_visibility = node->visibility && show == lv_obj_has_flag(container, LV_OBJ_FLAG_HIDDEN);
+            if (show) {
                 lv_obj_clear_flag(container, LV_OBJ_FLAG_HIDDEN);
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+                shown = true;
+#endif
 #if CONFIG_DESKBOT_STUDIO_RUNTIME_SNAPSHOT_ENABLE
                 studio_transition.SetPage(enable_dummy ? deskbot_studio_runtime::Page::Home
                                                        : deskbot_studio_runtime::Page::Other);
@@ -475,10 +553,15 @@ void ui_bridge_switch_page(const char *page_id)
             } else {
                 lv_obj_add_flag(container, LV_OBJ_FLAG_HIDDEN);
             }
+            if (notify_visibility) node->visibility(container, show);
         }
         node = node->next;
     }
 
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+    // The reminder paints its contents after switching the visible page.
+    if (shown && strcmp(page_id, PAGE_TIME_UP)) deskbot_display_lab::PageReady(page_id);
+#endif
     esp_lv_adapter_unlock();
 
     /* Refresh emote display if switching to home page */
@@ -490,6 +573,11 @@ void ui_bridge_switch_page(const char *page_id)
 const char *ui_bridge_get_current_page(void)
 {
     return s_current_page;
+}
+
+void ui_bridge_claim_touch_gesture(void)
+{
+    if (s_gesture_state.active) s_gesture_state.handled = true;
 }
 
 void ui_bridge_set_page_switch_callback(ui_bridge_page_switch_cb_t cb, void *user_data)

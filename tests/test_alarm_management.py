@@ -3,157 +3,354 @@ from pathlib import Path
 import subprocess
 import unittest
 
-ROOT=Path(__file__).resolve().parents[1]
-BOARD=ROOT/'firmware/body/main/boards/esp_vocat'
+ROOT = Path(__file__).resolve().parents[1]
+BOARD = ROOT / "firmware/body/main/boards/esp_vocat"
+UI = BOARD / "customer_ui"
 
-def function(source, signature):
-    start=source.index(signature)
-    brace=source.index('{',start)
-    depth=1;end=brace+1
-    while depth:
-        depth+=(source[end]=='{')-(source[end]=='}');end+=1
-    return source[start:end]
+
+def functions(filename, *signatures):
+    source = (UI / filename).read_text("utf-8")
+    bodies = []
+    for signature in signatures:
+        start = source.index(signature)
+        end = source.index("{", start) + 1
+        depth = 1
+        while depth:
+            depth += (source[end] == "{") - (source[end] == "}")
+            end += 1
+        bodies.append(source[start:end])
+    return "\n".join(bodies) + "\n"
 
 
 class AlarmTests(unittest.TestCase):
     def compile_and_run(self, source, name):
-        spec=importlib.util.spec_from_file_location('compiler',ROOT/'scripts/test-expression-e1-26-cpp.py')
-        helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
-        command,kind=helper.find_compiler();folder=ROOT/'tmp/alarm-management-cpp';folder.mkdir(exist_ok=True)
-        cc=folder/(name+'.cc');exe=folder/(name+'.exe');cc.write_text(source,encoding='utf-8')
-        result=subprocess.run(command+(['c++'] if kind=='zig-c++' else [])+['-std=c++17','-UNDEBUG',
-            '-I',str(BOARD/'customer_ui'),str(cc),'-o',str(exe)],capture_output=True,text=True,timeout=180)
-        self.assertEqual(result.returncode,0,result.stderr)
-        self.assertEqual(subprocess.run([str(exe)],timeout=10).returncode,0)
+        spec = importlib.util.spec_from_file_location("compiler", ROOT / "scripts/test-expression-e1-26-cpp.py")
+        helper = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(helper)
+        command, kind = helper.find_compiler()
+        folder = ROOT / "tmp/alarm-management-cpp"
+        folder.mkdir(parents=True, exist_ok=True)
+        cc = folder / (name + ".cc")
+        exe = folder / (name + ".exe")
+        cc.write_text(source, encoding="utf-8")
+        result = subprocess.run(command + (["c++"] if kind == "zig-c++" else []) + [
+            "-std=c++17", "-UNDEBUG", "-I", str(UI), str(cc), "-o", str(exe),
+        ], capture_output=True, text=True, timeout=180)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(subprocess.run([str(exe)], timeout=10).returncode, 0)
 
-    def test_production_timer_and_voice_controls_work_away_from_timer_page(self):
-        source=(BOARD/'customer_ui/alarm_pomodoro.cc').read_text('utf-8')
-        manager=(BOARD/'customer_ui/alarm_manager.cc').read_text('utf-8')
-        harness=r'''
+    def test_timer_arcs_are_symmetric_and_fit_lvgl_angle_range(self):
+        harness = r'''
 #include <cassert>
-#include <cstdint>
+#include <algorithm>
+constexpr int DESKBOT_TOOL_CLOCK_MAX_MINUTES = 60;
+constexpr int DESKBOT_TOOL_CLOCK_HALF_ANGLE = 134;
+struct lv_obj_t { int start, end; };
+void lv_arc_set_angles(lv_obj_t* arc, int start, int end) {
+    arc->start = start;
+    arc->end = end;
+}
+'''
+        harness += functions("clock_face.cc", "int TimerMinutesAt(", "void SetProgress(")
+        harness += r'''
+int main() {
+    assert(TimerMinutesAt(0) == 1);
+    assert(TimerMinutesAt(67) == 30 && TimerMinutesAt(360 - 67) == 30);
+    assert(TimerMinutesAt(134) == 60 && TimerMinutesAt(180) == 60);
+    lv_obj_t arc{};
+    SetProgress(&arc, -67, 67);
+    assert(arc.start == 67 && arc.end == 201);
+    SetProgress(&arc, -134, 134);
+    assert(arc.start == 0 && arc.end == 268);
+    SetProgress(&arc, 0, 360);
+    assert(arc.start == 0 && arc.end == 360);
+}
+'''
+        self.compile_and_run(harness, "clock-arc")
+
+    def test_monotonic_timer_pauses_wraps_and_only_rings_once(self):
+        harness = r'''
+#include <cassert>
+#include "clock_state.h"
+using deskbot_clock::Phase;
+deskbot_clock::Countdown countdown;
+struct lv_timer_t {};
+uint32_t now = UINT32_MAX - 500;
+uint32_t lv_tick_get() { return now; }
+int rings = 0;
+void alarm_time_up_queue_timer() { ++rings; }
+bool has_draft = false;
+int rendered_seconds = -1;
+void Update(uint32_t) {}  // The countdown runs without a visible page.
+'''
+        harness += functions("alarm_pomodoro.cc", "int Seconds(", "void Tick(")
+        harness += r'''
+int main() {
+    countdown.Prepare(1);
+    assert(Seconds(now) == 60 && countdown.phase == Phase::Ready);
+    countdown.Start(now);
+    now += 1000;
+    Tick(nullptr);
+    assert(Seconds(now) == 59 && rings == 0);
+    countdown.Pause(now);
+    now += 5000;
+    Tick(nullptr);
+    assert(Seconds(now) == 59 && countdown.phase == Phase::Paused);
+    countdown.Start(now);
+    now += 59000;
+    Tick(nullptr);
+    Tick(nullptr);
+    assert(countdown.phase == Phase::Done && Seconds(now) == 0 && rings == 1);
+    countdown.Prepare(25);
+    countdown.Start(now);
+    countdown.Clear();
+    now += 1500000;
+    Tick(nullptr);
+    assert(rings == 1);
+}
+'''
+        self.compile_and_run(harness, "clock-timer")
+
+    def test_schedules_are_independent_and_snooze_preserves_daily_time(self):
+        self.compile_and_run(r'''
+#include <cassert>
+#include "clock_state.h"
+using namespace deskbot_clock;
+int main() {
+    constexpr auto now = kValidEpoch + 3600;
+    Alarm daily{480}, once{750, false, true};
+    assert(!daily.Active() && !once.Active());
+    assert(daily.Poll(now, 1, 480) == Due::None);
+    daily.Edit(480, true, false, 0);
+    once.Edit(480, true, true, now);
+    assert(daily.Poll(0, 1, 480) == Due::None);
+    assert(daily.Poll(now, 1, 480) == Due::Scheduled);
+    assert(once.Poll(now, 1, 480) == Due::Scheduled);
+    assert(daily.Active() && !once.Active());
+    assert(daily.Poll(now + 1, 1, 480) == Due::None);
+    daily.snooze_at = now + 300;
+    assert(daily.Poll(now + 299, 1, 484) == Due::None);
+    assert(daily.Poll(now + 300, 1, 485) == Due::Snoozed);
+    assert(daily.minute == 480 && daily.Active() && once.minute == 480);
+    assert(daily.Poll(now + 301, 1, 485) == Due::None);
+    assert(daily.Poll(now + 86400, 2, 480) == Due::Scheduled);
+    once.snooze_at = now + 86400 + 300;
+    once.Edit(once.minute, false, once.once, 0);
+    assert(!once.Active() && once.Poll(now + 86400 + 300, 2, 485) == Due::None);
+}
+''', "clock-schedules")
+
+    def test_reminder_queue_cancel_and_snooze_dispatch(self):
+        harness = r'''
+#include <array>
+#include <cassert>
+#include "clock_state.h"
+using namespace deskbot_clock;
+struct lv_event_t {};
+constexpr int kTimer = kAlarmCount;
+struct Reminder {
+    int index = -1;
+    int minute = 0;
+    bool snoozed = false;
+};
+std::array<Reminder, kAlarmCount + 1> queue{};
+std::size_t length = 0;
+Reminder current;
+void ShowNext() {
+    current = length ? queue[0] : Reminder{};
+    if (!length) return;
+    for (std::size_t i = 1; i < length; ++i) queue[i - 1] = queue[i];
+    --length;
+}
+int timer = 0, snoozed_clock = -1;
+bool saved = true;
+int* status = nullptr;
+namespace face { void SetText(int*, const char*) { assert(!saved); } }
+void alarm_pomodoro_start_minutes(int minutes) { timer = minutes; }
+bool alarm_sleep_24h_snooze(int index) { snoozed_clock = index; return saved; }
+'''
+        harness += functions("alarm_end.cc", "void Enqueue(", "void Cancel(", "void Stop(", "void Snooze(")
+        harness += r'''
+int main() {
+    Enqueue({0, 480, false});
+    Enqueue({1, 480, false});
+    Enqueue({1, 480, false});
+    Enqueue({kTimer, 0, false});
+    assert(current.index == 0 && length == 2);
+    Stop(nullptr);
+    assert(current.index == 1 && length == 1);
+    saved = false;
+    Snooze(nullptr);
+    assert(snoozed_clock == 1 && current.index == 1 && length == 1);
+    saved = true;
+    Snooze(nullptr);
+    assert(snoozed_clock == 1 && current.index == kTimer && length == 0);
+    Enqueue({1, 485, true});
+    Cancel(-1, true);
+    assert(current.index == kTimer && length == 0);
+    Snooze(nullptr);
+    assert(timer == kSnoozeMinutes && current.index == -1);
+    Enqueue({1, 490, false});
+    Enqueue({0, 500, false});
+    Cancel(1, false);
+    assert(current.index == 0);
+    Cancel(-1, true);
+    assert(current.index == -1 && length == 0);
+}
+'''
+        self.compile_and_run(harness, "clock-reminders")
+
+    def test_voice_tools_read_and_cancel_the_current_records(self):
+        tools = (BOARD / "dev_tools.cc").read_text("utf-8")
+        clock = (UI / "alarm_sleep_24h.cc").read_text("utf-8")
+        for text in ("self.alarm.list", "self.alarm.set", "self.alarm.update", "self.alarm.cancel",
+                     "alarm_sleep_24h_list(records)", "alarm_sleep_24h_add(",
+                     "alarm_sleep_24h_update(", "alarm_get_pomodoro_state(",
+                     "alarm_cancel(properties"):
+            self.assertIn(text, tools)
+        for text in ('nvs_set_blob(handle, "clock_records"', 'legacy.GetInt("schema", 0)',
+                     'legacy.GetBool("enabled", false)', "record.Poll(now, day, minute)"):
+            self.assertIn(text, clock)
+        harness = r'''
+#include <cassert>
 #include <cstring>
-#define ESP_LOGI(...) ((void)0)
-#define PAGE_POMODORO "POMODORO"
-#define PAGE_TIME_UP "TIME_UP"
-#define TIMER_MAX_SECONDS 3600
-enum {TIMER_STATE_RUNNING,TIMER_STATE_END};
-struct lv_timer_t {void* data;bool paused=false;};
-struct alarm_pomodoro_ui_t {int32_t remaining_seconds=0;bool was_running_before_zero=false;
-    void* time_min_label=nullptr;void* time_sec_label=nullptr;void* progress_arc=nullptr;lv_timer_t* timer=nullptr;};
-alarm_pomodoro_ui_t s_pomodoro_ui;
-int rings=0,draws=0,locks=0;const char* page="HOME";
-void* lv_timer_get_user_data(lv_timer_t* t){return t->data;}
-bool lv_timer_get_paused(lv_timer_t* t){return t->paused;}
-void lv_timer_pause(lv_timer_t* t){t->paused=true;}
-void esp_lv_adapter_lock(int){++locks;}
-void esp_lv_adapter_unlock(){assert(locks>0);--locks;}
-const char* ui_bridge_get_current_page(){return page;}
-void pomodoro_set_state(alarm_pomodoro_ui_t*,int){}
-void lv_label_set_text_fmt(void*,const char*,int){++draws;}
-void lv_label_set_text(void*,const char*){++draws;}
-void lv_arc_set_angles(void*,int,int){++draws;}
-void update_knob_positions(alarm_pomodoro_ui_t*){++draws;}
-void alarm_time_up_set_origin(const char*){++rings;}
-void main_ui_switch_page(const char* p){page=p;}
-void alarm_pomodoro_start(){if(s_pomodoro_ui.timer)s_pomodoro_ui.timer->paused=false;}
-void alarm_pomodoro_pause(){if(s_pomodoro_ui.timer)s_pomodoro_ui.timer->paused=true;}
+int canceled = -2;
+int timer = 0;
+bool save = true;
+bool alarm_sleep_24h_cancel(int index) { canceled = index; return save; }
+void alarm_pomodoro_reset_to_zero() { ++timer; }
 '''
-        for signature in ('static void timer_tick_cb(', 'bool alarm_pomodoro_get_status('):
-            harness+=function(source,signature)+'\n'
-        for signature in ('bool alarm_resume_pomodoro(', 'bool alarm_pause_pomodoro('):
-            harness+=function(manager,signature)+'\n'
-        harness+=r'''
-int main(){
-    lv_timer_t timer{&s_pomodoro_ui};s_pomodoro_ui.timer=&timer;
-    s_pomodoro_ui.remaining_seconds=2;
-    assert(alarm_pause_pomodoro()&&timer.paused&&!strcmp(page,"HOME"));
-    assert(alarm_resume_pomodoro()&&!timer.paused&&!strcmp(page,"HOME"));
-    timer_tick_cb(&timer);assert(s_pomodoro_ui.remaining_seconds==1&&draws==0&&rings==0);
-    int32_t seconds=0;bool running=false;
-    assert(alarm_pomodoro_get_status(&seconds,&running)&&seconds==1&&running);
-    timer_tick_cb(&timer);timer_tick_cb(&timer);
-    assert(s_pomodoro_ui.remaining_seconds==0&&timer.paused&&rings==1&&!strcmp(page,PAGE_TIME_UP));
-    timer_tick_cb(&timer);assert(rings==1); // no duplicate reminder
-    page="HOME";s_pomodoro_ui.was_running_before_zero=false;timer.paused=false;
-    timer_tick_cb(&timer);assert(rings==1&&!strcmp(page,"HOME")); // cancel/reset does not ring
-    assert(locks==0);
+        harness += functions("alarm_manager.cc", "bool alarm_cancel(")
+        harness += r'''
+int main() {
+    assert(!alarm_cancel(nullptr) && !alarm_cancel("unknown"));
+    assert(alarm_cancel("sleep") && canceled == 0 && timer == 0);
+    assert(alarm_cancel("sleep2") && canceled == 1 && timer == 0);
+    assert(alarm_cancel("pomodoro") && canceled == 1 && timer == 1);
+    assert(alarm_cancel("all") && canceled == -1 && timer == 2);
+    save = false;
+    assert(!alarm_cancel("sleep2") && timer == 2);
 }
 '''
-        self.compile_and_run(harness,'timer-integration')
+        self.compile_and_run(harness, "clock-voice-cancel")
 
-    def test_disabled_daily_alarm_still_refreshes_visible_sleep_page(self):
-        source=(BOARD/'customer_ui/alarm_sleep_24h.cc').read_text('utf-8')
-        harness=r'''
-#include "alarm_state.h"
+    def test_voice_alarm_scheduling_and_mode_edits(self):
+        harness = r'''
 #include <cassert>
-#include <cstdint>
+#include <array>
 #include <ctime>
+#include "clock_state.h"
 #ifdef _WIN32
-static tm* localtime_r(const time_t* now,tm* out){*out=*std::localtime(now);return out;}
+static std::tm* localtime_r(const std::time_t* value, std::tm* output) {
+    const auto* local = std::localtime(value);
+    if (!local) return nullptr;
+    *output = *local;
+    return output;
+}
 #endif
-#define ESP_LOGI(...) ((void)0)
-#define PAGE_SLEEP "SLEEP"
-#define PAGE_TIME_UP "TIME_UP"
-#define LV_OBJ_FLAG_HIDDEN 1
-struct alarm_sleep_24h_ui_t {void* container;bool has_jumped_to_time_up=false;int start_angle=0,end_angle=120;};
-struct lv_timer_t {void* data;};
-deskbot_alarm::Daily s_daily;int32_t s_sleep_end_hour=8,s_sleep_end_min=0;
-int redraws=0,rings=0;bool hidden=false;int32_t hh=8,mm=0;
-void* lv_timer_get_user_data(lv_timer_t* t){return t->data;}
-void get_current_time(int32_t* h,int32_t* m){*h=hh;*m=mm;}
-bool lv_obj_has_flag(void*,int){return hidden;}
-void update_start_time_display(alarm_sleep_24h_ui_t*){++redraws;}
-void update_range_from_angles(alarm_sleep_24h_ui_t*,bool){++redraws;}
-void alarm_time_up_set_origin(const char*){++rings;}
-void main_ui_switch_page(const char*){}
-'''+function(source,'static void time_update_timer_cb(')+r'''
-int main(){
-    alarm_sleep_24h_ui_t ui{reinterpret_cast<void*>(1)};lv_timer_t timer{&ui};
-    time_update_timer_cb(&timer);assert(redraws==2&&rings==0);
-    hidden=true;time_update_timer_cb(&timer);assert(redraws==2&&rings==0);
-    assert(s_daily.Set(8,0));time_update_timer_cb(&timer);assert(rings==1);
-    time_update_timer_cb(&timer);assert(rings==1);
-    s_daily.Cancel();time_update_timer_cb(&timer);assert(rings==1);
+struct lv_obj_t;
+'''
+        harness += (UI / "alarm_sleep_24h.h").read_text("utf-8").replace('#include "lvgl.h"', '')
+        harness += r'''
+using deskbot_clock::Alarm;
+constexpr int kCount = DESKBOT_CLOCK_ALARM_COUNT;
+std::array<Alarm, kCount> alarms{{{480}, {750, false, true}}};
+std::time_t LocalTime(int year, int month, int day, int hour, int minute, int second = 0) {
+    std::tm local{};
+    local.tm_year = year - 1900;
+    local.tm_mon = month - 1;
+    local.tm_mday = day;
+    local.tm_hour = hour;
+    local.tm_min = minute;
+    local.tm_sec = second;
+    local.tm_isdst = -1;
+    return std::mktime(&local);
+}
+std::time_t clock_now = LocalTime(2026, 12, 18, 15, 0, 10);
+std::time_t TestTime(std::time_t*) { return clock_now; }
+#define time(value) TestTime(value)
+struct lv_event_t { void* user_data; };
+void* lv_event_get_user_data(lv_event_t* event) { return event->user_data; }
+bool locked = false, save_ok = true, pending[kCount]{};
+int writes = 0, selected = 0, draft = -1;
+bool visible = false;
+void* status = nullptr;
+struct { void Cancel() {} } adjust;
+namespace face { void SetText(void*, const char*) {} }
+constexpr int ESP_OK = 0;
+int esp_lv_adapter_lock(int) { assert(!locked); locked = true; return ESP_OK; }
+void esp_lv_adapter_unlock() { assert(locked); locked = false; }
+bool Save() { assert(locked); ++writes; return save_ok; }
+void Update() { assert(locked); }
+void alarm_time_up_cancel_clock(int index) { pending[index] = false; }
+bool alarm_time_up_clock_pending(int index) { assert(locked); return pending[index]; }
+'''
+        harness += functions(
+            "alarm_sleep_24h.cc",
+            "int LocalDay(", "int64_t NextAt(", "deskbot_clock_alarm_info_t Describe(",
+            "bool Commit(", "bool Edit(", "bool ChangeRepeat(", "void Repeat(",
+            "bool alarm_sleep_24h_list(",
+            "deskbot_clock_alarm_result_t alarm_sleep_24h_add(",
+            "deskbot_clock_alarm_result_t alarm_sleep_24h_update(",
+        )
+        harness += r'''
+int main() {
+    const auto now = clock_now;
+    assert(NextAt(now, 16 * 60) == LocalTime(2026, 12, 18, 16, 0));
+    assert(NextAt(now, 14 * 60) == LocalTime(2026, 12, 19, 14, 0));
+    assert(NextAt(now, 15 * 60) == LocalTime(2026, 12, 19, 15, 0));
+    assert(NextAt(LocalTime(2026, 12, 31, 23, 59), 0) == LocalTime(2027, 1, 1, 0, 0));
+
+    int index = -1;
+    deskbot_clock_alarm_info_t answer{};
+    assert(alarm_sleep_24h_add(14, 0, true, &index, &answer) == CLOCK_ALARM_OK);
+    assert(index == 0 && answer.once && answer.next_at == LocalTime(2026, 12, 19, 14, 0));
+    assert(alarm_sleep_24h_add(14, 0, true, &index, &answer) == CLOCK_ALARM_OK);
+    assert(index == 0 && writes == 1);
+    assert(alarm_sleep_24h_add(16, 0, false, &index, &answer) == CLOCK_ALARM_OK);
+    assert(index == 1 && !answer.once && answer.next_at == LocalTime(2026, 12, 18, 16, 0));
+    assert(alarm_sleep_24h_add(17, 0, true, &index, &answer) == CLOCK_ALARM_FULL && writes == 2);
+
+    alarms[0].snooze_at = now + 300;
+    assert(alarm_sleep_24h_update(0, -1, -1, CLOCK_ALARM_DAILY, &answer) == CLOCK_ALARM_OK);
+    assert(!answer.once && answer.hour == 14 && answer.snoozed && answer.next_is_snooze);
+    assert(answer.next_at == now + 300 && alarms[0].next_at == 0);
+    assert(alarm_sleep_24h_update(0, -1, -1, CLOCK_ALARM_ONCE, &answer) == CLOCK_ALARM_OK);
+    assert(answer.once && answer.next_is_snooze && alarms[0].next_at == LocalTime(2026, 12, 19, 14, 0));
+    assert(esp_lv_adapter_lock(-1) == ESP_OK);
+    lv_event_t daily_button{nullptr};
+    Repeat(&daily_button);
+    esp_lv_adapter_unlock();
+    assert(!alarms[0].once && alarms[0].minute == 14 * 60 && alarms[0].snooze_at == now + 300);
+    assert(alarm_sleep_24h_update(0, -1, -1, CLOCK_ALARM_ONCE, &answer) == CLOCK_ALARM_OK);
+    assert(answer.once && answer.next_is_snooze);
+    assert(alarm_sleep_24h_update(0, 17, 10, CLOCK_ALARM_KEEP, &answer) == CLOCK_ALARM_OK);
+    assert(answer.once && !answer.snoozed && answer.next_at == LocalTime(2026, 12, 18, 17, 10));
+    assert(alarms[1].enabled && !alarms[1].once && alarms[1].minute == 16 * 60);
+
+    save_ok = false;
+    assert(alarm_sleep_24h_update(0, 18, 0, CLOCK_ALARM_DAILY, &answer) == CLOCK_ALARM_SAVE_FAILED);
+    assert(alarms[0].once && alarms[0].minute == 17 * 60 + 10 && !locked);
+    save_ok = true;
+    clock_now = LocalTime(2026, 12, 18, 17, 10);
+    assert(alarms[0].Poll(clock_now, 123, 17 * 60 + 10) == deskbot_clock::Due::Scheduled);
+    assert(!alarms[0].enabled);
+    pending[0] = true;
+    assert(alarm_sleep_24h_add(18, 0, true, &index, &answer) == CLOCK_ALARM_FULL);
+    pending[0] = false;
+    assert(alarm_sleep_24h_add(18, 0, true, &index, &answer) == CLOCK_ALARM_OK && index == 0);
+
+    deskbot_clock_alarm_info_t listed[kCount]{};
+    assert(alarm_sleep_24h_list(listed));
+    assert(listed[0].next_at == LocalTime(2026, 12, 18, 18, 0));
+    assert(listed[1].next_at == LocalTime(2026, 12, 19, 16, 0));
+    clock_now = 0;
+    assert(alarm_sleep_24h_list(listed));
+    assert(listed[0].enabled && listed[0].next_at == 0);
 }
 '''
-        self.compile_and_run(harness,'sleep-integration')
-
-    def test_daily_default_cancel_repeat_boundaries_with_production_state(self):
-        spec=importlib.util.spec_from_file_location('compiler',ROOT/'scripts/test-expression-e1-26-cpp.py')
-        helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
-        command,kind=helper.find_compiler();folder=ROOT/'tmp/alarm-management-cpp';folder.mkdir(exist_ok=True)
-        exe=folder/'alarm.exe'
-        result=subprocess.run(command+(['c++'] if kind=='zig-c++' else [])+['-std=c++17','-UNDEBUG',
-            '-I',str(BOARD/'customer_ui'),str(ROOT/'tests/cpp/alarm_state_test.cc'),'-o',str(exe)],capture_output=True,text=True,timeout=180)
-        self.assertEqual(result.returncode,0,result.stderr)
-        self.assertEqual(subprocess.run([str(exe)],timeout=10).returncode,0)
-
-    def test_tools_and_single_alarm_source_are_connected(self):
-        tools=(BOARD/'dev_tools.cc').read_text('utf-8');sleep=(BOARD/'customer_ui/alarm_sleep_24h.cc').read_text('utf-8')
-        manager=(BOARD/'customer_ui/alarm_manager.cc').read_text('utf-8')
-        pomodoro=(BOARD/'customer_ui/alarm_pomodoro.cc').read_text('utf-8')
-        self.assertIn('self.alarm.list',tools);self.assertIn('self.alarm.cancel',tools)
-        self.assertIn('alarm_get_sleep_state',tools);self.assertIn('alarm_cancel(properties',tools)
-        self.assertIn('settings.GetBool("enabled",false)',sleep)
-        self.assertIn('s_daily.Due(',sleep)
-        self.assertIn('RestoreOrMigrate(settings.GetInt("schema",0)',sleep)
-        self.assertIn('Migrated legacy alarms: all existing alarms disabled',sleep)
-        self.assertIn('settings.SetInt("schema", 1);',sleep)
-        self.assertIn('settings.SetBool("enabled", s_daily.enabled);',sleep)
-        self.assertIn('alarm_sleep_24h_get_state(hour,minute,enabled)',manager)
-        self.assertIn('update_range_from_angles(ui, true);  /* Display toggle must not arm an alarm. */',sleep)
-        self.assertIn('/* The delegated operations own the LVGL lock. Do not hold it across them. */',manager)
-        self.assertIn('/* Update UI after releasing the lock; the helper acquires it when needed. */',sleep)
-        self.assertIn('alarm_sleep_24h_update_ui_internal(end_hour, end_min);',sleep)
-        self.assertLess(sleep.index('esp_lv_adapter_unlock();\n\n    /* Update UI after releasing the lock'),
-                        sleep.index('alarm_sleep_24h_update_ui_internal(end_hour, end_min);'))
-        # The timer callback must advance even when the UI is on another page.
-        self.assertNotIn('return;\n    }\n\n    if (ui->remaining_seconds > 0)', pomodoro)
-        self.assertIn('ui_bridge_get_current_page()', pomodoro)
-        callback=sleep[sleep.index('static void time_update_timer_cb'):sleep.index('static void center_btn_event_handler')]
-        self.assertIn('if (lv_obj_has_flag(ui->container, LV_OBJ_FLAG_HIDDEN))',callback)
-        self.assertIn('update_range_from_angles(ui, true);',callback)
+        self.compile_and_run(harness, "clock-voice-schedule")
 
 
-if __name__=='__main__':unittest.main()
+if __name__ == "__main__":
+    unittest.main()

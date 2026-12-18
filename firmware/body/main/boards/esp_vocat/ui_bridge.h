@@ -3,6 +3,7 @@
 
 #include "lvgl.h"
 #include "config.h"
+#include "deskbot_display_menu_layout.h"
 
 /**
  * @file ui_bridge.h
@@ -17,15 +18,18 @@
 
 /* Gesture detection constants */
 #define UI_BRIDGE_GESTURE_LONG_PRESS_TIME_MS     500      /* Long press duration in milliseconds */
-#define UI_BRIDGE_GESTURE_SWIPE_THRESHOLD        30       /* Minimum distance for swipe detection */
+#define UI_BRIDGE_GESTURE_SWIPE_THRESHOLD        DESKBOT_DISPLAY_SWIPE_MIN_DISTANCE
 
 /* Gesture start position validation constants */
-#define UI_BRIDGE_EDGE_THRESHOLD                 30       /* Distance from edge to be considered edge region */
-#define UI_BRIDGE_CENTER_RANGE                   50       /* Range around center (±50 pixels) */
-#define UI_BRIDGE_CENTER_X                       (DISPLAY_WIDTH / 2)   /* Center X coordinate */
-#define UI_BRIDGE_CENTER_Y                       (DISPLAY_HEIGHT / 2)  /* Center Y coordinate */
+#define UI_BRIDGE_EDGE_THRESHOLD                 DESKBOT_DISPLAY_SWIPE_EDGE_DEPTH
+#define UI_BRIDGE_CENTER_RANGE                   DESKBOT_DISPLAY_SWIPE_CENTER_HALF_RANGE
+#define UI_BRIDGE_CENTER_X                       (DESKBOT_DISPLAY_SCREEN_WIDTH / 2)
+#define UI_BRIDGE_CENTER_Y                       (DESKBOT_DISPLAY_SCREEN_HEIGHT / 2)
 
 #ifdef __cplusplus
+static_assert(DISPLAY_WIDTH == DESKBOT_DISPLAY_SCREEN_WIDTH &&
+              DISPLAY_HEIGHT == DESKBOT_DISPLAY_SCREEN_HEIGHT,
+              "The menu layout must match the board display");
 class Display;
 extern "C" {
 #endif
@@ -102,6 +106,11 @@ bool ui_bridge_register_page(const char *page_id, lv_obj_t **container);
  */
 bool ui_bridge_register_page_with_cycle(const char *page_id, lv_obj_t **container, bool in_cycle);
 
+/* Visibility callbacks run under the LVGL lock and should defer I/O. */
+typedef void (*ui_bridge_page_visibility_cb_t)(lv_obj_t* container, bool visible);
+bool ui_bridge_register_page_with_visibility(const char *page_id, lv_obj_t **container, bool in_cycle,
+                                             ui_bridge_page_visibility_cb_t visibility);
+
 /**
  * @brief Switch to specified page
  *
@@ -117,6 +126,7 @@ void ui_bridge_switch_page(const char *page_id);
  * @return Current page ID, or NULL if no page is active
  */
 const char *ui_bridge_get_current_page(void);
+void ui_bridge_claim_touch_gesture(void);
 
 /**
  * @brief Set page switch callback for custom handling

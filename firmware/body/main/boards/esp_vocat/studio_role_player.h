@@ -5,25 +5,30 @@
 
 namespace deskbot_role {
 enum class Block : uint8_t { Menu = 1, Listening = 2, Sleep = 4 };
+struct Owners {
+    uint8_t blocked = 0;
+    bool listening = false;
+};
 // Read the synchronized owner snapshot before acquiring the Emote lock. Unknown
 // or transitioning channels pause until a subsequent settled snapshot arrives.
-inline uint8_t OwnerBlockers(const deskbot_studio_runtime::Snapshot& snapshot) {
+inline Owners ReadOwners(const deskbot_studio_runtime::Snapshot& snapshot) {
     using deskbot_studio_runtime::Page;
     constexpr auto settled = deskbot_studio_runtime::Phase::Settled;
-    uint8_t result = 0;
+    Owners result;
     const auto& page = snapshot.page;
     const auto& app = snapshot.application;
     if (!page.revision || page.phase != settled || page.value != static_cast<uint8_t>(Page::Home))
-        result |= static_cast<uint8_t>(Block::Menu);
+        result.blocked |= static_cast<uint8_t>(Block::Menu);
     if (!app.revision || app.phase != settled || app.value > kDeviceStateFatalError ||
-        !deskbot_studio_runtime::KnownApplication(static_cast<DeviceState>(app.value)) ||
-        app.value == kDeviceStateListening)
-        result |= static_cast<uint8_t>(Block::Listening);
+        !deskbot_studio_runtime::KnownApplication(static_cast<DeviceState>(app.value)))
+        result.blocked |= static_cast<uint8_t>(Block::Listening);
+    else
+        result.listening = app.value == kDeviceStateListening;
     return result;
 }
 using Schedule = void (*)(uint64_t ticket);
 // The mount owner supplies current blockers even after the old runtime was reset.
-LoadResult Configure(emote_handle_t handle, Schedule schedule, uint8_t initial_blocked);
+LoadResult Configure(emote_handle_t handle, Schedule schedule, Owners owners);
 void Reset(emote_handle_t handle);
 bool Request(emote_handle_t handle, const char* semantic, esp_err_t& result);
 // Explicit playback events may replay the same semantic; status refreshes use Request.
@@ -31,7 +36,14 @@ bool Replay(emote_handle_t handle, const char* semantic, esp_err_t& result);
 bool Cancel(emote_handle_t handle);
 bool Select(emote_handle_t handle, const char* role_id);
 void SetBlocked(emote_handle_t handle, Block reason, bool value);
-void SyncOwners(emote_handle_t handle, uint8_t owner_blocked);
+void SetListening(emote_handle_t handle, bool listening);
+#if DESKBOT_FACE_RASTER
+void SetGazePoint(int x, int y);
+void ReleaseGaze();
+void SetVoiceGaze(uint32_t point, int64_t sampled_us);
+void ClearVoiceGaze();
+#endif
+void SyncOwners(emote_handle_t handle, Owners owners);
 void OnFrame(emote_handle_t handle, gfx_player_event_t event, const void* object);
 void Drain(emote_handle_t handle, uint64_t ticket);
 void Poll(emote_handle_t handle);

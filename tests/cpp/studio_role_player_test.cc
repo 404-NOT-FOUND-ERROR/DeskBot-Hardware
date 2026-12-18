@@ -15,6 +15,12 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#if DESKBOT_TEST_DAILY_INTERACTION
+#include "speech_progress_watchdog.h"
+#include <esp_log.h>
+#include <functional>
+#include <utility>
+#endif
 #if DESKBOT_LAYERED_FACE
 #include "studio_layered_gfx.h"
 static gfx_anim_surface_t surface{};
@@ -74,9 +80,15 @@ std::string SourceName() {
     for (const auto& row : files) if (row.second.data() == source) return row.first;
     return "";
 }
+#if DESKBOT_TEST_DAILY_INTERACTION
+#include "daily_interaction_driver.inc"
+#endif
 void Print(int result) {
     auto snapshot = Read(&handle); assert(depth == 0);
     std::cout << "{";
+#if DESKBOT_TEST_DAILY_INTERACTION
+    daily_interaction::PrintInputState();
+#endif
 #if DESKBOT_LAYERED_FACE
     std::cout << "\"dirty_pixels\":" << dirty_pixels << ",\"dirty_areas\":" << dirty_areas
         << ",\"listen_mask\":" << (listen_mask?"true":"false") << ",";
@@ -227,7 +239,13 @@ void InstalledTick() {
     playing=anim.is_playing; cursor=anim.current_frame;
 #if DESKBOT_LAYERED_FACE
     if(surface.draw && playing && visible && !overlay) {
-        ++depth;uint16_t pixels[360];assert(surface.draw(surface.context,0,180,360,1,pixels,360,false)==ESP_OK);--depth;
+        ++depth;
+        uint16_t pixels[360];
+        assert(surface.draw(surface.context,0,180,360,1,pixels,360,false)==ESP_OK);
+        --depth;
+#if DESKBOT_TEST_DAILY_INTERACTION
+        daily_interaction::RecordFrame(pixels);
+#endif
     }
 #endif
 }
@@ -260,8 +278,8 @@ int main(int argc, char** argv) {
     assert(deskbot_asset_layout::Configure(&handle));
     cJSON_Hooks hooks{JsonAlloc,JsonFree}; cJSON_InitHooks(&hooks);
     auto schedule=[](uint64_t token) { assert(depth > 0); if(token) queued.push_back(token); else ++observations; };
-    uint8_t owner_blocked = 0;
-    Configure(&handle,schedule,owner_blocked);
+    Owners current_owners;
+    Configure(&handle,schedule,current_owners);
     std::istringstream commands(argv[2]); std::string command;
     while (std::getline(commands,command,',')) {
         int result=ESP_OK;
@@ -278,7 +296,7 @@ int main(int argc, char** argv) {
         else if (command=="finish-queued") Finish(false);
         else if (command=="pump") Pump();
         else if (command=="reset") Reset(&handle);
-        else if (command=="configure") Configure(&handle,schedule,owner_blocked);
+        else if (command=="configure") Configure(&handle,schedule,current_owners);
         else if (command=="cancel") result=Cancel(&handle)?0:1;
         else if (command.rfind("system:",0)==0) {
             const auto* name=command.c_str()+7;
@@ -296,9 +314,10 @@ int main(int argc, char** argv) {
                 if (command=="owners:transitioning") owners.application.phase=deskbot_studio_runtime::Phase::Transitioning;
                 if (command=="owners:invalid") owners.application.value=255;
             }
-            const auto mask=OwnerBlockers(owners);
-            owner_blocked=(owner_blocked & static_cast<uint8_t>(Block::Sleep)) | mask;
-            SyncOwners(&handle,mask); Poll(&handle);
+            Owners next=ReadOwners(owners);
+            next.blocked |= current_owners.blocked & static_cast<uint8_t>(Block::Sleep);
+            current_owners=next;
+            SyncOwners(&handle,current_owners); Poll(&handle);
         }
         else if (command=="overlay-on") { overlay=true; Poll(&handle); }
         else if (command=="overlay-off") { overlay=false; Poll(&handle); }
@@ -307,10 +326,18 @@ int main(int argc, char** argv) {
             const auto reason=command.rfind("menu",0)==0 ? Block::Menu : command.rfind("listen",0)==0 ? Block::Listening : Block::Sleep;
             const uint8_t bit=static_cast<uint8_t>(reason);
             const bool value=command.size()>3 && command.substr(command.size()-3)=="-on";
-            if (value) owner_blocked|=bit; else owner_blocked&=static_cast<uint8_t>(~bit);
-            SetBlocked(&handle,reason,value);
+            if (reason==Block::Listening) {
+                current_owners.listening=value;
+                SetListening(&handle,value);
+            } else {
+                if (value) current_owners.blocked|=bit; else current_owners.blocked&=static_cast<uint8_t>(~bit);
+                SetBlocked(&handle,reason,value);
+            }
         }
         else if (command=="other-event") { gfx_obj_t other; OnFrame(&handle,GFX_PLAYER_EVENT_ALL_FRAME_DONE,&other); }
+#if DESKBOT_TEST_DAILY_INTERACTION
+        else if (daily_interaction::RunInput(command)) {}
+#endif
         else { bool handled=Request(&handle,command.c_str(),result); if (!handled) result=2; }
         Print(result);
     }

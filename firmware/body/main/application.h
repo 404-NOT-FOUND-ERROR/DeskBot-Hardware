@@ -7,6 +7,7 @@
 #include <esp_timer.h>
 
 #include <string>
+#include <atomic>
 #include <mutex>
 #include <deque>
 #include <memory>
@@ -15,13 +16,13 @@
 #include "ota.h"
 #include "audio_service.h"
 #include "device_state_event.h"
+#include "speech_progress_watchdog.h"
 
 
 #define MAIN_EVENT_SCHEDULE (1 << 0)
 #define MAIN_EVENT_SEND_AUDIO (1 << 1)
 #define MAIN_EVENT_WAKE_WORD_DETECTED (1 << 2)
 #define MAIN_EVENT_VAD_CHANGE (1 << 3)
-#define MAIN_EVENT_ERROR (1 << 4)
 #define MAIN_EVENT_CHECK_NEW_VERSION_DONE (1 << 5)
 #define MAIN_EVENT_CLOCK_TICK (1 << 6)
 
@@ -43,7 +44,7 @@ public:
 
     void Start();
     void MainEventLoop();
-    DeviceState GetDeviceState() const { return device_state_; }
+    DeviceState GetDeviceState() const { return device_state_.load(); }
     bool IsVoiceDetected() const { return audio_service_.IsVoiceDetected(); }
     void Schedule(std::function<void()> callback);
     void SetDeviceState(DeviceState state);
@@ -72,23 +73,35 @@ private:
     std::unique_ptr<Protocol> protocol_;
     EventGroupHandle_t event_group_ = nullptr;
     esp_timer_handle_t clock_timer_handle_ = nullptr;
-    volatile DeviceState device_state_ = kDeviceStateUnknown;
+    std::atomic<DeviceState> device_state_{kDeviceStateUnknown};
     ListeningMode listening_mode_ = kListeningModeAutoStop;
     AecMode aec_mode_ = kAecOff;
-    std::string last_error_message_;
     AudioService audio_service_;
+    // The event loop owns session transitions. Network callbacks read the current identity.
+    std::atomic<bool> audio_session_open_{false};
+    std::atomic<uint32_t> audio_session_generation_{0};
+    std::atomic<uint32_t> speech_packets_received_{0};
+    std::atomic<uint32_t> speech_packets_queued_{0};
+    SpeechProgressWatchdog speech_progress_watchdog_;
+    bool reply_stop_pending_ = false;
 
     bool has_server_time_ = false;
     bool aborted_ = false;
-    int clock_ticks_ = 0;
+    std::atomic<int> clock_ticks_{0};
     TaskHandle_t check_new_version_task_handle_ = nullptr;
     TaskHandle_t main_event_loop_task_handle_ = nullptr;
 
     void OnWakeWordDetected();
+    void HandleVoiceWake(const std::string& wake_word);
     void CheckNewVersion(Ota& ota);
     void CheckAssetsVersion();
     void ShowActivationCode(const std::string& code, const std::string& message);
     void SetListeningMode(ListeningMode mode);
+    bool OpenAudioChannel();
+    void CloseAudioChannel(bool notify_peer = true);
+    bool IsCurrentAudioSession(uint32_t generation) const;
+    void OnAudioChannelClosed();
+    void CheckSpeechProgress();
 };
 
 

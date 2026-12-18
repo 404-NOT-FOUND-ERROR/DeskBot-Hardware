@@ -4,6 +4,7 @@ from pathlib import Path
 
 from protocol import airboat_role_deployment as paired
 from protocol import studio_app_deployment as app
+from protocol import studio_resource_package as resources
 from protocol import display_clock_e3f9d3 as display
 from protocol.storage_capacity import image_facts
 
@@ -92,7 +93,11 @@ class ReviewedTrial:
         return dict(image=self.reviewed_candidate(), candidate=dict(variant=self.EDITION,
                     bytes=self.pins['candidate_bytes'], sha256=self.pins['candidate_sha256'],
                     app_elf_sha256=self.pins['app_elf_sha256']),
-                    build_report_sha256=app.sha(raw), offline_report_sha256=None, path_audit_sha256=None)
+                    build_report_sha256=app.sha(raw), offline_report_sha256=None, path_audit_sha256=None,
+                    display_lab=report.get('display_lab') is True,
+                    display_tools=report.get('display_tools') is True,
+                    display_presentation_timing=report.get('display_presentation_timing') is True,
+                    frame_timing=report.get('frame_timing') is True)
 
     def check_display_boot(self, log):
         display.check_display_boot(log)
@@ -102,8 +107,39 @@ class ReviewedTrial:
             raise ValueError('wifi_trial_worker_not_started')
 
 
+def installed_wifi_app(folder):
+    """Read an installed App-only transaction and its verified resource bytes."""
+    saved = app.load(folder)
+    journal = app.Journal(folder, saved).load()
+    receipt = json.loads((folder / 'install-result.json').read_bytes())
+    pins = json.loads((folder / 'wifi-pins.json').read_bytes())
+    elf = app_elf(saved.image)
+    if (not journal or journal['phase'] != 'installed' or receipt['result'] != 'candidate_installed'
+            or not all(receipt['readback'].get(key) is True for key in (
+                'app_byte_equal', 'static_outside_app_equal', 'nvs_equal'))
+            or receipt['boot'].get('firmware_matches_candidate') is not True
+            or receipt['readback'].get('app_sha256') != app.sha(saved.candidate)
+            or pins['app_elf_sha256'] != elf or pins['candidate_sha256'] != app.sha(saved.image)):
+        raise ValueError('verified_installed_baseline_required')
+    end = app.START + len(saved.candidate)
+    snapshot = saved.snapshot[:app.START] + saved.candidate + saved.snapshot[end:]
+    return snapshot, saved.image, saved.metadata['identity_sha256']
+
+
+def app_elf(image):
+    offset = image_facts(image)['segments'][0]['file_offset']
+    return image[offset + 144:offset + 176].hex()
+
+
 def installed_pair(folder):
     """Read the installed App and resources, including the bytes outside both writes."""
+    if (folder / 'wifi-pins.json').is_file():
+        snapshot, image, identity = installed_wifi_app(folder)
+        parser, _ = resources.load_legacy_tools()
+        partition = snapshot[paired.START:paired.START + paired.SIZE]
+        members = parser.parse_package_bytes(resources.extract_package(partition, paired.SIZE),
+                                             modern=False)['members']
+        return snapshot, image, identity, app.sha(members['deskbot-roles.json'])
     plan_raw = (folder / 'plan.json').read_bytes()
     plan = json.loads(plan_raw)
     state = json.loads((folder / 'state.json').read_bytes())

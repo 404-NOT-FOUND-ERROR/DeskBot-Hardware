@@ -17,6 +17,14 @@ public:
     static esp_err_t PrintTaskCpuUsage(TickType_t xTicksToWait);
     static void PrintTaskList();
     static void PrintHeapStats();
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+    static void LogHeapSample(const char* field, const char* value);
+#endif
+    static void LogHeapPhase([[maybe_unused]] const char* phase) {
+#ifdef DESKBOT_DISPLAY_LAB_ENABLE
+        LogHeapSample("phase", phase);
+#endif
+    }
 };
 
 #endif // _SYSTEM_INFO_H_
