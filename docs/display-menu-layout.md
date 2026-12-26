@@ -31,6 +31,31 @@ flowchart LR
 
 坐标和偏移用像素，缩放值 256 表示原尺寸，动效时长用毫秒。固件构建生成 `deskbot_display_menu_layout.h`。预览打包器复用校验并解码 RGB565A8 图像与 EAF。场景索引按 LVGL 的页面注册顺序校验。旧布局副本读取时会补齐已新增的默认场景和参数。
 
+## 电脑模拟与固件共用行为
+
+你在电脑上给番茄钟按下暂停，屏幕就停在那一秒。快进一分钟，读数依旧。再点继续，时间从刚才的地方往下走。电脑和圆屏把这些动作交给同一个倒计时控制器。
+
+```mermaid
+flowchart LR
+    input[触摸、时间、存档] --> core[生产 C++ 控制器]
+    core --> device[ESP-IDF 编译] --> board[LVGL · 本机时钟 · NVS]
+    core --> browser[Zig 编译 WebAssembly] --> html[离线圆屏 · 模拟时间与存档]
+    native[原生测试] --> compare[逐步核对结果]
+    html --> compare
+```
+
+| 试用 | 共用的生产行为 | 电脑提供的环境 |
+| --- | --- | --- |
+| [备忘录](../artifacts/esp-design/index.html#feature-templates/memo) | `memo_store.cc` 和 `memo_rows.h` 处理记录、容量、替换和顺序 | 输入框、模拟 NVS、写入故障与重启读回 |
+| [番茄钟](../artifacts/esp-design/index.html#feature-templates/timer) | `clock_state.h` 的 `Countdown` 负责暂停、继续、复位和到时 | 单调时钟，可快进一分钟或到下次提醒 |
+| [闹钟](../artifacts/esp-design/index.html#feature-templates/alarm) | `NextDay` 与 `Alarm` 判断日期、重复、稍后提醒和到时关闭 | 浏览器本地日历和两条临时记录 |
+| [喝水计数](../artifacts/esp-design/index.html#feature-templates/sip-counter) | `sip_counter.h` 的 `Counter` 接收按下、移动、取消和短按 | 浏览器指针与长按判定，单页重置清零，完整预览用浏览器本地存储 |
+| [木鱼](../artifacts/esp-design/index.html#feature-templates/knock) | 共用场景触区、容差、动画参数和音效 | 浏览器演示敲击与保存 |
+
+完整预览里，快进让倒计时和本地时间一起走，遇到第一条提醒就停。两个闹钟同一时刻到点，停止第一条后再显示第二条。单页试用结束提醒后回到原工具，完整预览回主页。提醒页面由浏览器绘制，声音、实际调度和存储时延在桌宠上观察。
+
+[编译器](../scripts/build-preview-wasm.py) · [计时与喝水适配](../scripts/tools_wasm.cc) · [原生对照](../tests/test_preview_controllers.py) · [备忘录对照](../tests/test_device_memo.py) · [浏览器操作](../tests/esp-design-browser.cjs)
+
 ## 共享颜色与控件
 
 `shared.colors` 定义颜色值。颜色字段可写为 `{"color_token":"surface"}`，编译器将引用展开成颜色。备忘录、番茄钟、睡眠和到时提醒共用底色，三个计时场景共用读数前景色。原来直接写颜色的布局也可以生成。
@@ -58,6 +83,12 @@ N32R16 候选 `build-gc1s636_` 已构建并安装。App 为 3,680,352 B，分区
 ## 主页叠层
 
 主页叠层按对象名解析到 r8 的 `index.json`。`listen_anim` 使用配套聆听动画，`toast_label` 承载字幕、通知和配网提示。状态图标、电量、充电与时钟沿用同一份 GFX 布局。配网提示入口为 `WifiBoard::EnterWifiConfigMode`，浏览器使用示例热点名和网址。
+
+待机时看左上角，电池框内显示 0 到 100，闪电随实际充电电流和电量计状态亮起，充满后收起。收到临时通知，计时结束后恢复待机栏。若中途开聊，先显示聆听或字幕，结束对话后再显示最新读数。
+
+[电量计](../firmware/body/main/boards/esp_vocat/charge.cc)在 I²C `0x55` 查询设备号，匹配 BQ27220 的 `0x0220` 后，每秒读取电压、状态、电流和剩余百分比。本体缓存一份结果供主页和设备查询使用。电池缺席、读数无效或超过 5 秒，屏幕显示 `--`，收到有效值后恢复。电池框、数字和闪电复用现有 GFX 对象。位置、30 px 标签宽度和字形沿用资源布局及 SDK 字体。
+
+[聊完看电量](../artifacts/esp-design/index.html#standby-power)和完整圆屏预览通过 WebAssembly 调用[固件判读](../firmware/body/main/boards/esp_vocat/battery_state.h)。浏览器使用模拟读数。上机时先看 `Battery` 日志的设备号，再对照电池供电、接线充电、充满和拔线后的状态，核对通知、对话和工具页返回。 [主机用例](../tests/test_battery_status.py)
 
 ## 本地预览
 
@@ -134,3 +165,47 @@ flowchart LR
 `backgrounds` 登记木鱼、备忘录、番茄钟、闹钟和形象五种小贴图，闹钟与到时页共用背景。`max_bytes` 限制完整 RGB565 缓存，当前上限 1,296,000 B，`policy` 可选 `startup` 或 `on_demand`。N32R16 在 LVGL 生命周期内复用缓存，像素只分配到 PSRAM。分配失败或达到预算时由 LVGL 即时缩放。启动日志记录成功数量、实际像素字节和生成时间。 [共用背景入口](../firmware/body/main/boards/esp_vocat/customer_ui/tool_face.cc)
 
 当前场景描述覆盖主要控件、触区与事件。表盘刻度、闹钟动态标记和木鱼动画由现有绘图算法根据布局 token 计算，备忘录列表继续使用现有动态行与存储控制器。主页叠层从配套资源索引解析。
+
+## 共享按钮组件
+
+备忘录确认、番茄钟、闹钟、到时页和形象工作台的 15 个按钮引用 `shared.components.pill_button`。修改它的 `style.pressed_opacity`，场景编译器把求值结果写入 C++ 对象和浏览器数据。默认值为 178，范围为 0–255。读取早期 v7 布局时补齐组件引用，已有坐标、文案和回调继续按原描述求值。
+
+```mermaid
+flowchart LR
+    shared[共享按钮参数] --> scene[场景矩形、事件与状态]
+    scene --> cpp[C++ 常量]
+    scene --> preview[浏览器求值结果]
+    cpp --> widget[tool_face::Button]
+    preview --> browser[共享绘制与按压反馈]
+    widget --> check[触区边界、释放和取消检查]
+    browser --> check
+```
+
+固件的 `deskbot_tool_face::Button` 共用定位、胶囊样式和标签创建。时钟工具使用 34 px 外观和 48 px 触区，外观位于第一个子对象、标签位于第二个子对象。备忘录确认保留完整 48 px 胶囊和一个标签子对象。页面通过原接口更新文字与选中态，保存、删除、计时和提醒由页面回调处理。默认样式只创建一份，按钮对象数沿用原有结构。
+
+电脑验证沿现有两个模块入口执行。备忘录专项包含生成头文件、共用 C++ 按钮、容量与重启读取。浏览器专项将共享透明度改为 199，同时移动按钮，核对备忘录与番茄钟的按压效果、旧触点、完整触区和取消后的恢复。 [模块入口](agent-development.md#模块) · [布局专项](../tests/test_display_menu_layout.py) · [浏览器专项](../tests/display-menu-layout-browser.cjs)
+
+## 查看场景契约
+
+要调整备忘录里的「取消」，先查 `memo.cancel`。JSON 给出求值后的触区、处理事件、按下时的不透明度，以及共用组件在其他页面的使用位置。新增或调整布局时，也可以用 `--layout` 读取一份布局副本。
+
+```powershell
+python scripts/dev-module.py display-menu contract --scene memo --object cancel
+python scripts/dev-module.py display-menu contract --output tmp/agent-development/display-menu-contract.json
+```
+
+`--scene` 输出整页，带 `--object` 时只输出指定对象。`source_sha256` 记录输入文件的字节摘要，`compiled_sha256` 记录全部工具场景的求值结果。按对象筛选时，全场景摘要与共用组件的引用列表仍可用来核对改动的范围。触区采用 `[x, y, width, height]`，单位为像素。
+
+指南读取相同的产物来展示参数。圆屏专项验证布局和触控，CI 将完整契约随专项报告一起归档。 [控件契约查询](../artifacts/esp-design/index.html#scene-contract) · [CI 作业](../.github/workflows/host-checks.yml)
+
+## 喝水计数样板
+
+在[电脑上试一杯](../artifacts/esp-design/index.html#feature-templates/sip-counter)。短按两次「喝一杯」，再按住拖开，仍是两杯。点「减一杯」就剩一杯。长按、移出、切页取消当次操作。当前设计累计 0 到 9999 杯，手势容差为 10 px，取自 `tool_ui.sip`。
+
+`sample_pages` 单独描述样板。用 `offline-ci` 构建时，沿木鱼方向翻过形象工作台，下一页就是喝水计数，再翻一页回到主页。页面管理器把新页面插到队首，所以源码中先注册 `SIP`，再注册 `SHELL`。日常版与设备诊断版沿用原有六页。
+
+`tool_scenes.sip` 定义标题、数字、单位和加减触区。番茄钟和喝水页共用背景、数字字体与按钮组件，五张背景的缓存上限仍为 1,296,000 B。旧版 v7 布局沿用已有时钟尺寸，读取时补上样板。
+
+`sip_counter.h` 管理手势与杯数，`sip_store.h` 读写 `deskbot_sip/cups`。连续点按时，后台取走最新杯数再写入。写入期间的新点按会排到下一次保存。即使前一次写入失败，后一次仍能执行。显示锁只用于更新失败提示。
+
+ESPDesign 内嵌试用重新开始时归零。运行 `python scripts/dev-feature.py sip-counter preview` 生成完整预览，杯数单独保存在浏览器，滑动到主页再返回或刷新即可检查。电脑 C++ 专项使用固件计数与存储代码，模拟 NVS 驱动。实机的触摸、显示和断电恢复随同版安装验收。

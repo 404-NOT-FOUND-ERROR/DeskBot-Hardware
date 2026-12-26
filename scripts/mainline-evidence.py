@@ -17,6 +17,7 @@ SHA256 = re.compile(r"^[0-9a-f]{64}$")
 sys.path.insert(0, str(ROOT))
 
 from protocol import studio_app_deployment as app
+from protocol.studio_app_deployment import matches_readback
 from protocol.wifi_trial_deployment import app_elf
 from scripts.build_log import write_json
 from scripts.display_menu_observation import BASE_STEPS, LATENCY_STEPS, TOOL_STEPS
@@ -116,21 +117,6 @@ def check_procedural_face_generation(
     else:
         add_check(checks, check, True, "Generation summary and retained header match the archived build")
     return compiled_hash
-
-
-def matches_readback(plan: app.Plan, readback: dict) -> bool:
-    size = plan.metadata["erase_bytes"]
-    end = app.START + size
-    ranges = [
-        {"offset": 0, "bytes": app.START, "reference_sha256": app.sha(plan.snapshot[:app.START])},
-        {"offset": end, "bytes": app.FLASH - end, "reference_sha256": app.sha(plan.snapshot[end:])},
-    ]
-    return (readback.get("method") == "app_byte_readback_and_outside_app_device_md5"
-            and readback.get("app_bytes") == size
-            and readback.get("app_sha256") == plan.metadata["write_payload_sha256"]
-            and readback.get("verified_ranges") == ranges
-            and all(readback.get(key) is True for key in
-                    ("app_byte_equal", "static_outside_app_equal", "nvs_equal")))
 
 
 def matches_face_dispatches(path: Path, *, device_id: str, boot_id: str,

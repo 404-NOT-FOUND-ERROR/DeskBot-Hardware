@@ -17,7 +17,7 @@ def prepare(folder, source, network_settings=False):
         raise ValueError("expression_binding_required")
     if folder.exists():
         raise ValueError("fresh_profile_directory_required")
-    expression.touch.prepare(folder / "touch", config["host"], 4318, lab=config["lab"])
+    expression.touch.prepare(folder / "touch", config["host"], 4318, lab=config["lab"], device=config["device_id"])
     expression.prepare(folder / "expression", config["host"], 4319, config["device_id"],
         config["character_id"], config["graph_sha256"], config["role_id"], config["role_revision"], lab=config["lab"])
     paired = dict(schema="deskbot.body-wifi-profile.v1", host=config["host"], device_id=config["device_id"],

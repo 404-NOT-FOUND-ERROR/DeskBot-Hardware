@@ -28,10 +28,16 @@ class BaseInsertExpressionTests(unittest.TestCase):
     def test_production_event_gate_and_other_behaviour_are_preserved(self):
         source = (Path(__file__).resolve().parents[1] /
                   'firmware/body/main/boards/esp_vocat/base_control.cc').read_bytes()
-        result = patch(source)
-        self.assertEqual(result.replace(b'ReplayEmotion("insert")', b'InsertAnimDialog("insert", 3000)'), source)
-        self.assertIn(b'if (was_offline)', result)
-        self.assertIn(b'bool was_offline = !vocat_base_online_;', result)
+        start = source.index(b"case VOCAT_BASE_CMD_RECV_HEARTBEAT_ALIVE:")
+        end = source.index(b"            break;", start)
+        heartbeat = source[start:end].replace(b"\r\n", b"\n")
+        self.assertIn(b'bool was_offline = !vocat_base_online_;', heartbeat)
+        self.assertIn(b'if (was_offline)', heartbeat)
+        self.assertIn(b'#if DESKBOT_N32R16_PROFILE\n'
+                      b'                emote_display->ReplayEmotion("insert");\n'
+                      b'#else\n'
+                      b'                emote_display->InsertAnimDialog("insert", 3000);\n'
+                      b'#endif', heartbeat)
 
     def test_missing_or_ambiguous_anchor_fails(self):
         for source in (b'', b'emote_display->InsertAnimDialog("insert", 3000);' * 2):

@@ -1,5 +1,7 @@
 # DeskBot Agent 开发入口
 
+按 [开发规范](../DEVELOPMENT.md) 选择模块、验证步骤和交付证据。本页提供具体命令和已有记录。按[协作与执行](../ESPDesign.md#协作与执行)选择调查深度，规则和环境的评估见[体检记录](agent-environment-review.md)。
+
 模块登记表把源码、接口、专项测试和文档放在一个入口。圆屏、实时表情和小智会话都能从这里找到，构建沿用 Mosaico 的分阶段诊断方法。[Mosaico 构建工具](https://github.com/esp-mosaico/esp-mosaico-utils/blob/f58f4f9e5363f908b17a8e1ea8fdf4dd77561ef1/mosaico-tools/skills/idf-low-noise-build/scripts/idf_low_noise_build.py)
 
 圆屏场景覆盖主页、木鱼、备忘录、闹钟、番茄钟、形象工作台和到时提醒。N32R16 已从独立检出完成构建，备忘录已走通模块登记、预览、专项和候选构建。工具和交互时延回归都从同一安装回执核验设备身份。 [标准化路线](agent-standardization-roadmap.md) · [固件开发管线](firmware-performance-architecture.md#后续开发管线)
@@ -10,50 +12,55 @@
 
 | 入口 | 输入 | 输出 |
 | --- | --- | --- |
+| `python scripts/dev-feature.py` | [功能样板](../DEVELOPMENT.md#从功能样板开始) | 可运行功能、圆屏起始页及所属模块 |
+| `python scripts/dev-feature.py memo show` | 功能 ID | 状态、触区、源码、预览、检查和实机观察方法 |
 | `python scripts/dev-module.py` | 模块登记表 | 模块列表 |
 | `python scripts/dev-module.py display-menu` | 模块 ID | 源码、协议、专项测试和历史修复记录 |
 | `python scripts/dev-module.py display-menu check` | 模块 ID、电脑端 Python 和 C++ 编译器 | 专项测试结果及日志路径 |
 | `python scripts/dev-module.py display-menu preview` | 圆屏设计 2.1 HTML 原稿 | 五个可操作的 360 × 360 工具 |
 | `python scripts/dev-module.py display-menu preview --firmware` | 布局 JSON、LVGL 素材及 r8 资源包 | 当前固件的圆屏页面与主页叠层 |
+| `python scripts/dev-module.py display-menu contract --scene memo --object cancel` | 共享布局与场景编译器，可用 `--layout` 指定布局副本 | 对象矩形、状态、事件及共用组件的全部引用 |
 | `python scripts/dev-module.py display-menu observe --port COM4` | 本体 USB 串口和带 pyserial 的 Python | 页面、对话、内存和送屏日志的采集报告 |
 | `python scripts/dev-module.py display-menu summarize --display-report <报告>` | 一轮完整通过的圆屏设备回归 | 同次开机的交互时延、内存、长帧和语音统计 |
 | `python scripts/deploy-wifi-trial.py verify-display --run <安装标签> --suite tools` | 支持工具回归的诊断版、本体联网 | 首次进页内存、返主页首帧、聆听切页和番茄钟到时报告 |
 | `python scripts/deploy-wifi-trial.py verify-display --run <安装标签> --suite latency` | 带送屏计时的诊断版、刚开机联网的本体 | 工具页和形象工作台的首次进入、再次进入、返主页和提醒时延，附内存采样 |
 | `python scripts/dev-module.py device-memo check --browser` | 生产存取、MCP、共享布局和 Chromium | 容量、异常写入、翻看与删除回归报告 |
 | `python scripts/dev-module.py expression-workbench check --browser` | r8、固定 GIF、Playwright 与 Chromium | 打包、安装事务、动画播放和菜单返回的回归报告 |
-| `python scripts/dev-module.py daily-interaction check` | r8、固定事件、电脑端 Python 和 C++ 编译器 | 小智、摸头、入座和菜单交接的回归报告 |
+| `python scripts/dev-module.py daily-interaction check` | r8、固定事件与日志、电脑端 Python 和 C++ 编译器 | 小智、摸头、入座、眼动和菜单交接的回归报告 |
+| `python scripts/dev-module.py daily-interaction trace --scenario touch-chat` | 模块登记的场景 | 事件、状态所有者、实际源码及观察步骤 |
+| `python scripts/dev-module.py daily-interaction trace --scenario touch-chat --log <日志> --app <ELF SHA-256>` | 一次触发的本体原始日志与预期 App | 各环节结果、行号、输入摘要和首个待查步骤，可用 `--output` 导出完整报告 |
+| `python scripts/dev-module.py daily-interaction observe --port COM4 --app <ELF SHA-256> --side left` | 已装机固件、带 pyserial 的 Python 和一次单侧说话 | 绑定设备与开机的短报告及原始串口记录 |
 | `python scripts/dev-module.py realtime-face check` | 动作描述、生成器和 C++17 编译器 | 动作表与生产渲染器回归 |
 | `python scripts/dev-module.py xiaozhi-voice check` | 会话、音频任务、UDP 派生逻辑和观测用例 | 会话清理、回复进度与音频回归 |
 
 本体采用 360 × 360 圆屏。UI 桥接处理手势和切页，LVGL 显示菜单，表情显示层提交动画画面，USB 查询读取运行状态快照。E3c-3a 曾在滑动后正常切到木鱼页并响应触摸，圆屏却因 DMA 发送失败停在主页，E3c-3b 修复了这条发送路径。排查时分别核对页面状态、触摸响应和像素传输。[显示故障记录](display-dma-repair-e3c3b-20261107.md)
 
-`check` 使用带 `jsonschema` 的 Python 和 C++17 编译器。可用 `DESKBOT_ZIG` 或 `DESKBOT_CXX` 指定编译器。用例覆盖布局校验、显示状态、会话和显示观察开关。预览与固件共用布局描述。[圆屏布局与预览](display-menu-layout.md)
+模块检查按登记的导入项选择本机 Python，环境覆盖与依赖见[开发手册](../DEVELOPMENT.md#任务预检与接续)。圆屏专项需要 `jsonschema` 和 C++17 编译器。可用 `DESKBOT_ZIG` 或 `DESKBOT_CXX` 指定编译器。用例覆盖布局校验、显示状态、会话和显示观察开关。预览与固件共用布局描述。[圆屏布局与预览](display-menu-layout.md)
+
+`contract` 读取同一场景编译结果。省略筛选时输出全部工具场景，`--output` 可将结果保存为 JSON。查询单个对象时保留完整布局摘要与共享组件引用，便于核对改动范围。CI 圆屏作业配置了契约导出与归档。 [字段说明](display-menu-layout.md#查看场景契约) · [交互查询](../artifacts/esp-design/index.html#scene-contract)
 
 ## 构建
 
-在 Windows 的 ESP-IDF 5.5.5、Python 3.11 环境运行。`$deskbotWifiProfile` 指向检出目录 `tmp/` 下包含 `expression/` 和 `touch/` 的本机配对配置。实机安装使用设备当前的配对资料。电脑端可按下面的命令生成一套回环配对。
+普通终端可直接调用 `idf-build.py doctor/build`。它与 `dev-task.py` 共用 Windows 预检脚本选择 ESP-IDF 5.5.5 的 Python 3.11。`$deskbotWifiProfile` 指向检出目录 `tmp/` 下包含 `expression/` 和 `touch/` 的本机配对配置。主机专项依赖见 `tests/requirements-body-facts-validation.txt`，构建依赖固定在 `tests/requirements-firmware-build.txt`。 [构建配置与接续](../DEVELOPMENT.md#任务预检与接续)
 
 ```powershell
-python scripts/idf-build.py doctor
-python scripts/idf-build.py build --wifi-profile $deskbotWifiProfile
-python scripts/idf-build.py inspect --run latest
-python scripts/idf-build.py inspect --run latest --grep "undefined reference"
+python scripts/idf-build.py doctor --recipe daily
+python scripts/idf-build.py build --recipe daily --wifi-profile $deskbotWifiProfile
+python scripts/idf-build.py inspect --run <构建编号>
+python scripts/idf-build.py inspect --run <构建编号> --grep "undefined reference"
 python scripts/idf-build.py analyze --log '历史构建日志路径'
 ```
 
 ```powershell
-$deskbotLab = 'tmp/n32r16-lab-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
-$deskbotResource = Get-Content -Raw 'artifacts/layered-face-20261124-r8/report.json' | ConvertFrom-Json
-$deskbotDevice = 'device-' + ('0' * 32)
-python scripts/prepare-wifi-expression.py --profile "$deskbotLab/seed" --host 127.0.0.1 --device $deskbotDevice --character lab --graph $deskbotResource.graph_sha256 --role $deskbotResource.role_ids[0] --lab
-python scripts/prepare-body-wifi.py --profile "$deskbotLab/pair" --expression-binding "$deskbotLab/seed/receiver.json" --network-settings
-python scripts/idf-build.py build --profile body-n32r16 --wifi-profile "$deskbotLab/pair" --procedural-face --display-lab --frame-deadline
+python scripts/dev-task.py start realtime-face --recipe offline-ci
+python scripts/dev-task.py check <任务编号> --batch
 ```
 
 ```mermaid
 flowchart LR
-    module[模块入口] --> test[专项测试] --> doctor[工具链预检] --> build[增量构建]
-    build -->|成功| artifact[产物和摘要]
+    module[模块与构建配置] --> task[任务编号] --> test[专项测试] --> doctor[工具链预检] --> build[增量构建]
+    build -->|成功| artifact[归档产物核对]
+    artifact --> receipt[同一任务的构建与组件记录]
     build -->|失败| clue[首条可定位错误]
     clue --> inspect[按关键词检索完整日志]
 ```
@@ -66,7 +73,43 @@ flowchart LR
 
 隔离复验从一份包含当前改动和新增源码的 Git 快照运行上面的命令。可用 `--component-cache` 指向原检出的组件目录，独立配置并全量编译。构建报告与快速日志检索均以快照根目录为起点。
 
+`daily` 启用全实时表情和帧时限调度，`diagnostic` 加上 USB 诊断触控与送屏观察。`offline-ci` 自动生成回环实验配对，并使用诊断功能。三者由[同一配置表](../contracts/build-recipes.v1.json)读取。构建按预检、准备、配置、编译和核对更新进度，报告保存配置快照、任务编号和实际产物路径。
+
+任务内的 `artifact-check` 自动核对归档。单独复查时，用 `python scripts/idf-build.py verify --run <构建编号>` 核对 App、ELF、分区表、实际替换组件的源码与摘要、App 余量及安装候选记录。归档附带相对路径，下载后也能复核。Windows CI 作业通过相同任务入口运行 `offline-ci`。 [工作流](../.github/workflows/host-checks.yml)
+
+### 12 月 20 日构建配置与任务接续
+
+两轮均从任务专项开始，在后续独立进程凭运行编号完成预检、构建和产物核对。归档各保存七项文件，包含实际编译的 UDP 接收及两个 LVGL 替换组件。
+
+| 任务 | 配置与候选 | 电脑验证 | App 与分区余量 |
+| --- | --- | --- | --- |
+| [`task-x2h2lph3`](../tmp/agent-development/task-runs/task-x2h2lph3/manifest.json) | `offline-ci` · [`build-b6uwwh_g`](../tmp/agent-development/build-runs/build-b6uwwh_g/report.json) | 全实时表情专项 5 项、工具链预检、构建和归档核对通过。 | App 3,689,584 B，余 2,454,416 B。 |
+| [`task-vxziy1y5`](../tmp/agent-development/task-runs/task-vxziy1y5/manifest.json) | `daily` · [`build-7v_17elq`](../tmp/agent-development/build-runs/build-7v_17elq/report.json) | 小智专项 17 项、工具链预检、构建和归档核对通过。 | App 3,683,440 B，余 2,460,560 B。 |
+
+两版的 `deskbot-display/esp_udp.cc` 摘要均为 `b53f8600…37d33`，与已验收基线一致。保护产物及分区核对通过。两轮各记录八条编译警告，来自视频组件的宏重定义、IFFT 的 IRAM 属性冲突和工具页未使用符号。完整上下文保存在各轮 `clean.log`。
+
+任务、配置、构建入口、同版证据和架构指南共 53 项回归通过。Chromium 验证配置选择、报告导入、接续命令和四种宽度，也读取了真实表情任务的四阶段记录。工作流通过本机 `actionlint`。GitHub 托管执行随推送采集。
+
+`task-vxziy1y5` 随后完成设备身份、安装回读、同版重连与自动观察。主人确认画面完整、表情切换正常，三轮字幕、声音首尾与续听正常。任务 `acceptance` 为 `passed`。直接回退入口和装机摘要保存在该任务。 [同版状态](baseline-status.md#12-月-20-日任务闭环日常版)
+
+实时表情回环任务在 `task-y21pouqn` 完成重新验证。5 项专项、工具链预检、`build-rvgnswtj` 与七项归档核对通过，App 为 3,689,584 B、余 2,454,416 B，记录 8 条警告。离线专项使用已安装 `jsonschema` 的 Python，构建和串口阶段使用固定 ESP-IDF Python。 [回环构建](../tmp/agent-development/build-runs/build-rvgnswtj/report.json)
+
+### 共享按钮接续
+
+场景在 `component` 字段引用共享样式，15 个工具按钮统一到 `deskbot_tool_face::Button`。组件、生成器与实现均登记到模块卡片。备忘录确认与计时操作共用创建和按压入口，业务状态沿对应页面与存储控制器维护。 [组件规则](display-menu-layout.md#共享按钮组件)
+
+```powershell
+python scripts/dev-module.py device-memo check --browser
+python scripts/dev-module.py display-menu check
+python scripts/dev-module.py display-menu preview --firmware
+node tests/display-menu-layout-browser.cjs
+```
+
+本轮候选从 `daily` 配置和已验收配对目录构建。构建报告、专项、浏览器与安装状态集中在[共享按钮交付记录](../tmp/agent-development/shared-button-summary.json)。下一次实机围绕备忘录确认、番茄钟启停、闹钟模式、形象页往返和三轮语音集中验收。
+
 ## 同版证据汇总
+
+从[实时形态发布](../DEVELOPMENT.md#实时形态发布)接手，运行 `python scripts/release_candidate.py build --task <运行编号>`，再运行 `python scripts/release_candidate.py check --task <运行编号>`。把任务目录中的 `release-candidate.json` 导入[发布页](../artifacts/esp-design/index.html#release-candidate)，核对编译输入、安装范围、问答进度和回退点。恢复后重新导出，回执会切换到原 App 和恢复后的开机编号。
 
 接入实时表情和小智会话后，用一条命令核对构建、安装、五步圆屏回归与表情请求。以下命令复验 12 月 17 日已安装的同一 App 与 ELF，并采用补齐动作生成记录后的构建报告。
 
@@ -90,6 +133,29 @@ python scripts/dev-module.py display-menu summarize --display-report "$deskbotDi
 ```
 
 命令读取回归记录和各步观测，按端口、设备 ID、开机 ID 与 ELF 校验后写入同目录的 `performance-summary.json`。可重复传入 `--observation <报告>` 加入同次开机的独立采样。每个长帧保留帧号、阶段时延和报告路径。P95 为各固件统计窗口的最高 P95，样本数随指标一并保留。[实测口径与结果](firmware-performance-architecture.md#12-月-18-日圆屏性能基线)
+
+前后版本用独立的完整回归报告比较。两份报告必须来自同一设备和同一套场景，工具会再次核对每个观测的端口、设备、开机编号和 App ELF。输出会按页面动作、首次创建或复用、内存低水位、送屏错误、表情统计窗口和回复音频列出基线、候选与差值。
+
+```powershell
+$deskbotBaseline = 'tmp/e3c-live-20261212-wifi-latency4-live/display-regression/run-hmekydpb/report.json'
+$deskbotCandidate = 'tmp/e3c-live-20261212-wifi-scenes3-live/display-regression/run-7z2d24pm/report.json'
+python scripts/dev-module.py display-menu compare `
+  --baseline-report "$deskbotBaseline" `
+  --display-report "$deskbotCandidate" `
+  --output 'tmp/agent-development/display-menu-performance-comparison.json'
+```
+
+比较报告保留两版的原始报告路径。在指南的「性能对照」中选择输出的 JSON，就能切换查看首块和整屏时延。缺少某一版的页面或音频样本时标为待采集。内置示例摘自 12 月 12 日的两轮实测。 [性能对照](../artifacts/esp-design/index.html#performance) · [内置样本](esp-design/performance-example.json) · [比较器测试](../tests/test_display_menu_performance.py)
+
+### 同板性能预算
+
+已装机的诊断任务用 [`dev-task.py verify`](../DEVELOPMENT.md#装机后接着验证) 直接接续。任务绑定安装计划、USB 端口、设备、App ELF 与开机编号。工具报告逐步核对，独立问答按同次开机的日志时间去重。任务保留原始输入和生成报告的摘要，接手时能沿 [ESPDesign 的进度图](../artifacts/esp-design/index.html#verification) 找到下一项。单独比较两份报告时使用下面的命令。
+
+用两版各自的 `tools` 报告和同次开机的额外问答生成预算。每版至少三段独立回复。普通对照仍支持 `basic` 和 `latency`。
+
+    python scripts/dev-module.py display-menu compare --budget --baseline-report <基线16步> --baseline-observation <基线问答> --display-report <本版16步> --observation <本版问答>
+
+输出到本版 16 步报告旁的 `performance-comparison.json`。在 [ESPDesign](../artifacts/esp-design/index.html#performance) 导入后按切页、内存、表情和问答筛选。批量验证用 `--require-budget`，报告落盘后仅全部通过返回 0。先看 `budget.first_issue.source`，按原场景补采或调整。 [预算口径与来源](firmware-performance-architecture.md#性能预算)
 
 ## 阶段 1 · 模块入口与构建
 
@@ -136,8 +202,11 @@ python scripts/dev-module.py display-menu summarize --display-report "$deskbotDi
 | 三连触 → 小智聆听 → 回答 | 待机三连触唤醒。对话中的三连触上报一次，当前对话继续 |
 | 答话时切菜单 → 新情绪抵达 → 返主页 | 菜单接管圆屏。返回首帧发出全屏重绘请求，中心行的像素与最新情绪一致。答完按会话模式回聆听或待机 |
 | 菜单中入座 → 连续心跳 → 超时后再入座 | 每次离线转在线触发一次表演。菜单打开时暂停表情送帧，返主页接续当前表演 |
+| 侧边说话 → 眼动送屏 → 请求底座转向 | 同侧方向须稳定，眼动帧须完成送屏才有呈现回执。回放会标出最早缺少的证据，实体起转待实测。 [实机流程](voice-gaze-turn.md) |
 
 同一入口验证联网表情仅在主页待机时提交，以及摸头发送队列的顺序、失败重试与过期。结果写入 `tmp/agent-development/module-checks/daily-interaction-*/`。真机交互与送屏沿用现场验收入口。[圆屏实测](display-menu-device.md) · [联网摸头](body-touch-wifi.md)
+
+声源联动用 `observe` 采集当前装机日志。`voice-gaze-turn.py replay` 可重复核对同一次采集，并录入 C61 日志与观察结果。 [声源联动](voice-gaze-turn.md)
 
 2026-12-07 的源码副本通过 13 项检查，记录为 `daily-interaction-_g8kyay1`。同轮复跑圆屏菜单 69 项及表情工作台 48 项和 Chromium 全流程，均通过。独立复核核对了触摸、底座和小智回调的装机来源。CI 配置通过本机检查，托管运行随下次推送。[CI 工作流](../.github/workflows/host-checks.yml)
 

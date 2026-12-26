@@ -6,6 +6,9 @@
 #include "alarm_api.h"
 #include "alarm_sleep_24h.h"
 #include "shell_page.h"
+#ifdef DESKBOT_SAMPLE_PAGES
+#include "sip_page.h"
+#endif
 #if DESKBOT_DEVICE_MEMO_ENABLE
 #include "memo_page.h"
 #endif
@@ -92,6 +95,11 @@ void alarm_create_ui()
 {
     lv_obj_t *scr = lv_scr_act();
     deskbot_tool_face::PreloadBackgrounds(scr);
+#ifdef DESKBOT_SAMPLE_PAGES
+    static lv_obj_t* container_sip = deskbot_sip::CreatePage(scr);
+    ui_bridge_register_page_with_visibility(DESKBOT_DISPLAY_SIP_PAGE_ID, &container_sip, true,
+                                            deskbot_sip::SetPageVisible);
+#endif
     container_shell = deskbot_shell::CreatePage(scr);
     ui_bridge_register_page_with_visibility("SHELL", &container_shell, true, deskbot_shell::SetPageVisible);
     /* Create and register pomodoro container */

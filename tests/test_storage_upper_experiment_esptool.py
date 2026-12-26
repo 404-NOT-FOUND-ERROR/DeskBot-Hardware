@@ -1,7 +1,9 @@
 """Offline safety tests for the E1.43a-5 esptool adapter."""
 from __future__ import annotations
 
+import os
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -21,6 +23,7 @@ from protocol.storage_upper_experiment_esptool import (
     Identity,
     PROTECTED_RANGES,
     READ_TRANSFER_ATTEMPTS,
+    Runner,
     WRITE_CONFIRMATION_PREFIX,
     load_persisted_plan,
     parse_identity,
@@ -199,6 +202,11 @@ class EsptoolAdapterTests(unittest.TestCase):
         experiment._record(journal, self.plan, "prepared", protected)
         experiment._record(journal, self.plan, "restore_required", protected)
         return journal
+
+    def test_runner_captures_replacement_character_with_legacy_host_encoding(self):
+        with patch.dict(os.environ, {"PYTHONIOENCODING": "gbk"}):
+            code, output = Runner().run([sys.executable, "-c", "print(chr(0xfffd))"], timeout=10)
+        self.assertEqual((code, output.splitlines()), (0, ["\ufffd"]))
 
     def test_identity_parser_requires_exactly_one_complete_identity(self):
         parsed = self.identity

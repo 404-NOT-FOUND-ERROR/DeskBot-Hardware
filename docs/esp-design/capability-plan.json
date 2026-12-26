@@ -1,0 +1,506 @@
+{
+  "schema": "deskbot.capability_guide/v1",
+  "groups": [
+    {"id": "sense", "name": "感知", "summary": "感受触碰、声音和桌边的动静。"},
+    {"id": "express", "name": "表达与行动", "summary": "用眼神、声音、圆屏与身体作出回应。"},
+    {"id": "tools", "name": "桌边工具", "summary": "把日常的小事做得顺手。"},
+    {"id": "life", "name": "生活与形态", "summary": "让相处留下记忆，让新的样子有来处。"},
+    {"id": "system", "name": "系统支撑", "summary": "让能力在同一台设备上协作、连接与恢复。"}
+  ],
+  "capabilities": [
+    {
+      "id": "touch",
+      "group": "sense",
+      "name": "摸头与手势",
+      "story": "轻轻摸一下头，它眯眼笑了。再连点三下，它就开始听你说话。",
+      "input": "头顶触摸的按下与松开。",
+      "output": "轻触触发表情。三连触上报一次，主页仍在待机时唤醒小智。",
+      "owner": "触摸模块识别手势，应用持有会话，发送队列持有待确认事件。",
+      "status": "单触、三连触已有实机记录",
+      "next": "在实机上连触后切页，核对记录次数和返回主页后的状态。",
+      "module": "daily-interaction",
+      "sources": ["head_touch", "touch_gaze", "interaction_policy", "interaction_ticket"],
+      "links": [["触摸与联网", "docs/body-touch-wifi.md"], ["事件回放", "docs/voice-gaze-turn.md#跨模块事件回放"]],
+      "demos": [["轻触一次", "主页待机时，它用一个短表情回应。", "smile"], ["连触三次", "主页待机时，1.5 秒内轻触三次，小智开始聆听。", "listen"]]
+    },
+    {
+      "id": "direction",
+      "group": "sense",
+      "name": "听见你在哪边",
+      "story": "你从侧面开口，它先把目光移向声音。",
+      "input": "双麦方向数据与样本时效。",
+      "output": "过滤后的方向目标，交给眼动和转向链路。",
+      "owner": "声源分析与眼动方向滤波。",
+      "status": "已有方向滤波和电脑回放，左右实测待补",
+      "next": "明确方向事件、过期处理与对应送屏回执。",
+      "module": "daily-interaction",
+      "sources": ["sound_direction", "gaze_filter"],
+      "links": [["眼神与底座接力", "docs/voice-gaze-turn.md"]],
+      "demos": [["从左边叫它", "目标是先看向左边。实机要核对左侧声源和眼动帧。", "left"], ["从右边叫它", "目标是先看向右边。实际方向和动作顺序待现场验证。", "right"]]
+    },
+    {
+      "id": "motion",
+      "group": "sense",
+      "name": "姿态与周边变化",
+      "story": "你拉开椅子坐下，它能察觉到桌边的动静吗？",
+      "input": "BMI270 六轴数据、独立 Wi-Fi CSI 采样。",
+      "output": "带设备、采样轮次和现场标注的实验记录。",
+      "owner": "独立诊断固件与电脑端判读工具。",
+      "status": "实验中，已有独立采样与电脑回放",
+      "next": "验证重复性和误报后，再选择进入日常能力的事件。",
+      "module": "sensor-lab",
+      "sources": ["imu_csi_sampler", "offline_replay"],
+      "links": [["传感器实验与记录", "docs/sensor-lab.md"]],
+      "demos": [["坐到桌边", "实验设想。用 Wi-Fi 信号变化识别桌边活动，先核对误报和漏报。", "look"], ["挪动桌宠", "实验设想。用六轴数据标记机身移动，单独核对这一段信号。", "still"]]
+    },
+    {
+      "id": "face",
+      "group": "express",
+      "name": "表情与眼神",
+      "story": "它刚笑到一半，听见意外的消息，眼睛顺势睁大。",
+      "input": "情绪语义、动作请求、眼动目标和取消。",
+      "output": "圆屏姿态、完整表演与帧呈现状态。",
+      "owner": "表情播放器、实时渲染器与显示交接。",
+      "status": "全实时链路已有同版验收",
+      "next": "提取动作调用、占用、取消和完成回执的公共接口。",
+      "module": "realtime-face",
+      "sources": ["motion_poses", "renderer", "display_handoff"],
+      "links": [["实时表情", "docs/realtime-face-trial.md"], ["同版验收", "docs/baseline-status.md"]],
+      "demos": [["笑起来", "进入笑脸，演完主体，再平滑回到待机。", "smile"], ["中途惊讶", "从屏幕上的姿态直接接到惊讶，双眼保留各自的节拍。", "look"]]
+    },
+    {
+      "id": "voice",
+      "group": "express",
+      "name": "小智交流",
+      "story": "聊完一句还能接着聊，需要时查记忆、设提醒。",
+      "input": "麦克风音频、点脸或手势唤醒、云端消息与工具调用。",
+      "output": "字幕、回复音频、情绪与会话状态。",
+      "owner": "应用会话、音频管线与小智云。",
+      "status": "已有三轮有声问答验收",
+      "next": "在同版实机上，让番茄钟在回答途中响起，听完这一句再接着聊。",
+      "module": "xiaozhi-voice",
+      "sources": ["application_session", "audio_pipeline"],
+      "links": [["语音交接与验收", "docs/voice-handoff.md"]],
+      "demos": [["点脸开聊", "待机时点脸，连接成功后进入聆听，回答时有声音和字幕。", "listen"], ["结束对话", "对话中点脸结束，应用清理当轮会话，回到待机。", "still"]]
+    },
+    {
+      "id": "power",
+      "group": "sense",
+      "name": "电量与充电",
+      "story": "你把它放回桌上，接好电源。电池开始充电时，左上角亮起一道闪电。",
+      "input": "电量计型号、电压、电流、状态、电量百分比和采样时间。",
+      "output": "待机显示电量与充电标志。对话时这里留给麦克风和扬声器。",
+      "owner": "本体电量计任务保存最新读数，主页和设备状态查询共同使用。",
+      "status": "实机识别到 BQ27220，开机读到 100%，当时没有充电。",
+      "next": "看聊完天后数字和时钟是否回来。电量下降后接入电源，观察充电闪电。",
+      "module": "display-menu",
+      "sources": ["battery_gauge", "battery_state", "battery_display", "status_events"],
+      "links": [["主页状态栏", "docs/display-menu-layout.md#主页叠层"], ["模拟电量计", "tests/test_battery_status.py"], ["本次装机", "docs/baseline-status.md#12-月-22-日主页电量版"]],
+      "demos": [["开始充电", "电流流入电池，待机电量旁亮起闪电。充满后闪电熄灭。", "smile"], ["读数中断", "读数失效时显示两条短线。恢复后，左上角重新显示电量。", "still"]]
+    },
+    {
+      "id": "screen",
+      "group": "express",
+      "name": "圆屏与触控",
+      "story": "滑进工具，点一下勾掉待办，再滑回它的脸。",
+      "input": "场景、共享控件参数、触摸与当前页面数据。",
+      "output": "360 × 360 圆屏页面、事件与送屏记录。",
+      "owner": "页面桥接管理 GFX／LVGL 显示权，各页面持有界面对象。",
+      "status": "共享布局与按钮已接入",
+      "next": "继续收敛页面生命周期、事件绑定和电脑端真实行为。",
+      "module": "display-menu",
+      "sources": ["canonical_display_scene", "gestures_and_pages", "shared_widget_implementation"],
+      "links": [["场景与共享控件", "docs/display-menu-layout.md"]],
+      "demos": [["滑入工具", "工具页接手圆屏，触摸交给当前页面。", "listen"], ["返回主页", "主页重新接手显示，实时表情继续播放。", "smile"]]
+    },
+    {
+      "id": "base",
+      "group": "express",
+      "name": "底座转向与入座",
+      "story": "坐回底座时接上动作，从侧面叫它时身体可以跟过去。",
+      "input": "本体角度请求、底座心跳与入座变化。",
+      "output": "UART 指令、底座执行记录与联动表情。",
+      "owner": "本体负责请求，C61 负责运动执行与反馈。",
+      "status": "已有联动代码，先看后转的实机顺序待测",
+      "next": "明确请求、执行、超时与取消，补齐跨板关联。",
+      "module": "daily-interaction",
+      "sources": ["base_heartbeat", "dock_angle_receiver", "base_expression_build_patch"],
+      "links": [["转向记录与观察", "docs/voice-gaze-turn.md"]],
+      "demos": [["坐回底座", "收到入座变化，本体请求对应的联动表情。", "smile"], ["从右边叫它", "预期先看到眼睛转向，再看到底座起转。动作顺序待实测。", "right"]]
+    },
+    {
+      "id": "memo",
+      "group": "tools",
+      "name": "备忘录与待办",
+      "story": "出门前看一眼圆屏，记起来还有根充电线要带。",
+      "input": "新增、查询、完成、撤销与删除。",
+      "output": "本地最多八条。满时替换最早录入的已完成项，全都待办时提示已满。",
+      "owner": "memo_store 持有记录，语音工具和页面共用存取。",
+      "status": "电脑和圆屏共用存取与排序代码",
+      "next": "试着让一次保存丢失回执，重启后看看哪一条留下了。",
+      "module": "device-memo",
+      "sources": ["storage", "voice_tools", "page", "row_order", "simulation"],
+      "links": [["容量与交互", "docs/device-memo.md"]],
+      "demos": [["八条都待办", "保留八条原记录，明确提示备忘录已满。", "still"], ["已有两条完成", "满八条时再添加，替换录入最早的那条已完成事项。", "smile"], ["写入后丢了回执", "先显示待确认。模拟重启后，刚写入的记录重新出现在列表里。", "still"]]
+    },
+    {
+      "id": "timers",
+      "group": "tools",
+      "name": "计时与提醒",
+      "story": "明早的闹钟只响一次。想养成习惯，随时能改成每天。",
+      "input": "圆屏或语音设置时刻、重复方式、启停与暂停。",
+      "output": "下次触发、倒计时、响铃页面、提示音与待机播报。",
+      "owner": "本地控制器负责计时和闹钟，小智负责播报。",
+      "status": "单次、每天和到时关闭已有实机验收",
+      "next": "在电脑快进到下一次提醒，实机听一听聊天和待机时的区别。",
+      "module": "display-menu",
+      "sources": ["clock_state", "pomodoro_page", "sleep_page", "alarm_reminder_page", "interaction_policy", "tools_simulation"],
+      "links": [["语音与圆屏操作", "docs/alarm-management.md"]],
+      "demos": [["待机时到点", "番茄钟响起提示音，小智接着开口提醒。", "smile"], ["聊天时到点", "响一声提示音，当前对话继续。", "listen"]]
+    },
+    {
+      "id": "cup-count",
+      "group": "tools",
+      "name": "记杯数",
+      "story": "把水杯放回桌上，指尖轻轻一点。等你翻回这页，刚才那杯水还记着。",
+      "input": "点按加减按钮、拖动、离开页面与重新启动。",
+      "output": "杯数从 0 开始累加，最多 9999 杯。误点可以减一杯。",
+      "owner": "喝水页负责计数，应用把最新杯数写入独立的 NVS 记录。",
+      "status": "电脑试用 · 回环构建",
+      "next": "装机时再确认触感、字形与断电后的杯数。",
+      "module": "display-menu",
+      "sources": ["sip_page", "sip_counter", "sip_store", "tools_simulation"],
+      "links": [["圆屏样板", "docs/display-menu-layout.md#喝水计数样板"]],
+      "demos": [["喝一杯", "手指松开，杯数加一。", "smile"], ["滑开", "按住按钮拖开再松手，杯数留在原处。", "still"], ["多点了一次", "点一下「减一杯」，数字回到上一次。", "look"]]
+    },
+    {
+      "id": "wooden-fish",
+      "group": "tools",
+      "name": "木鱼",
+      "story": "指尖落下，咚的一声，圆屏上漾开一圈波纹。",
+      "input": "页面点按与进入、离开。",
+      "output": "敲击声音、页面动效与计数反馈。",
+      "owner": "木鱼页面维护计数，应用播放音效并将计数存入 NVS。",
+      "status": "已有页面与场景定义",
+      "next": "作为轻量声音工具的复用示例，核对语音并发与离页清理。",
+      "module": "display-menu",
+      "sources": ["wooden_fish_page", "tool_scene_layout"],
+      "links": [["工具场景", "docs/display-menu-layout.md"]],
+      "demos": [["敲一下", "计数加一，声音和波纹跟着手指一起出现。", "smile"], ["滑动翻页", "移动超过点按范围，取消这次敲击，保持原计数。", "still"]]
+    },
+    {
+      "id": "shell",
+      "group": "life",
+      "name": "换壳与形态确认",
+      "story": "换上新壳，确认它的样子，带着原有记忆继续相处。",
+      "input": "磁场线索、外壳与角色关联、主人的安装确认。",
+      "output": "已确认的安装记录、本体采用结果与客户端同步。",
+      "owner": "工作台管理确认事务，客户端持有持续身份，本体执行表达。",
+      "status": "手动确认已有实测，磁场识别仍在用模拟外壳验证",
+      "next": "分别记录候选、主人确认、首帧和保存结果。",
+      "module": "display-menu",
+      "sources": ["shell_page"],
+      "links": [["主人确认安装", "docs/shell-installation-confirmation.md"], ["模拟磁场记录", "docs/shell-field-calibration-20261117.md"], ["安装事务", "protocol/shell_installation.py"]],
+      "demos": [["发现候选", "磁场只提供线索，主人确认对应的外壳。", "look"], ["确认安装", "内容匹配且主页空闲时切换表情，分别核对首帧和保存结果。", "smile"]]
+    },
+    {
+      "id": "life-memory",
+      "group": "life",
+      "name": "共同记忆与聚形域生活",
+      "story": "它带着自己的见闻回来，也记得你们上次聊过的事。",
+      "input": "主人明确分享、客户端外界输入与生活记录。",
+      "output": "可查询和更正的共同记忆、近况，以及后续的兴趣与愿望。",
+      "owner": "客户端持有身份、世界、生活和记忆，小智通过 MCP 查询与保存。",
+      "status": "共同记忆已有实测，自主生活由客户端继续开发",
+      "next": "沿现有接口整理输入、查询与采用结果，保持生活决策归属。",
+      "module": "xiaozhi-voice",
+      "sources": ["application_session"],
+      "links": [["小智与生活存档", "docs/xiaozhi-cloud-life-bridge.md"], ["共同上下文", "docs/daily-companion-integration.md"], ["近况工具", "integrations/client-conversation/xiaozhi-life-tool.mjs"]],
+      "demos": [["分享见闻", "经主人确认的分享由客户端保存，小智可以查询。", "listen"], ["更正记忆", "把桂花糕改成红豆糕并允许引用，下次查询读到更正后的内容。", "smile"]]
+    },
+    {
+      "id": "creation",
+      "group": "life",
+      "name": "形象制作与替换",
+      "story": "把新画的笑脸放进工作台，看看它在圆屏上如何睁眼、笑起来、再回到平静。",
+      "input": "实时动作定义或 GIF／EAF／PNG、语义与镜像选择。",
+      "output": "圆屏预览、资源或姿态表、配套候选与安装记录。",
+      "owner": "形象工作台、动作生成器与已有安装事务。",
+      "status": "已有资源打包与安装记录，实时动作另有生成入口",
+      "next": "统一形象能力描述与兼容检查，接到功能和形态分享。",
+      "module": "expression-workbench",
+      "sources": ["workbench", "packager", "firmware_player"],
+      "links": [["制作、预览与安装", "docs/expression-pipeline.md"], ["实时动作", "docs/realtime-face-trial.md"]],
+      "demos": [["预览动作", "在工作台核对圆屏中的朝向和转场。", "right"], ["准备替换", "按资源类型生成配套内容，核对兼容性、容量和回退版本。", "smile"]]
+    },
+    {
+      "id": "connect",
+      "group": "system",
+      "name": "联网与身体事件",
+      "story": "电脑暂时离线，摸头仍有回应。接收服务恢复后，刚才的动作也能记下来。",
+      "input": "身体事件、联网状态与客户端表情请求。",
+      "output": "上报、执行回执与发送队列恢复。",
+      "owner": "本体 Wi-Fi 队列、客户端接收服务与设备会话。",
+      "status": "摸头联网与服务恢复已有实测",
+      "next": "统一事件关联与状态查询，继续验证常驻和断网恢复。",
+      "module": "daily-interaction",
+      "sources": ["device_identity"],
+      "links": [["身体联网", "docs/body-wifi-combined.md"], ["补传与去重", "docs/body-touch-wifi.md"], ["后台恢复", "docs/body-daily-service.md"], ["发送队列", "firmware/body/main/boards/esp_vocat/head_touch_wifi.h"], ["联网任务", "firmware/body/main/boards/esp_vocat/wifi_body_runtime.h"]],
+      "demos": [["服务暂时离线", "三连触照常唤醒小智，待发事件暂存在本体内存。", "listen"], ["服务恢复", "在同次开机和有效期内重试，同一手势只保存一条。", "smile"]]
+    }
+  ],
+  "templates": [
+    {
+      "id": "memo",
+      "name": "记下充电线",
+      "request": "帮我记下周六带充电线，装好以后我想在圆屏上勾掉。",
+      "story": "说出口的那条备忘录，正是圆屏上能勾掉的那一条。",
+      "capabilities": ["voice", "memo", "screen"],
+      "steps": ["小智添加待办", "本地保存记录", "圆屏勾选完成", "再问还有什么"],
+      "existing": "电脑预览把输入交给固件的存取和排序代码。",
+      "next": "页面里的存档只在这次试用中保留。模拟重启会读回已提交的记录。",
+      "check": "填满八条再新增。全是待办时提示已满，有已完成项时替换录入最早的那一条。重启后核对语音和圆屏。",
+      "module": "device-memo",
+      "runtime": {
+        "page": "MEMO", "scene": "memo", "source": "page",
+        "owner": "storage", "storage": ["deskbot_memo", "notes"],
+        "state": "语音添加和查询、圆屏勾选和删除，都由 memo_store 按记录 ID 处理。",
+        "cancel": "按取消保留原记录。离开页面后，旧的查询结果会被丢弃。",
+        "resources": "最多 8 条，每条正文 128 个 UTF-8 字节。写入经应用队列串行执行。",
+        "try": "先填满示例，试存第九条。勾掉一项再试，看看「周六带充电线」替换了谁。模拟重启后，再看一眼清单。",
+        "bindings": {"list": "notes", "detail": "selected_note"},
+        "events": {"cancel": "CancelDelete", "remove": "ConfirmDelete"},
+        "entries": {"row_order": ["OrderRows"], "simulation": ["restore", "set_fault"], "storage_api": ["List", "Add", "SetDone", "Remove"], "voice_tools": ["self.memo.add", "self.memo.list"]},
+        "shared": ["shared_widgets", "menu_registration"],
+        "checks": ["tests/test_device_memo.py"]
+      }
+    },
+    {
+      "id": "touch",
+      "name": "摸摸它的头",
+      "request": "我摸摸它的头，它现在就回应，电脑连回来后也记得这一次。",
+      "story": "轻触一下，它眯眼笑。连触三次，它开始听你说话，同时把这次互动交给客户端。",
+      "capabilities": ["touch", "face", "voice", "connect", "life-memory"],
+      "steps": ["识别三连触", "小智开始聆听", "事件排队发送", "客户端确认保存"],
+      "existing": "三连触唤醒、服务恢复和补存已有实机记录。",
+      "next": "三连触后马上滑进菜单，再回主页，确认这次触摸只记一次。",
+      "check": "接收服务暂停时做一组三连触。确认小智回应，服务在有效期内恢复后存档只增加一条。",
+      "module": "daily-interaction"
+    },
+    {
+      "id": "standby",
+      "name": "聊完看一眼电量",
+      "request": "充电时我想看到小闪电，聊完还能看到最新电量。",
+      "story": "你正和它聊天，顺手插上充电线。说完这句回到主页，电量旁已经亮起闪电。",
+      "capabilities": ["power", "screen", "voice"],
+      "steps": ["读取电量", "开聊显示麦克风", "继续采样", "回待机显示最新读数"],
+      "existing": "实机开机读到 100%。满电时，主页左上角预计只显示电量数字和电池框。",
+      "next": "聊完天回到主页，看电量和时钟是否恢复。电量下降后，插拔电源观察闪电变化。",
+      "check": "真实的零显示 0，读数失效显示两条短线。对话结束后，电量和充电标志与最新采样一致。",
+      "module": "display-menu"
+    },
+    {
+      "id": "focus",
+      "name": "安静陪我专注",
+      "request": "工作时安静一点，时间到了再提醒我。",
+      "story": "计时在后台走，它偶尔眨眨眼。你伸手摸摸它，它也会回应。",
+      "capabilities": ["timers", "face", "touch", "voice", "screen"],
+      "steps": ["启动番茄钟", "回主页继续计时", "摸头有回应", "到点按会话状态提醒"],
+      "existing": "已有计时、触摸、表情和语音功能。安静陪伴是新的组合设想。",
+      "next": "试试在它说话时到点，或在它准备开口时点停止。再用实机核对声音。",
+      "check": "待机时先响提示音再播报，聊天时只响提示音。取消后原定时刻保持安静。",
+      "module": "display-menu"
+    },
+    {
+      "id": "timer",
+      "name": "专注一小会儿",
+      "request": "我去倒杯水，先暂停，回来接着计时。时间到了再提醒我。",
+      "story": "你起身时按下暂停。等你回来，圆屏上的时间还留在那一秒。",
+      "capabilities": ["timers", "screen"],
+      "steps": ["开始计时", "暂停再快进", "继续到提醒", "停止或稍后再响"],
+      "existing": "圆屏和电脑共用倒计时。试用时可以直接快进到这一轮结束。",
+      "next": "在桌宠上听一听，待机和聊天时的提醒有什么区别。",
+      "check": "暂停时读数停住，继续后到时只提醒一次。选择稍后提醒，五分钟后再响。",
+      "module": "display-menu",
+      "runtime": {
+        "page": "POMODORO", "scene": "timer", "source": "pomodoro_page", "owner": "clock_state",
+        "state": "Countdown 保存剩余时间。切到其他页面后，计时继续。",
+        "cancel": "暂停保留剩余时间，复位回到这轮的初始时长。停止提醒后结束本轮。",
+        "resources": "倒计时使用单调时钟，和闹钟共用到时页。电脑快进只作用于当前预览。",
+        "try": "点开始，再点暂停。快进 1 分钟，看看读数。点继续，再点「到下一次提醒」。",
+        "events": {"run": "Control", "reset": "Control", "readout": "Adjust", "ring": "Adjust", "mode_left": "Mode", "mode_right": "Mode"},
+        "entries": {"clock_state": ["Countdown", "Control", "FinishIfDue"], "tools_simulation": ["timerControl", "timerDue"], "alarm_reminder_page": ["Stop", "Snooze"]},
+        "shared": ["shared_widgets", "clock_widgets", "menu_registration"],
+        "checks": ["tests/test_alarm_management.py::AlarmTests.test_monotonic_timer_pauses_wraps_and_only_rings_once", "tests/test_alarm_management.py::AlarmTests.test_reminder_queue_cancel_and_snooze_dispatch", "tests/test_preview_controllers.py"]
+      }
+    },
+    {
+      "id": "alarm",
+      "name": "只响一次的闹钟",
+      "request": "明早要赶车，帮我定一次闹钟。要是天天出门，再把它改成每天。",
+      "story": "点亮开关，看看下次会在哪天响。响过一次，开关自己关上了。",
+      "capabilities": ["timers", "screen"],
+      "steps": ["选择一个时刻", "切到单次", "打开开关", "响后核对开关"],
+      "existing": "电脑和桌宠共用到时判断、单次关闭和稍后提醒。预览按电脑的本地时间起算。",
+      "next": "在桌宠上用语音修改同一条闹钟，核对圆屏和实际响铃。",
+      "check": "单次响过后自动关闭。改成每天后第二天还能响。稍后提醒期间改重复方式，五分钟的约定仍在。",
+      "module": "display-menu",
+      "runtime": {
+        "page": "SLEEP", "scene": "alarm", "source": "sleep_page", "owner": "clock_state",
+        "state": "两条闹钟分别保存时刻与重复方式。点外圈圆点切换记录。",
+        "cancel": "关掉开关会一并取消稍后提醒。单独改重复方式会保留这次稍后提醒。",
+        "resources": "闹钟按本地日历走。电脑试用从两条关闭的示例开始，重置后恢复初始状态。",
+        "try": "选「单次」并打开圆屏开关，点「到下一次提醒」。停止后看看开关，再换成「每天」试一遍。",
+        "events": {"toggle": "Toggle", "hour": "Adjust", "minute": "Adjust", "ring": "Adjust", "mode_left": "Repeat", "mode_right": "Repeat"},
+        "entries": {"clock_state": ["Alarm", "NextDay", "ChangeRepeat", "Poll", "Snooze"], "tools_simulation": ["alarmEdit", "alarmPoll"], "alarm_reminder_page": ["Stop", "Snooze"]},
+        "shared": ["shared_widgets", "clock_widgets", "menu_registration"],
+        "checks": ["tests/test_alarm_management.py::AlarmTests.test_schedules_are_independent_and_snooze_preserves_daily_time", "tests/test_alarm_management.py::AlarmTests.test_voice_alarm_scheduling_and_mode_edits", "tests/test_preview_controllers.py"]
+      }
+    },
+    {
+      "id": "gaze",
+      "name": "先看我，再转身",
+      "request": "我在侧面叫它，想先看到眼神，接着它才转过身。",
+      "story": "从眼睛望向你，到底座开始转，中间隔着一帧画面的送达。",
+      "capabilities": ["direction", "face", "base", "voice"],
+      "steps": ["确认同侧声源", "眼动帧完成送屏", "请求底座转向", "核对身体起转"],
+      "existing": "已有方向滤波、送屏回执和电脑回放。左右实体声源的动作顺序待测。",
+      "next": "补齐方向过期、超时和中途取消的用例。",
+      "check": "分别从左右两侧开口，对照同次开机的眼动帧与底座记录，用现场观察确认谁先动。",
+      "module": "daily-interaction"
+    },
+    {
+      "id": "knock",
+      "name": "敲一下木鱼",
+      "request": "敲一下就响一声，滑走的时候别多敲一下。",
+      "story": "手指按下，木鱼轻轻压低。松手后波纹散开，计数加一。",
+      "capabilities": ["screen", "wooden-fish", "voice"],
+      "steps": ["按下木鱼", "区分轻点与滑动", "播放音效和波纹", "保存本次计数"],
+      "existing": "点按、滑动判定、动画和计数保存已有实现。",
+      "next": "下一步在小智说话时，核对敲击音效和离页后的语音。",
+      "check": "点一次再滑动离页，回来核对计数只增加一。小智说话时再试，听一句话是否完整。",
+      "module": "display-menu",
+      "runtime": {
+        "page": "MUYU", "scene": "woodfish", "source": "wooden_fish_page",
+        "owner": "wooden_fish_page", "storage": ["deskbot_muyu", "strikes"],
+        "state": "木鱼页持有敲击次数，松手确认一次短按后更新数字、波纹和音效。",
+        "cancel": "手指移出触区或拖动超过容差时恢复原形，松手后计数保持原值。",
+        "resources": "连续敲击共用一个延迟保存计时器，应用队列将最新次数写入本地。",
+        "try": "轻点一下木鱼，再按住向旁边拖动。看数字是不是只增加了一次。",
+        "bindings": {"count": "count"},
+        "events": {"strike": "HandleTap"},
+        "entries": {"wooden_fish_page": ["muyu_click_event", "SaveCount", "OGG_MUYU"]},
+        "shared": ["shared_widgets", "menu_registration"],
+        "parameters": {"tap_slop": "拖动容差 / px", "strike_ms": "敲击动画 / ms", "save_ms": "延迟保存 / ms"},
+        "checks": [
+          "tests/test_display_menu_layout.py::DisplayMenuLayoutTests.test_tool_scene_coordinates_events_and_state_masks_share_one_source",
+          "tests/test_display_menu_layout.py::DisplayMenuLayoutTests.test_firmware_consumers_use_generated_values"
+        ]
+      }
+    },
+    {
+      "id": "shell",
+      "name": "换上它想要的外壳",
+      "request": "它想变成池塘边的青蛙。换好外壳后，还记得我们聊过的桂花糕吗？",
+      "story": "在工作台预览它的新样子。装好外壳、确认切换后，熟悉的记忆跟着它一起留下来。",
+      "capabilities": ["life-memory", "creation", "shell", "face"],
+      "steps": ["预览形象", "确认装好的外壳", "核对首帧与保存", "再问共同记忆"],
+      "existing": "手动确认换壳和记忆查询分别已有实测。愿望形成由客户端继续开发。",
+      "next": "联测同一个体换壳前后的记忆和表达，磁场提供候选。",
+      "check": "用同一个体的已授权记忆核对换壳前后结果。切换中途断线，重连后查询设备实际保存的形态。",
+      "module": "expression-workbench"
+    },
+    {
+      "id": "notice",
+      "name": "桌边有动静",
+      "request": "我坐回书桌时，它能偶尔抬头看我一眼吗？",
+      "story": "先分清是你坐下了，还是桌宠自己被挪动了。等判断稳定，再试一次轻轻的抬眼。",
+      "capabilities": ["motion", "face", "screen"],
+      "steps": ["记录静置基线", "对照就坐和挪动", "筛选活动事件", "待机时短暂抬眼"],
+      "existing": "研究设想。已有独立传感器采样和电脑回放，日常抬眼仍待验证。",
+      "next": "先测不同摆位的误报和漏报，再评估功耗与语音并发。",
+      "check": "留出独立样本对照静置、就坐和移动机身，记录误触发。进入工具页或对话时让当前交互优先。",
+      "module": "sensor-lab"
+    },
+    {
+      "id": "sip-counter",
+      "name": "喝水计数",
+      "request": "喝一杯水就点一下，滑开时保持原来的杯数。",
+      "story": "写完一页，喝一杯水。指尖在圆屏上点一下，换个页面回来，杯数还在。",
+      "capabilities": [
+        "screen",
+        "cup-count"
+      ],
+      "steps": [
+        "按下「喝一杯」",
+        "松手确认轻点",
+        "杯数加一",
+        "保存最新杯数"
+      ],
+      "module": "display-menu",
+      "existing": "电脑和桌宠共用点按与拖动判定。喝水页随回环版构建，日常版保留六页。",
+      "next": "装到桌宠后，再看字形、触摸手感和断电后保留的杯数。",
+      "check": "加两杯，减一杯。按住按钮滑开，离页返回，再重启，确认仍是 1 杯，木鱼次数保持原值。",
+      "runtime": {
+        "page": "SIP",
+        "scene": "sip",
+        "source": "sip_page",
+        "owner": "sip_store",
+        "storage": [
+          "deskbot_sip",
+          "cups"
+        ],
+        "state": "喝水页独立记录累计杯数。误点可以减一杯，到零就停。",
+        "cancel": "按住后拖远、长按或中途翻页都会取消这次点按。",
+        "resources": "复用番茄钟的蓝色背景、数字字体和圆屏按钮。连续点按时，后台合并保存最新杯数。",
+        "try": "点两次「喝一杯」，再按住按钮拖开。点「减一杯」后应剩 1 杯。点「重置」可以从零开始。",
+        "bindings": {
+          "count": "cups"
+        },
+        "events": {
+          "undo": "UndoCup",
+          "add": "AddCup"
+        },
+        "entries": {
+          "sip_page": [
+            "CreatePage",
+            "SetPageVisible",
+            "QueueSave"
+          ],
+          "tools_simulation": ["cupPress", "cupMove", "cupClick"],
+          "sip_counter": [
+            "ShortClick",
+            "Cancel",
+            "Restore"
+          ],
+          "sip_store": [
+            "PendingSave",
+            "LoadCount",
+            "SaveCount"
+          ]
+        },
+        "shared": [
+          "sip_interface",
+          "shared_widgets",
+          "menu_registration",
+          "clock_widget_interface"
+        ],
+        "parameters": {
+          "tap_slop": "拖动容差 / px",
+          "max_cups": "累计上限 / 杯"
+        },
+        "checks": [
+          "tests/test_sip_counter.py",
+          "tests/test_preview_controllers.py"
+        ]
+      }
+    }
+  ],
+  "template_outputs": [
+    {"name": "功能声明", "description": "写明所用能力、输入、状态所有者和资源需求。"},
+    {"name": "行为与适配", "description": "复用生产逻辑，连接时钟、存储、声音和硬件接口。"},
+    {"name": "场景与资源", "description": "按需接入圆屏、共享控件、表情和本地化内容。"},
+    {"name": "模拟与检查", "description": "提供固定输入，覆盖完成、取消、离页、重启和并发。"},
+    {"name": "登记与指南", "description": "生成模块入口、复跑方法和 ESPDesign 可视化材料。"}
+  ]
+}

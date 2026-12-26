@@ -9,7 +9,7 @@ import struct
 import subprocess
 import tempfile
 import unittest
-from tests.studio_source_config import select_config_branch
+from tests.studio_source_config import legacy_ui_bridge_owner, select_config_branch
 
 import jsonschema
 from protocol import studio_runtime_query as query
@@ -407,6 +407,8 @@ class RuntimeQueryTests(unittest.TestCase):
                               for v in (text, text.replace("\n", "\r\n"))})
             else:
                 text = select_config_branch(path.read_text(encoding="utf-8"), "DESKBOT_ROLE_PLAYER_ENABLE", False)
+                if name == "main/boards/esp_vocat/ui_bridge.cc":
+                    text = legacy_ui_bridge_owner(text)
                 self.assertIn(before[name], {hashlib.sha256(v.encode()).hexdigest()
                               for v in (text, text.replace("\n", "\r\n"))})
         text = (BOARD / "studio_runtime_query.h").read_text()

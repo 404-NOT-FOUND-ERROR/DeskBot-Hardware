@@ -9,6 +9,65 @@ permissions:
   contents: read
 
 jobs:
+  display-menu:
+    name: Firmware module checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test dependencies
+        id: module-dependencies
+        run: |
+          python -m pip install -r tests/requirements-body-facts-validation.txt ziglang==0.15.2
+          npm install --prefix tmp/browser-runtime --no-save --no-package-lock --no-audit --no-fund playwright@1.62.1
+          node tmp/browser-runtime/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Round-screen layout, touch, display and install checks
+        run: python scripts/dev-module.py display-menu check
+      - name: Export the compiled round-screen scene contract
+        run: python scripts/dev-module.py display-menu contract --output tmp/agent-development/display-menu-contract.json
+      - name: Round-screen browser checks
+        env:
+          DESKBOT_PLAYWRIGHT_MODULE: ${{ github.workspace }}/tmp/browser-runtime/node_modules/playwright
+        run: |
+          python scripts/dev-module.py display-menu preview --firmware
+          node tests/display-menu-layout-browser.cjs
+      - name: Expression workbench and player checks
+        if: ${{ !cancelled() && steps.module-dependencies.outcome == 'success' }}
+        env:
+          DESKBOT_PLAYWRIGHT_MODULE: ${{ github.workspace }}/tmp/browser-runtime/node_modules/playwright
+        run: python scripts/dev-module.py expression-workbench check --browser
+      - name: Voice, touch and dock interaction checks
+        if: ${{ !cancelled() && steps.module-dependencies.outcome == 'success' }}
+        run: python scripts/dev-module.py daily-interaction check
+      - name: Export the registered interaction trace paths
+        run: python scripts/dev-module.py daily-interaction trace --output tmp/agent-development/interaction-trace-contract.json
+      - name: Real-time face generation and renderer checks
+        run: python scripts/dev-module.py realtime-face check
+      - name: Xiaozhi session and reply-audio checks
+        run: python scripts/dev-module.py xiaozhi-voice check
+      - name: On-device memo and browser preview
+        if: ${{ !cancelled() && steps.module-dependencies.outcome == 'success' }}
+        env:
+          DESKBOT_PLAYWRIGHT_MODULE: ${{ github.workspace }}/tmp/browser-runtime/node_modules/playwright
+        run: python scripts/dev-module.py device-memo check --browser
+      - name: Save the module test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware-module-checks
+          path: |
+            tmp/agent-development/module-checks/
+            tmp/agent-development/build-runs/*/procedural-face-generation.json
+            tmp/agent-development/build-runs/*/mainline-evidence.json
+            tmp/agent-development/display-menu-preview/browser-results.json
+            tmp/agent-development/display-menu-contract.json
+            tmp/agent-development/interaction-trace-contract.json
+
   host-checks:
     runs-on: ubuntu-latest
     steps:
@@ -17,18 +76,21 @@ jobs:
           # E1.25/E1.26 source audits compare against a pinned baseline commit.
           fetch-depth: 0
       - uses: actions/setup-python@v5
+        id: host-python
         with:
           python-version: '3.11'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Install schema validator
-        run: python -m pip install -r tests/requirements-body-facts-validation.txt
+        id: host-dependencies
+        run: python -m pip install -r tests/requirements-body-facts-validation.txt ziglang==0.15.2
       - name: Install browser test runtime
+        id: host-browser-runtime
         run: |
           npm install --prefix tmp/browser-runtime --no-save --no-package-lock --no-audit --no-fund playwright@1.62.1
           node tmp/browser-runtime/node_modules/playwright/cli.js install --with-deps chromium
-      - name: Publication and portable tests
+      - name: Portable tests
         run: |
           python scripts/build-deskbot-studio-e2a.py --check
           node --test tests/deskbot-studio-e2a-core.cjs
@@ -48,8 +110,6 @@ jobs:
           python -m unittest discover -s tests -p test_deskbot_studio_e3b.py
           python scripts/build-expression-binding-decision-e1-14.py --check
           python scripts/archived_products.py --check
-          python scripts/check-publication.py
-          python scripts/build-publication-20261129.py --check
           python scripts/run-offline-checks.py
           python scripts/check-workbenches.py
       - name: Current expressions, credentials and alarms
@@ -60,8 +120,26 @@ jobs:
           tests.test_body_credentials tests.test_alarm_management
           tests.test_expression_pipeline tests.test_expression_pipeline_http
           tests.test_expression_pipeline_install
+      - name: Agent module index and mainline evidence checks
+        if: ${{ !cancelled() && steps.host-dependencies.outcome == 'success' }}
+        run: python -m unittest tests.test_agent_development tests.test_build_recipes tests.test_dev_module_checks tests.test_dev_task tests.test_dev_task_device tests.test_dev_task_verify tests.test_studio_usb_maintenance tests.test_mainline_evidence tests.test_release_candidate tests.test_esp_design tests.test_sensor_lab tests.test_csi_replay
+      - name: Browser runtime discovery
+        if: ${{ !cancelled() && steps.host-dependencies.outcome == 'success' }}
+        run: node --test tests/browser-runtime.cjs
+      - name: ESPDesign interactive task handoff
+        if: ${{ !cancelled() && steps.host-browser-runtime.outcome == 'success' }}
+        env:
+          DESKBOT_PLAYWRIGHT_MODULE: ${{ github.workspace }}/tmp/browser-runtime/node_modules/playwright
+        run: |
+          node tests/esp-design-face-browser.cjs
+          node tests/esp-design-browser.cjs
       - name: Expression workbench syntax
         run: node --check scripts/expression-pipeline.js
+      - name: CSI replay browser
+        if: ${{ !cancelled() && steps.host-browser-runtime.outcome == 'success' }}
+        env:
+          DESKBOT_PLAYWRIGHT_MODULE: ${{ github.workspace }}/tmp/browser-runtime/node_modules/playwright
+        run: python scripts/dev-module.py sensor-lab check --browser
       - name: Current r8 parser, compositor and runtime
         env:
           DESKBOT_LAYERED_ASSET: artifacts/layered-face-20261124-r8
@@ -86,3 +164,82 @@ jobs:
         run: node tests/studio-role-overview-browser.cjs
       - name: Patch whitespace
         run: git diff HEAD^ HEAD --check
+      - name: Verify the November 29 release snapshot
+        if: ${{ !cancelled() && steps.host-python.outcome == 'success' }}
+        run: python scripts/check-publication.py
+      - name: Reproduce the November 29 source review
+        if: ${{ !cancelled() && steps.host-python.outcome == 'success' }}
+        run: python scripts/build-publication-20261129.py --check
+
+  firmware-build:
+    name: N32R16 firmware artifact checks
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Select isolated ESP-IDF directories
+        run: |
+          "IDF_PATH=$env:RUNNER_TEMP/deskbot-idf" >> $env:GITHUB_ENV
+          "IDF_TOOLS_PATH=$env:RUNNER_TEMP/deskbot-idf-tools" >> $env:GITHUB_ENV
+          "IDF_PYTHON_ENV_PATH=$env:RUNNER_TEMP/deskbot-idf-tools/python_env/idf5.5_py3.11_env" >> $env:GITHUB_ENV
+      - name: Restore pinned ESP-IDF tools
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ env.IDF_TOOLS_PATH }}/tools
+            ${{ env.IDF_TOOLS_PATH }}/dist
+          key: deskbot-windows-idf-b774170f-tools-v1
+      - name: Install ESP-IDF v5.5.5 and its pinned tools
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf true
+          git clone --branch v5.5.5 --depth 1 --recursive --shallow-submodules https://github.com/espressif/esp-idf.git $env:IDF_PATH
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python "$env:IDF_PATH/tools/idf_tools.py" install --targets esp32s3
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python "$env:IDF_PATH/tools/idf_tools.py" install-python-env --features core
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & "$env:IDF_PYTHON_ENV_PATH/Scripts/python.exe" -m pip install -r tests/requirements-firmware-build.txt -r tests/requirements-body-facts-validation.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Verify and build through one task run
+        env:
+          DESKBOT_CXX: clang++
+        run: |
+          $idfPython = "$env:IDF_PYTHON_ENV_PATH/Scripts/python.exe"
+          $taskResult = & $idfPython -B scripts/dev-task.py start realtime-face --recipe offline-ci
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $taskRun = ($taskResult | ConvertFrom-Json).run_id
+          $taskResult = & $idfPython -B scripts/dev-task.py check $taskRun --batch
+          $taskExit = $LASTEXITCODE
+          $taskResult
+          if ($taskExit) { exit $taskExit }
+          $taskState = $taskResult | ConvertFrom-Json
+          if ($taskState.result -ne 'passed') { throw "Task ended with $($taskState.result)" }
+          & $idfPython -B scripts/release_candidate.py build --task $taskRun
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $idfPython -B scripts/release_candidate.py check --task $taskRun
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Save firmware task reports and verified artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n32r16-offline-ci
+          path: |
+            tmp/agent-development/task-runs/
+            tmp/agent-development/build-runs/*/report.json
+            tmp/agent-development/build-runs/*/raw.log
+            tmp/agent-development/build-runs/*/clean.log
+            tmp/agent-development/build-runs/*/procedural-face-generation.json
+            tmp/agent-development/build-runs/*/studio_procedural_motion.h
+            tmp/agent-development/build-runs/*/artifacts/
+            tmp/agent-development/build-runs/*/wifi/expression/build/

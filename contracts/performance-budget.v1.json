@@ -1,0 +1,28 @@
+{
+  "schema": "deskbot.performance_limits/v1",
+  "id": "n32r16-tools-01",
+  "suite": "tools",
+  "basis": "docs/firmware-performance-architecture.md#性能预算",
+  "floors_bytes": {
+    "internal_free": 20480,
+    "internal_min": 12288,
+    "dma_largest": 4096,
+    "psram_free": 12582912
+  },
+  "limits_us": {
+    "first_delay_us": 120000,
+    "frame_delay_us": 200000,
+    "idle": 100000,
+    "listening": 100000,
+    "speaking": 100000
+  },
+  "reply_count": 3,
+  "audio_limits_ms": {
+    "first_write_ms": 3500,
+    "max_receive_gap_ms": 350,
+    "max_write_gap_ms": 120
+  },
+  "relative_warning_percent": 25,
+  "timing_noise_us": 20000,
+  "audio_noise_ms": 100
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "DeskBot 表情固件接入"
+  short_description: "接入当前固件的实时与分层表情，诊断渲染并交接同版语音和实机验证"
+  default_prompt: "请使用 $deskbot-firmware-face 沿 DeskBot 当前主线完成本次表情接入或渲染诊断，保留已有语音改动并核对适用证据。"

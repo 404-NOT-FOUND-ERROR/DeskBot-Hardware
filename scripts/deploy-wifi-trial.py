@@ -28,6 +28,33 @@ def configure(reviewed):
         module.reviewed = reviewed
     parent.parent.entry.base.entry.ROLLBACK_TARGET = reviewed.ROLLBACK_TARGET
     class TrialDevice(parent.DisplayDevice):
+        def check_recovery(self, plan, phase):
+            self.identity()
+            if phase in ("installed", "candidate_verified", "restored"):
+                expected = "rollback_sha256" if phase == "restored" else "write_payload_sha256"
+                if tx.sha(self.read_app(len(plan.rollback))) != plan.metadata[expected]:
+                    raise ValueError("当前 App 与回退点不匹配，请打开最近一次装机任务")
+            # Check the static region, including DFM1, before touching the App.
+            end = tx.START + len(plan.rollback)
+            path = self._new_path("payloads", "recovery-static.bin")
+            tx.write_new(path, plan.snapshot[end:])
+            output = self._invoke("recovery-static", ("verify_flash", "--flash_mode", "keep",
+                "--flash_size", "keep", "--flash_freq", "keep", hex(end), str(path)))
+            if output.count("-- verify OK (digest matched)") != 1:
+                raise ValueError("回退点的配套资源与 Flash 不一致")
+            prefix = self._capture("before-restore", 0, tx.START)
+            if prefix[:0x9000] != plan.snapshot[:0x9000] or prefix[0xD000:] != plan.snapshot[0xD000:tx.START]:
+                raise ValueError("回退点与当前启动区不一致")
+            self._before_restore = prefix[0x9000:0xD000]
+
+        def verify_image(self, payload, *, allow_runtime_nvs):
+            facts = super().verify_image(payload, allow_runtime_nvs=allow_runtime_nvs)
+            if hasattr(self, "_before_restore") and payload == self.deployment_plan.rollback:
+                if self._capture("after-restore", 0x9000, 0x4000) != self._before_restore:
+                    raise ValueError("恢复前后的运行存档不一致")
+                facts["runtime_nvs_preserved"] = True
+            return facts
+
         def boot(self, candidate):
             if self.deployment_plan is not None:
                 return super().boot(candidate)
@@ -42,7 +69,8 @@ def configure(reviewed):
     return parent, TrialDevice
 
 
-def verify_display(folder, reviewed, build, *, require_install_boot, suite='basic'):
+def verify_display(folder, reviewed, build, *, require_install_boot, suite='basic',
+                   focus=None, expected_boot=None):
     from scripts.display_menu_observation import run_install_regression
 
     if suite in ('tools', 'latency') and not build.get('display_tools'):
@@ -64,8 +92,13 @@ def verify_display(folder, reviewed, build, *, require_install_boot, suite='basi
             or boot.get('firmware_matches_candidate') is not True or boot.get('hardware_matches_target') is not True
             or hello['firmware']['app_elf_sha256'] != reviewed.pins['app_elf_sha256']):
         raise ValueError('verified_installed_candidate_required')
+    options = {}
+    if focus is not None:
+        options["focus"] = focus
+    if expected_boot is not None:
+        options["expected_boot"] = expected_boot
     return run_install_regression(folder, plan_id=plan.id, hello=hello, require_install_boot=require_install_boot,
-                                  frame_timing=build['frame_timing'], suite=suite)
+                                  frame_timing=build['frame_timing'], suite=suite, **options)
 
 
 def run(args):
@@ -100,7 +133,8 @@ def run(args):
         tx.write_new(folder / 'wifi-pins.json', tx.canonical(pins))
     summary = {key: value for key, value in result.items() if key in
                ('phase', 'result', 'edition', 'plan_id', 'erase_bytes', 'hardware_accessed', 'hardware_acceptance')}
-    if args.phase == 'install' and result.get('result') == 'candidate_installed' and build['display_lab']:
+    if (args.phase == 'install' and result.get('result') == 'candidate_installed' and build['display_lab']
+            and not getattr(args, 'defer_display_check', False)):
         summary['display_regression'] = verify_display(folder, reviewed, build, require_install_boot=True)
     return summary
 
@@ -117,9 +151,13 @@ def main(argv=None):
                         help='use a verified layered App/resource run as the App-only rollback reference')
     parser.add_argument('--suite', choices=('basic', 'tools', 'latency'),
                         help='display regression suite for verify-display')
+    parser.add_argument('--defer-display-check', action='store_true',
+                        help='leave diagnostic display checks to the task after reconnect')
     arguments = parser.parse_args(argv)
     if arguments.suite and arguments.phase != 'verify-display':
         parser.error('--suite applies to verify-display')
+    if arguments.defer_display_check and arguments.phase != 'install':
+        parser.error('--defer-display-check applies to install')
     if (arguments.phase == 'prepare-live') != bool(arguments.from_run):
         parser.error('prepare-live requires --from-run')
     result = run(arguments)

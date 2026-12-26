@@ -36,18 +36,37 @@ void ClearGraph(Graph& graph);
 class Sequence {
 public:
     bool Request(const Expression* target) {
+        after_once_ = nullptr;
         wanted_ = target;
         if (!current_ || phase_ == Phase::Held) return Begin();
         return false;
+    }
+    void PlayOnce(const Expression& target, const Expression& standby) {
+        wanted_ = &target;
+        after_once_ = &standby;
+        Begin();
     }
     bool Finish() {
         switch (phase_) {
             case Phase::Entry: phase_ = current_ == wanted_ ? Phase::Loop : Phase::Exit; return true;
             case Phase::Loop:
+                if (after_once_) {
+                    wanted_ = after_once_;
+                    after_once_ = nullptr;
+                    phase_ = Phase::Exit;
+                    return true;
+                }
                 if (current_ != wanted_) phase_ = Phase::Exit;
                 return true;
             case Phase::Exit: return Begin();
             case Phase::Single:
+                if (after_once_) {
+                    wanted_ = after_once_;
+                    after_once_ = nullptr;
+                    if (current_ != wanted_) return Begin();
+                    phase_ = Phase::Held;
+                    return false;
+                }
                 if (current_ != wanted_) return Begin();
                 if (current_->loop) return true;
                 phase_ = Phase::Held; return false;
@@ -67,6 +86,7 @@ private:
         return current_ != nullptr;
     }
     const Expression *current_ = nullptr, *wanted_ = nullptr;
+    const Expression* after_once_ = nullptr;
     Phase phase_ = Phase::None;
 };
 }  // namespace deskbot_role

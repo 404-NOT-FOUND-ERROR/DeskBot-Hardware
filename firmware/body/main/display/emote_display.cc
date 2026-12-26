@@ -1,4 +1,5 @@
 #include "emote_display.h"
+#include "application.h"
 
 // Standard C++ headers
 #include <cstring>
@@ -272,6 +273,21 @@ void EmoteDisplay::ApplyEmotion(const char* const emotion, bool replay)
 }
 
 
+void EmoteDisplay::StatusEvent(const char* event, const char* content, int duration_ms)
+{
+    if (emote_lock(emote_handle_) != ESP_OK) return;
+    // Only a temporary notice that replaced standby can restore standby.
+    auto* clock = emote_get_obj_by_name(emote_handle_, EMT_DEF_ELEM_CLOCK_LABEL);
+    const bool temporary = duration_ms > 0 && (notification_until_us_ ||
+                                               (clock && gfx_obj_get_visible(clock)));
+    notification_until_us_ = temporary ? esp_timer_get_time() + int64_t(duration_ms) * 1000 : 0;
+    emote_set_event_msg(emote_handle_, event, content);
+#if CONFIG_BOARD_TYPE_ESP_VOCAT
+    if (std::strcmp(event, EMOTE_MGR_EVT_IDLE) == 0) battery_.Refresh(emote_handle_);
+#endif
+    emote_unlock(emote_handle_);
+}
+
 void EmoteDisplay::SetChatMessage(const char* const role, const char* const content)
 {
     ESP_LOGI(TAG, "SetChatMessage: %s, %s", role, content);
@@ -284,10 +300,10 @@ void EmoteDisplay::SetChatMessage(const char* const role, const char* const cont
             char* new_content = new char[len + 1];
             strcpy(new_content, content);
             std::replace(new_content, new_content + len, static_cast<char>(0x0A), static_cast<char>(0x20));
-            emote_set_event_msg(emote_handle_, EMOTE_MGR_EVT_SYS, new_content);
+            StatusEvent(EMOTE_MGR_EVT_SYS, new_content);
             delete[] new_content;
         } else {
-            emote_set_event_msg(emote_handle_, EMOTE_MGR_EVT_SPEAK, content);
+            StatusEvent(EMOTE_MGR_EVT_SPEAK, content);
         }
 #if DESKBOT_FRAME_TIMING
         deskbot_frame_trace_mark(TraceSubtitle, TraceDone);
@@ -311,13 +327,13 @@ void EmoteDisplay::SetStatus(const char* const status)
         deskbot_role::SetListening(emote_handle_, std::strcmp(status, Lang::Strings::LISTENING) == 0);
 #endif
         if (std::strcmp(status, Lang::Strings::LISTENING) == 0) {
-            emote_set_event_msg(emote_handle_, EMOTE_MGR_EVT_LISTEN, NULL);
+            StatusEvent(EMOTE_MGR_EVT_LISTEN, NULL);
         } else if (std::strcmp(status, Lang::Strings::STANDBY) == 0) {
-            emote_set_event_msg(emote_handle_, EMOTE_MGR_EVT_IDLE, NULL);
+            StatusEvent(EMOTE_MGR_EVT_IDLE, NULL);
         } else if (std::strcmp(status, Lang::Strings::SPEAKING) == 0) {
-            emote_set_event_msg(emote_handle_, EMOTE_MGR_EVT_SPEAK, NULL);
+            StatusEvent(EMOTE_MGR_EVT_SPEAK, NULL);
         } else if (std::strcmp(status, Lang::Strings::ERROR) == 0) {
-            emote_set_event_msg(emote_handle_, EMOTE_MGR_EVT_SET, NULL);
+            StatusEvent(EMOTE_MGR_EVT_SET, NULL);
         }
 #if DESKBOT_FRAME_TIMING
         deskbot_frame_trace_mark(TraceStatus, TraceDone);
@@ -329,7 +345,7 @@ void EmoteDisplay::ShowNotification(const char* notification, int duration_ms)
 {
     ESP_LOGI(TAG, "ShowNotification: %s", notification);
     if (emote_handle_ && notification && strlen(notification) > 0) {
-        emote_set_event_msg(emote_handle_, EMOTE_MGR_EVT_SYS, notification);
+        StatusEvent(EMOTE_MGR_EVT_SYS, notification, duration_ms);
     }
 }
 
@@ -338,6 +354,17 @@ void EmoteDisplay::UpdateStatusBar(bool update_all)
     ESP_LOGD(TAG, "UpdateStatusBar: %s", update_all ? "true" : "false");
     if (!emote_handle_) {
         return;
+    }
+    if (emote_lock(emote_handle_) == ESP_OK) {
+        if (notification_until_us_ && esp_timer_get_time() >= notification_until_us_) {
+            notification_until_us_ = 0;
+            if (Application::GetInstance().GetDeviceState() == kDeviceStateIdle)
+                emote_set_event_msg(emote_handle_, EMOTE_MGR_EVT_IDLE, nullptr);
+        }
+#if CONFIG_BOARD_TYPE_ESP_VOCAT
+        battery_.Refresh(emote_handle_);
+#endif
+        emote_unlock(emote_handle_);
     }
 #if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE
     deskbot_role::SyncOwners(emote_handle_, deskbot_role::ReadOwners(deskbot_studio_runtime::Read()));

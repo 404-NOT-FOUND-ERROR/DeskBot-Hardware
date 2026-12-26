@@ -1,108 +1,123 @@
 # DeskBot Hardware
 
-[简体中文](README.md) · [English](README.en.md)
+[简体中文](README.md) · English
 
-**One continuing individual, with shared experiences taking physical form.**
+**A companion that comes back to your desk with something that happened next.**
 
-Firmware and Studio built on ESP-VoCat. The client owns life, memory and growth; the device senses and expresses. Studio authors and installs presentation resources. Identity and relationships persist across shell changes; magnetic readings suggest candidates and the owner confirms installation.
+DeskBot is an ESP desktop-companion system built for agent-first development. The client lets one continuing individual live in a parallel fantasy world, absorbing observations, relationships and unexpected choices from real life. The firmware turns that life into voice, captions, expressions, gaze, touch responses and base motion. When the character wants a new form, Studio previews, compiles, installs and restores the resources while identity and memories continue across the shell change.
 
-## Progress · November 29, 2026
+## See the idea in one glance
 
-**The current milestone connects the companion page, voice and text to the same daily life.** Shared daily context is deployed, with 57 automated checks and 9 browser flows passed. Layered r8 and the alarm fix are installed; the expression workbench has passed host checks. XiaoZhi voice, shared memories, Wi-Fi touch and owner-confirmed shell changes have physical acceptance. See the [mainline](docs/project-mainline.md), [architecture](docs/architecture.md) and [current update](docs/publication-20261129.md).
-
-| Area | Available now | Next |
-| --- | --- | --- |
-| Device | E3f-9d.7 daily interactions, cold boot and charging accepted; alarm fix installed and verified | Voice alarm acceptance, sustained use and battery feedback |
-| Layered expressions | r8: 29 semantics, 480-to-360 scaling, complete performances, independent eyes, listening overlay and base insertion fixes | Physical r8 playback, overlay and base reconnection |
-| Studio | GIF/EAF/PNG upload, mirroring, 360 preview, production-format compilation, capacity checks, paired installation and recovery | Physical browser installation and previous-version recovery |
-| Body and client | USB/Wi-Fi expressions, touch records and installation synchronization; credential renewal and restore tested | Hotspot reconnection, actual login startup and sustained use |
-| Voice and daily use | Voice sharing and corrected memories accepted; the page, XiaoZhi life tool and text prompts share daily context | Physical context queries, network expression mapping and recovery |
-| Shell and growth | Owner-confirmed A/B installation accepted; simulated magnetic baseline saved; client develops autonomous life | Real shell fabrication, fitting and repeated calibration |
-
-Current device: **E3f-9d.7 baseline + layered r8 + alarm fix**, 32 MiB Flash / 16 MiB PSRAM. Assets for 29 expression semantics use 3,993,973 B, leaving about 4.19 MiB in the 8 MiB partition; the App is 4,603,008 B. The implicit daily 08:00 alarm is disabled and persists across reboot. New alarm voice controls, physical r8 playback, browser installation/recovery and daily-context queries are scheduled for joint acceptance. [Expression integration](docs/layered-face-integration.md) · [Alarm management](docs/alarm-management.md)
-
-## Studio and previews
-
-![DeskBot daily integration, asset creation and device expression pipeline](docs/images/expression-pipeline.svg)
-
-![Expression workbench with nodes, per-asset mirroring, circular preview and packaging](artifacts/base-insert-20261124/expression-workbench-desktop.png)
-
-Workbench capture, November 24: choose an expression → upload → adjust mirroring → preview the full performance → package and install. Preview and installation use the same compiled resources.
-
-| Entry | Purpose |
-| --- | --- |
-| [Layered expression preview](artifacts/layered-face-20261124-r8/index.html) | Current 29 expressions, independent eyes, interruption and exit |
-| [Expression creation and replacement](docs/expression-pipeline.md) | Upload, trace the real pipeline, compile, install and restore |
-| [Daily companion integration](docs/daily-companion-integration.md) | Shared identity, installed form and recent-life facts across page, voice and text |
-| [Current Studio guide](docs/layered-face-integration.md) | Connection, resource preview, device playback and acceptance |
-| [Historical DeskBot Studio preview](artifacts/deskbot-studio-e3d2-20261105/index.html) | Nodes, assets, characters, publishing, device state, snapshots and live catalogs |
-| [Node previews](artifacts/expression-node-preview-e1-19-20261024/index.html) | Inspect animations, compare replacements and trace changed connections |
-| [Character expression editor](artifacts/role-expression-workbench-e1-31-20261029/index.html) | Map expression semantics to resources per character |
-| [Catalog and draft comparison](docs/deskbot-studio-e3d1-20261105.md) | 28 expression semantics, 18 EAF files, motion bindings and previews |
-| [Live device catalog](docs/deskbot-studio-e3d2-20261105.md) | Paged reads in one USB session, complete digests and connection state |
-| [USB guide](docs/deskbot-studio-e3c6-20261105.md) | Local startup, state queries and expression receipts |
-| [Visualization index](docs/visualizations.md) | Previews, reviews and machine-readable reports |
-
-Current local entries: [8782 Studio](http://127.0.0.1:8782/#connection), [expression creation](http://127.0.0.1:8782/expressions/), [layered expressions](http://127.0.0.1:8782/layered-face/) and [4311 companion and shared memories](http://127.0.0.1:4311/companion). Studio uses one USB owner. The daily background service combines XiaoZhi tools, the original store, touch and Wi-Fi expressions. The client has its [own repository](https://github.com/404-NOT-FOUND-ERROR/DeskBot).
-
-Public HTML previews open directly. These commands start the older E3d2 public preview at 8772:
-
-```powershell
-python -m pip install -r tests/requirements-body-facts-validation.txt
-& .\scripts\start-deskbot-studio-e3d2.ps1
-```
-
-The start script checks Offline Python and the IDF Python with pyserial. On another computer, use `serve-deskbot-studio-e3d2.py --public --serial-python <Python path with pyserial>`. The page retains official previews, the historical E1.18 snapshot and a separate live catalog. Asset provenance and licenses are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
-
-## Product flow
+It begins with a small moment at the desk. You say something, the companion hears you, looks toward you, answers and keeps the moment in your shared life. A later observation may become a new preference in its world, then grow into a form it wants to try.
 
 ```mermaid
 flowchart LR
-    A[Owner and real-world input] --> B[Client: one continuing individual]
-    B --> C[Voice / captions / expressions / motion]
-    C -->|Actual interaction and results| B
-    B --> D[Experiences / preferences / wishes]
-    D --> E[Discuss design / parametric CAD / print]
-    E --> F[Owner confirms installation and presentation]
-    F --> B
-    W[Studio] --> E
-    M[Magnetic candidates / manual entry] --> F
+    reality[Real-world input and owner conversation] --> client[Client · life and memory]
+    client --> recent[Experiences · preferences · wishes]
+    recent --> body[Companion body · sensing and expression]
+    body --> voice[Voice · captions · expressions · gaze · motion]
+    voice --> shared[The next moment together]
+    recent --> studio[Studio · preview and compile]
+    studio --> shell[Shell and character resources]
+    shell --> confirm[Owner confirms installation]
+    confirm --> body
 ```
 
-This is the full product target. The client develops autonomous life and growth; this repository owns sensing, expression execution, role resources and fabrication tools.
+The body, client and Studio keep clear state ownership while sharing life records and event receipts. Together they form a life that can continue.
 
-## Development sequence
+## Three entry points
 
-1. **Connect daily expression**: expand network emotion mapping and coordinate conversation, menus and life events; verify cancellation and reconnection. Jointly accept daily context, r8, alarms and asset installation/recovery.
-2. **Stabilize daily operation**: test hotspot recovery, login startup, sustained use and battery/charging feedback.
-3. **Deploy a persistent service**: verify dependencies, archive isolation, recovery and cost, then migrate the background service beyond the development computer.
-4. **Connect life and wishes**: jointly validate actual experiences, preferences and wishes with the client, then discuss appearance.
-5. **Adopt a physical form**: parametric shell, print/fit checks, matching role assets and owner-confirmed installation, preserving the same life.
+| Entry | What it shows |
+| --- | --- |
+| [ESPDesign visual workbench](artifacts/esp-design/index.html) | Capability map, scene contracts, feature templates, performance budgets, release records and agent execution |
+| [Current mainline](docs/project-mainline.md) | Active firmware, client, expression and device evidence |
+| [ESPDesign.md development standard](ESPDesign.md) | Shared rules for module lookup, state reuse, builds, installation and verification |
 
-Each increment follows scope → offline tests → isolated builds and comparisons → backup/deployment → physical acceptance. See the [development plan](docs/development-plan-20261104.md), [architecture](docs/architecture.md) and [action guide](docs/development-pipeline-20261102.md).
+### Try a new pair of eyes
 
-Development uses one serial owner. Versions, resources and recovery entries are listed in [baseline status](docs/baseline-status.md). GitHub updates follow larger stable milestones.
+In the ESPDesign expression workbench, switch from Happy to Surprised and then Listening. The same player carries the performance through its entrance, main action, mid-performance change and exit. The edited motion becomes a declaration that both the browser preview and firmware build can read.
 
-## Development checks
+[![ESPDesign live expression workbench](docs/images/espdesign-motion.png)](artifacts/esp-design/index.html#motion-workbench)
+
+### Follow the path from asset to device
+
+![DeskBot expression authoring, character editing, device connection and release path](docs/images/expression-pipeline.svg)
+
+Expression authoring, character editing, device connection, release and recovery stay in one traceable flow. Each installation links its build artifact, device identity, boot identifier, readback and rollback point.
+
+## Current mainline
+
+The current line targets an ESP32-S3 N32R16 with a 360 × 360 round display, 16 MiB PSRAM, a C61 base and XiaoZhi voice. The latest device build, `build-ef17oq_6`, passed installation readback, the five-step base check, the 16-step tool route, 12 expression dispatches and three voice rounds.
+
+| Capability | Current state |
+| --- | --- |
+| Daily tools | Memo, alarm, Pomodoro, wooden fish and character Studio share scene declarations and control contracts |
+| Expression system | The realtime player keeps independent left/right eye timing and supports emotion changes, cancellation, gaze and base coordination |
+| Voice path | XiaoZhi handles Chinese recognition, conversation and speech. Firmware owns session cleanup, the watchdog, captions and device presentation |
+| Agent workflow | Capability registration, desktop preview, focused checks, build, installation readback and same-build device evidence are connected |
+| Performance | 45 of 48 budget items pass. Three are carried into the next review and none are waiting for a sample |
+
+The performance panel keeps the wooden-fish full-screen timing and two covered audio-frame gaps for the next comparison. The [baseline status](docs/baseline-status.md) and [same-build performance record](docs/firmware-performance-architecture.md) remain the source for device conclusions.
+
+## How an agent works here
+
+DeskBot places structure, behavior and evidence where an agent can read them quickly.
+
+1. **Register capabilities**　Declare triggers, responses, state owners, resources, cancellation and receipts.
+2. **Share scenes**　The layout JSON serves firmware drawing, desktop preview and browser checks.
+3. **Start from a template**　Draft a new capability from Memo, Wooden Fish or Pomodoro and reuse controls, storage and test entry points.
+4. **Build with focus**　Toolchain preflight, actual-source checks, first-error extraction and artifact summaries enter the task record.
+5. **Verify the same build**　Build, installation readback, device identity, boot identifier, automatic regression, screen observation and three voice rounds stay tied to one version.
+
+Start with the [development entry](DEVELOPMENT.md) and follow the [standardization roadmap](docs/agent-standardization-roadmap.md#接下来的开发顺序) to see each step in ESPDesign.
+
+## The next part of the journey
+
+The next iteration carries the engineering system closer to life at the desk.
+
+- Connect touch, source-aware gaze, expressions, voice and base turning through one event.
+- Keep reconnection, sleep, wake and long sessions traceable as part of daily life.
+- Use a new companion feature to exercise the full path from one idea to a multi-module delivery.
+- Let the client bring observations, choices and follow-up experiences back to the desk.
+- Let a character wish move through Studio, shell fabrication and owner confirmation into a form you can touch.
+
+Read the [product vision](docs/product-vision.md) and the [ideal journey](docs/deskbot-ideal-journey.md) for the complete experience.
+
+## Historical records
+
+The earlier E3f-9d.7 acceptance, layered-expression integration and release snapshot remain in the [November 29, 2026 release record](docs/publication-20261129.md) and the [expression integration archive](docs/layered-face-integration.md). They keep the timeline and rollback context visible for the current line.
+
+## Quick start
 
 ```powershell
-python scripts/check-publication.py
+# Query a module, its interfaces, resources and checks
+python scripts/dev-module.py device-memo check
+
+# Check ESP-IDF and target-board compatibility
+python scripts/idf-build.py doctor --recipe daily
+
+# Run the desktop regression suite
 python scripts/run-offline-checks.py
 ```
 
-Portable checks use Python 3.11+; native C/C++ tests require a compiler. Firmware uses ESP-IDF 5.5.5; see [firmware/body](firmware/body/README.md). On the development Windows machine, run `scripts/preflight-deskbot-toolchain.ps1` first. Tests, builds, installation records and physical acceptance are recorded separately.
+The firmware uses ESP-IDF 5.5.5. See [firmware/body/README.md](firmware/body/README.md) for the locked dependencies. Device installation uses one serial owner and records identity, readback, rollback and same-build acceptance.
+
+## Repository map
 
 | Directory | Contents |
 | --- | --- |
-| `firmware/body` / `firmware/releases` | S3 firmware, locked dependencies and N32R16 target |
-| `firmware/base` | Historical C61 additions and upstream references |
-| `protocol` | Body facts, shells, characters, expressions and USB contracts |
-| `scripts` / `tools` / `tests` | Builds, Studio, diagnostics and regression tests |
-| `artifacts` / `docs` | Public previews, results, architecture and plans |
-| `gateway` | Early client connection prototype |
+| `firmware/body` | ESP32-S3 firmware and board configuration |
+| `firmware/base` | C61 base protocol and historical additions |
+| `protocol` | Body facts, character, shell, expression and USB contracts |
+| `scripts` / `tests` | Builds, Studio, diagnostics and regression |
+| `contracts` | Build, performance and scene contracts |
+| `artifacts` / `docs` | Visual entry points, architecture, acceptance and roadmap |
 
-Historical source and acceptance records remain archived. Current firmware, recent recovery and build inputs stay local. Retired trial firmware, old rollback payloads and caches were removed, recovering **23.88 GiB** on D:. [Cleanup](docs/cleanup-20261128.md) · [Current update](docs/publication-20261129.md) · [Previous publication](docs/publication-20261127.md)
+## Related projects
 
-## Licensing
+- [DeskBot client](https://github.com/404-NOT-FOUND-ERROR/DeskBot)　Owns life, memory, world state and character evolution.
+- [Espressif Mosaico](https://github.com/esp-mosaico)　A reference for agent-first hardware development.
 
-New project documentation, protocols and tools use [MIT](LICENSE). ESP-VoCat, XiaoZhi, ESP-IDF components, fonts and third-party animations retain their licenses; see [THIRD_PARTY.md](THIRD_PARTY.md).
+## License and sources
+
+New documentation, protocols and tools in this repository use [MIT](LICENSE). ESP-VoCat, XiaoZhi, ESP-IDF components, fonts and third-party animations keep their own licenses. See [THIRD_PARTY.md](THIRD_PARTY.md).

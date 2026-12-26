@@ -15,30 +15,52 @@ inline uint32_t EncodeGaze(int x, int y) {
 
 class VoiceGaze {
 public:
+    static uint32_t Target(float angle) {
+        if (angle >= 0.f && angle <= 76.f) return EncodeGaze(35, 180);
+        if (angle >= 104.f && angle <= 180.f) return EncodeGaze(325, 180);
+        return 0;
+    }
+
     // The DeskBot DOA coordinate convention is 90 degrees straight ahead.
     // Three fresh samples on the same side must agree before moving the pupils.
     uint32_t Sample(float angle, uint32_t now_ms, uint32_t voice_epoch) {
-        if (voice_epoch != epoch_ || now_ms - last_ms_ > 180) count_ = 0;
+        if (voice_epoch != epoch_ || now_ms - last_ms_ > kFreshMs) count_ = 0;
         epoch_ = voice_epoch;
         last_ms_ = now_ms;
-        const int side = angle >= 0.f && angle <= 76.f ? -1 :
-                         angle >= 104.f && angle <= 180.f ? 1 : 0;
-        if (!side || side != side_) count_ = 0;
-        side_ = side;
-        if (!side) return 0;
-        count_ = std::min(count_ + 1, 3u);
-        if (count_ < 3) return 0;
-        const int x = 180 + side * 145;
-        return EncodeGaze(x, 180);
+        const auto target = Target(angle);
+        if (!target || target != target_) count_ = 0;
+        target_ = target;
+        if (!target) return 0;
+        if (count_ < 3 && ++count_ == 3) stable_ms_ = now_ms;
+        return count_ == 3 ? target : 0;
+    }
+
+    int64_t EarliestSample(uint32_t target, int64_t now_us, uint32_t voice_epoch) const {
+        const auto now_ms = uint32_t(now_us / 1000);
+        if (voice_epoch != epoch_ || target != target_ || count_ < 3 || now_ms - last_ms_ > kFreshMs)
+            return now_us;
+        return (now_us / 1000 - uint32_t(now_ms - stable_ms_)) * 1000;
     }
 
     static constexpr int64_t kHoldUs = 500000;
     static constexpr int64_t kTouchReleaseUs = 220000;
 
 private:
+    static constexpr uint32_t kFreshMs = 180;
     uint32_t epoch_ = 0, last_ms_ = 0;
     unsigned count_ = 0;
-    int side_ = 0;
+    uint32_t target_ = 0, stable_ms_ = 0;
+};
+
+struct VoiceGazePresentation {
+    int64_t sampled_us = 0, completed_us = 0;
+    uint32_t point = 0;
+
+    bool Matches(uint32_t target, int64_t earliest_us, int64_t now_us) const {
+        return target && point == target && sampled_us >= earliest_us &&
+               completed_us >= sampled_us && completed_us <= now_us &&
+               now_us - sampled_us < VoiceGaze::kHoldUs;
+    }
 };
 
 class GazeContact {

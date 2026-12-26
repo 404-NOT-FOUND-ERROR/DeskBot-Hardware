@@ -2,6 +2,14 @@
 
 对桌宠说「在备忘录里记下周六带充电线」。滑到备忘录查看。点一行标为完成，长按可以删除。也可以问小智「备忘录里有什么」。
 
+## 在电脑上试第九条
+
+打开[备忘录样板](../artifacts/esp-design/index.html#feature-templates/memo)，点「填满示例」，再试存第九条。八条都还要做，清单会原样保留。勾掉两条，重新保存，页面会告诉你哪一条让出了位置。替换依据是录入顺序。
+
+把「下次写入」切到「空间不足」或「已写入，回执丢失」，再改一条记录。前者保留旧存档，后者提示重新读回。点「模拟重启」，新的存储实例只读取上一次提交的快照。点样板的「重置」或刷新页面，会清空本次模拟。
+
+[生产存取](../firmware/body/main/boards/esp_vocat/customer_ui/memo_store.cc)和[列表排序](../firmware/body/main/boards/esp_vocat/customer_ui/memo_rows.h)同时供固件与离线预览使用。[模拟 NVS](../scripts/memo_wasm.cc)接收浏览器输入，[重放测试](../tests/test_device_memo.py)比较三次启动的结果。实际断电、NVS 空间和小智语音按同一装机版本核对。
+
 ## 设计
 
 圆屏设计 2.1 用图标和标题标识备忘录，待办数显示在标题下方。中间是可滚动的待办列表，右侧圆弧在列表溢出时显示位置。确认删除时保留原文供核对，离页或点「取消」退出。[圆屏设计原稿](round-ui/design-v2.1.html?screen=memo&preview=1)

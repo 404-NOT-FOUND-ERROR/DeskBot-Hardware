@@ -6,6 +6,9 @@
 #include <esp_lcd_panel_io.h>
 #include <esp_lcd_panel_ops.h>
 #include "expression_emote.h"
+#if CONFIG_BOARD_TYPE_ESP_VOCAT
+#include "battery_display.h"
+#endif
 
 namespace emote {
 
@@ -60,6 +63,11 @@ public:
                                 EmoteDisplay *display);
 
 private:
+    void StatusEvent(const char* event, const char* content, int duration_ms = 0);
+#if CONFIG_BOARD_TYPE_ESP_VOCAT
+    deskbot_battery::Indicator battery_;
+#endif
+    int64_t notification_until_us_ = 0;  // protected by the Emote lock
     void ApplyEmotion(const char* emotion, bool replay);
     virtual bool Lock(int timeout_ms = 0) override;
     virtual void Unlock() override;

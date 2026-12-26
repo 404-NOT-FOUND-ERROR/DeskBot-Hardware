@@ -27,6 +27,7 @@ from protocol.shell_installation import ShellInstallation
 from protocol.shell_installation_http import ShellInstallationRoutes
 from protocol.client_installation_runtime import ClientInstallationRuntime
 from protocol.body_network_workbench import NetworkRoutes, NetworkWorkbench
+from protocol.studio_usb_maintenance import UsbMaintenance
 from protocol.expression_pipeline import ExpressionProjects
 from protocol.expression_pipeline_http import ExpressionRoutes
 
@@ -60,6 +61,12 @@ class Handler(ExpressionRoutes, NetworkRoutes, ShellInstallationRoutes, ClientPr
 
     def do_GET(self):
         path=urlsplit(self.path).path
+        if path in ('/sensors/csi/', '/sensors/csi/index.html', '/sensors/csi/report.json'):
+            if self.allowed():
+                name = 'report.json' if path.endswith('report.json') else 'index.html'
+                mime = 'application/json; charset=utf-8' if name.endswith('.json') else 'text/html; charset=utf-8'
+                self.reply(200, (ROOT / 'artifacts/csi-replay' / name).read_bytes(), mime)
+            return
         folder=getattr(self.server,'layered_face_path',None)
         if folder and path in ('/','/index.html'):
             if self.allowed():
@@ -86,7 +93,7 @@ class StudioServer(parent.StudioServer):
         if installed_package and (Path(installed_package)/'face-motion.dfm').is_file():
             self.layered_face_path = Path(installed_package).resolve()
             baseline = expression_baseline_run or ROOT / 'tmp/layered-face-live-20261124-insert'
-            if (Path(baseline)/'state.json').is_file():
+            if any((Path(baseline)/name).is_file() for name in ('state.json', 'deployment-state.json')):
                 project_root=Path(expression_project_root) if expression_project_root else ROOT/'tmp/expression-projects'
                 self.expression_projects=ExpressionProjects(project_root,self.layered_face_path,baseline)
                 self.expression_projects.on_install=self._adopt_expression_graph
@@ -101,6 +108,7 @@ class StudioServer(parent.StudioServer):
         self.client_presentation = self.client_ledger = self.client_thread = None
         self.client_stop = threading.Event()
         super().__init__(port, **kwargs)
+        self.usb_maintenance = UsbMaintenance(self.bridge)
         try:
             self.body_network = NetworkWorkbench(self.bridge, body_network_profile)
             graph = reference_graph(self.layered_face_path)
@@ -207,7 +215,7 @@ if __name__ == '__main__':
                           expression_project_root=args.expression_project_root,
                           client_options=dict(url=args.client_url, device_id=args.client_device_id,
                                               ledger=args.client_ledger) if args.client_url else None)
-    print(f'DeskBot Workbench: http://127.0.0.1:{server.server_port}/#characters', flush=True)
+    print(f'DeskBot Workbench: http://127.0.0.1:{server.server_port}/#overview', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

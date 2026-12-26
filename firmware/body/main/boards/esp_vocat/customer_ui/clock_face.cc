@@ -11,7 +11,6 @@ namespace deskbot_clock_face {
 namespace scene = deskbot_tool_scene;
 namespace {
 constexpr int kCenter = DESKBOT_DISPLAY_SCREEN_WIDTH / 2;
-constexpr int kSize = DESKBOT_TOOL_CLOCK_TOUCH_SIZE;
 constexpr int kRadius = DESKBOT_TOOL_CLOCK_RADIUS;
 
 void Line(lv_layer_t* layer, lv_point_t a, lv_point_t b, lv_color_t color, int width = 1) {
@@ -193,32 +192,22 @@ lv_obj_t* Status(lv_obj_t* page) {
 
 lv_obj_t* Button(lv_obj_t* page, int center_offset, int y, int width, const char* text,
                  bool primary, lv_event_cb_t handler, void* user) {
-    auto* button = lv_button_create(page);
-    lv_obj_remove_style_all(button);
-    lv_obj_remove_flag(button, LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_set_size(button, width, kSize);
-    lv_obj_set_pos(button, DESKBOT_DISPLAY_SCREEN_WIDTH / 2 - width / 2 + center_offset, y);
-    auto* surface = Transparent(button, 0, 0, width, DESKBOT_TOOL_CLOCK_SURFACE_HEIGHT);
-    deskbot_tool_face::Pill(surface, primary ? DESKBOT_TOOL_TEXT : DESKBOT_TOOL_CLOCK_INK);
-    lv_obj_set_size(surface, width, DESKBOT_TOOL_CLOCK_SURFACE_HEIGHT);
-    lv_obj_center(surface);
-    lv_obj_set_style_border_width(surface, primary ? 0 : 1, 0);
-    lv_obj_set_style_border_color(surface, lv_color_hex(DESKBOT_TOOL_CLOCK_TRACK), 0);
-    lv_obj_center(deskbot_tool_face::Label(button, text, primary ? DESKBOT_TOOL_CLOCK_INK : DESKBOT_TOOL_TEXT));
+    const scene::Object spec{DESKBOT_DISPLAY_SCREEN_WIDTH / 2 - width / 2 + center_offset,
+                             y, width, DESKBOT_TOOL_CLOCK_TOUCH_SIZE, text, primary, 15,
+                             DESKBOT_TOOL_PILL_PRESSED_OPACITY};
+    auto* button = Button(page, spec);
     if (handler) lv_obj_add_event_cb(button, handler, LV_EVENT_SHORT_CLICKED, user);
-    lv_obj_add_event_cb(button, [](lv_event_t* event) {
-        auto* obj = lv_event_get_current_target_obj(event);
-        const auto code = lv_event_get_code(event);
-        if (code == LV_EVENT_PRESSED || code == LV_EVENT_RELEASED || code == LV_EVENT_PRESS_LOST) {
-            lv_obj_set_style_opa(lv_obj_get_child(obj, 0), code == LV_EVENT_PRESSED ? LV_OPA_70 : LV_OPA_COVER, 0);
-        }
-    }, LV_EVENT_ALL, nullptr);
     return button;
 }
 
 lv_obj_t* Button(lv_obj_t* page, const scene::Object& spec) {
-    auto* button = Button(page, 0, spec.y, spec.w, spec.text, spec.primary, nullptr);
-    deskbot_tool_face::Place(button, spec);
+    auto* button = deskbot_tool_face::Button(page, spec,
+                                            spec.primary ? DESKBOT_TOOL_TEXT : DESKBOT_TOOL_CLOCK_INK,
+                                            spec.primary ? DESKBOT_TOOL_CLOCK_INK : DESKBOT_TOOL_TEXT,
+                                            DESKBOT_TOOL_CLOCK_SURFACE_HEIGHT);
+    auto* surface = lv_obj_get_child(button, 0);
+    lv_obj_set_style_border_width(surface, spec.primary ? 0 : 1, 0);
+    lv_obj_set_style_border_color(surface, lv_color_hex(DESKBOT_TOOL_CLOCK_TRACK), 0);
     return button;
 }
 

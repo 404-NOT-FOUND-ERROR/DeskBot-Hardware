@@ -1,0 +1,121 @@
+{
+  "revision": "dfe11400a51ae4b36948450e2bf8944251dcfeca",
+  "platform": "Windows x64, Zig C++17 -O2, no display transport",
+  "smoke": {
+    "bounds": [
+      300,
+      240
+    ],
+    "states": 35,
+    "sizes": [
+      [
+        20,
+        20
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        64
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        300,
+        80
+      ],
+      [
+        240,
+        240
+      ]
+    ],
+    "checks": [
+      "fill",
+      "outline",
+      "Gray8",
+      "alpha",
+      "output and workspace guards"
+    ],
+    "result": "passed"
+  },
+  "benchmark": {
+    "bounds": [
+      480,
+      480
+    ],
+    "state": "Listening",
+    "particles_drawn": false,
+    "initial_seed": 1234,
+    "viewport_fraction": 0.75,
+    "action_hz": 60,
+    "ticks_per_draw": 2,
+    "warmup_frames": 40,
+    "measured_frames_per_size": 600,
+    "target_x": [
+      -0.55,
+      0.55
+    ],
+    "target_y": 0.15,
+    "target_switch_every_frames": 40,
+    "target_active_for_frames_per_80": 60
+  },
+  "memory_bytes": {
+    "motion": 147608,
+    "renderer": 64544,
+    "scratch": 691200,
+    "gray8_480": 230400,
+    "optional_alpha_480": 230400
+  },
+  "results": [
+    {
+      "size": [
+        64,
+        64
+      ],
+      "median_draw_us": 73.4,
+      "p95_draw_us": 111.1,
+      "mean_two_ticks_us": 6.9
+    },
+    {
+      "size": [
+        240,
+        240
+      ],
+      "median_draw_us": 510.7,
+      "p95_draw_us": 761.3,
+      "mean_two_ticks_us": 7.3
+    },
+    {
+      "size": [
+        480,
+        480
+      ],
+      "median_draw_us": 1646.1,
+      "p95_draw_us": 1831.9,
+      "mean_two_ticks_us": 9.7
+    }
+  ],
+  "deskbot_resolution_host_benchmark": {
+    "bounds": [
+      360,
+      360
+    ],
+    "size": [
+      360,
+      360
+    ],
+    "same_scene_and_sampling_as_above": true,
+    "motion_bytes": 147608,
+    "renderer_bytes": 64064,
+    "scratch_bytes": 388800,
+    "gray8_output_bytes": 129600,
+    "optional_alpha_bytes": 129600,
+    "median_draw_us": 1099.4,
+    "p95_draw_us": 1462.4,
+    "mean_two_ticks_us": 12.7
+  }
+}

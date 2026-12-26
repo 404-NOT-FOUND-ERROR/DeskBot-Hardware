@@ -1,0 +1,1640 @@
+{
+  "schema": "deskbot.display_menu_performance_comparison/v1",
+  "suite": "tools",
+  "memory_floor": {
+    "dma_largest": {
+      "baseline": 4352,
+      "candidate": 4096,
+      "delta": -256
+    },
+    "internal_free": {
+      "baseline": 25407,
+      "candidate": 25395,
+      "delta": -12
+    },
+    "internal_min": {
+      "baseline": 16116,
+      "candidate": 13676,
+      "delta": -2440
+    },
+    "psram_free": {
+      "baseline": 13382136,
+      "candidate": 13364708,
+      "delta": -17428
+    }
+  },
+  "display": {
+    "display_errors": {
+      "baseline": 0,
+      "candidate": 0,
+      "delta": 0
+    },
+    "uncompleted_tiles": {
+      "baseline": 0,
+      "candidate": 0,
+      "delta": 0
+    }
+  },
+  "budget": {
+    "schema": "deskbot.performance_result/v1",
+    "id": "n32r16-tools-01",
+    "policy_sha256": "de39dd5a99940fb84eacd30602ab2e75ed570e6f5b51511e51f40bb46d66d0dd",
+    "policy": "contracts/performance-budget.v1.json",
+    "status": "warning",
+    "counts": {
+      "passed": 45,
+      "warning": 3
+    },
+    "first_issue": {
+      "group": "page",
+      "metric": "menu-open.frame_delay_us",
+      "label": "打开木鱼 · 整屏",
+      "baseline": 86788,
+      "candidate": 110356,
+      "limit": 200000,
+      "operator": "<=",
+      "unit": "us",
+      "samples": 1,
+      "required": 1,
+      "status": "warning",
+      "reason": "耗时增加，建议复测",
+      "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/menu-open/report.json"
+    },
+    "checks": [
+      {
+        "group": "display",
+        "metric": "display_errors",
+        "label": "显示错误",
+        "baseline": 0,
+        "candidate": 0,
+        "limit": 0,
+        "operator": "<=",
+        "unit": "次",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/report.json"
+      },
+      {
+        "group": "display",
+        "metric": "uncompleted_tiles",
+        "label": "未完成送屏块",
+        "baseline": 0,
+        "candidate": 0,
+        "limit": 0,
+        "operator": "<=",
+        "unit": "次",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/report.json"
+      },
+      {
+        "group": "memory",
+        "metric": "internal_free",
+        "label": "内部 SRAM 空闲",
+        "baseline": 27635,
+        "candidate": 26379,
+        "limit": 20480,
+        "operator": ">=",
+        "unit": "B",
+        "samples": 16,
+        "required": 16,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/reminder-stop/report.json"
+      },
+      {
+        "group": "memory",
+        "metric": "internal_min",
+        "label": "内部 SRAM 低水位",
+        "baseline": 16116,
+        "candidate": 13676,
+        "limit": 12288,
+        "operator": ">=",
+        "unit": "B",
+        "samples": 16,
+        "required": 16,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/alarm-back/report.json"
+      },
+      {
+        "group": "memory",
+        "metric": "dma_largest",
+        "label": "连续 DMA 余量",
+        "baseline": 4352,
+        "candidate": 4096,
+        "limit": 4096,
+        "operator": ">=",
+        "unit": "B",
+        "samples": 16,
+        "required": 16,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/alarm-back/report.json"
+      },
+      {
+        "group": "memory",
+        "metric": "psram_free",
+        "label": "PSRAM 空闲",
+        "baseline": 13388356,
+        "candidate": 13364708,
+        "limit": 12582912,
+        "operator": ">=",
+        "unit": "B",
+        "samples": 16,
+        "required": 16,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/timer-test/report.json"
+      },
+      {
+        "group": "memory",
+        "metric": "speaking.internal_free",
+        "label": "说话时 · 内部 SRAM 空闲",
+        "baseline": 26479,
+        "candidate": 25395,
+        "limit": 20480,
+        "operator": ">=",
+        "unit": "B",
+        "samples": 43,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json"
+      },
+      {
+        "group": "memory",
+        "metric": "speaking.internal_min",
+        "label": "说话时 · 内部 SRAM 低水位",
+        "baseline": 16116,
+        "candidate": 13676,
+        "limit": 12288,
+        "operator": ">=",
+        "unit": "B",
+        "samples": 43,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json"
+      },
+      {
+        "group": "memory",
+        "metric": "speaking.dma_largest",
+        "label": "说话时 · 连续 DMA 余量",
+        "baseline": 4352,
+        "candidate": 4096,
+        "limit": 4096,
+        "operator": ">=",
+        "unit": "B",
+        "samples": 43,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json"
+      },
+      {
+        "group": "memory",
+        "metric": "speaking.psram_free",
+        "label": "说话时 · PSRAM 空闲",
+        "baseline": 13382652,
+        "candidate": 13384488,
+        "limit": 12582912,
+        "operator": ">=",
+        "unit": "B",
+        "samples": 43,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "menu-open.first_delay_us",
+        "label": "打开木鱼 · 首块",
+        "baseline": 15937,
+        "candidate": 31874,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/menu-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "menu-open.frame_delay_us",
+        "label": "打开木鱼 · 整屏",
+        "baseline": 86788,
+        "candidate": 110356,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "warning",
+        "reason": "耗时增加，建议复测",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/menu-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "muyu-tap.first_delay_us",
+        "label": "敲木鱼 · 首块",
+        "baseline": 90640,
+        "candidate": 86563,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/muyu-tap/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "muyu-tap.frame_delay_us",
+        "label": "敲木鱼 · 整屏",
+        "baseline": 117985,
+        "candidate": 96245,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/muyu-tap/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "memo-open.first_delay_us",
+        "label": "打开备忘录 · 首块",
+        "baseline": 74561,
+        "candidate": 70997,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/memo-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "memo-open.frame_delay_us",
+        "label": "打开备忘录 · 整屏",
+        "baseline": 136046,
+        "candidate": 129809,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/memo-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "alarm-open.first_delay_us",
+        "label": "打开闹钟 · 首块",
+        "baseline": 48596,
+        "candidate": 64933,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/alarm-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "alarm-open.frame_delay_us",
+        "label": "打开闹钟 · 整屏",
+        "baseline": 150974,
+        "candidate": 161437,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/alarm-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "timer-open.first_delay_us",
+        "label": "打开番茄钟 · 首块",
+        "baseline": 71129,
+        "candidate": 61137,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/timer-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "timer-open.frame_delay_us",
+        "label": "打开番茄钟 · 整屏",
+        "baseline": 173251,
+        "candidate": 161873,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/timer-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "timer-back.first_delay_us",
+        "label": "离开番茄钟 · 首块",
+        "baseline": 35190,
+        "candidate": 33218,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/timer-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "timer-back.frame_delay_us",
+        "label": "离开番茄钟 · 整屏",
+        "baseline": 121436,
+        "candidate": 113295,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/timer-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "alarm-back.first_delay_us",
+        "label": "离开闹钟 · 首块",
+        "baseline": 14872,
+        "candidate": 30670,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/alarm-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "alarm-back.frame_delay_us",
+        "label": "离开闹钟 · 整屏",
+        "baseline": 75595,
+        "candidate": 90097,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/alarm-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "memo-back.first_delay_us",
+        "label": "离开备忘录 · 首块",
+        "baseline": 13666,
+        "candidate": 13257,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/memo-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "memo-back.frame_delay_us",
+        "label": "离开备忘录 · 整屏",
+        "baseline": 98007,
+        "candidate": 79583,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/memo-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "menu-back.first_delay_us",
+        "label": "回主页 · 首块",
+        "baseline": 22715,
+        "candidate": 19340,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/menu-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "menu-back.frame_delay_us",
+        "label": "回主页 · 整屏",
+        "baseline": 59875,
+        "candidate": 59201,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/menu-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "listening-menu-open.first_delay_us",
+        "label": "聆听中打开木鱼 · 首块",
+        "baseline": 13985,
+        "candidate": 16154,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/listening-menu-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "listening-menu-open.frame_delay_us",
+        "label": "聆听中打开木鱼 · 整屏",
+        "baseline": 69795,
+        "candidate": 66597,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/listening-menu-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "listening-menu-back.first_delay_us",
+        "label": "对话中回主页 · 首块",
+        "baseline": 24194,
+        "candidate": 35087,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/listening-menu-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "listening-menu-back.frame_delay_us",
+        "label": "对话中回主页 · 整屏",
+        "baseline": 49651,
+        "candidate": 60055,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/listening-menu-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "timer-test.first_delay_us",
+        "label": "番茄钟到时 · 首块",
+        "baseline": 96201,
+        "candidate": 48214,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/timer-test/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "timer-test.frame_delay_us",
+        "label": "番茄钟到时 · 整屏",
+        "baseline": 165714,
+        "candidate": 121439,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/timer-test/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "reminder-stop.first_delay_us",
+        "label": "停止提醒 · 首块",
+        "baseline": 57160,
+        "candidate": 33506,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-0rzrqmzf/reminder-stop/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "reminder-stop.frame_delay_us",
+        "label": "停止提醒 · 整屏",
+        "baseline": 107131,
+        "candidate": 67722,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-0rzrqmzf/reminder-stop/report.json"
+      },
+      {
+        "group": "face",
+        "metric": "idle",
+        "label": "待机 · 送屏间隔",
+        "baseline": 80000,
+        "candidate": 80000,
+        "limit": 100000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 66,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-b8kpoa7p/report.json"
+      },
+      {
+        "group": "face",
+        "metric": "listening",
+        "label": "聆听 · 送屏间隔",
+        "baseline": 60000,
+        "candidate": 55000,
+        "limit": 100000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 13,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json"
+      },
+      {
+        "group": "face",
+        "metric": "speaking",
+        "label": "说话 · 送屏间隔",
+        "baseline": 76818,
+        "candidate": 70000,
+        "limit": 100000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 16,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json"
+      },
+      {
+        "group": "voice",
+        "metric": "first_write_ms",
+        "label": "回复首段写入",
+        "baseline": 2905,
+        "candidate": 1923,
+        "limit": 3500,
+        "operator": "<=",
+        "unit": "ms",
+        "samples": 4,
+        "required": 3,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json"
+      },
+      {
+        "group": "voice",
+        "metric": "max_receive_gap_ms",
+        "label": "收包间隔",
+        "baseline": 184,
+        "candidate": 277,
+        "limit": 350,
+        "operator": "<=",
+        "unit": "ms",
+        "samples": 4,
+        "required": 3,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json"
+      },
+      {
+        "group": "voice",
+        "metric": "max_write_gap_ms",
+        "label": "播放写入间隔",
+        "baseline": 3,
+        "candidate": 2,
+        "limit": 120,
+        "operator": "<=",
+        "unit": "ms",
+        "samples": 4,
+        "required": 3,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json"
+      },
+      {
+        "group": "voice",
+        "metric": "decode_errors",
+        "label": "解码错误",
+        "baseline": 0,
+        "candidate": 0,
+        "limit": 0,
+        "operator": "<=",
+        "unit": "次",
+        "samples": 4,
+        "required": 3,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json"
+      },
+      {
+        "group": "voice",
+        "metric": "missing_frames",
+        "label": "缺帧",
+        "baseline": 1,
+        "candidate": 2,
+        "limit": 0,
+        "operator": "<=",
+        "unit": "次",
+        "samples": 4,
+        "required": 3,
+        "status": "warning",
+        "reason": "超过上限",
+        "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json"
+      },
+      {
+        "group": "voice",
+        "metric": "concealed_frames",
+        "label": "补帧",
+        "baseline": 1,
+        "candidate": 2,
+        "limit": 0,
+        "operator": "<=",
+        "unit": "次",
+        "samples": 4,
+        "required": 3,
+        "status": "warning",
+        "reason": "超过上限",
+        "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json"
+      },
+      {
+        "group": "voice",
+        "metric": "rejected",
+        "label": "拒收帧",
+        "baseline": 0,
+        "candidate": 0,
+        "limit": 0,
+        "operator": "<=",
+        "unit": "次",
+        "samples": 4,
+        "required": 3,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json"
+      },
+      {
+        "group": "voice",
+        "metric": "empty_pcm_with_input",
+        "label": "有输入时播放队列见底",
+        "baseline": 0,
+        "candidate": 0,
+        "limit": 0,
+        "operator": "<=",
+        "unit": "次",
+        "samples": 4,
+        "required": 3,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json"
+      },
+      {
+        "group": "voice",
+        "metric": "written",
+        "label": "每段写出帧数",
+        "baseline": 75,
+        "candidate": 79,
+        "limit": 1,
+        "operator": ">=",
+        "unit": "帧",
+        "samples": 4,
+        "required": 3,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json"
+      }
+    ]
+  },
+  "page_steps": {
+    "menu-open": {
+      "baseline": {
+        "action": "menu-open",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 15937,
+        "frame_delay_us": 86788
+      },
+      "candidate": {
+        "action": "menu-open",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 31874,
+        "frame_delay_us": 110356
+      }
+    },
+    "muyu-tap": {
+      "baseline": {
+        "action": "muyu-tap",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 90640,
+        "frame_delay_us": 117985
+      },
+      "candidate": {
+        "action": "muyu-tap",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 86563,
+        "frame_delay_us": 96245
+      }
+    },
+    "memo-open": {
+      "baseline": {
+        "action": "memo-open",
+        "application": "idle",
+        "visit": "created",
+        "origin": "touch_release",
+        "first_delay_us": 74561,
+        "frame_delay_us": 136046
+      },
+      "candidate": {
+        "action": "memo-open",
+        "application": "idle",
+        "visit": "created",
+        "origin": "touch_release",
+        "first_delay_us": 70997,
+        "frame_delay_us": 129809
+      }
+    },
+    "alarm-open": {
+      "baseline": {
+        "action": "alarm-open",
+        "application": "idle",
+        "visit": "created",
+        "origin": "touch_release",
+        "first_delay_us": 48596,
+        "frame_delay_us": 150974
+      },
+      "candidate": {
+        "action": "alarm-open",
+        "application": "idle",
+        "visit": "created",
+        "origin": "touch_release",
+        "first_delay_us": 64933,
+        "frame_delay_us": 161437
+      }
+    },
+    "timer-open": {
+      "baseline": {
+        "action": "timer-open",
+        "application": "idle",
+        "visit": "created",
+        "origin": "touch_release",
+        "first_delay_us": 71129,
+        "frame_delay_us": 173251
+      },
+      "candidate": {
+        "action": "timer-open",
+        "application": "idle",
+        "visit": "created",
+        "origin": "touch_release",
+        "first_delay_us": 61137,
+        "frame_delay_us": 161873
+      }
+    },
+    "timer-back": {
+      "baseline": {
+        "action": "timer-back",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 35190,
+        "frame_delay_us": 121436
+      },
+      "candidate": {
+        "action": "timer-back",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 33218,
+        "frame_delay_us": 113295
+      }
+    },
+    "alarm-back": {
+      "baseline": {
+        "action": "alarm-back",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 14872,
+        "frame_delay_us": 75595
+      },
+      "candidate": {
+        "action": "alarm-back",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 30670,
+        "frame_delay_us": 90097
+      }
+    },
+    "memo-back": {
+      "baseline": {
+        "action": "memo-back",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 13666,
+        "frame_delay_us": 98007
+      },
+      "candidate": {
+        "action": "memo-back",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 13257,
+        "frame_delay_us": 79583
+      }
+    },
+    "menu-back": {
+      "baseline": {
+        "action": "menu-back",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 22715,
+        "frame_delay_us": 59875
+      },
+      "candidate": {
+        "action": "menu-back",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 19340,
+        "frame_delay_us": 59201
+      }
+    },
+    "listening-menu-open": {
+      "baseline": {
+        "action": "menu-open",
+        "application": "listening",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 13985,
+        "frame_delay_us": 69795
+      },
+      "candidate": {
+        "action": "menu-open",
+        "application": "listening",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 16154,
+        "frame_delay_us": 66597
+      }
+    },
+    "listening-menu-back": {
+      "baseline": {
+        "action": "menu-back",
+        "application": "speaking",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 24194,
+        "frame_delay_us": 49651
+      },
+      "candidate": {
+        "action": "menu-back",
+        "application": "speaking",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 35087,
+        "frame_delay_us": 60055
+      }
+    },
+    "timer-test": {
+      "baseline": {
+        "action": "timer-test",
+        "application": "idle",
+        "visit": "created",
+        "origin": "reminder_due",
+        "first_delay_us": 96201,
+        "frame_delay_us": 165714
+      },
+      "candidate": {
+        "action": "timer-test",
+        "application": "idle",
+        "visit": "created",
+        "origin": "reminder_due",
+        "first_delay_us": 48214,
+        "frame_delay_us": 121439
+      }
+    },
+    "reminder-stop": {
+      "baseline": {
+        "action": "reminder-stop",
+        "application": "speaking",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 57160,
+        "frame_delay_us": 107131
+      },
+      "candidate": {
+        "action": "reminder-stop",
+        "application": "speaking",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 33506,
+        "frame_delay_us": 67722
+      },
+      "original": {
+        "action": "reminder-stop",
+        "application": "listening",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 57294,
+        "frame_delay_us": 86627
+      }
+    }
+  },
+  "baseline_gaps": [],
+  "focused": {
+    "reminder-stop": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-0rzrqmzf/report.json"
+  },
+  "baseline": {
+    "boot_id": "boot-e1673eba9793916291d3275a138146d4",
+    "app_elf_sha256": "cd01388fa6f805c44003b832b08143469ca7928890c61028559c0cc5b115127d",
+    "display_regression": "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/report.json"
+  },
+  "candidate": {
+    "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+    "app_elf_sha256": "d36e1b9134d3df47c5522a8701763d9135876388c55d68b64e1ec618f30f8e6e",
+    "display_regression": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/report.json"
+  },
+  "page_presentations": [
+    {
+      "action": "menu-open",
+      "application": "idle",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 15937,
+            "p95": 15937,
+            "max": 15937
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 31874,
+            "p95": 31874,
+            "max": 31874
+          },
+          "p95_delta": 15937
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 86788,
+            "p95": 86788,
+            "max": 86788
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 110356,
+            "p95": 110356,
+            "max": 110356
+          },
+          "p95_delta": 23568
+        }
+      }
+    },
+    {
+      "action": "muyu-tap",
+      "application": "idle",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 90640,
+            "p95": 90640,
+            "max": 90640
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 86563,
+            "p95": 86563,
+            "max": 86563
+          },
+          "p95_delta": -4077
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 117985,
+            "p95": 117985,
+            "max": 117985
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 96245,
+            "p95": 96245,
+            "max": 96245
+          },
+          "p95_delta": -21740
+        }
+      }
+    },
+    {
+      "action": "memo-open",
+      "application": "idle",
+      "visit": "created",
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 74561,
+            "p95": 74561,
+            "max": 74561
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 70997,
+            "p95": 70997,
+            "max": 70997
+          },
+          "p95_delta": -3564
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 136046,
+            "p95": 136046,
+            "max": 136046
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 129809,
+            "p95": 129809,
+            "max": 129809
+          },
+          "p95_delta": -6237
+        }
+      }
+    },
+    {
+      "action": "alarm-open",
+      "application": "idle",
+      "visit": "created",
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 48596,
+            "p95": 48596,
+            "max": 48596
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 64933,
+            "p95": 64933,
+            "max": 64933
+          },
+          "p95_delta": 16337
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 150974,
+            "p95": 150974,
+            "max": 150974
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 161437,
+            "p95": 161437,
+            "max": 161437
+          },
+          "p95_delta": 10463
+        }
+      }
+    },
+    {
+      "action": "timer-open",
+      "application": "idle",
+      "visit": "created",
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 71129,
+            "p95": 71129,
+            "max": 71129
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 61137,
+            "p95": 61137,
+            "max": 61137
+          },
+          "p95_delta": -9992
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 173251,
+            "p95": 173251,
+            "max": 173251
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 161873,
+            "p95": 161873,
+            "max": 161873
+          },
+          "p95_delta": -11378
+        }
+      }
+    },
+    {
+      "action": "timer-back",
+      "application": "idle",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 35190,
+            "p95": 35190,
+            "max": 35190
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 33218,
+            "p95": 33218,
+            "max": 33218
+          },
+          "p95_delta": -1972
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 121436,
+            "p95": 121436,
+            "max": 121436
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 113295,
+            "p95": 113295,
+            "max": 113295
+          },
+          "p95_delta": -8141
+        }
+      }
+    },
+    {
+      "action": "alarm-back",
+      "application": "idle",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 14872,
+            "p95": 14872,
+            "max": 14872
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 30670,
+            "p95": 30670,
+            "max": 30670
+          },
+          "p95_delta": 15798
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 75595,
+            "p95": 75595,
+            "max": 75595
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 90097,
+            "p95": 90097,
+            "max": 90097
+          },
+          "p95_delta": 14502
+        }
+      }
+    },
+    {
+      "action": "memo-back",
+      "application": "idle",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 13666,
+            "p95": 13666,
+            "max": 13666
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 13257,
+            "p95": 13257,
+            "max": 13257
+          },
+          "p95_delta": -409
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 98007,
+            "p95": 98007,
+            "max": 98007
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 79583,
+            "p95": 79583,
+            "max": 79583
+          },
+          "p95_delta": -18424
+        }
+      }
+    },
+    {
+      "action": "menu-back",
+      "application": "idle",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 22715,
+            "p95": 22715,
+            "max": 22715
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 19340,
+            "p95": 19340,
+            "max": 19340
+          },
+          "p95_delta": -3375
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 59875,
+            "p95": 59875,
+            "max": 59875
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 59201,
+            "p95": 59201,
+            "max": 59201
+          },
+          "p95_delta": -674
+        }
+      }
+    },
+    {
+      "action": "menu-open",
+      "application": "listening",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 13985,
+            "p95": 13985,
+            "max": 13985
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 16154,
+            "p95": 16154,
+            "max": 16154
+          },
+          "p95_delta": 2169
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 69795,
+            "p95": 69795,
+            "max": 69795
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 66597,
+            "p95": 66597,
+            "max": 66597
+          },
+          "p95_delta": -3198
+        }
+      }
+    },
+    {
+      "action": "menu-back",
+      "application": "speaking",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 24194,
+            "p95": 24194,
+            "max": 24194
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 35087,
+            "p95": 35087,
+            "max": 35087
+          },
+          "p95_delta": 10893
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 49651,
+            "p95": 49651,
+            "max": 49651
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 60055,
+            "p95": 60055,
+            "max": 60055
+          },
+          "p95_delta": 10404
+        }
+      }
+    },
+    {
+      "action": "timer-test",
+      "application": "idle",
+      "visit": "created",
+      "origin": "reminder_due",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 96201,
+            "p95": 96201,
+            "max": 96201
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 48214,
+            "p95": 48214,
+            "max": 48214
+          },
+          "p95_delta": -47987
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 165714,
+            "p95": 165714,
+            "max": 165714
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 121439,
+            "p95": 121439,
+            "max": 121439
+          },
+          "p95_delta": -44275
+        }
+      }
+    },
+    {
+      "action": "reminder-stop",
+      "application": "speaking",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 57160,
+            "p95": 57160,
+            "max": 57160
+          },
+          "candidate": null,
+          "p95_delta": null
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 107131,
+            "p95": 107131,
+            "max": 107131
+          },
+          "candidate": null,
+          "p95_delta": null
+        }
+      }
+    },
+    {
+      "action": "reminder-stop",
+      "application": "listening",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": null,
+          "candidate": {
+            "samples": 1,
+            "p50": 57294,
+            "p95": 57294,
+            "max": 57294
+          },
+          "p95_delta": null
+        },
+        "frame_delay_us": {
+          "baseline": null,
+          "candidate": {
+            "samples": 1,
+            "p50": 86627,
+            "p95": 86627,
+            "max": 86627
+          },
+          "p95_delta": null
+        }
+      }
+    }
+  ],
+  "face_modes": {
+    "idle": {
+      "active_lcd_interval": {
+        "baseline": {
+          "windows": 49,
+          "samples": 2538,
+          "max_window_p95_us": 80000,
+          "max_us": 88257,
+          "source": "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/menu-open/report.json"
+        },
+        "candidate": {
+          "windows": 66,
+          "samples": 3937,
+          "max_window_p95_us": 80000,
+          "max_us": 92642,
+          "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-b8kpoa7p/report.json"
+        },
+        "max_window_p95_us_delta": 0
+      }
+    },
+    "listening": {
+      "active_lcd_interval": {
+        "baseline": {
+          "windows": 26,
+          "samples": 2699,
+          "max_window_p95_us": 60000,
+          "max_us": 112574,
+          "source": "tmp/agent-development/device-observations/display-menu-vxzc1zqt/report.json"
+        },
+        "candidate": {
+          "windows": 13,
+          "samples": 1070,
+          "max_window_p95_us": 55000,
+          "max_us": 80016,
+          "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json"
+        },
+        "max_window_p95_us_delta": -5000
+      }
+    },
+    "speaking": {
+      "active_lcd_interval": {
+        "baseline": {
+          "windows": 9,
+          "samples": 495,
+          "max_window_p95_us": 76818,
+          "max_us": 89995,
+          "source": "tmp/agent-development/device-observations/display-menu-vxzc1zqt/report.json"
+        },
+        "candidate": {
+          "windows": 16,
+          "samples": 786,
+          "max_window_p95_us": 70000,
+          "max_us": 108510,
+          "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json"
+        },
+        "max_window_p95_us_delta": -6818
+      }
+    }
+  },
+  "reply_audio": {
+    "samples": {
+      "baseline": 3,
+      "candidate": 5
+    },
+    "metrics": {
+      "first_write_ms": {
+        "baseline": {
+          "samples": 3,
+          "p50": 1933,
+          "p95": 2905,
+          "max": 2905
+        },
+        "candidate": {
+          "samples": 5,
+          "p50": 1138,
+          "p95": 4423,
+          "max": 4423
+        },
+        "p95_delta": 1518
+      }
+    }
+  }
+}

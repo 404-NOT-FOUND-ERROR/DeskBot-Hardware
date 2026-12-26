@@ -9,6 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from protocol.storage_upper_migration_transaction import operation_lock
 spec = importlib.util.spec_from_file_location(
     "threshold_build", ROOT / "scripts/build-touch-threshold.py")
 threshold = importlib.util.module_from_spec(spec)
@@ -27,6 +28,7 @@ def inject(raw, before, after):
     return raw.replace(before, after)
 
 
+@operation_lock(PROJECT.parent)
 def build(profile):
     configuration = profile / "receiver.json"
     settings = json.loads(configuration.read_bytes())

@@ -8,6 +8,33 @@ unsigned abort_requests = 0;
 unsigned touch_reports = 0;
 uint64_t last_touch_ms = 0;
 uint32_t frame_hash = 0;
+uint32_t response_random = 0;
+uint32_t page_revision = 1, application_revision = 1;
+bool home_page = true;
+bool on_reminder = false, locked = false;
+unsigned chimes = 0;
+std::function<void()> during_open, during_chime;
+void RunOnce(std::function<void()>& hook) {
+    auto callback = std::move(hook);
+    hook = {};
+    if (callback) callback();
+}
+namespace Lang::Sounds { constexpr char OGG_POPUP[] = "popup"; }
+namespace reminder {
+constexpr int DESKBOT_CLOCK_ALARM_COUNT = 2;
+constexpr char UI_BRIDGE_PAGE_HOME[] = "home", PAGE_TIME_UP[] = "due";
+using lv_event_t = int;
+int esp_lv_adapter_lock(int) { assert(!locked); locked = true; return ESP_OK; }
+void esp_lv_adapter_unlock() { assert(locked); locked = false; }
+const char* ui_bridge_get_current_page() { return home_page ? UI_BRIDGE_PAGE_HOME : on_reminder ? PAGE_TIME_UP : "menu"; }
+void main_ui_switch_page(const char* page) {
+    on_reminder = !strcmp(page, PAGE_TIME_UP);
+    home_page = !strcmp(page, UI_BRIDGE_PAGE_HOME);
+    ++page_revision;
+    deskbot_role::SetBlocked(&handle, deskbot_role::Block::Menu, !home_page);
+}
+void Render() {}
+}
 
 namespace Lang::Strings {
 constexpr char STANDBY[] = "standby";
@@ -22,17 +49,22 @@ constexpr const char* display_events[] = {"listening", "idle", "speaking", "sett
 int display_event = EMOTE_MGR_EVT_IDLE;
 void emote_set_event_msg(emote_handle_t, int event, const char*) { display_event = event; }
 const char* esp_err_to_name(esp_err_t) { return "player error"; }
+uint32_t esp_random() { return response_random; }
 
 class EmoteDisplay {
 public:
+    emote_handle_t GetEmoteHandle() const { return emote_handle_; }
     void SetEmotion(const char* emotion);
     void ReplayEmotion(const char* emotion);
     void SetStatus(const char* status);
+    void StatusEvent(int event, const char* content) { emote_set_event_msg(emote_handle_, event, content); }
     void SetChatMessage(const char*, const char*) {}
 private:
     void ApplyEmotion(const char* emotion, bool replay);
     emote_handle_t emote_handle_ = &handle;
 };
+
+namespace emote { using ::daily_interaction::EmoteDisplay; }
 
 class Board {
 public:
@@ -48,7 +80,7 @@ private:
 class DeviceStateEventManager {
 public:
     static DeviceStateEventManager& GetInstance() { static DeviceStateEventManager manager; return manager; }
-    void PostStateChangeEvent(DeviceState, DeviceState) {}
+    void PostStateChangeEvent(DeviceState, DeviceState) { ++application_revision; }
 };
 
 constexpr const char* STATE_STRINGS[] = {
@@ -93,7 +125,7 @@ private:
 
 struct Protocol {
     bool IsAudioChannelOpened() const { return open; }
-    bool OpenAudioChannel() { open = true; return true; }
+    bool OpenAudioChannel() { assert(!locked); RunOnce(during_open); open = true; return true; }
     void CloseAudioChannel(bool notify_peer = true) {
         if (!open) return;
         open = false;
@@ -116,7 +148,9 @@ public:
     DeviceState GetDeviceState() const { return device_state_; }
     bool AudioChannelOpen() const { return transport_.IsAudioChannelOpened(); }
     void StartListening();
-    void WakeWordInvoke(const std::string& wake_word);
+    void PlaySound(const char*) { assert(!locked); ++chimes; RunOnce(during_chime); }
+    // The guard runs on the app queue, then again after a blocking connection.
+    void WakeWordInvoke(const std::string& wake_word, std::function<bool(bool after_open)> guard);
     void ReceiveJson(const cJSON* root);
     void AudioClosed() { transport_.open = false; OnAudioChannelClosed(); }
     void MarkSpeechProgress() { speech_progress_watchdog_.Mark(esp_timer_get_time()); }
@@ -134,7 +168,7 @@ public:
         }
     }
 private:
-    void HandleVoiceWake(const std::string& wake_word);
+    void HandleVoiceWake(const std::string& wake_word, const std::function<bool(bool)>& guard = {});
     bool OpenAudioChannel();
     bool IsCurrentAudioSession(uint32_t generation) const;
     void CloseAudioChannel(bool notify_peer = true);
@@ -158,6 +192,23 @@ private:
     bool reply_stop_pending_ = false;
     int clock_ticks_ = 0;
 };
+
+namespace deskbot_studio_runtime {
+using ::deskbot_studio_runtime::Page;
+using ::deskbot_studio_runtime::Phase;
+using ::deskbot_studio_runtime::Snapshot;
+
+Snapshot Read() {
+    return {
+        {application_revision, static_cast<uint8_t>(Application::GetInstance().GetDeviceState()), Phase::Settled},
+        {page_revision, static_cast<uint8_t>(home_page ? Page::Home : Page::Other), Phase::Settled},
+    };
+}
+}
+
+#define CONFIG_DESKBOT_STUDIO_RUNTIME_SNAPSHOT_ENABLE 1
+#include "interaction_ticket.h"
+#undef CONFIG_DESKBOT_STUDIO_RUNTIME_SNAPSHOT_ENABLE
 
 enum button_event_t { BUTTON_PRESS_DOWN, BUTTON_PRESS_UP, BUTTON_SINGLE_CLICK };
 using button_handle_t = button_event_t*;
@@ -203,6 +254,24 @@ bool RunInput(const std::string& command) {
     if (command == "touch-down" || command == "touch-up") {
         auto event = command == "touch-down" ? BUTTON_PRESS_DOWN : BUTTON_PRESS_UP;
         touch_btn_event_cb(&event, nullptr);
+    } else if (command.compare(0, 13, "touch-random:") == 0) {
+        response_random = std::stoul(command.substr(13));
+    } else if (command == "timer-due") {
+        reminder::Enqueue({reminder::kTimer, 12, false});
+    } else if (command == "alarm-due") {
+        reminder::Enqueue({0, 480, false});
+    } else if (command == "dismiss") {
+        reminder::Stop(nullptr);
+    } else if (command == "cancel-alarm") {
+        reminder::Cancel(0, true);
+    } else if (command == "stop-on-open") {
+        during_open = [] { reminder::Stop(nullptr); };
+    } else if (command == "stop-on-chime") {
+        during_chime = [] { reminder::Stop(nullptr); };
+    } else if (command == "menu-on-open") {
+        during_open = [] { reminder::main_ui_switch_page("menu"); };
+    } else if (command == "slow-open") {
+        during_open = [] { simulated_us += 5100000; };
     } else if (command == "base-alive") {
         base.ReceiveAlive();
     } else if (command == "base-check") {
@@ -241,6 +310,8 @@ void RecordFrame(const uint16_t (&pixels)[360]) {
 void PrintInputState() {
     std::cout << "\"application\":\"" << STATE_STRINGS[Application::GetInstance().GetDeviceState()]
               << "\",\"display_event\":\"" << display_events[display_event] << "\",\"wake_requests\":" << wake_requests
+              << ",\"chimes\":" << chimes << ",\"reminder\":" << reminder::current.index
+              << ",\"queued_reminders\":" << reminder::length << ",\"home\":" << (home_page ? "true" : "false")
               << ",\"abort_requests\":" << abort_requests
               << ",\"audio_open\":" << (Application::GetInstance().AudioChannelOpen() ? "true" : "false")
               << ",\"audio_closes\":" << Application::GetInstance().AudioCloses()

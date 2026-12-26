@@ -1,5 +1,150 @@
 # 当前基线与验证状态 / Baseline Status
 
+## 12 月 24 日实时形态版
+
+[任务 `task-rxni81y_`](../tmp/agent-development/task-runs/task-rxni81y_/manifest.json) 将[诊断版 `build-ef17oq_6`](../tmp/agent-development/build-runs/build-ef17oq_6/report.json)装入 COM4 的 N32R16。App 3,692,608 B，分区余 2,451,392 B，本次增量构建记录 0 条警告。安装回读、NVS、App 区外 Flash、同次开机基础 5 步、工具 16 步和 12 次表情派发均已核对。[安装回执](../tmp/e3c-live-20261224-wifi-rxni81y--live/install-result.json) · [同版记录](esp-design/release-candidate-20261224.json) · [直接回退 `build-jb9zw_oc`](../tmp/e3c-live-20261224-wifi-rxni81y--live/preflight.json)
+
+| 现场记录 | 结果 |
+| --- | --- |
+| [开机日志](../tmp/e3c-live-20261224-wifi-rxni81y--live/logs/048-eat-boot-capture.log) | 设备号 0x0220，BQ27220 电量 99%，充放电标志均为 0。 |
+| [基础 5 步](../tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-wrh7itaf/report.json)与[工具 16 步](../tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/report.json) | 同次开机全部通过，显示错误与未完成送屏块均为 0。 |
+| [表情派发](../tmp/e3c-live-20261224-wifi-rxni81y--live/face-sequence-20261225-024827/result.json) | 12 次请求与设备回执通过，同一开机号保持不变。 |
+| [性能预算](../artifacts/esp-design/index.html#performance) | 12 月 25 日复测后，48 项中 45 项通过、3 项提示复查、无待采项。说话时 SRAM 空闲 25,395 B、低水位 13,676 B，最大连续 DMA 4,096 B，PSRAM 空闲 13,364,708 B。 |
+| [现场验收](voice-handoff.md#实时形态发布) | 原安装开机与 12 月 25 日重启后的表情、状态栏、字幕和三轮语音体验均获确认。3 项性能提示留在候选中供下一轮观察。 |
+
+### 12 月 25 日同版性能复测
+
+设备在未刷写固件的情况下重启后继续复测。App ELF 仍为 `d36e1b9134d3df47c5522a8701763d9135876388c55d68b64e1ec618f30f8e6e`，开机号为 `boot-d2f72752016ebc87e6abd62808d46e9f`。基础 5 步通过。工具报告的 16 项来自同次开机的两份记录，前 15 项来自未完成最后一步的工具路线，最后一项由后续检查确认设备已回到待机。报告保留两份源报告及摘要，16 项显示错误与未完成送屏块均为 0。它们不是一段连续运行的 16 步。[组合报告及来源摘要](../tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/report.json)
+
+12 次表情请求全部收到设备派发回执。180 秒被动采样记录到 4 段回复音频，首段写入 1.039–1.923 秒，最大收包间隔 277 ms，最大播放写入间隔 2 ms，解码错误为 0。4 段中有 2 段各记录 2 次缺帧并经补帧覆盖。主人确认三轮字幕、声音与续听正常。[表情回执](../tmp/e3c-live-20261224-wifi-rxni81y--live/face-sequence-20261225-150014/result.json) · [语音观察](../tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json) · [性能对照](esp-design/performance-20261224.json)
+
+48 项预算当前为 45 项通过、3 项提示复查、无待采项。提示项为木鱼首次打开整屏 110.356 ms（基线 86.788 ms）、音频缺帧与补帧各 2 次。停止提醒原先因本版在聆听而与基线说话状态不匹配，随后已用同次开机的独立焦点报告补齐。首块为 33.506 ms、整屏为 67.722 ms，均在预算内。[说话态焦点报告](../tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-0rzrqmzf/report.json) · [预算明细与链路图](../artifacts/esp-design/index.html#performance) · [同版候选](esp-design/release-candidate-20261224.json)
+
+[回环任务 `task-_nriwcv0`](esp-design/release-offline-20261224.json)使用 `offline-ci` 独立构建 [`build-ba95yjw7`](../tmp/agent-development/build-runs/build-ba95yjw7/report.json)。App 3,694,416 B，分区余 2,449,584 B，8 项产物通过核对。此次增量构建记录 0 条警告。早先的[回环构建](../tmp/agent-development/build-runs/build-67xny_za/report.json)的 8 条警告涉及视频组件宏重定义、音频组件的 IRAM 段声明及闹钟未使用声明，本轮复用这些编译产物。回环版留在电脑端。
+
+[模拟恢复](../tests/test_dev_task_device.py)已核对安装后写入的 NVS 测试标记、原 App、资源区与新开机编号。装机版保留原状，实屏与问答沿[诊断任务](../artifacts/esp-design/index.html#verification)接续。
+
+## 12 月 22 日主页电量版
+
+[任务 `task-mbrn0j5r`](../tmp/agent-development/task-runs/task-mbrn0j5r/manifest.json) 将 [`build-jb9zw_oc`](../tmp/agent-development/build-runs/build-jb9zw_oc/report.json) 诊断版装入 COM4 的 N32R16。App 3,692,528 B，分区余 2,451,472 B，构建记录 8 条警告。App 逐字节回读、NVS、App 区外 Flash 和同版重连均已核对。[安装回执](../tmp/e3c-live-20261222-wifi-mbrn0j5r-live/install-result.json) · [直接回退 `build-4fv7az6c`](../tmp/e3c-live-20261222-wifi-mbrn0j5r-live/preflight.json)
+
+| 现场记录 | 结果 |
+| --- | --- |
+| [开机日志](../tmp/e3c-live-20261222-wifi-mbrn0j5r-live/logs/048-eat-boot-capture.log) | 设备号 `0x0220`，BQ27220 电量 100%，充放电标志均为 0。 |
+| [基础 5 步](../tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-1nsi1dg3/report.json)与[工具 16 步](../tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json) | 同次开机全部通过，显示错误与未完成送屏块均为 0。 |
+| [性能预算](../artifacts/esp-design/index.html#performance) | 48 项中 29 项通过，19 项待采。详见[采样条件](firmware-performance-architecture.md#12-月-22-日主页电量实测)。 |
+| [现场验收](voice-handoff.md#交互调度与主页电量) | 待确认主页数字、充电闪电、对话后状态栏恢复，以及三轮有声问答。 |
+
+最近完成实屏和三轮语音验收的是 [`build-7v_17elq`](#12-月-20-日任务闭环日常版)。[在 ESPDesign 查看本轮装机](../artifacts/esp-design/index.html#release-evidence)
+
+## 12 月 21 日 CSI 显示 DMA 候选
+
+`build-ervj7by2` 在 COM4 完成安装回读、5 步基础回归、同次开机 12 轮 CSI 采样和采样后的 16 步工具回归。2,123 帧的实时与缓存重传一致，显示错误、未完成送屏块、队列丢帧均为 0。候选采用启动预留的两个 2 KiB DMA 槽，实屏观感与三轮有声问答待现场确认。 [候选实测](sensor-lab.md#12-月-21-日连续采样)
+
+实验结束后 COM4 恢复试验前的配套相认版 `build-4fv7az6c`，App ELF 为 `79d893d6e0aa3be328417734942371fdb079d3338a2c5e84051114970b543734`。恢复回读和启动核验通过，10 次读到主页待机，显示错误和未完成送屏块为 0。 [恢复回执](../tmp/e3c-live-20261221-wifi-csi-dma-live/recover-result-001.json) · [当前设备观察](../tmp/agent-development/device-observations/display-menu-5a3z6vjh/report.json)
+
+## 12 月 21 日共享按钮版
+
+`build-j6p4jcje` 由 `task-r_x3w576` 构建并装入 COM4。本轮 App 回读、NVS、App 区外 Flash、同版重连和待机观测通过。现场验收待确认备忘录取消与删除、番茄钟启停、闹钟模式、形象页往返和三轮小智问答。安装事务的直接回退点为 `csi-layout-r3`。 [构建、安装与验收记录](../tmp/agent-development/shared-button-summary.json) · [架构指南](../artifacts/esp-design/index.html#release-evidence)
+
+## 12 月 20 日任务闭环日常版
+
+`build-7v_17elq` 已安装并完成同版验收，App 为 3,683,440 B，分区余 2,460,560 B，App ELF 为 `79d41ce1c50879db76dda6ea722085ba56730545e6ff9190bbc509150c2c3e3e`。任务 `task-vxziy1y5` 的专项、工具链、构建、归档、设备身份、安装回读、重连与自动观察均通过。主人确认主页画面、菜单返回、三轮字幕、声音首尾与续听正常，任务的人工验收状态为 `passed`。 [任务记录](../tmp/agent-development/task-runs/task-vxziy1y5/manifest.json) · [构建报告](../tmp/agent-development/build-runs/build-7v_17elq/report.json)
+
+安装与复测关联开机 `boot-06cf126fc4a2b86f12ce92ce575cf33d`。App 逐字节回读、NVS 与 App 区外 Flash 核对通过。16 秒被动观察采集到主页待机，显示错误、未完成和跳过的 LCD 块均为 0，内部 SRAM 低水位为 22,216 B。直接回退版本为 `build-4fv7az6c`，恢复命令保存在任务中。 [安装回执](../tmp/e3c-live-20261220-wifi-vxziy1y5-live/install-result.json) · [观察报告](../tmp/agent-development/task-runs/task-vxziy1y5/device-regression-rmnibrg_/observation/report.json)
+
+## 12 月 19 日点屏对话重启修复
+
+COM4 在该轮运行 `build-io2g5g46`，App ELF 为 `78a7e693a12a84fbd5861c821338ee82e1c0aaeeb35633fc3e844b7f23bdf8a1`，首次安装的开机编号为 `boot-1a2e1707cdcd14f1143b7c41d35cc99c`。App 回读、NVS、App 区外 Flash、启动身份与 5 步圆屏基础回归均通过。 [构建报告](../tmp/agent-development/build-runs/build-io2g5g46/report.json) · [安装回执](../tmp/e3c-live-20261219-wifi-voice-log-live/install-result.json) · [圆屏回归](../tmp/e3c-live-20261219-wifi-voice-log-live/display-regression/run-5x7yo0fn/report.json)
+
+BMI270 试装结束后已恢复这一构建，启动编号为 `boot-ab5b8c25047ea5bb356218653c4e3fc8`。恢复后连续 6 次读到主页待机，显示错误和未完成送屏块均为 0。 [恢复回执](../tmp/e3c-live-20261220-wifi-imu-init-live/recover-result-001.json) · [恢复后观察](../tmp/agent-development/device-observations/display-menu-c73t7t4v/report.json)
+
+电脑播音触发的五轮点屏对话均完成设备端播放并回到聆听，开机编号一致。左右声道回放没有触发侧向转头。主人对实机复测回复「可以了」，点屏开聊重启修复验收通过。眼动完成至底座实际起转的时序仍待测量。 [三轮语音记录](../tmp/agent-development/device-observations/voice-turn-retest-ppghgmb5/speech-retest.json) · [左右声道记录](../tmp/agent-development/device-observations/voice-turn-directional-pi7u_t4w/directional-retest.json)
+
+直接回退包对应触摸与眼动初版 `build-jle16e8u`。恢复已验收的 `build-fe_rs469` 时，依次执行本轮与初版的回退事务。 [本轮回退计划](../tmp/e3c-live-20261219-wifi-voice-log-live/preflight.json) · [初版回退计划](../tmp/e3c-live-20261219-wifi-touch-gaze-live/preflight.json)
+
+## 12 月 19 日摸头与眼动候选
+
+COM4 此前安装 `build-jle16e8u`，App ELF 为 `528e034621f5b69b010dc0a8dc58f68cf25a5f2b0b5f94979ff5db47ff45c760`。启动编号为 `boot-c964a7e1148067d03ba7929328f7a404`。App 区回读、NVS、App 区外 Flash 和设备身份均通过，直接回退点为已验收版 `build-fe_rs469`。同一开机通过 5 步基础回归、16 步工具回归及 12 次表情派发，显示错误与未完成送屏块均为 0。自动汇总通过。主人确认单触与三连触正常，并反馈点屏对话后重启，已由上方修复版接续。 [构建报告](../tmp/agent-development/build-runs/build-jle16e8u/report.json) · [安装回执与整片快照](../tmp/e3c-live-20261219-wifi-touch-gaze-live/install-result.json) · [回退计划](../tmp/e3c-live-20261219-wifi-touch-gaze-live/preflight.json) · [5 步回归](../tmp/e3c-live-20261219-wifi-touch-gaze-live/display-regression/run-_vkt9izy/report.json) · [16 步回归](../tmp/e3c-live-20261219-wifi-touch-gaze-live/display-regression/run-l18o448o/report.json) · [表情派发](../tmp/e3c-live-20261219-wifi-touch-gaze-live/face-sequence-20261219-021819/result.json) · [同版证据汇总](../tmp/e3c-live-20261219-wifi-touch-gaze-live/mainline-evidence.json)
+
+## 12 月 18 日表情背景写入版
+
+该版于 12 月 18 日安装在 COM4，App ELF 为 `cd01388fa6f805c44003b832b08143469ca7928890c61028559c0cc5b115127d`。安装回读、NVS、App 区外 Flash 和启动身份通过，回退点为已验收的闹钟版 `build-hy0nqf7j`。同次开机通过 5 步安装检查和 16 步工具回归，显示错误与未完成送屏块均为 0。三轮各 12 次表情派发均收到设备回执。 [构建报告](../tmp/agent-development/build-runs/build-fe_rs469/report.json) · [安装回执](../tmp/e3c-live-20261218-wifi-raster-store-live/install-result.json) · [回退计划](../tmp/e3c-live-20261218-wifi-raster-store-live/preflight.json) · [同版汇总](../tmp/e3c-live-20261218-wifi-raster-store-live/mainline-evidence.json)
+
+两轮转场平均送屏间隔为 55.8 和 57.5 ms，闹钟版两轮为 58.8 和 58.6 ms。待机平均间隔接近。主人确认开心、惊讶、思考的快切及回待机画面完整流畅。首次问答出现无声，恢复后同次开机复测三轮，字幕、声音和续听均正常。 [性能对照](../tmp/e3c-live-20261218-wifi-raster-store-live/face-performance-comparison.json) · [表情复测](../tmp/e3c-live-20261218-wifi-raster-store-live/face-sequence-20261218-231003/result.json) · [语音记录](voice-handoff.md#12-月-18-日表情背景写入版)
+
+## 12 月 18 日单次与每天闹钟候选
+
+`build-hy0nqf7j` 已安装到 COM4，安装开机 ID 为 `boot-aeb708274d1c0a846dd948af42b5562b`，App ELF SHA-256 为 `157efefc9cc8e65b1564c408beee4d4fca2e2733172eed6c04bb1b70672ff137`。App 回读、NVS、App 区外 Flash 和启动身份通过，回退点为 `build-gc1s636_`。 [构建报告](../tmp/agent-development/build-runs/build-hy0nqf7j/report.json) · [安装回执](../tmp/e3c-live-20261218-wifi-alarm-mode-live/install-result.json) · [回退计划](../tmp/e3c-live-20261218-wifi-alarm-mode-live/preflight.json)
+
+数据线接回后在开机 `boot-ba82384eb30fa636a5fbf4e9718c4c81` 核对同一设备和 ELF，完整通过 16 步圆屏工具回归及 12 次表情派发。工具回归的 95 个状态样本中，显示错误和未完成送屏块均为 0。菜单返回与停止番茄钟后的主页首帧各完成 129,600 像素、6 块送屏。 [圆屏复测](../tmp/e3c-live-20261218-wifi-alarm-mode-live/display-regression/run-zpcreowu/report.json) · [表情派发](../tmp/e3c-live-20261218-wifi-alarm-mode-live/face-sequence-20261218-185742/result.json)
+
+主人确认小智能新增跨日单次闹钟、查询、在单次和每天之间互改并修改时间。到时响铃、停止后返回主页及单次自动关闭通过。字幕、声音和续听正常。12 次表情序列画面完整，开心、惊讶、思考和快速切换均流畅。同版自动检查和人工验收通过。 [闹钟验收](alarm-management.md#2026-12-18-单次与每天闹钟候选) · [同版汇总](../tmp/e3c-live-20261218-wifi-alarm-mode-live/mainline-evidence.json) · [表情性能对照](firmware-performance-architecture.md#12-月-18-日闹钟版表情复测)
+
+整屏换色试验 `build-c5bg3xiu` 完成回读、16 步工具回归和两轮 12 次表情派发。实机平均转场间隔未见稳定改善，已用现场回退包恢复 `build-hy0nqf7j`。初次恢复在保存启动回执前中断，重试通过 App 回读、静态 Flash 和启动核验。恢复开机 `boot-6a83eefd48c2b5f37ef6724c557d3afa` 通过 5 步圆屏回归及 12 次表情派发，显示错误和未完成送屏块均为 0。NVS 逻辑项无增减，闹钟与备忘录值一致。变化项为木鱼计数、射频校准和 WebSocket 令牌。 [恢复回执](../tmp/e3c-live-20261218-wifi-raster-opt-live/recover-result-002.json) · [恢复后圆屏回归](../tmp/e3c-live-20261218-wifi-alarm-mode-live/display-regression/run-p_9gvoth/report.json) · [恢复后表情派发](../tmp/e3c-live-20261218-wifi-raster-opt-live/face-sequence-20261218-211122/result.json) · [NVS 审计](../tmp/e3c-live-20261218-wifi-raster-opt-live/rollback-nvs-audit.json)
+
+## 12 月 18 日圆屏工具版
+
+COM4 本体安装 `build-gc1s636_`，ESP32-S3 N32R16，版本 2.0.5，ELF 为 `9b97c0ea92f4…`。App 回读、NVS、App 区外 Flash 和启动身份通过。同次开机通过 16 步工具回归，显示错误和未完成送屏块均为 0。直接回退点为同次安装备份的 `build-jbafai0h`（ELF `b3cbb8291953…`）。[构建报告](../tmp/agent-development/build-runs/build-gc1s636_/report.json) · [安装回执](../tmp/e3c-live-20261218-wifi-memo-layout-live/install-result.json) · [回退计划](../tmp/e3c-live-20261218-wifi-memo-layout-live/plan.json) · [自动回归](../tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/report.json)
+
+主人确认备忘录排版、滚动及切页后待办状态，圆屏闹钟外圈示意点，小智查询备忘录与闹钟，以及番茄钟暂停、继续、离页计时、到时提示、待机播报和停止均正常。备忘录删除与断电读取随恢复测试覆盖。[性能基线](firmware-performance-architecture.md#12-月-18-日圆屏性能基线)
+
+同一固件在开机 `boot-cbb8d806a03ed02dc3d653c713c6f406` 完成两轮工具往返和 12 次表情派发。主人确认三轮小智问答的字幕、声音和续听正常，串口记录三段播放统计及退出回待机、重新开聊的状态迁移。[复测汇总](../tmp/e3c-live-20261218-wifi-memo-layout-live/same-firmware-performance-retest.json) · [语音日志说明](voice-handoff.md#12-月-18-日圆屏工具版)
+
+## 12 月 17 日同版实机验收
+
+12 月 17 日安装的全实时表情与五帧回复版为 `build-ewxjund0`，ELF 为 `b3cbb8291953…`。App 回读、NVS、App 区外 Flash、启动身份、五步圆屏回归及 12 次表情派发均通过。 [构建报告](../tmp/agent-development/build-runs/build-ewxjund0/report.json) · [安装回执](../tmp/e3c-live-20261217-wifi-mainline-live/install-result.json) · [同版汇总](../tmp/e3c-live-20261217-wifi-mainline-live/mainline-evidence.json)
+
+本次安装的现场备份与候选 App 相同。跨版本回退点为 `build-42257ljj`（ELF `0619268a1d83…`），五帧启播安装事务中的备份摘要已与其计划核对。隔离构建 `build-xvgmrh1f` 用于电脑端复验。 [跨版本回退计划](../tmp/e3c-live-20261217-wifi-audio-buffer5-live/plan.json) · [隔离构建记录](agent-development.md#n32r16-独立构建记录)
+
+后续构建 `build-jbafai0h` 补齐动作 JSON、生成器与编译头文件的摘要记录，App 和 ELF 与已安装版本逐字节一致。COM4 只读观察到相同 ELF，5 份状态样本中显示错误和未完成送屏块均为 0。未再次刷写，现有安装回读、五步回归和表情派发记录适用于同一镜像。实屏观感及三轮有声问答仍待确认。 [新构建与生成记录](../tmp/agent-development/build-runs/build-jbafai0h/report.json) · [同版汇总](../tmp/e3c-live-20261217-wifi-mainline-live/mainline-evidence.json) · [COM4 只读观察](../tmp/agent-development/device-observations/display-menu-tdasuqj0/report.json)
+
+实屏与三轮有声问答是该轮的待验项。下一次采用当前候选执行以下操作。
+
+1. 回到主页，观察开心、惊讶、思考与回待机的连续切换。看整屏背景和眼睛有无灰块、残影或明显停顿，再看聆听条与眼睛是否同步。
+2. 打开菜单并返回主页，再睡眠和唤醒一次，观察返主页首帧与表情恢复。
+3. 与小智做三轮短问答。每轮看字幕、听首字和尾音、确认播完续听。至少一轮点脸结束后重新开聊。
+
+按实测 ELF 回填观感及三轮问答，结合 ReplyAudio、FaceTiming 记录定位问题。 [语音交接](voice-handoff.md#主线合入操作卡) · [证据回填](agent-development.md#同版证据汇总)
+
+## 12 月 12 日及此前的验证记录
+
+2026-12-12，COM4 曾运行 **工具场景与背景预生成版** `build-85znzbpb`（ELF `064c3aaf59d6…`），配套 r8。App 逐字节回读、NVS、应用区外 Flash、启动身份及 34 步实机自动回归通过。显示错误和未完成 LCD 块均为 0，内部低水位合计 33,468 B，最大连续 DMA 块最小值 25,600 B，PSRAM 最低空闲约 10.69 MiB。实屏观感、闹钟拖动及三轮有声问答待人工确认。直接回退为按钮定位修复前的 `build-k7zut_e9`，按两轮计划顺序恢复可回到已验证性能基线 `build-3ys6cchx`。 [安装与回退](voice-handoff.md#工具场景与背景预生成) · [同机实测](firmware-performance-architecture.md#2026-12-12--工具场景与背景预生成实测)
+
+同日的 **条带与背景缓存对照版** `build-3ys6cchx`（ELF `476bc1434bc6…`），配套 r8，已通过 App、NVS、应用区外 Flash、启动身份及 5 步基础、34 步时延和 18 步复用检查。该版本的直接回退为 `build-zlsjwt5z`。 [历史安装记录](voice-handoff.md#条带与背景缓存版) · [对照结果](firmware-performance-architecture.md#2026-12-12--条带与背景缓存实测)
+
+2026-12-12，COM4 已安装 **音频与工具页优化版** `build-x70rq1c3`（ELF `3e185eda65ed…`）。App、NVS、应用区外 Flash、启动身份及 16 步圆屏回归通过。开机确认 Opus 栈在 PSRAM，小智连通与 WakeNet 初始化通过。同版三轮真人问答及形象工作台子页待人工验收，现场回退为圆屏工具诊断版 `build-1olmixdq`。 [安装回执](../tmp/e3c-live-20261212-wifi-perf-live/install-result.json) · [16 步回归](../tmp/e3c-live-20261212-wifi-perf-live/display-regression/run-owvtu5dq/report.json) · [架构与实测](firmware-performance-architecture.md#2026-12-12--音频与工具页优化)
+
+上一个圆屏工具诊断版 `build-1olmixdq`（ELF `d60e97505e06…`）保留为回退点。用户确认转场观感，App 回读及 16 步圆屏回归通过。 [安装回执](../tmp/e3c-live-20261211-wifi-display-tools2-live/install-result.json) · [语音交接](voice-handoff.md#圆屏工具诊断版)
+
+2026-12-11，COM4 本体运行 **圆屏设计 2.1 PSRAM 修复候选** `2142d92667cd…`，配套 r8 资源。App 回读、NVS、应用区外 Flash、启动身份、MQTT、WakeNet 和五步圆屏自动回归通过。用户确认备忘录、闹钟与番茄钟的画面和触控、离页计时、提示音和停止，以及同版三轮小智问答正常。番茄钟到时的提示音与待机小智播报均已验收。现场回退为转场候选 `5d9076acfcc5…`。 [安装回执](../tmp/e3c-live-20261211-wifi-clock-psram-live/install-result.json) · [圆屏验收](display-menu-layout.md#圆屏-21-psram-修复候选)
+
+2026-12-11，COM4 本体安装可中断表情转场候选 `5d9076acfcc5…`，配套 r8 圆屏资源。App 回读、NVS、应用区外 Flash、启动身份、MQTT 连通和五步圆屏回归通过。真人问答与实屏转场观感待验。现场回退为下述备忘录日常版 `6746079d8685…`。 [安装回执](../tmp/e3c-live-20261211-wifi-grok-transition-live/install-result.json) · [语音交接](voice-handoff.md)
+
+2026-12-09，备忘录场景改版装入 COM4。该日常版 App 为 `6746079d8685…`，基于语音跟随联调版 `a4e2dd50cdd1…`，配套 r8 圆屏资源。App、NVS、范围外 Flash 和开机身份核对通过，小智 MQTT 连通，五步圆屏回归通过。同轮回退为语音跟随联调版。[备忘录验收](device-memo.md#验收记录)
+
+2026-12-08，DeskBot 已从 EFC 试验版 `198601874c2e…` 恢复为备忘录语音版 `ac856f712837…`，配套 r8 圆屏资源。App、NVS、范围外 Flash 和启动身份核验通过，主人确认小智问答恢复。恢复回执在 `tmp/e3c-live-20261208-wifi-efc-stack-live/recover-result-001.json`。 [试验记录](expression-pipeline.md)
+
+2026-12-08，EFC 试验前的备忘录语音恢复版 `ac856f712837…`，配套 r8 圆屏资源。App 回读、NVS、范围外 Flash、启动身份和五步圆屏自动回归通过。同轮回退为备忘录初版 `5bf34444c97c…`。装机证据在 `tmp/e3c-live-20261208-wifi-memo-voice-live/`。[备忘录验收](device-memo.md#验收记录)
+
+12 月 6 日验收的后台合成版 `0a5ed2ea…` 同样配套 r8。两轮固定转场的完整送屏间隔平均 61.23 和 64.80 ms，最长 108.67 和 118.67 ms，624 块全部完成。主人确认圆屏画面、木鱼声和小智说话时切菜单均正常。安装见 `tmp/e3c-live-20261205-wifi-raster/`，同轮回退为短命令版 `4bc1d74d…`。[圆屏验收](display-menu-device.md#安装回归记录)
+
+主人确认后台合成版的表情过渡更流畅。该版工作台配套以安装回执与 r8 资源为准，上一版引用见安装目录的 `previous-workbench-active.json`。[构建与工作台](expression-pipeline.md)
+
+2026-12-04 DeskBot 本体 COM4 已安装 r8 背景渐变试验版 `e934484594771c2f13b10c9bb8f0ac728bbf0cdaa7abbf92d21b856c6473af73`。App 回读、NVS、范围外静态 Flash、启动身份、小智连接和 WakeNet 加载通过。固定动作六次派发完成，55 个完整转场间隔平均 65.22 ms，255 块全部完成。惊讶与黄色微笑的实屏观感待统一验收。构建与安装见 `tmp/face-color-20261203/` 和 `tmp/e3c-live-20261204-wifi-face-color/`。
+
+2026-12-05 对照 GFX 等待与 16,368 B SPI 事务后，本体恢复上述 r8 背景渐变版。App、NVS、范围外 Flash 和启动 ELF 回读核验通过，工作台仍使用同一 App 与 r8 资源组合。恢复后的六次派发通过，51 个完整送屏间隔平均 66.42 ms，最长 96.65 ms，260 个送屏块全部完成。WakeNet 初始化窗口可偶发 LCD 短命令 DMA 缓冲申请失败，相关修复待单项验证。恢复证据见 `tmp/e3c-live-20261205-wifi-spi/deployment-state.json`、`captures/089-restored-boot.log` 和 `tmp/face-color-20261203/111308/`。
+
+2026-12-03：DeskBot 本体 COM4 运行 60 行全宽送屏试验版 `a1a0e21fef2bc3e4ed347eef38f22e95a0b3f9ac6aeb54d091a607193ee0ddf0`，配套 r8 圆屏资源。App 回读、NVS、范围外静态 Flash、启动身份、联网和 WakeNet 加载通过。同组受惊、开心和回待机序列 56 个完整送屏间隔平均 63.66 ms，最慢 104.86 ms，275 块全部完成。用户确认微笑过渡改善，惊讶仍跳色。构建与装机分别见 `tmp/face-transition-20261203/` 和 `tmp/e3c-live-20261203-wifi-face60/`。
+
+2026-12-02：DeskBot 本体 COM4 已安装聆听修复版 `e9acc021169f3c0b9158b1b257db16d4c46da838eda0cef332ac257b5adb92cc`。53 项主机回归、S3 构建、App 回读、NVS、范围外 Flash 和启动身份核对通过。用户确认顶部聆听条与聆听体验正常，表情切换仍偶有掉帧。对话内转场的 22 个完整送屏间隔平均 78.8 ms，同序列对照待测。证据见 `tmp/e3c-live-20261202-wifi-listening-r2/`。
+
+2026-12-02：独立上电的 C61 底座在约 4.4 秒时报告搜索行程内未检测到归零限位，状态 `0x0002`，转向指令被拦截。用户当天更换过自制壳。待断电检查转台与触发位置、运动间隙及五芯线束，再按原装或无装饰壳状态验证回正。底座未刷写，参考中心偏移沿用 70°。证据见上述目录的 `captures/063-base-cold-boot-231956/session.log`。
+
+2026-12-02：Mosaico 色表与 RGB565 直接输出已适配 DeskBot r8，31 项主机回归及 ESP32-S3 构建通过。候选 ELF `98abbbc0e823c32298ac0c501b333a535c3d6bef545d3fda8d2f8833f9ae7852` 装入 COM4 并通过 App 回读。候选在启动约 10.5 秒出现 4 次 LCD 短命令内部 DMA 缓冲申请失败及 1 次不完整更新。安装事务自动恢复 `22863386`，原 App、NVS、其余静态 Flash 和回滚启动身份通过核验。候选及恢复日志见 `tmp/e3c-live-20261202-wifi-rgb565/`，状态为 `restored`。后续单独验证短命令发送路径，再跑 RGB565 转场同序列对照。
+
+2026-12-02：**r8 送屏与转场诊断版** `2286338652f545eb822959e88123c26f44a08ffd2189b9109e682a2d0df15c32` 是聆听修复的上一版。32 行双缓冲并行送屏，转场采用加速眼形快照。恢复后的小智连接、六次 USB 派发和 394 块转场送屏均通过，50 个送屏间隔平均 68.1 ms。工作台安装元数据仍使用下方日常版基线。上一轮快照优化的安装与回退位于 `tmp/e3c-live-20261202-wifi-fast-snapshot/`，该轮可恢复至纯并行版。
+
 2026-11-29：设备仍使用下述闹钟修复 App＋r8。统一日常上下文已在电脑端部署，57 项自动回归、9 项浏览器流程通过；新语音上下文与当前表情／安装流程接续实机验收。[日常集成](daily-companion-integration.md)
 
 2026-11-28 回退保留范围已收敛：当前组合、`e3c-live-20261127-wifi-alarm-final`、`e3c-live-20261126-wifi-alarm-live` 与已验收 r7 保留。更早试验固件和回退载荷已退役，以下历史条目保留原验收结论；实际恢复入口以[清理记录](cleanup-20261128.md)及[闹钟管理](alarm-management.md)为准。当前构建源码、依赖、10 项基线产物与工具链核对通过。

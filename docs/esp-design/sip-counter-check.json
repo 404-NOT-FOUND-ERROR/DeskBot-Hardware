@@ -1,0 +1,23 @@
+{
+  "schema": "deskbot.dev_module_check/v1",
+  "scope": "host",
+  "feature": "sip-counter",
+  "module": "display-menu",
+  "revision": "4722b508eb28de98c447f4f2644f6b1a10ff2ba0afe1cd6ddad64540ac848178",
+  "tests": [
+    "tests/test_sip_counter.py",
+    "tests/test_preview_controllers.py"
+  ],
+  "exit_code": 0,
+  "result": "passed",
+  "cases": [
+    "tests.test_sip_counter.SipCounterTests.test_drag_back_lost_press_and_page_exit",
+    "tests.test_sip_counter.SipCounterTests.test_independent_nvs_restore_and_invalid_data",
+    "tests.test_sip_counter.SipCounterTests.test_rapid_taps_and_pending_write_survive_failure_without_ui_callback",
+    "tests.test_sip_counter.SipCounterTests.test_sample_registration_and_shared_widgets",
+    "tests.test_sip_counter.SipCounterTests.test_short_click_undo_and_bounds",
+    "tests.test_sip_counter.SipCounterTests.test_storage_failures_keep_the_previous_record",
+    "tests.test_sip_counter.SipCounterTests.test_v7_migration_and_rejection_of_invalid_controls",
+    "tests.test_preview_controllers.PreviewControllerTests.test_shared_inputs_match_native_and_wasm"
+  ]
+}

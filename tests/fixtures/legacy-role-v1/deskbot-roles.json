@@ -1,0 +1,137 @@
+{
+  "schema": "deskbot.role_graph/v1",
+  "package_id": "role-pack",
+  "catalog_id": "82246cccd32d3f229bb78b2c06d94eb751154cff494d310d062df3f6e2c73b0c",
+  "default_role_id": "xiaozhi-e145",
+  "layout": {
+    "file": "deskbot-layout.json",
+    "role_id": "role-pack",
+    "sha256": "1a8884a91e145ab91c8fdd87107e6b1d278bfa0d02076561aa2f0c7b832a61cb"
+  },
+  "required_capabilities": [
+    "asset_layout_manifest_v1",
+    "role_graph_v1",
+    "role_phase_scheduler_v1"
+  ],
+  "transition": {
+    "policy": "exit_home_entry",
+    "pending": "latest_target_only",
+    "interruption": "finish_current_phase"
+  },
+  "roles": [
+    {
+      "id": "xiaozhi-e145",
+      "name": "原有角色",
+      "expressions": {
+        "neutral": {
+          "mode": "single",
+          "fps": 20,
+          "loop": false,
+          "on_complete": "hold_last_frame",
+          "resources": {
+            "single": {
+              "resource_id": "winking.eaf",
+              "sha256": "0969d76cd6dff1add4a140b4614025bf11703baa038b4b6190d0a22ea31eebd4",
+              "frames": 14,
+              "layout_id": "eye_anim",
+              "mirror": true,
+              "mirror_source": "automatic",
+              "source_asset_id": "winking.eaf",
+              "tail_hold_ticks": 1
+            }
+          }
+        },
+        "happy": {
+          "mode": "single",
+          "fps": 20,
+          "loop": true,
+          "on_complete": "repeat",
+          "resources": {
+            "single": {
+              "resource_id": "Happy.eaf",
+              "sha256": "2ed3a64ecdb7a78e2c9959bfc3758c2742d5447d4a2bcdc6d2bf072763deba5c",
+              "frames": 42,
+              "layout_id": "eye_anim",
+              "mirror": true,
+              "mirror_source": "automatic",
+              "source_asset_id": "Happy.eaf",
+              "tail_hold_ticks": 1
+            }
+          }
+        },
+        "sad": {
+          "mode": "single",
+          "fps": 20,
+          "loop": true,
+          "on_complete": "repeat",
+          "resources": {
+            "single": {
+              "resource_id": "Happy.eaf",
+              "sha256": "2ed3a64ecdb7a78e2c9959bfc3758c2742d5447d4a2bcdc6d2bf072763deba5c",
+              "frames": 42,
+              "layout_id": "eye_anim",
+              "mirror": true,
+              "mirror_source": "automatic",
+              "source_asset_id": "Happy.eaf",
+              "tail_hold_ticks": 1
+            }
+          }
+        },
+        "embarrassed": {
+          "mode": "single",
+          "fps": 20,
+          "loop": true,
+          "on_complete": "repeat",
+          "resources": {
+            "single": {
+              "resource_id": "Happy.eaf",
+              "sha256": "2ed3a64ecdb7a78e2c9959bfc3758c2742d5447d4a2bcdc6d2bf072763deba5c",
+              "frames": 42,
+              "layout_id": "eye_anim",
+              "mirror": true,
+              "mirror_source": "automatic",
+              "source_asset_id": "Happy.eaf",
+              "tail_hold_ticks": 1
+            }
+          }
+        },
+        "confused": {
+          "mode": "single",
+          "fps": 20,
+          "loop": true,
+          "on_complete": "repeat",
+          "resources": {
+            "single": {
+              "resource_id": "Happy.eaf",
+              "sha256": "2ed3a64ecdb7a78e2c9959bfc3758c2742d5447d4a2bcdc6d2bf072763deba5c",
+              "frames": 42,
+              "layout_id": "eye_anim",
+              "mirror": true,
+              "mirror_source": "automatic",
+              "source_asset_id": "Happy.eaf",
+              "tail_hold_ticks": 1
+            }
+          }
+        },
+        "sleepy": {
+          "mode": "single",
+          "fps": 20,
+          "loop": true,
+          "on_complete": "repeat",
+          "resources": {
+            "single": {
+              "resource_id": "Happy.eaf",
+              "sha256": "2ed3a64ecdb7a78e2c9959bfc3758c2742d5447d4a2bcdc6d2bf072763deba5c",
+              "frames": 42,
+              "layout_id": "eye_anim",
+              "mirror": true,
+              "mirror_source": "automatic",
+              "source_asset_id": "Happy.eaf",
+              "tail_hold_ticks": 1
+            }
+          }
+        }
+      }
+    }
+  ]
+}

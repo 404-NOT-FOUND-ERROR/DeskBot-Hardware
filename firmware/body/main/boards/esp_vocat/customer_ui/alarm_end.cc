@@ -7,6 +7,7 @@
 #include "alarm_manager.h"
 #include "alarm_sleep_24h.h"
 #include "application.h"
+#include "interaction_ticket.h"
 #include "assets/lang_config.h"
 #include "clock_face.h"
 #include "clock_state.h"
@@ -73,21 +74,27 @@ void ShowNext() {
 #ifdef DESKBOT_DISPLAY_LAB_ENABLE
     ESP_LOGI("DisplayLab", "reminder shown kind=%s", current.index == kTimer ? "timer" : "alarm");
 #endif
-    Application::GetInstance().Schedule([ticket, timer = current.index == kTimer] {
-        if (esp_lv_adapter_lock(-1) != ESP_OK) return;
-        const bool active = ticket == generation;
-        esp_lv_adapter_unlock();
-        if (!active) return;
-        auto& app = Application::GetInstance();
-        if (app.GetDeviceState() == kDeviceStateIdle) {
-#if CONFIG_USE_AFE_WAKE_WORD || CONFIG_USE_CUSTOM_WAKE_WORD
-            app.PlaySound(Lang::Sounds::OGG_POPUP);
+    const auto origin = deskbot_daily::Capture(false);
+    Application::GetInstance().WakeWordInvoke(
+        current.index == kTimer ? "番茄钟时间到" : "闹钟时间到",
+        [ticket, origin](bool after_open) {
+            using namespace deskbot_interaction;
+            if (esp_lv_adapter_lock(-1) != ESP_OK) return false;
+            const char* id = ui_bridge_get_current_page();
+            const bool active = ticket == generation && id && !strcmp(id, PAGE_TIME_UP);
+            const auto now = deskbot_daily::Capture(false);
+            esp_lv_adapter_unlock();
+            if (after_open) return StillOwned(Event::Reminder, origin, now, active);
+
+            const auto action = Decide(Event::Reminder, origin, now, active);
+            if (action == Action::Cancel) return false;
+#if !CONFIG_USE_AFE_WAKE_WORD && !CONFIG_USE_CUSTOM_WAKE_WORD
+            // Non-AFE wake already plays the popup after opening the channel.
+            if (action == Action::Announce) return true;
 #endif
-            app.WakeWordInvoke(timer ? "番茄钟时间到" : "闹钟时间到");
-        } else {
-            app.PlaySound(Lang::Sounds::OGG_POPUP);
-        }
-    });
+            Application::GetInstance().PlaySound(Lang::Sounds::OGG_POPUP);
+            return action == Action::Announce;
+        });
 }
 
 void Enqueue(Reminder next) {

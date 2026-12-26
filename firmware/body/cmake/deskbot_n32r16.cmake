@@ -6,6 +6,9 @@ set(deskbot_patch_arguments
 if(DESKBOT_FRAME_DEADLINE)
     list(APPEND deskbot_patch_arguments --frame-deadline)
 endif()
+if(DESKBOT_SENSOR_LAB STREQUAL "csi")
+    list(APPEND deskbot_patch_arguments --reserve-color-dma)
+endif()
 execute_process(
     COMMAND "${deskbot_python}" "${DESKBOT_N32R16_PATCH_SCRIPT}" ${deskbot_patch_arguments}
     RESULT_VARIABLE deskbot_patch_result

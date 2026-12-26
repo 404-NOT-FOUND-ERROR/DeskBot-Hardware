@@ -91,6 +91,8 @@ class ConsoleBridge:
                     self._update(self.age_snapshot(self.current, (self.clock() - self.received) * 1000, worker_alive=False))
 
     def connect(self, port, key):
+        if getattr(self, "device_maintenance", None):
+            raise ValueError("USB is assigned to a firmware task")
         with self.operation:
             return self._connect(port, key)
 
@@ -130,6 +132,8 @@ class ConsoleBridge:
             return result
 
     def disconnect(self):
+        if getattr(self, "device_maintenance", None):
+            raise ValueError("USB is assigned to a firmware task")
         with self.operation:
             return self._disconnect()
 
@@ -155,4 +159,7 @@ class ConsoleBridge:
             self._update(value)
             return self.snapshot()
 
-    close = disconnect
+    def close(self):
+        if getattr(self, "device_maintenance", None):
+            return self._disconnect()
+        return self.disconnect()

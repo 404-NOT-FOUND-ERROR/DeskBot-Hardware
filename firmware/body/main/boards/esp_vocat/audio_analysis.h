@@ -1,11 +1,14 @@
 #ifndef AUDIO_ANALYSIS_H
 #define AUDIO_ANALYSIS_H
 
+#include "sdkconfig.h"
 #include "beat_detection.h"
 #include "beat_detection_config.h"
 #include "audio_doa_app.h"
 #if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE && DESKBOT_FACE_RASTER
 #include "studio_live_gaze.h"
+#include <esp_timer.h>
+#include <freertos/FreeRTOS.h>
 #include <atomic>
 #endif
 #include <sys/socket.h>
@@ -61,7 +64,19 @@ private:
     static void DoaTrackerResultCallback(float angle, void *ctx);
 #if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE && DESKBOT_FACE_RASTER
     static void VoiceDirectionCallback(float angle, void *ctx);
+    static void VoiceTurnTimerCallback(void *ctx);
+    struct VoiceTurn {
+        float angle = 0;
+        uint32_t point = 0, page = 0, application = 0, epoch = 0;
+        int64_t earliest_sample_us = 0, deadline_us = 0;
+        uint32_t sequence = 0;
+    };
+    VoiceTurn voice_turn_;
+    portMUX_TYPE voice_turn_lock_ = portMUX_INITIALIZER_UNLOCKED;
+    esp_timer_handle_t voice_turn_timer_ = nullptr;
     deskbot_face::VoiceGaze voice_gaze_;
+    uint32_t gaze_page_ = 0, gaze_application_ = 0;
+    std::atomic<uint32_t> turn_sequence_{0};
     // Odd epochs mean VAD is active. The DOA task owns the direction filter.
     std::atomic<uint32_t> voice_epoch_{0};
 #endif

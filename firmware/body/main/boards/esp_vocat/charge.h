@@ -1,20 +1,21 @@
-#ifndef CHARGE_H
-#define CHARGE_H
+#pragma once
 
-#include "i2c_device.h"
+#include "battery_state.h"
 #include <driver/i2c_master.h>
-#include <driver/temperature_sensor.h>
+#include <freertos/FreeRTOS.h>
 
-class Charge : public I2cDevice {
+class Charge {
 public:
-    Charge(i2c_master_bus_handle_t i2c_bus, uint8_t addr);
-    ~Charge();
-
-    void Printcharge();
-    static void TaskFunction(void *pvParameters);
+    Charge(i2c_master_bus_handle_t bus, uint8_t addr);
+    bool GetBatteryLevel(int& level, bool& charging, bool& discharging);
 
 private:
-    uint8_t* read_buffer_ = nullptr;
-};
+    static void TaskFunction(void* context);
+    bool ReadWord(uint8_t reg, uint16_t& word);
+    bool Identify();
+    deskbot_battery::Sample SampleGauge();
 
-#endif // CHARGE_H
+    i2c_master_dev_handle_t device_ = nullptr;
+    portMUX_TYPE mux_ = portMUX_INITIALIZER_UNLOCKED;
+    deskbot_battery::Sample latest_{};
+};

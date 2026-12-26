@@ -1,0 +1,201 @@
+{
+  "schema": "deskbot.release_candidate/v1",
+  "candidate_id": "candidate-build-ef17oq_6-25b39d74cd",
+  "task_run": "task-rxni81y_",
+  "status": "installed-awaiting-validation",
+  "build": {
+    "run": "build-ef17oq_6",
+    "recipe": "diagnostic",
+    "profile": "body-n32r16",
+    "source_revision": "a69f1ddc8178a6a1b09d676f8f991785b05b53e6",
+    "idf_revision": "b774170ff46c393eeb5e495ea37936038d3f4f4f",
+    "app_sha256": "bbe71828bfb4c3034489ffba1932c749ba6a0fbccef6b11a334dcb07a0b958a8",
+    "app_elf_sha256": "d36e1b9134d3df47c5522a8701763d9135876388c55d68b64e1ec618f30f8e6e",
+    "app_bytes": 3692608,
+    "app_headroom_bytes": 2451392,
+    "report": "tmp/agent-development/build-runs/build-ef17oq_6/report.json",
+    "frame_deadline": true,
+    "artifact_count": 8
+  },
+  "target": {
+    "id": "esp-vocat-n32r16-upper-assets-8m-v1",
+    "chip": "esp32s3",
+    "board": "esp_vocat",
+    "flash_bytes": 33554432,
+    "psram_bytes": 16777216,
+    "assets": {
+      "name": "assets",
+      "offset": 16777216,
+      "bytes": 8388608,
+      "soft_limit_bytes": 7340032
+    },
+    "minimum_app_headroom_bytes": 1048576
+  },
+  "shape": {
+    "source_revision": "local-contour-20261123",
+    "master_canvas": 480,
+    "canvas": 360,
+    "semantics": 29,
+    "binary_bytes": 2218897,
+    "binary_sha256": "25b39d74cd08e29c0a2c2b954ffde67f20054b9dec17c60560ed476f40742d73",
+    "package_bytes": 3993973,
+    "partition_free_bytes": 4394635,
+    "image_sha256": "a787e600172c173313110ea191bf57c2af771dc496ef4b7876484ba7760a1638",
+    "graph_sha256": "d0be9242911015557b1269b6b362b7e66a38e0a09f8550ef68511f36e4d0225e",
+    "required_capabilities": [
+      "layered_face_v1",
+      "current_pose_transition_v1"
+    ],
+    "role_id": "airboat-face-v1",
+    "format": "DFM1",
+    "report": "artifacts/layered-face-20261124-r8/report.json",
+    "preview": "artifacts/layered-face-20261124-r8/index.html"
+  },
+  "motion": {
+    "performances": 19,
+    "semantic_count": 29,
+    "sparse_poses": 148,
+    "aliases": 10,
+    "transition_ms": 360,
+    "semantic_sha256": "c7b537ec114afa1d2e16108cbf15cdb27565fd65a528e104e1012715e93e3f55",
+    "schema": "deskbot.procedural_motion/v2",
+    "screen": {
+      "width": 360,
+      "height": 360
+    },
+    "input_sha256": "8dfa5643ae99407c8710b5641716a3d6b7d735fbdef5241705274e49b457e50b",
+    "generator_sha256": "7a809f666b84a029defe83815d966756735d708a7b60879cb8174811122b4e91",
+    "compiled_header_sha256": "5cec0b9ac0ac9764e9a3c2645e5ac659b6e8dea1c97cf83f2c4e44c8b16ae13e",
+    "renderer_sha256": "5dda2cd27b41f1508b94d1ad779e9d80a06e5aa2858e6f0f06a0fbd6e46d7de5",
+    "mapping_sha256": "90f3641102c49224ffc298fbed6458646cbea99d7be3938582a5281fd2bfc719",
+    "index": {
+      "clips": {
+        "idle": "f6e80f53e93f5bbb8c5ef8b5ef07810f426df1c0f0f676f75e150bb1af5f94c1",
+        "listening": "09a9f8f1d0d321756bbcd97cf7461f4ad2625c506c0dd5f3933d4d89e2bd6e8a",
+        "happy": "5093b54f9c60107a6a3c676ebe2f511fb26d76593f5711f5d4e4dff05c071ee3",
+        "surprised": "d1e5f96e1a5591aca7ab70e29f1a21756b292f64bf564cb1b1a188d226da9809",
+        "thinking": "71957876f0fa13f4be2f0e54797d61d606d9e35ffca5e755d3d6745aad148a54",
+        "tried": "2ad30ebfe9eef591e652f4735eba6928a98811b3625b8bb92bf40b3ca72bcc3f",
+        "sad": "af03810c9e3368e303a7526eb4d643d378d6df3c4c044e447bbf6cdc72e5349b",
+        "embarrassed": "0fe020448127c16c0e1429e024aa2a9586dc271653f984fa82e28824d1c7dc04",
+        "winking": "ac9ae6b74053bf6843d18b9c8bae583f3a5c6eb172861e7109735e73c65686c9",
+        "angry": "dc6d6e7d43ac7915f5d020dc47597a5c18cd1873f22af8fa587e5c03cb087db0",
+        "relaxed": "0b2928454313376a7cf7ddd1adbffdbf9bee3c62b9376f389f94bf4d4fdb293b",
+        "confident": "e1dc4be356525d5f15e5373a047e663825a718ee27f0a0a7067429d23e05eb95",
+        "look_around": "546f093eeff32418857e2ea631a6b5230f106a0b29630671f47fadbbe83fa5c0",
+        "confused": "36d24151ff275295fbda4dc4f8617481204114e48b78487ffc8d2a90c0e8eb80",
+        "funny": "3e8bd6c13f3bb3c7ec14c79e593a4326ede09ff50c771c4e099575ff27681aee",
+        "loving": "3bd9f4f59e1f52071081e916a2202d2468e238e75bb8d738abbee79c47f26f8f",
+        "beat_swing": "2301c9bf3e36221673b10993e3dc20c6ed8f3f11c2be6aff049c6bd393b20e2f",
+        "look_left": "86f6d116d411c76be0408265f935025dff17114b8a2cd94dedaa0aa1ccf3ad95",
+        "look_right": "87eb3decff0534c1b630e2a8586662559b38ac7d0815e4f47e771f299f4d2892"
+      },
+      "aliases": {
+        "neutral": "idle",
+        "laughing": "happy",
+        "shocked": "surprised",
+        "sleepy": "tried",
+        "crying": "sad",
+        "insert": "winking",
+        "question": "confused",
+        "silly": "funny",
+        "eat": "funny",
+        "delicious": "funny"
+      }
+    },
+    "differences": {
+      "added": [],
+      "removed": [],
+      "replaced": [],
+      "remapped": [],
+      "renderer_changed": true,
+      "app_bytes": 80,
+      "routing_changed": false
+    }
+  },
+  "voice": {
+    "transport_component": "deskbot-display/esp_udp.cc",
+    "transport_sha256": "b53f86000390bedd9aefb2a548d7986f24cab611274d5df835eaba6b51237d33",
+    "application_sha256": "ed0e95f2838de152e75d794c1a8b87a1f5206f7a7b72523d9275a5d8f6a070a1",
+    "session_watchdog": true,
+    "session_cleanup": true,
+    "evidence": "docs/voice-handoff.md"
+  },
+  "gates": {
+    "doctor": "passed",
+    "face_checks": "passed",
+    "voice_checks": "passed",
+    "build": "passed",
+    "artifact_check": "passed",
+    "install": "passed",
+    "reconnect": "passed",
+    "automatic_regression": "passed",
+    "performance": "warning",
+    "manual_screen": "passed",
+    "manual_three_round_voice": "passed"
+  },
+  "performance": {
+    "status": "warning",
+    "counts": {
+      "passed": 45,
+      "warning": 3
+    },
+    "policy_sha256": "de39dd5a99940fb84eacd30602ab2e75ed570e6f5b51511e51f40bb46d66d0dd",
+    "memory": {
+      "dma_largest": 4096,
+      "internal_free": 25395,
+      "internal_min": 13676,
+      "psram_free": 13364708
+    },
+    "idle_lcd": {
+      "windows": 66,
+      "samples": 3937,
+      "max_window_p95_us": 80000,
+      "max_us": 92642,
+      "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-b8kpoa7p/report.json"
+    },
+    "checks": 48
+  },
+  "installation": {
+    "task_run": "task-rxni81y_",
+    "port": "COM4",
+    "plan_id": "be013c97ce45271f0adb7508901ae2928c426c5831cfcb4c67e77c7ab8e780d8",
+    "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+    "install_boot_id": "boot-f394668edf396ecc2b610749ce351687",
+    "finished_at": "2026-12-24T02:43:24+00:00",
+    "app_elf_sha256": "d36e1b9134d3df47c5522a8701763d9135876388c55d68b64e1ec618f30f8e6e",
+    "app_sha256": "bbe71828bfb4c3034489ffba1932c749ba6a0fbccef6b11a334dcb07a0b958a8",
+    "candidate_app_matches_build": true,
+    "installed_app_matches_candidate": true,
+    "pinned_package_report_sha256": "b9753c0f988e5d5df7423573554516d8962cd55298957b1611cd17b5af3ea906",
+    "readback_bytes": 3694592,
+    "nvs_preserved": true,
+    "resource_image_sha256": "a787e600172c173313110ea191bf57c2af771dc496ef4b7876484ba7760a1638",
+    "resource_graph_sha256": "d0be9242911015557b1269b6b362b7e66a38e0a09f8550ef68511f36e4d0225e",
+    "resource_partition_preserved": true,
+    "client_sync": "unchanged-role",
+    "write_scope": "app-only",
+    "basic_steps": 5,
+    "tool_steps": 16,
+    "dispatches": 12,
+    "replies": 4
+  },
+  "recovery": {
+    "available": true,
+    "command": "python scripts/dev-task.py recover task-rxni81y_",
+    "rollback_edition": "build-jb9zw_oc",
+    "baseline_run": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live",
+    "app_sha256": "76597b517119b8123467594c57a226bd4046b929b42d415242094320c256e287",
+    "app_elf_sha256": "c0c5776b81164642cd980e08ab9d5e9605d8c2c035a5d75f292a52a18a3610f9",
+    "backup_sha256": "5c9daea1bc43aaa5de72940d268025201c693cdac1b6cb2d5b5ad40fe2b9ae00",
+    "write_scope": "app-only"
+  },
+  "sources": {
+    "build_report_sha256": "ffdc55a69e18f92e8c3f92724a799389368169f5f3cc34d0b6011c32878b0a26",
+    "package_report_sha256": "b9753c0f988e5d5df7423573554516d8962cd55298957b1611cd17b5af3ea906",
+    "task_manifest_sha256": "bb9484c54136c0be9383b2581169b4df893b76ef9457c560712109bf188dd650",
+    "shape_report_sha256": "ca719671054d6304e93751ed4b1c2c4f5897240a39959fb031d21d853b7ea4e6",
+    "sequence_sha256": "61c31370d54fd20b7e73f392b656de8d9d7ac448b63c7d2a546d5dede87a8f28",
+    "readback_sha256": "c80e76b4f68329a6fdbe4bfed9097d90bc4c43269b4499027da29c0312b6e0b9"
+  }
+}

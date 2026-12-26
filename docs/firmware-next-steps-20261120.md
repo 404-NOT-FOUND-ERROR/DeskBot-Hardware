@@ -26,7 +26,7 @@
 ## 本轮发现与工程接续
 
 - **Wi-Fi 摸头的保存规则。** 当前 E3f-9d.7 支持持久地址和端口，凭证与证书继续配套。触摸队列最多八条，五分钟过期，重启清空；日常版根据实际断线场景确定事件保存规则。[连接设置](body-network-settings.md)
-- **电源反馈待接通。** 当前 `Charge::Printcharge()` 直接返回，板级代码只提供 I²C 地址 `0x55`。先按实板确认器件型号，再接入电量、充电状态和界面。[源码](../firmware/body/main/boards/esp_vocat/charge.cc)
+- **电源反馈。** 11 月 20 日的 `Charge::Printcharge()` 直接返回，板级代码只提供 I²C 地址 `0x55`。后续已接入电量采集与充电指示，实板型号和插拔留待验证。[主页叠层](display-menu-layout.md#主页叠层)
 - **睡眠状态待补齐。** 已有节能入口，能读取到的状态取决于实际回调。睡眠计时页面、困倦表情与系统睡眠分别处理。[角色与睡眠接点](device-role-activation-e3f9d.md#睡眠接点)
 - **无线更新需要匹配现行布局。** 现行 `upper-assets-8m` 只有 `ota_0`。已有 OTA 下载代码与 USB 恢复工具，双 App 自动回退及角色包更新中断恢复接续设计。[布局](../protocol/capacity_query.py) · [OTA](../firmware/body/main/ota.cc)
 - **发布入口固定 N32R16。** 当前有效配置为 32 MiB Flash，基础 defaults 仍保留历史 16 MiB 配置。当前 r8 角色资源占 3,993,973 B，8 MiB 活动区余 4,394,635 B。原有角色留在电脑，连接后可换回。[角色记录](layered-face-integration.md)

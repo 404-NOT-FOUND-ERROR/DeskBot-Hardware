@@ -5,6 +5,7 @@ import ipaddress
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import sys
 
@@ -18,7 +19,7 @@ SERVER_NAME = "deskbot-touch.local"
 DEVICE = "device-9046b3127b3c912b392774b8ffadd819"
 
 
-def prepare(folder, host, port, *, lab=False):
+def prepare(folder, host, port, *, lab=False, device=DEVICE):
     address = ipaddress.IPv4Address(host)
     octets = address.packed
     private = octets[0] == 10 or (octets[0] == 172 and 16 <= octets[1] <= 31) or octets[:2] == bytes((192, 168))
@@ -26,6 +27,8 @@ def prepare(folder, host, port, *, lab=False):
         raise ValueError("choose_private_wifi_ipv4")
     if not 1 <= port <= 65535:
         raise ValueError("invalid_port")
+    if not re.fullmatch(r"device-[a-f0-9]{32}", device):
+        raise ValueError("invalid_device_id")
     folder.mkdir(parents=True, exist_ok=False)
     key = ec.generate_private_key(ec.SECP256R1())
     subject = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, SERVER_NAME)])
@@ -43,7 +46,7 @@ def prepare(folder, host, port, *, lab=False):
         serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
     token = secrets.token_hex(32)
     (folder / "device-token.txt").write_text(token, encoding="ascii")
-    config = dict(schema="deskbot.head-touch-wifi-config.v1", host=host, port=port, device_id=DEVICE,
+    config = dict(schema="deskbot.head-touch-wifi-config.v1", host=host, port=port, device_id=device,
                   firmware_sha256=None, token_file="device-token.txt", cert_file="server-cert.pem",
                   key_file="server-key.pem", lab=lab)
     (folder / "receiver.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")

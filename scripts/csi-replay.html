@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeskBot · CSI</title>
+<style>
+/* SHARED_STYLE */
+* {box-sizing:border-box}
+body {margin:0;font-size:14px;line-height:1.6}
+main {max-width:1160px;margin:auto;padding:38px 24px 60px}
+header,.controls,.section-heading {display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1 {font-size:30px;letter-spacing:-.035em;line-height:1.3;margin:8px 0}
+h2 {font-size:18px;letter-spacing:-.02em;margin:0}
+p {margin:8px 0;color:var(--muted)}
+a {color:var(--accent-ink)}
+button,select {font:inherit;border:1px solid var(--line);border-radius:var(--radius-control);background:var(--surface);color:var(--ink);padding:9px 12px}
+button {cursor:pointer}
+button:hover {background:var(--accent-soft)}
+.panel {margin-top:22px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-panel);box-shadow:var(--shadow)}
+.controls {justify-content:flex-start;align-items:center;margin:0 0 12px}
+label {display:grid;gap:6px;color:var(--muted);font-size:12px;min-width:150px}
+select {max-width:100%}
+#context {max-width:850px}
+.chart-wrap {position:relative;width:100%;height:290px}
+canvas {display:block;width:100%;height:100%}
+.legend {display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend span::before {content:'';display:inline-block;width:18px;height:3px;background:var(--accent);margin:0 6px 3px 0}
+.legend .threshold::before {background:var(--warm)}
+.legend .active::before {height:10px;background:var(--success-soft);border:1px solid var(--success)}
+.legend .cue::before {height:10px;background:var(--accent-soft);border:1px solid var(--line)}
+.legend .unknown::before {height:10px;background:var(--line)}
+.scroll {overflow:auto}
+table {border-collapse:collapse;width:100%;margin-top:14px;font-size:13px;text-align:left}
+th,td {border-bottom:1px solid var(--line);padding:12px 9px;white-space:nowrap}
+th {font-weight:500;color:var(--muted)}
+tr.selected {background:var(--accent-soft)}
+details {margin-top:16px}
+summary {cursor:pointer;color:var(--accent-ink)}
+code {font-family:Consolas,monospace;font-size:12px;overflow-wrap:anywhere}
+#provenance {display:grid;grid-template-columns:130px 1fr;gap:8px 16px;margin:16px 0}
+dt {color:var(--muted)}
+dd {margin:0;min-width:0}
+.status {font-weight:600;color:var(--ink)}
+.counts {font-variant-numeric:tabular-nums}
+.controls label {flex:1;min-width:0}
+.controls select {width:100%}
+.cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));gap:10px;margin:16px 0}
+.readout {border-radius:var(--radius-card);padding:14px 17px;background:var(--surface-2);font-variant-numeric:tabular-nums}
+.readout span,.readout small {display:block;color:var(--muted);font-size:12px}
+.readout strong {display:block;font-size:23px;line-height:1.45;font-weight:620;letter-spacing:-.02em}
+.readout.action {background:var(--accent-soft);color:var(--accent-ink)}
+.readout.control {background:var(--success-soft);color:var(--success)}
+#metrics button {border:0;background:transparent;padding:0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+tr.selected button {color:var(--accent-ink);font-weight:600}
+.notice {background:var(--surface-2);color:var(--ink);border-radius:var(--radius-control);padding:12px 16px;margin:14px 0}
+.notice.attention {background:var(--warm-soft);color:var(--warm)}
+#segments {margin:10px 0}
+#segments .readout strong {font-size:16px;margin:2px 0}
+#method-note,#scope,#parameters,#scoring {font-size:13px}
+.section-heading label {min-width:min(270px,100%)}
+[hidden] {display:none!important}
+.exclusion {padding:10px 0;border-bottom:1px solid var(--line)}
+.exclusion p {margin:2px 0}
+footer {margin-top:20px;font-size:12px;color:var(--muted)}
+@media(max-width:650px) {main {padding:20px 14px}.panel {padding:16px}h1 {font-size:26px}label {min-width:100%;width:100%}.controls label {flex-basis:100%}.cards {grid-template-columns:repeat(2,minmax(0,1fr))}.readout {padding:12px}#segments {grid-template-columns:1fr}#provenance {grid-template-columns:1fr;gap:2px}dd {margin-bottom:10px}.chart-wrap {height:245px}}
+@media(prefers-reduced-motion:no-preference) {.panel {animation:arrive .45s var(--ease) both}@keyframes arrive {from {opacity:0;transform:translateY(8px)}to {opacity:1;transform:translateY(0)}}}
+</style>
+</head>
+<body>
+<main>
+  <header><div><a id="workbench-link" href="/#overview" data-i18n="back"></a><h1 data-i18n="title"></h1><p id="summary"></p></div><button id="language" type="button">EN</button></header>
+  <section class="panel">
+    <div class="controls"><label><span data-i18n="layout"></span><select id="session"></select></label><label><span data-i18n="method"></span><select id="method"></select></label></div>
+    <p id="context"></p><div class="cards" id="activities" aria-live="polite"></div>
+    <h2 data-i18n="comparison"></h2>
+    <div class="scroll"><table><thead><tr><th data-i18n="method"></th><th data-i18n="hits"></th><th data-i18n="misses"></th><th data-i18n="falseAlerts"></th><th data-i18n="clear"></th><th data-i18n="unscorable"></th></tr></thead><tbody id="metrics"></tbody></table></div>
+    <p id="method-note"></p>
+  </section>
+  <section class="panel">
+    <div class="section-heading"><h2 data-i18n="timeline"></h2><label><span data-i18n="capture"></span><select id="capture"></select></label></div>
+    <div id="verdict" class="notice" aria-live="polite"><span id="outcome" class="status"></span><span id="margin"></span></div>
+    <div class="chart-wrap"><canvas id="chart" role="img" aria-describedby="chart-detail"></canvas></div>
+    <div class="legend"><span id="metric-label"></span><span class="threshold" data-i18n="threshold"></span><span class="active" data-i18n="motion"></span><span id="interval" class="cue"></span><span class="unknown" data-i18n="unknown"></span></div>
+    <p id="chart-detail"></p>
+    <div id="segments" class="cards"></div>
+    <details><summary data-i18n="windows"></summary><div class="scroll"><table><thead><tr><th data-i18n="seconds"></th><th data-i18n="score"></th><th data-i18n="coverage"></th><th data-i18n="pairs"></th><th data-i18n="gainChanges"></th><th data-i18n="state"></th></tr></thead><tbody id="windows"></tbody></table></div></details>
+    <details><summary data-i18n="sources"></summary><dl id="provenance"></dl></details>
+  </section>
+  <section class="panel" id="sensitivity"><h2 data-i18n="sensitivity"></h2><p id="rotation-note"></p>
+    <div class="scroll"><table><thead><tr><th data-i18n="calibration"></th><th data-i18n="threshold"></th><th data-i18n="hits"></th><th data-i18n="misses"></th><th data-i18n="falseAlerts"></th><th data-i18n="clear"></th><th data-i18n="unscorable"></th></tr></thead><tbody id="rotations"></tbody></table></div>
+  </section>
+  <section class="panel"><h2 data-i18n="scopeTitle"></h2><p id="scope" data-i18n="scope"></p><p id="scoring" data-i18n="scoring"></p><p id="parameters"></p><details><summary id="excluded-title"></summary><div id="excluded"></div></details><p id="references"></p><button id="download" type="button" data-i18n="download"></button></section>
+  <footer><span data-i18n="rerun"></span> <code>python -m scripts.csi_replay</code></footer>
+</main>
+<script id="replay-data" type="application/json">/* REPLAY_DATA */</script>
+<script>
+'use strict';
+const report = JSON.parse(document.getElementById('replay-data').textContent);
+const words = {
+  zh: {
+    back:'返回工作台',title:'CSI 采样回放',comparison:'同一摆位，五种方法',layout:'摆位',method:'判定方法',
+    scoring:'动作轮优先按人工标记的起止时刻计算，旧记录沿用提示区间。只算新触发，静置对照覆盖整段。固定阈值由固定链路选取，现场方法各留一轮静置做校准。',
+    hits:'动作命中',misses:'动作漏报',falseAlerts:'静置误报',clear:'静置平稳',unscorable:'覆盖不足',timeline:'逐秒回放',
+    capture:'采样轮次',fixed:'固定阈值',local:'现场校准 P90',confirmed:'现场校准 P90＋连续确认',median_local:'现场校准中位数 · 试算',quiet:'静置',pass:'穿行',near_hand:'手靠近',seated:'就坐静止',
+    score:'相邻谱形变化',threshold:'进入阈值',motion:'活动',idle:'平稳',unknown:'数据不足',cue:'动作提示窗口',windows:'查看逐秒数值',
+    sources:'查看来源与校准记录',seconds:'秒',coverage:'时间格覆盖',pairs:'有效相邻对',gainChanges:'增益切换',state:'判定',
+    scopeTitle:'这些记录能说明什么',scope:'短时实机回放可比较同一批动作。中位数方案是在看过这批数据后提出的，还需用新记录验证。提示前后只用来检查额外触发，独立静置轮用于统计误报。',
+    median_confirmed:'现场中位数＋连续确认 · 试算',desk_pass:'走过桌边',crossing:'穿过热点与桌宠之间',
+    sensitivity:'换一轮静置校准，结论会变吗？',rotate:'每次留出一轮静置做校准，其余轮次用于对照。各行复用同一批数据，不能相加。',primary:'原选',insufficient_calibration_coverage:'校准覆盖不足',
+    before:'区间前',after:'区间后',target:'动作区间',control:'全段对照',entries:'次新触发',ready:'有效窗口',
+    incomplete_context:'前后对照覆盖不足',other_entries:'区间外也有触发',no_other_entries:'区间外未见新触发',
+    operator_keys:'按键标记区间',markedDelay:'首次触发距按键开始',marked:'轮有起止标记',above:'峰值高于阈值',below:'峰值低于阈值',equal:'峰值与阈值相同',channel:'信道',
+    single:'单个有效窗口越线即触发。',sustained:'连续越线才触发，保持期间只记一次。',median_score:'相邻谱形变化中位数',p90:'相邻谱形变化 P90',
+    download:'下载完整结果',rerun:'复跑入口',excluded:'已排除记录',frames:'帧',rounds:'轮有效采样',calibration:'校准轮',evaluation:'评估轮',
+    training:'固定阈值选取轮',hit:'命中',miss:'漏报',false_alert:'误报',clearResult:'平稳',unscorableResult:'覆盖不足',
+    device:'设备',boot:'开机',firmware:'固件 ELF',source:'采样报告',hash:'报告 SHA-256',baseline:'现场校准来源',annotation:'动作记录',
+    owner_confirmed:'主人已确认',capture_script_only:'采样脚本记录',excludedState:'排除',action_unconfirmed:'动作尚未确认',
+    capture_status_completed:'采样完成，已选择重做',capture_status_display_regression:'采样时出现显示错误',thresholds:'进入／退出阈值',
+    coverageNote:'有效分析窗口',delay:'首次命中距提示开始',references:'方法参考',
+  },
+  en: {
+    back:'Back to workbench',title:'CSI capture replay',comparison:'Five methods on this layout',layout:'Layout',method:'Method',
+    scoring:'Marked actions use operator times. Older captures use the cue interval. Only new entries count. Controls use the full interval. The fixed threshold is selected on the fixed path. Site methods each reserve one quiet capture.',
+    hits:'Motion hits',misses:'Motion misses',falseAlerts:'Control alerts',clear:'Clear controls',unscorable:'Low coverage',timeline:'Replay by second',
+    capture:'Capture',fixed:'Fixed threshold',local:'Site calibration P90',confirmed:'Site P90 + confirmation',median_local:'Site median · exploratory',quiet:'Quiet',pass:'Pass',near_hand:'Hand approach',seated:'Seated still',
+    score:'Adjacent shape change',threshold:'Entry threshold',motion:'Motion',idle:'Idle',unknown:'Insufficient data',cue:'Action cue',windows:'Inspect window values',
+    sources:'Inspect sources and calibration',seconds:'Seconds',coverage:'Time-bin coverage',pairs:'Adjacent pairs',gainChanges:'Gain changes',state:'State',
+    scopeTitle:'Evaluation scope',scope:'These short device captures allow paired comparisons. The median methods were selected after inspection and need new data. Only independent controls count toward false alerts. Flanking windows show other entries.',
+    median_confirmed:'Site median + confirmation · exploratory',desk_pass:'Walk past the desk',crossing:'Cross the hotspot path',
+    sensitivity:'Does another quiet baseline change the result?',rotate:'Hold out one quiet capture at a time. Rows reuse the same recordings and cannot be added together.',primary:'Primary',insufficient_calibration_coverage:'Low calibration coverage',
+    before:'Before',after:'After',target:'Action interval',control:'Full control',entries:'new entries',ready:'Ready windows',
+    incomplete_context:'Low coverage before or after',other_entries:'Other entries outside interval',no_other_entries:'No other entries observed',
+    operator_keys:'Operator marks',markedDelay:'First entry after start mark',marked:'actions with marks',above:'Peak above threshold',below:'Peak below threshold',equal:'Peak at threshold',channel:'Channel',
+    single:'One window over threshold triggers an entry.',sustained:'Confirmation requires consecutive crossings. A hold counts once.',median_score:'Median adjacent shape change',p90:'P90 adjacent shape change',
+    download:'Download full results',rerun:'Replay command',excluded:'Excluded captures',frames:'frames',rounds:'valid captures',calibration:'Calibration',evaluation:'Evaluation',
+    training:'Fixed-threshold selection',hit:'Hit',miss:'Miss',false_alert:'False alert',clearResult:'Clear',unscorableResult:'Low coverage',
+    device:'Device',boot:'Boot',firmware:'Firmware ELF',source:'Capture report',hash:'Report SHA-256',baseline:'Site calibration source',annotation:'Action record',
+    owner_confirmed:'Owner confirmed',capture_script_only:'Capture script record',excludedState:'Excluded',action_unconfirmed:'Action unconfirmed',
+    capture_status_completed:'Capture completed and selected for retry',capture_status_display_regression:'Display error during capture',thresholds:'Entry / exit thresholds',
+    coverageNote:'Ready analysis windows',delay:'First hit after cue start',references:'Method references',
+  }
+};
+const byId = id => document.getElementById(id);
+let lang = ['en', 'en-US'].includes(localStorage.getItem('deskbot-workbench-language')) ? 'en' : 'zh';
+let sessionIndex = Math.max(0,report.sessions.findIndex(item => item.id === 'general_desk'));
+const firstAction = () => Math.max(0,report.sessions[sessionIndex].records.findIndex(record => record.timing.basis !== 'control'));
+let captureIndex = firstAction();
+let method = 'median_local';
+const t = key => words[lang][key] || key;
+const format = value => value === null ? '—' : value.toFixed(4);
+
+function node(tag, text, className) {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+function options(select, items, value) {
+  select.replaceChildren(...items.map(([key, label]) => {
+    const option = node('option', label);
+    option.value = key;
+    return option;
+  }));
+  select.value = value;
+}
+function draw(record, session) {
+  const canvas = byId('chart');
+  const ratio = devicePixelRatio || 1;
+  const width = canvas.clientWidth, height = canvas.clientHeight;
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(ratio, ratio);
+  const style = getComputedStyle(document.body);
+  const color = name => style.getPropertyValue(name).trim();
+  const left = 50, right = width - 15, top = 20, bottom = height - 35;
+  const bounds = report.config.analysis_ms;
+  const threshold = session.thresholds[method];
+  const scoreField = report.method_config[method].score_field;
+  const maximum = Math.max(threshold.enter, ...record.windows.map(window => window[scoreField] || 0), 0.0001) * 1.18;
+  const x = ms => left + (ms - bounds[0]) / (bounds[1] - bounds[0]) * (right - left);
+  const y = value => bottom - value / maximum * (bottom - top);
+  if (record.timing.basis !== 'control') {
+    const [start,end] = record.timing.interval_ms;
+    ctx.fillStyle = color('--accent-soft');
+    ctx.fillRect(x(start), top, x(end) - x(start), bottom - top);
+  }
+  record.windows.forEach((window, index) => {
+    const state = record.methods[method].states[index];
+    if (state === 'idle') return;
+    ctx.fillStyle = color(state === 'motion' ? '--success-soft' : '--line');
+    ctx.fillRect(x(window.start_ms), bottom - 12, x(window.end_ms) - x(window.start_ms), 12);
+  });
+  ctx.font = '11px Segoe UI, sans-serif';
+  ctx.textAlign = 'right';
+  for (let tick = 0; tick <= 4; tick++) {
+    const value = maximum * tick / 4;
+    ctx.strokeStyle = color('--line');
+    ctx.beginPath();ctx.moveTo(left, y(value));ctx.lineTo(right, y(value));ctx.stroke();
+    ctx.fillStyle = color('--muted');ctx.fillText(value.toFixed(3), left - 7, y(value) + 4);
+  }
+  ctx.textAlign = 'center';
+  for (let ms = bounds[0]; ms <= bounds[1]; ms += width < 340 ? 4000 : 2000) ctx.fillText(`${ms / 1000}s`, x(ms), bottom + 22);
+  ctx.strokeStyle = color('--warm');ctx.setLineDash([5, 5]);ctx.beginPath();ctx.moveTo(left, y(threshold.enter));ctx.lineTo(right, y(threshold.enter));ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle = color('--accent');ctx.lineWidth = 2;ctx.beginPath();
+  let connected = false;
+  record.windows.forEach((window, index) => {
+    if (window[scoreField] === null) {connected = false;return;}
+    const middle = x((window.start_ms + window.end_ms) / 2);
+    if (connected) ctx.lineTo(middle, y(window[scoreField]));else ctx.moveTo(middle, y(window[scoreField]));
+    connected = true;
+  });
+  ctx.stroke();
+  ctx.fillStyle = color('--accent');
+  for (const window of record.windows) {
+    if (window[scoreField] === null) continue;
+    ctx.beginPath();
+    ctx.arc(x((window.start_ms + window.end_ms) / 2), y(window[scoreField]), 2.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+function readout(title, value, detail, style = '') {
+  const card = node('div', undefined, 'readout ' + style);
+  card.append(node('span',title),node('strong',value),node('small',detail));
+  return card;
+}
+function appendCounts(row, counts, reason) {
+  if (reason) {
+    const cell = node('td', t(reason));
+    cell.colSpan = 5;
+    row.append(cell);
+  } else {
+    row.append(...['hit','miss','false_alert','clear','unscorable'].map(key => node('td',counts[key],'counts')));
+  }
+}
+function comparison(session) {
+  const activities = Object.entries(session.by_activity[method]);
+  const isControl = key => ['quiet','seated'].includes(key);
+  activities.sort(([a],[b]) => Number(isControl(a)) - Number(isControl(b)));
+  byId('activities').replaceChildren(...activities.flatMap(([key, counts]) => {
+    const control = isControl(key);
+    const value = control ? counts.false_alert : counts.hit;
+    const total = value + (control ? counts.clear : counts.miss);
+    if (!total && !counts.unscorable) return [];
+    const low = counts.unscorable ? ` · ${t('unscorable')} ${counts.unscorable}` : '';
+    return [readout(t(key), total ? `${value} / ${total}` : '—', t(control ? 'falseAlerts' : 'hits') + low, control ? 'control' : 'action')];
+  }));
+  byId('metrics').replaceChildren(...Object.keys(session.thresholds).map(key => {
+    const row = node('tr', undefined, key === method ? 'selected' : '');
+    const cell = node('td'), button = node('button', t(key));
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(key === method));
+    button.onclick = () => {
+      method = key;
+      render();
+      byId('metrics').querySelector('.selected button').focus({preventScroll:true});
+    };
+    cell.append(button);
+    row.append(cell);
+    const counts = session.counts[key];
+    appendCounts(row, counts, counts.excluded_from_evaluation === session.records.length ? 'training' : '');
+    return row;
+  }));
+  byId('method-note').textContent = t(report.method_config[method].confirmed ? 'sustained' : 'single');
+  byId('sensitivity').hidden = method === 'fixed';
+  byId('rotation-note').textContent = t('rotate');
+  byId('rotations').replaceChildren(...(method === 'fixed' ? [] : session.calibration_checks).map(check => {
+    const row = node('tr', undefined, check.primary ? 'selected' : '');
+    const trial = check.methods[method];
+    row.append(node('td', `${check.capture_index + 1}${check.primary ? ' · ' + t('primary') : ''}`),
+               node('td', trial ? format(trial.enter) : '—'));
+    appendCounts(row, trial?.counts, check.excluded);
+    return row;
+  }));
+}
+function render() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(element => {element.textContent = t(element.dataset.i18n);});
+  byId('language').textContent = lang === 'zh' ? 'EN' : '中文';
+  byId('language').setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
+  byId('summary').textContent = `${report.summary.captures} ${t('rounds')} · ${report.summary.frames.toLocaleString()} ${t('frames')} · ${report.scope.operator_marked_actions} ${t('marked')}`;
+  const session = report.sessions[sessionIndex], record = session.records[captureIndex];
+  options(byId('session'), report.sessions.map((item, index) => [index, item.name[lang]]), sessionIndex);
+  options(byId('method'), Object.keys(session.thresholds).map(key => [key, t(key)]), method);
+  const role = item => item.methods[method].included_in_evaluation ? 'evaluation' : method === 'fixed' ? 'training' : 'calibration';
+  options(byId('capture'), session.records.map((item, index) => [index, `${index + 1} · ${t(item.activity)} · ${t(role(item))}`]), captureIndex);
+  byId('context').textContent = session.context[lang];
+  comparison(session);
+  const config = report.config;
+  byId('parameters').textContent = lang === 'zh'
+    ? `10 Hz、8 个 LLTF 子载波。每 ${config.bin_ms} ms 一格，每 ${config.window_ms} ms 统计一次，样本与相邻对覆盖均需达到 ${config.minimum_coverage * 100}%。连续确认需连续 ${config.enter_windows} 次越线进入、${config.exit_windows} 次回落退出，保持 ${config.hold_ms / 1000} 秒。图上标出参与判定的窗口，结果在窗口结束时生效。`
+    : `10 Hz, 8 LLTF carriers. Time bins ${config.bin_ms} ms, windows ${config.window_ms} ms, minimum frame and pair coverage ${config.minimum_coverage * 100}%. Confirmation requires ${config.enter_windows} consecutive entries, ${config.exit_windows} exits and a ${config.hold_ms} ms hold. States mark the source windows and take effect at the end of each window.`;
+  const result = record.methods[method];
+  const outcome = {clear:'clearResult',unscorable:'unscorableResult'}[result.outcome] || result.outcome;
+  byId('outcome').textContent = `${t(role(record))} · ${t(outcome)}`;
+  const {basis,interval_ms} = record.timing;
+  const info = report.method_config[method];
+  byId('metric-label').textContent = t(info.score_field === 'score' ? 'p90' : 'median_score');
+  byId('interval').hidden = basis === 'control';
+  byId('interval').textContent = basis === 'control' ? '' : `${t(basis)} ${interval_ms.map(ms => ms / 1000).join('–')} s`;
+  const ratio = result.peak_to_threshold;
+  const notes = [];
+  if (ratio !== null) {
+    const difference = Math.abs(ratio - 1) * 100;
+    notes.push(difference === 0 ? t('equal') : `${t(ratio > 1 ? 'above' : 'below')} ${difference < 0.05 ? '<0.05' : difference.toFixed(1)}%`);
+  }
+  if (result.context) notes.push(t(result.context));
+  byId('margin').textContent = notes.length ? ' · ' + notes.join(' · ') : '';
+  byId('verdict').classList.toggle('attention',result.context === 'incomplete_context' || result.outcome === 'unscorable');
+  byId('segments').replaceChildren(...Object.entries(result.segments).map(([key,part]) =>
+    readout(t(basis === 'control' ? 'control' : key), `${part.entries} ${t('entries')}`, `${t('ready')} ${part.ready}/${part.windows}`, key === 'target' ? 'action' : '')
+  ));
+  const threshold = session.thresholds[method];
+  const detail = [info.confirmed ? `${t('thresholds')} ${format(threshold.enter)} / ${format(threshold.exit)}` : `${t('threshold')} ${format(threshold.enter)}`,
+    `${t('coverageNote')} ${record.windows.filter(window => window.ready).length}/${record.windows.length}`,
+    `${t('channel')} ${record.channel}`, `RSSI ${record.median_rssi_dbm} dBm`];
+  if (result.first_alert_after_cue_ms !== null) detail.push(`${t('delay')} ${result.first_alert_after_cue_ms / 1000}s`);
+  if (result.first_alert_after_mark_ms !== null) detail.push(`${t('markedDelay')} ${result.first_alert_after_mark_ms / 1000}s`);
+  byId('chart-detail').textContent = detail.join(' · ');
+  byId('windows').replaceChildren(...record.windows.map((window, index) => {
+    const row = node('tr');
+    const score = window[info.score_field];
+    row.append(...[`${window.start_ms / 1000}–${window.end_ms / 1000}`,format(score),`${window.occupied_bins}/${window.expected_bins}`,window.adjacent_pairs,window.gain_transitions,t(result.states[index])].map(value => node('td',value)));
+    return row;
+  }));
+  const baseline = method === 'fixed' ? ['training', threshold.training_sources.map(item => item.path).join(' · ')] : ['baseline',threshold.source.path];
+  const provenance = [['source',record.source.path],['hash',record.source.sha256],['device',record.device_id],['boot',record.boot_id],['firmware',record.app_elf_sha256],baseline,['annotation',t(record.annotation)]];
+  byId('provenance').replaceChildren(...provenance.flatMap(([key,value]) => {
+    const detail = node('dd');detail.append(node('code',value));
+    return [node('dt',t(key)),detail];
+  }));
+  byId('excluded-title').textContent = `${t('excluded')} · ${report.summary.excluded}`;
+  byId('excluded').replaceChildren(...report.sessions.flatMap(item => item.excluded.map(excluded => {
+    const box = node('div',undefined,'exclusion');
+    box.append(node('code',excluded.path),node('p',excluded.reasons.map(t).join(' · ')));
+    return box;
+  })));
+  byId('references').replaceChildren(node('span',`${t('references')} `),...report.references.flatMap((reference,index) => {
+    const link = node('a',reference.name);link.href = reference.url;link.target = '_blank';link.rel = 'noopener';
+    return index ? [document.createTextNode(' · '),link] : [link];
+  }));
+  byId('chart').setAttribute('aria-label', `${t('score')} · ${t(method)} · ${session.name[lang]} · ${t(record.activity)}`);
+  draw(record,session);
+}
+byId('session').addEventListener('change',event => {sessionIndex = Number(event.target.value);captureIndex = firstAction();render();});
+byId('method').addEventListener('change',event => {method = event.target.value;render();});
+byId('capture').addEventListener('change',event => {captureIndex = Number(event.target.value);render();});
+byId('language').addEventListener('click',() => {lang = lang === 'zh' ? 'en' : 'zh';localStorage.setItem('deskbot-workbench-language',lang === 'zh' ? 'zh-CN' : 'en-US');render();});
+byId('download').addEventListener('click',() => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+  const link = node('a');link.href = url;link.download = 'deskbot-csi-replay.json';link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+});
+if (location.protocol === 'file:') byId('workbench-link').hidden = true;
+new ResizeObserver(() => draw(report.sessions[sessionIndex].records[captureIndex],report.sessions[sessionIndex])).observe(byId('chart').parentElement);
+render();
+</script>
+</body>
+</html>

@@ -1,7 +1,13 @@
 """Replay overlapping hardware and cloud inputs through the production player."""
 
+import json
+import tempfile
+from pathlib import Path
+
+from protocol import studio_resource_package
 from tests import test_layered_runtime
 
+ROOT = test_layered_runtime.ROOT
 
 ENTRY, BODY, EXIT = 2, 3, 4
 MENU = 1
@@ -11,15 +17,113 @@ FULL_FRAME = 360 * 360
 class DailyInteractionTests(test_layered_runtime.LayeredRuntimeHarness):
     daily_inputs = True
 
-    def play(self, **steps):
+    def play(self, *, fixture=None, **steps):
         commands = []
         checkpoints = {}
         for name, segment in steps.items():
             commands.extend(segment.split(","))
             checkpoints[name] = len(commands) - 1
-        rows = self.run_player(",".join(commands))
+        rows = self.run_player(",".join(commands), fixture=fixture)
         self.assertEqual(len(rows), len(commands))
         return {name: rows[index] for name, index in checkpoints.items()}
+
+    def test_first_touch_selects_a_short_reaction_and_second_touch_continues_it(self):
+        for random, emotion in enumerate(("happy", "winking", "embarrassed")):
+            with self.subTest(emotion=emotion):
+                touch = self.play(
+                    first=f"idle,tick,touch-random:{random},touch-down,app-pump,wait:320,tick",
+                    second="touch-up,wait:240,touch-down,app-pump,tick",
+                    completed="touch-up,wait:3000,tick,wait:400,tick",
+                )
+                expected = self.play(
+                    first=f"idle,tick,replay:{emotion},wait:320,tick",
+                    second="wait:240,tick",
+                    completed="wait:3000,tick,wait:400,tick",
+                )
+                for step, row in touch.items():
+                    self.assertEqual(row["frame_hash"], expected[step]["frame_hash"])
+                    self.assertEqual((row["application"], row["wake_requests"], row["touch_reports"]),
+                                     ("idle", 0, 0))
+                self.assertEqual(touch["first"]["phase"], BODY)
+                self.assertEqual(touch["second"]["phase"], BODY)
+                self.assertGreater(touch["second"]["cursor"], touch["first"]["cursor"])
+                self.assertEqual(touch["completed"]["phase"], BODY)
+
+    def test_touch_response_returns_to_idle_for_legacy_role_packages(self):
+        parser, _ = studio_resource_package.load_legacy_tools()
+        for package, phase in (("original-role", "single"), ("package", "entry")):
+            with self.subTest(package=package), tempfile.TemporaryDirectory(dir=self.out) as temporary:
+                fixture = Path(temporary)
+                image = ROOT / "artifacts/airboat-role-20261121" / package / "assets-8m.bin"
+                raw = studio_resource_package.extract_package(image.read_bytes(), 0x800000)
+                members = parser.parse_package_bytes(raw, modern=False)["members"]
+                for name, data in members.items():
+                    (fixture / name).write_bytes(data)
+                expressions = json.loads(members["deskbot-roles.json"])["roles"][0]["expressions"]
+                reaction = expressions["happy"]["resources"]
+                neutral = expressions["neutral"]["resources"][phase]["resource_id"]
+
+                steps = dict(
+                    idle="neutral,finish",
+                    first="touch-random:0,touch-down,app-pump,tick",
+                    second="touch-up,wait:240,touch-down,app-pump,tick",
+                    body="touch-up,finish",
+                )
+                if phase == "entry":
+                    steps.update(exit="finish", standby="finish")
+                else:
+                    steps.update(standby="finish")
+                rows = self.play(fixture=fixture, **steps)
+                self.assertTrue(rows["idle"]["loaded"])
+                self.assertEqual(rows["first"]["source"], reaction[phase]["resource_id"])
+                self.assertTrue(rows["first"]["playing"])
+                self.assertEqual(rows["second"]["plays"], rows["first"]["plays"])
+                self.assertGreater(rows["second"]["cursor"], rows["first"]["cursor"])
+                if phase == "entry":
+                    self.assertEqual(rows["body"]["source"], reaction["loop"]["resource_id"])
+                    self.assertEqual(rows["exit"]["source"], reaction["exit"]["resource_id"])
+                self.assertEqual(rows["standby"]["source"], neutral)
+                self.assertEqual(rows["standby"]["phase"], ENTRY if phase == "entry" else 5)
+                for row in rows.values():
+                    self.assertEqual((row["application"], row["wake_requests"], row["touch_reports"]),
+                                     ("idle", 0, 0))
+
+                wake = self.play(fixture=fixture, wake=(
+                    "neutral,finish,touch-down,touch-up,app-pump,wait:240,touch-down,touch-up,"
+                    "wait:240,touch-down,app-pump"
+                ))["wake"]
+                self.assertEqual((wake["application"], wake["wake_requests"], wake["touch_reports"]),
+                                 ("listening", 1, 1))
+
+    def test_touch_response_respects_menu_sleep_overlay_and_dialogue(self):
+        for before, after in (
+            ("menu-on", "app-pump,menu-off"),
+            ("sleep-on", "app-pump"),
+            ("overlay-on", "app-pump"),
+            ("touch-up", "menu-on,menu-off,app-pump"),
+            ("manual-listen", "app-pump"),
+        ):
+            with self.subTest(owner=before, change=after):
+                touch = self.play(end=f"idle,tick,{before},touch-down,{after},wait:320,tick")["end"]
+                idle = self.play(end=f"idle,tick,{before},touch-up,{after},wait:320,tick")["end"]
+                self.assertEqual(touch["frame_hash"], idle["frame_hash"])
+                self.assertEqual(touch["touch_reports"], 0)
+                if before == "sleep-on":
+                    wake_touch = self.play(
+                        end=f"idle,tick,{before},touch-down,{after},wait:320,tick,sleep-off,touch-up,wait:320,tick"
+                    )["end"]
+                    wake_idle = self.play(
+                        end=f"idle,tick,{before},touch-up,{after},wait:320,tick,sleep-off,touch-up,wait:320,tick"
+                    )["end"]
+                    self.assertEqual(wake_touch["frame_hash"], wake_idle["frame_hash"])
+                if before == "overlay-on":
+                    dismiss_touch = self.play(
+                        end=f"idle,tick,{before},touch-down,{after},wait:320,tick,overlay-off,touch-up,wait:320,tick"
+                    )["end"]
+                    dismiss_idle = self.play(
+                        end=f"idle,tick,{before},touch-up,{after},wait:320,tick,overlay-off,touch-up,wait:320,tick"
+                    )["end"]
+                    self.assertEqual(dismiss_touch["frame_hash"], dismiss_idle["frame_hash"])
 
     def test_touch_wakes_once_and_leaves_an_active_dialogue_in_control(self):
         rows = self.play(
@@ -54,6 +158,55 @@ class DailyInteractionTests(test_layered_runtime.LayeredRuntimeHarness):
         self.assertEqual((rows["standby"]["application"], rows["standby"]["display_event"]), ("idle", "idle"))
         self.assertFalse(rows["standby"]["audio_open"])
         self.assertTrue(rows["standby"]["playing"])
+
+    def test_delayed_touch_is_observed_once_but_cannot_reopen_a_conversation(self):
+        taps = "touch-down,touch-up,wait:150,touch-down,touch-up,wait:150,touch-down,touch-up"
+        for change in ("menu-on,menu-off", "wait:1501", "menu-on-open", "slow-open"):
+            with self.subTest(change=change):
+                rows = self.play(old="idle,tick," + taps + "," + change + ",app-pump",
+                                 fresh="menu-off,wait:1600," + taps + ",app-pump")
+                self.assertEqual((rows["old"]["touch_reports"], rows["old"]["wake_requests"]), (1, 0))
+                self.assertFalse(rows["old"]["audio_open"])
+                self.assertEqual(rows["old"]["application"], "idle")
+                self.assertEqual((rows["fresh"]["touch_reports"], rows["fresh"]["wake_requests"]), (2, 1))
+        current = self.play(end="idle,manual-listen," + taps + ",app-pump")["end"]
+        self.assertEqual((current["application"], current["touch_reports"], current["wake_requests"]),
+                         ("listening", 1, 0))
+        self.assertEqual(current["audio_closes"], 0)
+
+    def test_pending_reminder_never_interrupts_or_waits_out_an_active_turn(self):
+        rows = self.play(speaking="idle,manual-listen,app-pump,tts-start,app-pump",
+                         timer="timer-due,timer-due,app-pump",
+                         alarm="alarm-due,dismiss,audio-closed,app-pump",
+                         restored="dismiss,app-pump")
+        self.assertEqual((rows["timer"]["chimes"], rows["timer"]["application"]), (1, "speaking"))
+        self.assertEqual((rows["timer"]["abort_requests"], rows["timer"]["audio_closes"]), (0, 0))
+        self.assertEqual((rows["alarm"]["chimes"], rows["alarm"]["wake_requests"]), (2, 0))
+        self.assertTrue(rows["restored"]["home"])
+        ended = self.play(end="idle,manual-listen,app-pump,audio-closed,timer-due,app-pump")["end"]
+        self.assertEqual((ended["application"], ended["chimes"], ended["wake_requests"]), ("idle", 1, 0))
+
+    def test_stopped_replaced_and_expired_reminders(self):
+        for change, sounds in (("dismiss", 0), ("wait:5001", 1), ("stop-on-open", 1),
+                               ("stop-on-chime", 1), ("slow-open", 1), ("menu-on", 0)):
+            with self.subTest(change=change):
+                end = self.play(end="idle,timer-due," + change + ",app-pump,app-pump")["end"]
+                self.assertEqual((end["wake_requests"], end["chimes"], end["application"]), (0, sounds, "idle"))
+                self.assertFalse(end["audio_open"])
+        rows = self.play(queued="idle,alarm-due,alarm-due,timer-due,timer-due",
+                         active="cancel-alarm,app-pump", finished="dismiss,app-pump")
+        self.assertEqual((rows["queued"]["reminder"], rows["queued"]["queued_reminders"]), (0, 1))
+        self.assertEqual((rows["active"]["reminder"], rows["active"]["wake_requests"], rows["active"]["chimes"]), (2, 1, 1))
+        self.assertTrue(rows["finished"]["home"])
+        self.assertEqual(rows["finished"]["reminder"], -1)
+
+    def test_reminder_can_be_stopped_while_chime_uses_a_preexisting_channel(self):
+        rows = self.play(ready="idle,manual-listen,app-pump,tts-start,app-pump,tts-stop,app-pump",
+                         stopped="timer-due,stop-on-chime,app-pump,app-pump")
+        self.assertTrue(rows["ready"]["audio_open"])
+        self.assertEqual((rows["stopped"]["chimes"], rows["stopped"]["wake_requests"]), (1, 0))
+        self.assertEqual(rows["stopped"]["audio_closes"], 0)
+        self.assertTrue(rows["stopped"]["home"])
 
     def test_touch_window_includes_the_boundary_and_restarts_after_it(self):
         for elapsed in (1500, 1501):

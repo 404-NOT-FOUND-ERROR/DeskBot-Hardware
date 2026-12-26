@@ -1,4 +1,5 @@
 #include "memo_page.h"
+#include "memo_rows.h"
 #include "memo_store.h"
 #include "memo_tools.h"
 #include "mcp_server.h"
@@ -6,6 +7,8 @@
 #include <cassert>
 #include <cstring>
 #include <fstream>
+#include <iostream>
+#include <iomanip>
 #include <iterator>
 #include <memory>
 #include <vector>
@@ -88,6 +91,7 @@ void McpServer::ParseMessage(const std::string&) {
     auto& add = *tools_[0];
     auto& list = *tools_[1];
     assert(add.name() == "self.memo.add" && list.name() == "self.memo.list");
+    assert(add.description().find("full 时明确告知备忘录已满") != std::string::npos);
     assert(!add.user_only() && !list.user_only());
     auto input = add.properties();
     assert(input.GetRequired() == std::vector<std::string>{"text"});
@@ -109,6 +113,15 @@ void McpServer::ParseMessage(const std::string&) {
     assert(deskbot_memo::Remove(static_cast<uint32_t>(id)) == Status::Ok);
     listing = Reply(list, {});
     assert(cJSON_GetNumberValue(cJSON_GetObjectItem(listing.get(), "count")) == 0);
+
+    for (int i = 0; i < 8; ++i) {
+        assert(deskbot_memo::Add("待办 " + std::to_string(i)).status == Status::Ok);
+    }
+    const auto full_snapshot = stored;
+    input.begin()->set_value(std::string("第九条"));
+    auto rejected = Reply(add, input);
+    assert(rejected && std::strcmp(cJSON_GetStringValue(cJSON_GetObjectItem(rejected.get(), "status")), "full") == 0);
+    assert(cJSON_GetObjectItem(rejected.get(), "id") == nullptr && refreshes == 1 && stored == full_snapshot);
 }
 
 int main(int argc, char** argv) {
@@ -117,7 +130,52 @@ int main(int argc, char** argv) {
     const std::string mode(argv[1]);
     Snapshot snapshot;
     assert(List(snapshot) == Status::Ok && snapshot.count == 0);
-    if (mode == "voice") {
+    if (mode == "trace") {
+        // A separate process for each boot, preserving only committed bytes.
+        assert(argc == 3);
+        std::ifstream input(argv[2], std::ios::binary);
+        if (input) stored.assign(std::istreambuf_iterator<char>(input), {});
+        input.close();
+        std::string op;
+        while (std::getline(std::cin, op)) {
+            if (!op.empty() && op.back() == '\r') op.pop_back();
+            assert(!op.empty());
+            if (op[0] == '!') {
+                set_error = op[1] == '1' ? ESP_ERR_NVS_NOT_ENOUGH_SPACE : ESP_OK;
+                commit_error = op[1] == '2' ? ESP_FAIL : ESP_OK;
+                continue;
+            }
+            uint32_t id = 0;
+            Status status;
+            if (op[0] == '+') {
+                const auto result = Add(op.substr(1));
+                id = result.id;
+                status = result.status;
+            } else if (op[0] == '-') {
+                status = Remove(std::stoul(op.substr(1)));
+            } else if (op[0] == '=') {
+                status = SetDone(std::stoul(op.substr(2)), op[1] == '1');
+            } else {
+                assert(op == "?");
+                status = List(snapshot);
+            }
+            if (status == Status::NoSpace) set_error = ESP_OK;
+            if (status == Status::SaveUncertain) commit_error = ESP_OK;
+            const auto loaded = List(snapshot);
+            Rows rows{};
+            OrderRows(snapshot, rows);
+            std::cout << StatusName(status) << ':' << id << ':' << writes << ':' << StatusName(loaded) << ':';
+            for (const auto* row : rows) {
+                if (row) std::cout << row->id << (row->done ? "x" : "o") << row->text << '|';
+            }
+            std::cout << ':' << std::hex << std::setfill('0');
+            for (auto b : stored) std::cout << std::setw(2) << static_cast<unsigned>(b);
+            std::cout << std::dec << '\n';
+        }
+        std::ofstream output(argv[2], std::ios::binary);
+        output.write(reinterpret_cast<const char*>(stored.data()), stored.size());
+        assert(output.good());
+    } else if (mode == "voice") {
         auto& server = McpServer::GetInstance();
         RegisterTools(server, true);
         server.ParseMessage(std::string{});
@@ -152,6 +210,11 @@ int main(int argc, char** argv) {
         assert(SetDone(2, true) == Status::Ok);
         assert(SetDone(4, true) == Status::Ok && writes == 10);
         assert(List(snapshot) == Status::Ok && snapshot.notes[1].done && snapshot.notes[3].done);
+        Rows rows{};
+        OrderRows(snapshot, rows);
+        const uint32_t order[] = {8, 7, 6, 5, 3, 1, 4, 2};
+        for (std::size_t i = 0; i < snapshot.count; ++i)
+            assert(rows[i]->id == order[i]);
         assert(stored.size() == 1069 && stored[0] == 2);
         set_error = ESP_ERR_NVS_NOT_ENOUGH_SPACE;
         assert(Add("第九条").status == Status::NoSpace);
@@ -161,9 +224,15 @@ int main(int argc, char** argv) {
         assert(List(snapshot) == Status::Ok && snapshot.count == 8);
         assert(snapshot.notes[0].id == 1 && snapshot.notes[1].id == 3 && snapshot.notes[2].id == 4);
         assert(snapshot.notes[2].done && snapshot.notes[7].id == 9 && !snapshot.notes[7].done);
+        OrderRows(snapshot, rows);
+        assert(rows.front()->id == 9 && rows.back()->id == 4);
         assert(SetDone(2, false) == Status::Missing);
         assert(SetDone(4, false) == Status::Ok && stored[0] == 1);
         assert(Add("第十条").status == Status::Full);
+        assert(Remove(4) == Status::Ok && List(snapshot) == Status::Ok);
+        OrderRows(snapshot, rows);
+        assert(rows[6]->id == 1 && !rows.back());
+        assert(Remove(4) == Status::Missing);
     } else if (mode == "failures") {
         available = 100;
         assert(Add("先保存这一条").status == Status::Ok);

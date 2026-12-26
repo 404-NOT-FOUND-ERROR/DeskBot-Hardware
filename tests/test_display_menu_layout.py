@@ -81,6 +81,8 @@ class DisplayMenuLayoutTests(unittest.TestCase):
         self.assertEqual(compiled["memo"]["cancel"]["rect"], [101, 220, 74, 48])
         self.assertEqual(compiled["memo"]["remove"]["rect"], [185, 220, 74, 48])
         self.assertEqual(compiled["reminder"]["dismiss"]["rect"], [76, 250, 100, 48])
+        self.assertEqual(compiled["timer"]["run"]["component"], "pill_button")
+        self.assertEqual(compiled["timer"]["run"]["pressed_opacity"], 178)
         header = layout.header_text(value)
         self.assertIn('kShellHomeRecognition = {130, 267, 100, 48,', header)
         self.assertIn('kWoodfishStrike = {104, 96, 160, 140,', header)
@@ -90,7 +92,7 @@ class DisplayMenuLayoutTests(unittest.TestCase):
         self.assertIn('DESKBOT_BIND_MEMO_REMOVE(object, page) lv_obj_add_event_cb((object), ConfirmDelete, LV_EVENT_CLICKED, nullptr)', header)
         self.assertIn('kReminderDismiss = {76, 250, 100, 48,', header)
         self.assertIn('DESKBOT_BIND_TIMER_MODE_RIGHT(object, page) lv_obj_add_event_cb((object), Mode, LV_EVENT_SHORT_CLICKED, (page))', header)
-        self.assertIn('kTimerReset = {238, 250, 48, 48, "\\uf021", false, 6}', header)
+        self.assertIn('kTimerReset = {238, 250, 48, 48, "\\uf021", false, 6, 178}', header)
         self.assertLess(header.index('#ifdef __cplusplus'), header.index('namespace deskbot_tool_scene'))
         preview = (ROOT / "scripts/display_menu_preview.py").read_text("utf-8")
         self.assertIn('"compiled_scenes": compile_scenes(layout)', preview)
@@ -98,8 +100,39 @@ class DisplayMenuLayoutTests(unittest.TestCase):
         self.assertIn('center(deskbot_tool_scene::kShellLiveArchive)', diagnostic)
         self.assertIn('center(deskbot_tool_scene::kReminderDismiss)', diagnostic)
         face_source = (BOARD / "customer_ui/clock_face.cc").read_text("utf-8")
-        self.assertIn("lv_obj_set_pos(button, DESKBOT_DISPLAY_SCREEN_WIDTH / 2 - width / 2 + center_offset, y)",
+        self.assertIn("const scene::Object spec{DESKBOT_DISPLAY_SCREEN_WIDTH / 2 - width / 2 + center_offset,",
                       face_source)
+
+    def test_shared_button_component_drives_memo_pomodoro_and_previous_layouts(self):
+        current = layout.load_layout()
+        button_objects = [
+            spec for objects in current["tool_scenes"].values()
+            for spec in objects.values() if spec["type"] == "button"
+        ]
+        self.assertGreaterEqual(len(button_objects), 10)
+        self.assertTrue(all(spec["component"] == "pill_button" for spec in button_objects))
+
+        changed = json.loads(json.dumps(current))
+        changed["tool_ui"]["clock"].update(action_y=250, action_width=100)
+        changed["tool_ui"].update(memo_top=124, memo_height=144, memo_width=181)
+        changed["shared"]["components"]["pill_button"]["style"]["pressed_opacity"] = 199
+        scenes = layout.tool_scenes.compile_scenes(changed)
+        self.assertEqual(scenes["memo"]["cancel"]["pressed_opacity"], 199)
+        self.assertEqual(scenes["timer"]["run"]["pressed_opacity"], 199)
+        header = layout.header_text(changed)
+        self.assertIn("#define DESKBOT_TOOL_PILL_PRESSED_OPACITY 199", header)
+        self.assertIn('kMemoCancel = {101, 220, 74, 48, ' + json.dumps("取消") + ', false, 15, 199}', header)
+        self.assertIn('kTimerRun = {130, 250, 100, 48, "", true, 15, 199}', header)
+
+        previous = json.loads(layout.LAYOUT.read_bytes())
+        previous["shared"]["components"] = {}
+        for objects in previous["tool_scenes"].values():
+            for spec in objects.values():
+                spec.pop("component", None)
+        migrated = layout.parse_layout(json.dumps(previous))
+        self.assertEqual(migrated["shared"]["components"]["pill_button"]["type"], "button")
+        self.assertEqual(layout.tool_scenes.compile_scenes(migrated)["memo"]["cancel"]["component"],
+                         "pill_button")
 
     def test_tool_scenes_reject_unknown_coordinates_events_and_cache_budget(self):
         for change in (
@@ -109,6 +142,7 @@ class DisplayMenuLayoutTests(unittest.TestCase):
             lambda data: data["tool_scenes"]["timer"]["run"]["event"].update(handler="OpenLive"),
             lambda data: data["tool_scenes"]["timer"]["reset"].update(show=["missing"]),
             lambda data: data["tool_scenes"]["shell_home"]["recognition"].update(next="shell_archive"),
+            lambda data: data["tool_scenes"]["timer"]["run"].update(component="missing_button"),
             lambda data: data["tool_scenes"]["memo"]["remove"].update(rect=data["tool_scenes"]["memo"]["cancel"]["rect"]),
             lambda data: data["tool_scenes"]["memo"]["cancel"]["event"].update(handler="ConfirmDelete"),
             lambda data: data["backgrounds"].update(max_bytes=1296001),
@@ -156,6 +190,7 @@ class DisplayMenuLayoutTests(unittest.TestCase):
     def test_v2_keeps_edited_timer_and_scene_names(self):
         old = layout.load_layout()
         old.pop("tool_scenes")
+        old.pop("sample_pages")
         old.pop("backgrounds")
         old["schema"] = layout.LEGACY_TIMER_SCHEMA
         for key in ("sleep", "time_up", "home_overlays", "shared", "tool_ui"):
@@ -177,6 +212,7 @@ class DisplayMenuLayoutTests(unittest.TestCase):
     def test_v3_keeps_sleep_edits_and_adds_memo(self):
         old = layout.load_layout()
         old.pop("tool_scenes")
+        old.pop("sample_pages")
         old.pop("backgrounds")
         old["schema"] = layout.LEGACY_OVERLAY_SCHEMA
         old.pop("shared")
@@ -190,6 +226,7 @@ class DisplayMenuLayoutTests(unittest.TestCase):
     def test_v4_memo_keeps_edited_paper_and_button_positions(self):
         old = layout.load_layout()
         old.pop("tool_scenes")
+        old.pop("sample_pages")
         old.pop("backgrounds")
         old["schema"] = layout.LEGACY_MEMO_SCHEMA
         old.pop("shared")
@@ -313,6 +350,9 @@ class DisplayMenuLayoutTests(unittest.TestCase):
             self.assertIn("DESKBOT_TOOL_SHELL_FACE_" + field, shell)
         ui = BOARD / "customer_ui"
         face = (ui / "clock_face.cc").read_text("utf-8")
+        tool_face = (ui / "tool_face.cc").read_text("utf-8")
+        self.assertIn("deskbot_tool_face::Button(page, spec", face)
+        self.assertIn("spec.pressed_opacity", tool_face)
         for field in ("RING_INNER", "RING_OUTER", "TOUCH_SIZE"):
             self.assertIn("DESKBOT_TOOL_CLOCK_" + field, face)
         for filename in ("alarm_pomodoro.cc", "alarm_sleep_24h.cc", "alarm_end.cc"):

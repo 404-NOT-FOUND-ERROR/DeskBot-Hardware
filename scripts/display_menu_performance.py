@@ -1,12 +1,11 @@
 """Summarize LCD, frame timing, heap and audio from one verified device run."""
 
-"""Summarize LCD, frame timing, heap and audio from one verified device run."""
-
 import json
+from math import ceil
 from pathlib import Path
 
 from scripts.build_log import ROOT, write_json
-from scripts.display_menu_observation import BASE_STEPS, HEAP_FIELDS, LATENCY_STEPS, TOOL_STEPS
+from scripts.display_menu_observation import BASE_STEPS, HEAP_FIELDS, LATENCY_STEPS, LVGL_PHASES, TOOL_STEPS, focus_steps
 
 
 INSTALL_SCHEMA = "deskbot.display_menu_install_check/v1"
@@ -14,10 +13,11 @@ OBSERVATION_SCHEMA = "deskbot.display_menu_observation/v1"
 SUITES = {"basic": BASE_STEPS, "tools": TOOL_STEPS, "latency": LATENCY_STEPS}
 IDENTITY = ("port", "device_id", "boot_id", "app_elf_sha256")
 OBSERVED = ("observed", "already_idle")
-PRESENTATION_FIELDS = (
-    "ready_delay_us", "first_delay_us", "frame_delay_us", "pixels", "blocks",
-    "render_queue_us", "first_draw_us", "swap_total_us", "lcd_total_us",
-)
+PAGE_TIMINGS = ("ready_delay_us", "first_delay_us", "frame_delay_us", *LVGL_PHASES)
+PRESENTATION_FIELDS = (*PAGE_TIMINGS, "pixels", "blocks")
+AUDIO_METRICS = ("first_write_ms", "max_receive_gap_ms", "max_write_gap_ms",
+                 "decode_errors", "missing_frames", "concealed_frames", "rejected",
+                 "empty_pcm_with_input", "empty_pcm_without_input", "written")
 
 
 def source_path(path: Path) -> str:
@@ -36,11 +36,15 @@ def memory_floor(points):
             for field in HEAP_FIELDS if any(field in point for point in points)}
 
 
-def summarize_performance(display_report: Path, observations=()) -> tuple[dict, set[Path]]:
+def summarize_performance(display_report: Path, observations=(), *, focus=None) -> tuple[dict, set[Path]]:
     display_report = display_report.resolve()
     regression = read_report(display_report, INSTALL_SCHEMA)
     suite = regression.get("suite")
     expected = SUITES.get(suite, ())
+    if focus:
+        if suite != "focus" or (regression.get("focus"), regression.get("target_state")) != focus or observations:
+            raise ValueError("expected a dedicated focus report")
+        expected = focus_steps(*focus)
     steps = regression.get("steps", [])
     identity = {field: regression.get(field) for field in IDENTITY}
     if (regression.get("result") != "passed" or not regression.get("plan_id")
@@ -83,12 +87,30 @@ def summarize_performance(display_report: Path, observations=()) -> tuple[dict, 
         source = {"step": name, "report": source_path(path)}
         touch = report.get("touch") or {}
         presentation = touch.get("presentation") or {}
+        if focus:
+            _, action, state = expected[len(rows)]
+            cleanup = action == "home-tap" and state == "listening"
+            if (report.get("connection_error") or report["display_errors"] or report["uncompleted_tiles"]
+                    or not (cleanup and report["result"] == "already_idle" or
+                            report["result"] == "observed" and touch.get("action") == action
+                            and touch.get("initial_application") == state)):
+                raise ValueError(f"{name}: focus action or state differs from the requested route")
+            if cleanup:
+                last = samples[-1]
+                if (last.get("page", {}).get("value") != "home"
+                        or last.get("application", {}).get("value") != "idle"
+                        or last["application"].get("phase") != "settled"):
+                    raise ValueError("focus did not return to idle")
         points = [sample["memory"] for sample in samples if sample.get("memory")]
         points.extend(report.get("heap_phases", []))
         all_memory.extend(points)
         row = dict(source, action=touch.get("action"), application=touch.get("initial_application"),
                    visit=(step or {}).get("visit"), samples=len(samples), memory_floor=memory_floor(points),
                    display_errors=report["display_errors"], uncompleted_tiles=report["uncompleted_tiles"])
+        if not step:
+            row["speaking_samples"] = [dict(memory=sample["memory"], at_ms=sample.get("at_ms"))
+                                       for sample in samples if sample.get("memory") and
+                                       (sample.get("application") or {}).get("value") == "speaking"]
         if presentation.get("state") == "completed":
             row["presentation"] = {field: presentation[field] for field in PRESENTATION_FIELDS
                                    if field in presentation}
@@ -101,7 +123,7 @@ def summarize_performance(display_report: Path, observations=()) -> tuple[dict, 
         for window in report.get("face_pipeline", []):
             for field, metric in window["metrics"].items():
                 if metric["count"]:
-                    distributions.setdefault((window["mode"], field), []).append(metric)
+                    distributions.setdefault((window["mode"], field), []).append(dict(metric, source=source["report"]))
         long_frames.extend(dict(source, **sample) for sample in report.get("face_frames", [])
                            if sample["cadence_us"] >= 80_000)
         replies.extend(dict(source, **reply) for reply in report.get("reply_audio", []))
@@ -114,6 +136,7 @@ def summarize_performance(display_report: Path, observations=()) -> tuple[dict, 
             "samples": sum(metric["count"] for metric in windows),
             "max_window_p95_us": max(metric["p95_us"] for metric in windows),
             "max_us": max(metric["max_us"] for metric in windows),
+            "source": max(windows, key=lambda m: m["p95_us"])["source"],
         }
     return {
         "schema": "deskbot.display_menu_performance/v1",
@@ -132,14 +155,160 @@ def summarize_performance(display_report: Path, observations=()) -> tuple[dict, 
     }, inputs
 
 
+def save_report(output: Path, inputs: set[Path], report: dict) -> Path:
+    output = output.resolve()
+    if output in inputs or output.with_suffix(".tmp").resolve() in inputs:
+        raise ValueError(f"{output}: output would overwrite an input report")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    write_json(output, report)
+    return output
+
+
 def write_performance_summary(display_report: Path, observations, output: Path | None) -> Path:
     summary, inputs = summarize_performance(display_report, observations)
-    output = (output or display_report.with_name("performance-summary.json")).resolve()
-    if output in inputs or output.with_suffix(".tmp").resolve() in inputs:
-        raise ValueError(f"{output}: summary output would overwrite an input report")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    write_json(output, summary)
+    output = save_report(output or display_report.with_name("performance-summary.json"), inputs, summary)
     print(f"{summary['suite']} · {len(summary['observations'])} observations"
           f" · {len(summary['logged_long_frames'])} logged long frames"
           f" · {len(summary['reply_audio'])} replies · {output}")
+    return output
+
+
+def compare_value(baseline, candidate) -> dict:
+    return {
+        "baseline": baseline,
+        "candidate": candidate,
+        "delta": candidate - baseline if baseline is not None and candidate is not None else None,
+    }
+
+
+def compare_values(baseline: dict, candidate: dict) -> dict:
+    return {field: compare_value(baseline.get(field), candidate.get(field))
+            for field in sorted(baseline.keys() | candidate.keys())}
+
+
+def distribution(values: list[int]) -> dict | None:
+    if not values:
+        return None
+    ordered = sorted(values)
+    return {"samples": len(ordered), "p50": ordered[ceil(len(ordered) * .50) - 1],
+            "p95": ordered[ceil(len(ordered) * .95) - 1], "max": ordered[-1]}
+
+
+def compare_statistics(baseline: dict | None, candidate: dict | None, statistic: str) -> dict:
+    change = compare_value((baseline or {}).get(statistic), (candidate or {}).get(statistic))
+    return {"baseline": baseline, "candidate": candidate, f"{statistic}_delta": change["delta"]}
+
+
+def compare_distributions(baseline: list[dict], candidate: list[dict], fields: tuple[str, ...]) -> dict:
+    result = {}
+    for field in fields:
+        before = distribution([row[field] for row in baseline if field in row])
+        after = distribution([row[field] for row in candidate if field in row])
+        if before or after:
+            result[field] = compare_statistics(before, after, "p95")
+    return result
+
+
+def page_context(row):
+    visit = row["visit"]
+    if visit is None and {"before", "after"} <= row.get("first_open_memory", {}).keys():
+        visit = "created"
+    return row["action"], row["application"], visit, row.get("presentation", {}).get("origin")
+
+
+def page_presentations(summary: dict) -> dict:
+    groups = {}
+    for row in summary["observations"]:
+        if row["step"] is None or not row.get("presentation"):
+            continue
+        groups.setdefault(page_context(row), []).append(row)
+    return groups
+
+
+def comparison_source(summary: dict) -> dict:
+    fields = ("port", "boot_id", "app_elf_sha256", "plan_id", "display_regression")
+    return {field: summary[field] for field in fields} | {
+        "extra_observations": [row["report"] for row in summary["observations"] if row["step"] is None],
+    }
+
+
+def compare_performance(baseline_report: Path, candidate_report: Path, *,
+                        baseline_observations=(), candidate_observations=(), budget=False,
+                        focused=()) -> tuple[dict, set[Path]]:
+    baseline, baseline_inputs = summarize_performance(baseline_report, baseline_observations)
+    candidate, candidate_inputs = summarize_performance(candidate_report, candidate_observations)
+    if (baseline["device_id"] != candidate["device_id"]
+            or baseline["port"] != candidate["port"]
+            or baseline["suite"] != candidate["suite"]):
+        raise ValueError("performance comparison requires the same device, port and display suite")
+    if baseline["boot_id"] == candidate["boot_id"]:
+        raise ValueError("performance comparison requires independent firmware boots")
+    if baseline_inputs & candidate_inputs:
+        raise ValueError("performance comparison requires independent observation reports")
+
+    before_pages = page_presentations(baseline)
+    after_pages = page_presentations(candidate)
+    pages = []
+    for key in dict.fromkeys((*before_pages, *after_pages)):
+        action, application, visit, origin = key
+        before, after = before_pages.get(key, []), after_pages.get(key, [])
+        pages.append({
+            "action": action, "application": application, "visit": visit, "origin": origin,
+            "baseline_reports": [row["report"] for row in before],
+            "candidate_reports": [row["report"] for row in after],
+            "timings_us": compare_distributions([row["presentation"] for row in before],
+                                                [row["presentation"] for row in after], PAGE_TIMINGS),
+        })
+
+    before_modes, after_modes = baseline["face_modes"], candidate["face_modes"]
+    modes = {}
+    for mode in sorted(before_modes.keys() | after_modes.keys()):
+        before, after = before_modes.get(mode, {}), after_modes.get(mode, {})
+        modes[mode] = {
+            field: compare_statistics(before.get(field), after.get(field), "max_window_p95_us")
+            for field in sorted(before.keys() | after.keys())
+        }
+
+    before_audio, after_audio = baseline["reply_audio"], candidate["reply_audio"]
+    result = {
+        "schema": "deskbot.display_menu_performance_comparison/v1",
+        "device_id": baseline["device_id"], "suite": baseline["suite"],
+        "baseline": comparison_source(baseline), "candidate": comparison_source(candidate),
+        "page_presentations": pages,
+        "memory_floor": compare_values(baseline["memory_floor"], candidate["memory_floor"]),
+        "display": {field: compare_value(baseline[field], candidate[field])
+                    for field in ("display_errors", "uncompleted_tiles")},
+        "face_modes": modes,
+        "reply_audio": {
+            "samples": {"baseline": len(before_audio), "candidate": len(after_audio)},
+            "metrics": compare_distributions(before_audio, after_audio, AUDIO_METRICS),
+        },
+    }
+    inputs = baseline_inputs | candidate_inputs
+    if budget:
+        from scripts.performance_budget import LIMITS, evaluate
+        inputs.add(LIMITS.resolve())
+        result["budget"] = evaluate(result, baseline, candidate, focused=focused)
+        from scripts.performance_retest import build_plan
+        result["retest"] = build_plan(result)
+    return result, inputs
+
+
+def write_performance_comparison(baseline_report: Path, candidate_report: Path, output: Path | None, *,
+                                 baseline_observations=(), candidate_observations=(), budget=False,
+                                 require_budget=False) -> Path:
+    report, inputs = compare_performance(baseline_report, candidate_report,
+                                         baseline_observations=baseline_observations,
+                                         candidate_observations=candidate_observations,
+                                         budget=budget or require_budget)
+    output = save_report(output or candidate_report.with_name("performance-comparison.json"), inputs, report)
+    print(f"{report['suite']} · {len(report['page_presentations'])} page timing groups · {output}")
+    if "budget" in report:
+        decision = report["budget"]
+        print(f"{decision['id']} · {decision['status']} · {decision['counts']}")
+        first = decision["first_issue"]
+        if first:
+            print(f"{first['label']} · {first['reason']} · {first['source']}")
+        if require_budget and decision["status"] != "passed":
+            raise ValueError("performance budget needs attention, see the saved comparison")
     return output

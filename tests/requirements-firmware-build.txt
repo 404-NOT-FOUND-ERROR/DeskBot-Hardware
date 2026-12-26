@@ -1,0 +1,6 @@
+# Keep the image generator, Kconfig and component resolver aligned with the local builder.
+esptool==4.12.0
+esp-idf-kconfig==2.5.4
+idf-component-manager==2.5.0
+PyYAML==6.0.2
+cryptography==44.0.3

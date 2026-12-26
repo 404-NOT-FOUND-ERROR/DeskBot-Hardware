@@ -38,7 +38,7 @@ struct AlarmStorage {
     } rows[kCount]{};
 };
 
-std::array<Alarm, kCount> alarms{{{480}, {750, false, true}}};
+auto alarms = deskbot_clock::kDefaultAlarms;
 lv_obj_t *page, *status, *toggle, *toggle_track, *toggle_knob;
 struct AlarmPoint {
     lv_obj_t* touch;
@@ -118,8 +118,7 @@ int64_t NextAt(time_t now, int minute, int last_day = -1, bool allow_current_min
     std::tm local{};
     if (!localtime_r(&now, &local)) return 0;
     const int current_minute = local.tm_hour * 60 + local.tm_min;
-    if (last_day == LocalDay(local) || minute < current_minute ||
-        (minute == current_minute && !allow_current_minute)) {
+    if (deskbot_clock::NextDay(minute, current_minute, LocalDay(local), last_day, allow_current_minute)) {
         ++local.tm_mday;
     }
     local.tm_hour = minute / 60;
@@ -243,9 +242,7 @@ bool Edit(int index, int minute, bool enabled, bool once, time_t now = time(null
 bool ChangeRepeat(int index, bool once, time_t now) {
     auto record = alarms[index];
     if (record.once == once) return true;
-    record.enabled = record.Active();
-    record.once = once;
-    record.next_at = once && record.enabled ? NextAt(now, record.minute) : 0;
+    record.ChangeRepeat(once, once && record.Active() ? NextAt(now, record.minute) : 0);
     return Commit(index, record, false);
 }
 
@@ -519,11 +516,10 @@ bool alarm_sleep_24h_snooze(int index) {
     auto& record = alarms[index];
     const auto original = record.snooze_at;
     const auto now = time(nullptr);
-    if (now < deskbot_clock::kValidEpoch) {
+    if (!record.Snooze(now)) {
         esp_lv_adapter_unlock();
         return false;
     }
-    record.snooze_at = now + 60 * deskbot_clock::kSnoozeMinutes;
     const bool saved = Save();
     if (!saved) record.snooze_at = original;
     Update();

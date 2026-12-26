@@ -16,7 +16,10 @@
 #include <string>
 #include <vector>
 #if DESKBOT_TEST_DAILY_INTERACTION
+#include <array>
 #include "speech_progress_watchdog.h"
+#include "studio_runtime_state.h"
+#include "customer_ui/interaction_policy.h"
 #include <esp_log.h>
 #include <functional>
 #include <utility>
@@ -332,6 +335,12 @@ int main(int argc, char** argv) {
             } else {
                 if (value) current_owners.blocked|=bit; else current_owners.blocked&=static_cast<uint8_t>(~bit);
                 SetBlocked(&handle,reason,value);
+#if DESKBOT_TEST_DAILY_INTERACTION
+                if (reason == Block::Menu) {
+                    daily_interaction::home_page = !value;
+                    ++daily_interaction::page_revision;
+                }
+#endif
             }
         }
         else if (command=="other-event") { gfx_obj_t other; OnFrame(&handle,GFX_PLAYER_EVENT_ALL_FRAME_DONE,&other); }

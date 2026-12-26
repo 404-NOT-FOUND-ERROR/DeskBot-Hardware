@@ -412,6 +412,28 @@ class DisplayMenuObservationTests(unittest.TestCase):
         self.reply(self.request(5000), 7, "idle")
         self.assertEqual(self.obs.result(), "observed")
 
+    def test_focus_waits_for_the_selected_state_and_honors_timeout(self):
+        for step, route in (("listening-menu-back", ["start-listening", "listening-menu-open", "listening-menu-back"]),
+                            ("reminder-stop", ["timer-test", "reminder-stop"])):
+            seen = []
+            def capture(port, seconds, run, **opts):
+                seen.append(run.name)
+                self.assertEqual(opts["expected_boot"], BOOT)
+                if run.name == step:
+                    self.assertEqual(opts["touch_from"], "speaking")
+                    self.assertTrue(opts["require_presentation"])
+                return dict(result="touch_precondition_unmet" if run.name == step else "observed",
+                            device_id=DEVICE, app_elf_sha256=APP, boot_id=BOOT,
+                            samples=[{}], display_errors=0, uncompleted_tiles=0)
+            with (tempfile.TemporaryDirectory() as temp, patch.object(display, "open_observation_port"),
+                  patch.object(display, "capture_observation", side_effect=capture)):
+                result = display.run_install_regression(Path(temp), plan_id="plan", hello=self.obs.hello,
+                    require_install_boot=False, frame_timing=True, suite="tools", expected_boot=BOOT,
+                    focus=(step, "speaking"))
+                self.assertEqual(seen, route)
+                self.assertEqual(result["reason"], "touch_precondition_unmet")
+                self.assertEqual(json.loads(Path(result["report"]).read_bytes())["suite"], "focus")
+
     def test_tools_regression_collects_first_open_memory_on_same_boot(self):
         hello = self.obs.hello
         for failure in (None, "first_open_memory_unconfirmed", "internal_dma_unavailable",
@@ -487,7 +509,8 @@ class DisplayMenuObservationTests(unittest.TestCase):
             exe = temp / "frame-timing.exe"
             result = subprocess.run(command + (["cc"] if kind == "zig-c++" else ["-x", "c"]) + [
                 "-std=c11", "-Wall", "-Wextra", "-Werror", "-I", str(temp),
-                str(root / "tests/cpp/frame_timing_test.c"), "-o", str(exe)],
+                str(root / "tests/cpp/frame_timing_test.c"),
+                str(root / "tests/cpp/frame_timing_voice_gaze_stub.c"), "-o", str(exe)],
                 cwd=root, capture_output=True, text=True, timeout=180)
             self.assertEqual(result.returncode, 0, result.stderr)
             subprocess.run([str(exe)], check=True, timeout=15)

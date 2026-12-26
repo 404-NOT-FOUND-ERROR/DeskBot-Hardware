@@ -1,14 +1,13 @@
 'use strict';
 
-function createClockPreview(ctx, layout, backgrounds, ui, onDue) {
+function createClockPreview(ctx, layout, backgrounds, ui, onDue, engine) {
   const theme = layout.tool_ui;
   const grid = theme.clock;
   const center = layout.screen.width / 2;
   const { touch_size: touchSize } = grid;
   const scenes = layout.compiled_scenes;
   const rect = (scene, name) => {
-    const [x, y, w, h] = scenes[scene][name].rect;
-    return { x, y, w, h };
+    return ui.sceneRect(scenes[scene][name]);
   };
   const readout = rect('timer', 'readout');
   const left = rect('alarm', 'hour');
@@ -20,18 +19,27 @@ function createClockPreview(ctx, layout, backgrounds, ui, onDue) {
   const snooze = rect('reminder', 'snooze');
   const modeRects = scene => ['mode_left', 'mode_right'].map(name => rect(scene, name));
   const sceneFor = page => page === 'POMODORO' ? 'timer' : page === 'SLEEP' ? 'alarm' : 'reminder';
-  const available = spec => !spec.show || spec.show.includes(phase);
+  const available = spec => !spec.show || spec.show.includes(phase());
   const presets = [grid.focus_minutes, grid.rest_minutes];
-  const alarms = [
-    { minute: 480, once: false, enabled: false },
-    { minute: 750, once: true, enabled: false },
-  ].map(alarm => ({ ...alarm, lastDay: '', nextAt: 0, snoozeAt: 0 }));
+  const alarms = Array.from({length: engine.alarmCount()}, (_, index) => ({
+    index,
+    get minute() { return engine.alarmMinute(index); },
+    get once() { return Boolean(engine.alarmOnce(index)); },
+    get enabled() { return Boolean(engine.alarmEnabled(index)); },
+    get snoozeAt() { return engine.alarmLater(index); },
+    get nextAt() { return engine.alarmNext(index); },
+  }));
   const captions = { ready: '', running: '进行中', paused: '已暂停', done: '本轮完成' };
   const actions = { ready: '开始', running: '暂停', paused: '继续', done: '再来一次' };
   let mode = 0;
-  let phase = 'ready';
-  let stored = presets[0] * 60_000;
-  let started = 0;
+  let offset = 0;
+  const ticks = () => Math.trunc(performance.now()) + offset;
+  const wall = () => new Date(Date.now() + offset);
+  const epoch = date => Math.floor(+date / 1000);
+  const minuteOf = date => date.getHours() * 60 + date.getMinutes();
+  const dayOf = date => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
+  const phase = () => ['ready', 'running', 'paused', 'done'][engine.timerPhase()];
+  engine.timerPrepare(presets[mode]);
   let selected = 0;
   let minuteField = false;
   let edit = null;
@@ -50,21 +58,11 @@ function createClockPreview(ctx, layout, backgrounds, ui, onDue) {
     x: center + Math.trunc(Math.sin(rad(angle)) * radius),
     y: center - Math.trunc(Math.cos(rad(angle)) * radius),
   });
-  const active = alarm => alarm.enabled || alarm.snoozeAt !== 0;
+  const active = alarm => engine.alarmActive(alarm.index);
   const alarmMinute = () => edit?.page === 'SLEEP' ? edit.value : alarms[selected].minute;
-  const remaining = () => phase === 'running' ? Math.max(0, stored - (performance.now() - started)) : stored;
+  const remaining = () => engine.timerRemaining(ticks());
   const seconds = () => edit?.page === 'POMODORO' ? edit.value * 60 : Math.ceil(remaining() / 1000);
-
-  function prepare() {
-    phase = 'ready';
-    stored = presets[mode] * 60_000;
-  }
-
-  function beginTimer() {
-    if (phase === 'done') prepare();
-    started = performance.now();
-    phase = 'running';
-  }
+  const prepare = () => engine.timerPrepare(presets[mode]);
 
   function alarmPoints() {
     const angles = alarms.map((alarm, i) => (i === selected ? alarmMinute() : alarm.minute) / 4);
@@ -145,13 +143,22 @@ function createClockPreview(ctx, layout, backgrounds, ui, onDue) {
     }
   }
 
-  function saveAlarm(alarm, updates) {
-    Object.assign(alarm, updates, { lastDay: '', snoozeAt: 0, nextAt: 0 });
-    if (!alarm.enabled || !alarm.once) return;
-    const next = new Date();
-    next.setHours(Math.floor(alarm.minute / 60), alarm.minute % 60, 0, 0);
-    if (+next <= Date.now()) next.setDate(next.getDate() + 1);
-    alarm.nextAt = +next;
+  function nextAt(date, minute, lastDay = -1, allowCurrent = false) {
+    if (!engine.validTime(epoch(date))) return 0;
+    const tomorrow = engine.nextDay(minute, minuteOf(date), dayOf(date), lastDay, allowCurrent);
+    const next = new Date(date.getFullYear(), date.getMonth(), date.getDate() + tomorrow,
+                          Math.floor(minute / 60), minute % 60);
+    return epoch(next);
+  }
+
+  function saveAlarm(alarm, minute, enabled) {
+    engine.alarmEdit(alarm.index, minute, enabled, nextAt(wall(), minute));
+  }
+
+  function nextRing(alarm, now) {
+    const scheduled = !alarm.enabled ? 0 : alarm.once ? alarm.nextAt :
+      nextAt(now, alarm.minute, engine.alarmLastDay(alarm.index), true);
+    return Math.min(scheduled || Infinity, alarm.snoozeAt || Infinity);
   }
 
   function finish(point) {
@@ -164,7 +171,7 @@ function createClockPreview(ctx, layout, backgrounds, ui, onDue) {
       presets[mode] = value;
       prepare();
     } else {
-      saveAlarm(alarms[selected], { minute: value });
+      saveAlarm(alarms[selected], value, alarms[selected].enabled);
     }
     return true;
   }
@@ -179,25 +186,26 @@ function createClockPreview(ctx, layout, backgrounds, ui, onDue) {
   }
 
   function poll() {
-    if (phase === 'running' && remaining() === 0) {
-      stored = 0;
-      phase = 'done';
-      enqueue('POMODORO', -1, 0);
-    }
-    const now = new Date();
-    const day = now.toDateString();
-    const minute = now.getHours() * 60 + now.getMinutes();
+    if (engine.timerDue(ticks())) enqueue('POMODORO', -1, 0);
+    const now = wall();
+    const minute = minuteOf(now);
     alarms.forEach((alarm, index) => {
-      const snoozed = alarm.snoozeAt && +now >= alarm.snoozeAt;
-      const scheduled = alarm.enabled && (alarm.once ? +now >= alarm.nextAt :
-        minute === alarm.minute && day !== alarm.lastDay);
-      if (scheduled) {
-        alarm.lastDay = day;
-        if (alarm.once) alarm.enabled = false;
-      }
-      if (snoozed) alarm.snoozeAt = 0;
-      if (scheduled || snoozed) enqueue('SLEEP', index, snoozed ? minute : alarm.minute, snoozed);
+      const next = alarm.enabled && alarm.once && !alarm.nextAt ? nextAt(now, alarm.minute) : 0;
+      const due = engine.alarmPoll(index, epoch(now), dayOf(now), minute, next);
+      if (due) enqueue('SLEEP', index, due === 2 ? minute : alarm.minute, due === 2);
     });
+  }
+
+  // Advance both clocks together, stopping at the first event even across midnight.
+  function advance(oneMinute) {
+    const now = wall();
+    const timer = phase() === 'running' ? remaining() : Infinity;
+    const alarm = Math.min(...alarms.map(item => nextRing(item, now))) * 1000 - +now;
+    const jump = Math.min(oneMinute ? 60000 : Infinity, timer, alarm);
+    if (!Number.isFinite(jump)) return '请先启动计时或开启闹钟';
+    offset += Math.max(0, jump);
+    poll();
+    return reminder ? '已到提醒时间' : '模拟时间已前进 1 分钟';
   }
 
   function tap(page, control) {
@@ -210,35 +218,27 @@ function createClockPreview(ctx, layout, backgrounds, ui, onDue) {
     else if (handler === 'Stop') control = 'dismiss';
     else if (handler === 'Snooze') control = 'snooze';
     if (page === 'POMODORO') {
-      if (control === 'run') {
-        if (phase === 'running') {
-          poll();
-          if (phase === 'running') {
-            stored = remaining();
-            phase = 'paused';
-          }
-        } else beginTimer();
-      } else if (control === 'reset') prepare();
-      else if (control?.startsWith('mode') && (phase === 'ready' || phase === 'done')) {
+      if (control === 'run' || control === 'reset') {
+        if (engine.timerControl(ticks(), presets[mode], control === 'reset')) {
+          enqueue('POMODORO', -1, 0);
+          return 'TIME_UP';
+        }
+      } else if (control?.startsWith('mode') && (phase() === 'ready' || phase() === 'done')) {
         mode = Number(control.at(-1));
         prepare();
       }
     } else if (page === 'SLEEP') {
       const alarm = alarms[selected];
       if (control?.startsWith('alarm')) selected = Number(control.at(-1));
-      else if (control === 'toggle') saveAlarm(alarm, { enabled: !active(alarm) });
+      else if (control === 'toggle') saveAlarm(alarm, alarm.minute, !active(alarm));
       else if (control?.startsWith('mode')) {
-        const once = control === 'mode1';
-        if (once !== alarm.once) saveAlarm(alarm, { once });
+        engine.alarmRepeat(selected, control === 'mode1', nextAt(wall(), alarm.minute));
       }
     } else if (page === 'TIME_UP' && reminder && (control === 'dismiss' || control === 'snooze')) {
       if (control === 'snooze') {
-        if (reminder.source === 'SLEEP') alarms[reminder.index].snoozeAt = Date.now() + 300_000;
-        else {
-          stored = 300_000;
-          phase = 'paused';
-          beginTimer();
-        }
+        if (reminder.source === 'SLEEP') {
+          if (!engine.alarmSnooze(reminder.index, epoch(wall()))) return page;
+        } else engine.timerSnooze(ticks());
       }
       reminder = queue.shift() ?? null;
       return reminder ? 'TIME_UP' : 'DUMMY';
@@ -306,19 +306,11 @@ function createClockPreview(ctx, layout, backgrounds, ui, onDue) {
   function pill(rect, label, color = theme.text, stroke = grid.track, primary = false, icon = '') {
     const h = grid.surface_height;
     const y = rect.y + Math.floor((rect.h - h) / 2);
-    ctx.beginPath();
-    ctx.roundRect(rect.x + .5, y + .5, rect.w - 1, h - 1, h / 2);
-    ctx.fillStyle = primary ? theme.text : grid.ink;
-    ctx.fill();
-    if (!primary) {
-      ctx.strokeStyle = stroke;
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    }
     const middle = y + h / 2;
     const x = rect.x + rect.w / 2 + (icon ? 9 : 0);
     const ink = primary ? grid.ink : color;
-    ui.text(label, x, middle, ink, 14);
+    ui.pill(rect, label, primary ? theme.text : grid.ink, ink,
+            { height: h, border: primary ? null : stroke, offset: icon ? 9 : 0 });
     if (icon) {
       const start = x - ctx.measureText(label).width / 2 - 14;
       if (icon === 'pause') {
@@ -354,13 +346,13 @@ function createClockPreview(ctx, layout, backgrounds, ui, onDue) {
         arc(-angle, 0, accent);
         arc(0, angle, accent);
       }
-      if (phase === 'ready') [-angle, angle].forEach(angle => circle(polar(angle, grid.radius), 5, accent));
+      if (phase() === 'ready') [-angle, angle].forEach(angle => circle(polar(angle, grid.radius), 5, accent));
       title('番茄钟', accent, false, false);
       digits(timeText(Math.floor(time / 60), time % 60), colors, page);
-      status(captions[phase]);
+      status(captions[phase()]);
       ['mode_left', 'mode_right'].forEach((name, i) => pill(modeRects('timer')[i], scenes.timer[name].text, i === mode ? accent : theme.muted,
                                                 i === mode ? accent : grid.track));
-      pill(run, actions[phase], theme.text, grid.track, true, phase === 'running' ? 'pause' : 'play');
+      pill(run, actions[phase()], theme.text, grid.track, true, phase() === 'running' ? 'pause' : 'play');
       if (available(scenes.timer.reset)) pill(reset, '↻');
     } else if (clock) {
       const alarm = alarms[selected];
@@ -400,12 +392,24 @@ function createClockPreview(ctx, layout, backgrounds, ui, onDue) {
     cancel() { edit = null; },
     regions(page) {
       return controls(page).map(([rect]) => rect).concat(page === 'SLEEP' ? [left, right] :
-        page === 'POMODORO' && phase === 'ready' ? [readout] : []);
+        page === 'POMODORO' && phase() === 'ready' ? [readout] : []);
     },
-    simulateAlarm() { enqueue('SLEEP', selected, alarms[selected].minute); },
+    advance,
+    get canJump() { return phase() === 'running' || alarms.some(active); },
+    get localTime() {
+      const now = wall();
+      return '模拟时间 ' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日 ' + clockText(minuteOf(now));
+    },
+    get nextStatus() {
+      const now = wall();
+      const next = nextRing(alarms[selected], now);
+      if (!Number.isFinite(next)) return '打开圆屏开关，试一次提醒';
+      const date = new Date(next * 1000);
+      return '下次提醒 · ' + (dayOf(now) === dayOf(date) ? '今天 ' : '明天 ') + clockText(minuteOf(date));
+    },
     get timerStatus() {
       const time = seconds();
-      return timeText(Math.floor(time / 60), time % 60) + ' · ' + (captions[phase] || '待机');
+      return timeText(Math.floor(time / 60), time % 60) + ' · ' + (captions[phase()] || '待机');
     },
     get alarmStatus() {
       return clockText(alarmMinute()) + ' · ' + (active(alarms[selected]) ? '已开启' : '已关闭');

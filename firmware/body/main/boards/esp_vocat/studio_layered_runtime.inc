@@ -100,7 +100,8 @@ esp_err_t FaceTick(void* context) {
         face.front_sample = {frame.ready_us, promoted_us, esp_timer_get_time(), frame.id,
                              frame.compose_us, uint32_t(promoted_us - promote_start_us),
                              frame.stack_free_bytes, deskbot_frame_timing_gfx_pass(), int64_t(now),
-                             frame.worker_due_us, frame.worker_start_us, frame.draw_start_us};
+                             frame.worker_due_us, frame.worker_start_us, frame.draw_start_us,
+                             frame.voice_gaze_sample};
         deskbot_frame_timing_worker(frame.id, frame.compose_us,
             uint32_t(promoted_us - frame.ready_us), frame.stack_free_bytes,
             frame.phase==deskbot_face::Phase::Entry || frame.phase==deskbot_face::Phase::Exit);

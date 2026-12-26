@@ -1,23 +1,10 @@
-import io
 import json
 from pathlib import Path
 import tempfile
 import time
 import unittest
-import sys
-sys.path.insert(0,str(Path.home()/'AppData/Local/DeskBot/expression-runtime/site-packages'))
-from PIL import Image,ImageDraw
 from protocol.expression_pipeline import decode,replace_clips,unpack,repack,ExpressionProjects,ROOT,sha
-
-BASE=ROOT/'artifacts/layered-face-20261124-r8'
-RUN=ROOT/'tmp/layered-face-live-20261124-insert'
-
-
-def sample_gif():
-    a=Image.new('RGBA',(80,40),(0,0,0,0));ImageDraw.Draw(a).rectangle((0,0,25,39),fill=(255,40,60,255))
-    b=Image.new('RGBA',(80,40),(0,0,0,0));ImageDraw.Draw(b).rectangle((54,0,79,39),fill=(40,80,255,255))
-    stream=io.BytesIO();a.save(stream,format='GIF',save_all=True,append_images=[b],duration=[80,160],disposal=2,loop=0)
-    return stream.getvalue()
+from tests.expression_pipeline_fixture import R8 as BASE, installed_run, sample_gif
 
 
 class ExpressionPipelineTests(unittest.TestCase):
@@ -72,17 +59,58 @@ class ExpressionPipelineTests(unittest.TestCase):
         self.assertTrue(report['unchanged_members_verified'])
         from protocol.expression_pipeline_native import validate
         with tempfile.TemporaryDirectory() as directory:
-            p=Path(directory)/'face-motion.dfm';p.write_bytes(binary);self.assertTrue(validate(p)['valid'])
+            p=Path(directory)/'face-motion.dfm';p.write_bytes(binary)
+            check=validate(p);self.assertTrue(check['valid'])
             import subprocess
-            executable=next((ROOT/'tmp/expression-native').glob('*/face.exe'))
+            executable=ROOT/'tmp/expression-native'/check['production_source_sha256']/'face.exe'
             result=subprocess.run([str(executable),str(p),'replay:happy,t:360,t:40,replay:sad,t:80,cancel,t:360'],capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stderr)
             self.assertTrue(json.loads(result.stdout)['valid'])
 
-    @unittest.skipUnless((RUN/'plan.json').is_file(), 'requires local installed App/resource backup')
+    def test_active_app_change_updates_render_metadata_for_same_resources(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            package=root/'package'
+            package.mkdir()
+            raw=(BASE/'face-motion.dfm').read_bytes()
+            (package/'face-motion.dfm').write_bytes(raw)
+            report={'graph_sha256':'same-graph'}
+            (package/'report.json').write_text(json.dumps(report),encoding='utf-8')
+            store=ExpressionProjects(root/'projects',package,root/'old-app')
+            old=store.state()
+            self.assertEqual(old['face_background_curve'],'hsv')
+            report['face_background_curve']='rgb-eased'
+            (package/'report.json').write_text(json.dumps(report),encoding='utf-8')
+            store.active.write_text(json.dumps({'package':str(package),'run':str(root/'new-app')}),encoding='utf-8')
+            active=ExpressionProjects(root/'projects',package,root/'old-app').state()
+            self.assertEqual(active['baseline_graph_sha256'],old['baseline_graph_sha256'])
+            self.assertNotEqual(active['baseline_run'],old['baseline_run'])
+            self.assertEqual(active['face_background_curve'],'rgb-eased')
+
+    def test_full_pack_uses_existing_install_review(self):
+        from protocol.expression_pipeline_install import reviewed
+        from protocol.wifi_trial_deployment import installed_pair
+        with tempfile.TemporaryDirectory() as directory:
+            run=installed_run(Path(directory)/'installed')
+            store=ExpressionProjects(Path(directory)/'projects',BASE,run)
+            _, app, _, _=installed_pair(run)
+            source=dict(source_commit=None,source_revision='test',source_afm_sha256='a'*64,
+                        source_manifest_sha256='b'*64)
+            files, report=repack(BASE,(BASE/'face-motion.dfm').read_bytes(),None,None,source_report=source)
+            files['xiaozhi.bin']=app
+            project=store.stage_pack('整套 AFM',files,report,BASE,run)
+            install=reviewed(project,store.folder(project['id']))
+            self.assertEqual(install[-2],app)
+            self.assertEqual(project['build']['manifest']['source_manifest_sha256'],'b'*64)
+            self.assertEqual(len(project['catalog']),29)
+            with self.assertRaises(ValueError):
+                store.stage_pack('旧版本',files,report,BASE,run/'previous')
+
     def test_project_revision_build_and_reopen(self):
         with tempfile.TemporaryDirectory() as directory:
-            store=ExpressionProjects(directory,BASE,RUN);p=store.create('联调样例')
+            root=Path(directory)
+            run=installed_run(root/'installed')
+            store=ExpressionProjects(root/'projects',BASE,run);p=store.create('联调样例')
             p=store.upload(p['id'],1,'fresh.gif',sample_gif());self.assertEqual(p['revision'],2)
             with self.assertRaises(ValueError):store.bind(p['id'],1,'happy',None,False,25)
             p=store.bind(p['id'],2,'happy',p['assets'][0]['id'],False,25)
@@ -94,7 +122,7 @@ class ExpressionPipelineTests(unittest.TestCase):
             out=store.folder(p['id'])/'build-3';self.assertTrue((out/'deskbot-expression.zip').is_file())
             from protocol.expression_pipeline_install import reviewed
             self.assertEqual(reviewed(current,store.folder(p['id']))[0],out)
-            reopened=ExpressionProjects(directory,BASE,RUN)
+            reopened=ExpressionProjects(root/'projects',BASE,run)
             self.assertEqual(reopened.state()['projects'][0]['build']['revision'],3)
             # Changing a binding invalidates delivery and prevents stale install.
             p=store.bind(p['id'],3,'happy',p['assets'][0]['id'],True,25)

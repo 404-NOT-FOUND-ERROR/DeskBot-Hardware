@@ -2,6 +2,16 @@
 
 [简体中文](CHANGELOG.md) · [English](CHANGELOG.en.md)
 
+## 2026-12-25 · Current mainline and agent workbench
+
+- Reworked the bilingual home pages around the companion's life, device expression and agent development path, while keeping historical releases in their own archives.
+- ESPDesign now presents the capability map, scene contracts, feature templates, performance budgets, release records and same-build device evidence together.
+- The current device build build-ef17oq_6 passed installation readback, the five-step base check, the 16-step tool route, 12 expression dispatches and three voice rounds.
+- 45 of 48 performance budget items pass. Three move into the next review and none are waiting for a sample.
+- Updated the GitHub repository description to cover the firmware, Studio, voice, expressions, sensing and evolving shells in one line.
+
+Records: [current mainline](docs/project-mainline.md) · [ESPDesign](ESPDesign.md) · [standardization roadmap](docs/agent-standardization-roadmap.md)
+
 ## 2026-11-29 · Shared daily context and workspace maintenance
 
 - The companion page, XiaoZhi life tool and text prompts share read-only daily context. Each turn keeps one world snapshot and confirmed form; 57 automated checks and 9 browser flows passed.

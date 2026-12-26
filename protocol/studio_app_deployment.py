@@ -179,11 +179,30 @@ def compare(plan, raw, payload, *, allow_runtime_nvs=False):
             "nvs_equal": raw[0x9000:0xD000] == plan.snapshot[0x9000:0xD000]}
 
 
+def matches_readback(plan, readback):
+    size = plan.metadata["erase_bytes"]
+    end = START + size
+    ranges = [
+        {"offset": 0, "bytes": START, "reference_sha256": sha(plan.snapshot[:START])},
+        {"offset": end, "bytes": FLASH - end, "reference_sha256": sha(plan.snapshot[end:])},
+    ]
+    return (readback.get("method") == "app_byte_readback_and_outside_app_device_md5"
+            and readback.get("app_bytes") == size
+            and readback.get("app_sha256") == plan.metadata["write_payload_sha256"]
+            and readback.get("verified_ranges") == ranges
+            and all(readback.get(key) is True for key in
+                    ("app_byte_equal", "static_outside_app_equal", "nvs_equal")))
+
+
 def recover(plan, device, journal):
     plan.validate()
     state = journal.load()
     if state is None or state["phase"] not in RECOVERY_PHASES:
         raise ValueError("no interrupted deployment to recover")
+    # Check the installed image while the original journal phase is still known.
+    # An unrelated App must never become an interrupted candidate on a retry.
+    if hasattr(device, "check_recovery"):
+        device.check_recovery(plan, state["phase"])
     try:
         if device.identity() != plan.metadata["identity_sha256"]:
             raise ValueError("recovery device differs")

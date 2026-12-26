@@ -35,6 +35,18 @@ public:
         Clear();
         return true;
     }
+    // A tap exactly at the deadline finishes the round instead of pausing at zero.
+    bool Control(uint32_t now, int minutes, bool reset) {
+        if (reset) Prepare(minutes);
+        else if (phase == Phase::Running) {
+            if (FinishIfDue(now)) return true;
+            Pause(now);
+        } else {
+            if (phase == Phase::Done) Prepare(minutes);
+            Start(now);
+        }
+        return false;
+    }
     void Clear() {
         remaining_ = 0;
         phase = Phase::Done;
@@ -49,6 +61,12 @@ inline constexpr int kMinutesPerDay = 1440;
 inline constexpr int kSnoozeMinutes = 5;
 inline constexpr int64_t kValidEpoch = 1704067200; // 2024-01-01 UTC.
 enum class Due { None, Scheduled, Snoozed };
+
+// Calendar conversion stays with the platform (localtime/mktime or browser Date).
+inline bool NextDay(int minute, int current, int day, int last_day = -1,
+                    bool allow_current_minute = false) {
+    return last_day == day || minute < current || (minute == current && !allow_current_minute);
+}
 
 struct Alarm {
     int minute;
@@ -69,6 +87,19 @@ struct Alarm {
 
     bool Active() const { return enabled || snooze_at != 0; }
 
+    void ChangeRepeat(bool single, int64_t next) {
+        if (once == single) return;
+        enabled = Active();
+        once = single;
+        next_at = once && enabled ? next : 0;
+    }
+
+    bool Snooze(int64_t now) {
+        if (now < kValidEpoch) return false;
+        snooze_at = now + 60 * kSnoozeMinutes;
+        return true;
+    }
+
     Due Poll(int64_t now, int day, int local_minute) {
         if (now < kValidEpoch) return Due::None;
         const bool snoozed = snooze_at && now >= snooze_at;
@@ -86,5 +117,7 @@ struct Alarm {
         return scheduled ? Due::Scheduled : Due::None;
     }
 };
+
+inline constexpr std::array<Alarm, kAlarmCount> kDefaultAlarms{{{480}, {750, false, true}}};
 
 }  // namespace deskbot_clock

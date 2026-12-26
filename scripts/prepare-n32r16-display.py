@@ -13,7 +13,8 @@ from protocol import lvgl_psram_heap, udp_receive_stack
 from scripts.e3c3b_display_dma import DRIVER, patch_driver
 
 
-def prepare(project: Path, idf: Path, output: Path, *, frame_deadline: bool = False) -> None:
+def prepare(project: Path, idf: Path, output: Path, *, frame_deadline: bool = False,
+            reserve_color_dma: bool = False) -> None:
     shared = runpy.run_path(str(ROOT / "scripts/build-expression-e1-26-body.py"))
     import yaml
 
@@ -38,7 +39,8 @@ def prepare(project: Path, idf: Path, output: Path, *, frame_deadline: bool = Fa
     if frame_deadline:
         gfx_core = timing.patch_frame_deadline(gfx_core)
     outputs = {
-        "esp_lcd_panel_io_spi.c": lcd_spi_short_dma.driver((idf / lcd_spi_short_dma.SDK_SOURCE).read_bytes()),
+        "esp_lcd_panel_io_spi.c": lcd_spi_short_dma.driver(
+            (idf / lcd_spi_short_dma.SDK_SOURCE).read_bytes(), reserve_color_dma=reserve_color_dma),
         "esp_lcd_st77916.c": patch_driver((project / DRIVER).read_bytes()),
         anim.name: layered_gfx_patch.patch(gfx_role_timer.patch(anim.read_bytes())),
         core.name: gfx_core,
@@ -65,5 +67,7 @@ if __name__ == "__main__":
     parser.add_argument("idf", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--frame-deadline", action="store_true")
+    parser.add_argument("--reserve-color-dma", action="store_true")
     args = parser.parse_args()
-    prepare(args.project, args.idf, args.output, frame_deadline=args.frame_deadline)
+    prepare(args.project, args.idf, args.output, frame_deadline=args.frame_deadline,
+            reserve_color_dma=args.reserve_color_dma)

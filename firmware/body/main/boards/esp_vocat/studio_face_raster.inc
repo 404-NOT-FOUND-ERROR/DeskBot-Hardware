@@ -22,6 +22,7 @@ public:
 #if DESKBOT_FRAME_TIMING
         int64_t ready_us = 0, worker_due_us = 0, worker_start_us = 0, draw_start_us = 0;
         uint32_t id = 0, stack_free_bytes = 0;
+        uint64_t voice_gaze_sample = 0;
 #endif
     };
 
@@ -261,6 +262,7 @@ private:
             auto point = gaze_point.load(std::memory_order_relaxed);
             if (point) last_touch_us = now;
             uint32_t voice_point = 0;
+            uint64_t voice_sample = 0;
             if (!point && player_->AcceptsGaze() &&
                 Application::GetInstance().GetDeviceState() == kDeviceStateListening) {
                 const uint64_t sample = voice_gaze.load(std::memory_order_relaxed);
@@ -269,6 +271,7 @@ private:
                     sampled_us <= now && now - sampled_us < deskbot_face::VoiceGaze::kHoldUs) {
                     voice_point = uint32_t(sample) & kGazePointMask;
                     point = voice_point;
+                    voice_sample = sample;
                 }
             }
 #ifdef DESKBOT_DISPLAY_LAB_ENABLE
@@ -278,7 +281,8 @@ private:
                 last_voice_point = voice_point;
             }
 #endif
-            player_->SetGaze(gaze.Advance(point, gaze_elapsed, player_->AcceptsGaze()));
+            const auto gaze_offset = gaze.Advance(point, gaze_elapsed, player_->AcceptsGaze());
+            player_->SetGaze(gaze_offset);
             gaze_time = now;
             const int64_t draw_start = esp_timer_get_time();
 #if DESKBOT_FRAME_TIMING
@@ -307,6 +311,10 @@ private:
             frame = {player_->CurrentPose(), player_->GetPhase(), player_->Clock(),
                      uint32_t(draw_start - now), uint32_t(esp_timer_get_time() - draw_start), true};
 #if DESKBOT_FRAME_TIMING
+            // A frame still easing back from the other side has yet to show this gaze.
+            const bool voice_left = voice_point && ((voice_point - 1) & 511u) < 180;
+            if (voice_sample && (voice_left ? gaze_offset.x <= -2.f : gaze_offset.x >= 2.f))
+                frame.voice_gaze_sample = voice_sample;
             if (now >= next_stack_sample_us) {
                 stack_free_bytes = uint32_t(uxTaskGetStackHighWaterMark(nullptr));
                 next_stack_sample_us = now + 5000000;
@@ -317,6 +325,8 @@ private:
             frame.draw_start_us = draw_start;
             frame.id = ++frame_id;
             frame.stack_free_bytes = stack_free_bytes;
+#else
+            (void)voice_sample;
 #endif
             next_frame = now + 40000;
             portENTER_CRITICAL(&lock_);

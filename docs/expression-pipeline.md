@@ -1,5 +1,9 @@
 # 表情制作与替换
 
+**2026-12-08 DeskBot EFC 试验。** r8「开心」主体使用乐鑫 EFC 1.1.1，进入和回绿沿用 DFM1。启用时使用 32 KiB 后台任务 PSRAM 栈，S3 连续三轮均完整解码，最小剩余栈 19,872 B。单段试验较日常 App 增加 139,280 B。真实问答中，语音前端缓冲持续满，设备停留在聆听。恢复备忘录语音版后，主人确认问答正常。下次试装同时验收语音识别、播报和回待机。 [装机与实机对照](../../../../ESP%20AirBoat/research/experience/20261208-deskbot-efc-happy/README.md)
+
+**2026-12-08 DeskBot 实时动作实验。** 已用 r8 配套生成独立圆屏预览，验证触点追视、松手回弹和模拟聆听交接。生产 C++ 适配与 S3 实屏计时列为候选。 [预览与接入研究](../research/experience/20261208-grok-live-face-integration/README.md)
+
 目标：在一个工作台里看清真实的「触发 → 语义 → 素材 → 圆屏资源 → 安装版本」，上传后生成当前固件可读取的资源，安装后保留上一版。
 
 ## 接口与处理
@@ -16,11 +20,17 @@
 
 ## 验证
 
+改表情工作台或播放器时，运行 `python scripts/dev-module.py expression-workbench check --browser`。回归使用固定 r8 与非对称 GIF，核对同一素材镜像开关、预览与安装包的 DFM，以及播放时切菜单和返主页。浏览器和 C++ 播放器共用替换素材。[Agent 开发入口](agent-development.md#阶段-6--表情工作台回归)
+
 覆盖 GIF 帧时长与透明度、EAF 解码、尺寸/帧数/长度边界、镜像、别名、未替换资源、容量、修订失效、重开恢复、生产 C++ 播放器、HTTP 上传/构建/下载以及浏览器连续操作。实屏检查新旧表情切换、取消、菜单、对话和底座连接。
 
 2026-11-26：17 项自动测试、真实浏览器上传到 ZIP 下载、桌面与手机布局检查通过；安装恢复与资源完整性经过独立 AI 复核。当前设备沿用 r8 插入衔接版，本轮未刷写，网页安装及恢复上一版待实机联测。[验证记录](../artifacts/expression-pipeline-20261125/verification.json)
 
 ## 使用
+
+整套 AFM 与单项替换共用圆屏预览、安装和恢复。整套母版保留独立背景、眼白、瞳孔与装饰，保持 DeskBot 的 29 个语义和既有视觉别名。构建时固定 AFM 与 manifest 的 SHA-256，按当前工作台 `tmp/expression-projects/active.json` 的 `package` 与 `run` 传入 `--baseline-package`、`--baseline-run`。执行 `scripts/build-layered-face.py` 时加 `--workbench-root tmp/expression-projects --project-name "<方案名>"`，生成后可从工作台下拉框选择该方案，或使用返回的 `workbench_project` 打开 `/expressions/?project=<编号>`。先预览惊讶、开心与聆听，再使用页面的安装入口。
+
+分层版沿当前安装基线继承 360 ms RGB 背景缓动和 60 行全宽双缓冲。局部更新沿用 32 行的像素预算。报告及预览使用同一颜色曲线，旧版没有曲线字段时沿用旧 HSV。新素材以 40 ms 和 75–120 ms 间隔核对进入、回绿、打断和叠层。
 
 2026-11-27：工作台已同步闹钟修复 App 与原 r8 资源，当前组合引用为 `tmp/layered-face-reference-20261127-alarm/`。隔离生成并核对过安装包，确认后续替换素材会继续使用新 App。这个引用仅用于读取基线；设备恢复使用闹钟模块保留的真实安装现场。
 

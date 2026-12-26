@@ -299,7 +299,11 @@ void EspS3Cat::InitializePower()
 void EspS3Cat::InitializeCharge()
 {
     charge_ = new Charge(i2c_bus_, 0x55);
-    xTaskCreatePinnedToCore(Charge::TaskFunction, "batterydecTask", 3 * 1024, charge_, 6, NULL, 0);
+}
+
+bool EspS3Cat::GetBatteryLevel(int& level, bool& charging, bool& discharging)
+{
+    return charge_ && charge_->GetBatteryLevel(level, charging, discharging);
 }
 
 void EspS3Cat::InitializeCst816sTouchPad()

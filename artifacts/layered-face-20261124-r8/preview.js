@@ -10,8 +10,15 @@ function hue(a,b,u){
   const x=hsv(a),y=hsv(b),h=(x[0]+(((y[0]-x[0]+1.5)%1)-.5)*u+1)%1,s=mix(x[1],y[1],u),v=mix(x[2],y[2],u);
   return [5,3,1].map(n=>{let k=(n+h*6)%6;return Math.round(255*v*(1-s*Math.max(0,Math.min(k,4-k,1))));});
 }
+function blendBackground(from, to, progress, curve) {
+  if (curve === 'hsv') return hue(from, to, ease((progress - .08) / .92));
+  const position = clamp(progress);
+  const weight = mix(position, ease(position), 1 / 3);
+  return from.map((channel, index) => Math.round(mix(channel, to[index], weight)));
+}
 class LayeredFace {
-  constructor(bytes){
+  constructor(bytes, backgroundCurve = 'rgb-eased'){
+    this.backgroundCurve = backgroundCurve;
     this.bytes=bytes;this.view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);this.cache=new Map();
     const v=this.view,u32=at=>v.getUint32(at,true),u16=at=>v.getUint16(at,true);
     if(new TextDecoder().decode(bytes.slice(0,4))!=='DFM1'||u16(6)!==360||u32(12)!==bytes.length)throw Error('分层资源版本不匹配');
@@ -45,7 +52,7 @@ class LayeredFace {
   transitionPose(progress){let c=this.clips[this.current];return{eyes:Array.from({length:4},(_,l)=>{
       let eye=Math.floor(l/2),pupil=l%2,u=ease((progress-(pupil?eye*35/360:.12+eye*25/360))/(pupil?.75:.8));
       return this.between(this.frozen[l],this.ref(c,c.first,l),u);}),accent:[this.frozen[4],this.ref(c,c.first,4)],
-      au:ease((progress-.12)/.8),color:hue(this.fromColor,c.color,ease((progress-.08)/.92))};}
+      au:ease((progress-.12)/.8),color:blendBackground(this.fromColor,c.color,progress,this.backgroundCurve)};}
   drawRef(ctx,ref,r,alpha){if(!ref||!alpha||!r)return;let [x,y,right,bottom]=r,w=right-x,h=bottom-y;
     ctx.save();ctx.globalAlpha=alpha;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
     if(ref.flip){ctx.translate(x+w,y);ctx.scale(-1,1);ctx.drawImage(ref.image||this.sprite(ref.index),0,0,w,h);}

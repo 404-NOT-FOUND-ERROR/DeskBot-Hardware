@@ -1,0 +1,172 @@
+{
+  "schema": "deskbot.display_menu_performance_comparison/v1",
+  "suite": "latency",
+  "memory_floor": {
+    "dma_largest": {
+      "baseline": 25600,
+      "candidate": 25600,
+      "delta": 0
+    },
+    "internal_free": {
+      "baseline": 44403,
+      "candidate": 44007,
+      "delta": -396
+    },
+    "internal_min": {
+      "baseline": 33468,
+      "candidate": 33468,
+      "delta": 0
+    },
+    "psram_free": {
+      "baseline": 12090620,
+      "candidate": 11205152,
+      "delta": -885468
+    }
+  },
+  "display": {
+    "display_errors": {
+      "baseline": 0,
+      "candidate": 0,
+      "delta": 0
+    },
+    "uncompleted_tiles": {
+      "baseline": 0,
+      "candidate": 0,
+      "delta": 0
+    }
+  },
+  "reply_audio": {
+    "samples": {
+      "baseline": 0,
+      "candidate": 0
+    },
+    "metrics": {}
+  },
+  "face_modes": {},
+  "baseline": {
+    "app_elf_sha256": "cc331bd5d771819d1aac20380dd8c15e6ad74289d8769af7663a23c7d083b9c1",
+    "boot_id": "boot-4cc2603ab069a3c6a951db1790bd93b6",
+    "display_regression": "tmp/e3c-live-20261212-wifi-latency4-live/display-regression/run-hmekydpb/report.json"
+  },
+  "candidate": {
+    "app_elf_sha256": "064c3aaf59d6479bc9aac087f75cdb91f28df4aa93d8d5fec70f3df58c0d3125",
+    "boot_id": "boot-7b929d96599cd2978b114827e0ea522f",
+    "display_regression": "tmp/e3c-live-20261212-wifi-scenes3-live/display-regression/run-7z2d24pm/report.json"
+  },
+  "page_presentations": [
+    {
+      "action": "memo-open",
+      "application": "idle",
+      "visit": "created",
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 295534,
+            "p95": 295534,
+            "max": 295534
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 98354,
+            "p95": 98354,
+            "max": 98354
+          },
+          "p95_delta": -197180
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 295534,
+            "p95": 295534,
+            "max": 295534
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 165232,
+            "p95": 165232,
+            "max": 165232
+          },
+          "p95_delta": -130302
+        }
+      }
+    },
+    {
+      "action": "shell-open",
+      "application": "idle",
+      "visit": "created",
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 304268,
+            "p95": 304268,
+            "max": 304268
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 49883,
+            "p95": 49883,
+            "max": 49883
+          },
+          "p95_delta": -254385
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 304268,
+            "p95": 304268,
+            "max": 304268
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 101640,
+            "p95": 101640,
+            "max": 101640
+          },
+          "p95_delta": -202628
+        }
+      }
+    },
+    {
+      "action": "shell-open",
+      "application": "idle",
+      "visit": "reused",
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 2,
+            "p50": 259429,
+            "p95": 260090,
+            "max": 260090
+          },
+          "candidate": {
+            "samples": 2,
+            "p50": 15422,
+            "p95": 21220,
+            "max": 21220
+          },
+          "p95_delta": -238870
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 2,
+            "p50": 259429,
+            "p95": 260090,
+            "max": 260090
+          },
+          "candidate": {
+            "samples": 2,
+            "p50": 91187,
+            "p95": 104392,
+            "max": 104392
+          },
+          "p95_delta": -155698
+        }
+      }
+    }
+  ]
+}

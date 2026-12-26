@@ -1,10 +1,22 @@
 # 当前开发主线
 
-当前装机版是 **`build-fe_rs469`**（ELF `cd01388fa6f8…`）。16 步圆屏工具回归、表情快切和三轮小智问答复测通过。回退点 `build-hy0nqf7j` 已验收单次与每天闹钟互改及单次响后关闭。[同版实机记录](../research/experience/20261219-stable-expression-release/REPORT.md) · [闹钟与回退记录](baseline-status.md#12-月-18-日单次与每天闹钟候选)
+[第一阶段](agent-standardization-roadmap.md#接下来的开发顺序)的电脑端已完成。从[能力地图](../artifacts/esp-design/index.html#capabilities)的 16 项能力和 11 个组合里选一个动作，去[创作工作台](../artifacts/esp-design/index.html#creator-workbench)试用五个样板，写下想法或[分享清单](../artifacts/esp-design/index.html#feature-share/sip-counter)。想换一双眼睛，可以在[实时预览](../artifacts/esp-design/index.html#motion-workbench)试表情和追视，导出动作。Agent 用同一套渲染器构建固件，[发布页](../artifacts/esp-design/index.html#release-candidate)可以核对改动、安装回读与回退点。
+
+12 月 24 日，COM4 已安装[实时形态诊断版 `build-ef17oq_6`](baseline-status.md#12-月-24-日实时形态版)。启动时电量 99%，基础 5 步、工具 16 步和 12 次表情派发通过。[同板预算](../artifacts/esp-design/index.html#performance)有 29 项通过、19 项待采。现场从[同版检查点](../artifacts/esp-design/index.html#verification)继续，确认表情快切、眼动与底座、充电提示、对话后状态栏和三轮有声问答。
+
+[回环版 `build-ba95yjw7`](esp-design/release-offline-20261224.json)独立完成电脑构建与 8 项产物核对。在模拟 Flash 中恢复原 App 后，安装后写入的 NVS 测试标记仍在。跨版本分发和自由组合暂缓。
+
+2026-12-21，Agent 工作环境按任务目标选择调查与验证路径。相关改动可以一起推进，电脑端任务可连续检查，构建复用工具链解释器。 [规则与迁移记录](agent-environment-review.md) · [执行演示](../artifacts/esp-design/index.html#execution)
+
+COM4 最近完成验收的是 **`build-7v_17elq`**。同一任务串起专项、构建、归档、设备身份、安装回读、重连与自动观察，主人确认圆屏及三轮有声问答正常。 [同版状态](baseline-status.md#12-月-20-日任务闭环日常版) · [任务记录](../tmp/agent-development/task-runs/task-vxziy1y5/manifest.json)
+
+Agent 标准化已接入共享控件与场景契约查询。备忘录、番茄钟、闹钟、到时页和形象工作台的按钮统一读取组件与场景参数，固件与浏览器分别使用共用绘制入口。Agent 可按对象读取矩形、状态、事件和共用位置，用户可在 ESPDesign 中查询相同结果并复制命令。配套候选的构建和验收状态随运行记录更新。 [控件契约](../artifacts/esp-design/index.html#scene-contract) · [共享按钮](display-menu-layout.md#共享按钮组件) · [后续顺序](agent-standardization-roadmap.md#接下来的开发顺序)
+
+单触、三连触开聊和侧向转头已接入统一事件回放。场景登记提供状态所有者与源码，原始日志生成阶段回执及首个待查步骤。ESPDesign 展示固定输入，也可导入本机报告。现场画面、声音和实际起转按同版记录验收。 [跨模块回放](../artifacts/esp-design/index.html#interaction-trace)
 
 2026-12-19 稳定表情版及一条提示词生成整套新风格的交接记录已整理。安装构建的 1,146 项源码与配置摘要已核对，19 段表演、148 个姿态、10 个别名绑定到安装候选；安装回读、圆屏自动序列及同版三轮有声问答通过。后续新风格从一句提示词生成完整实时姿态或分层资源，在双语工作台确认后接入固件。[稳定版证据与后续制作链路](../research/experience/20261219-stable-expression-release/REPORT.md) · [DeskBot 表情 skill](https://github.com/404-NOT-FOUND-ERROR/Face_Expression_Parametric_Workbench/tree/main/skills/deskbot-expression-workflow)
 
-下一批从桌边相处开始。摸一下头顶回一个随机短表情，三连触进入小智对话。主人说话时眼睛先偏，底座接着正常转向。用这组交互检验从模块入口、主机回放到同版实机回归的开发流程。随后验证断网恢复、聚形域近况和真实外壳采用。磁场识别用于外壳，IMU 与 CSI 各自先做可行性研究，再分别实测。 [架构与开发管线](firmware-performance-architecture.md#后续开发管线) · [开发入口](agent-development.md#模块)
+主人已确认单触回应、三连触开聊与点屏对话正常。BMI270 已完成两轮六轴静置采样。CSI 的显示 DMA 双槽候选通过同次开机 12 轮采样及采样前后的圆屏自动回归，COM4 随后恢复试验前的配套相认版 `build-4fv7az6c`。动作判读接续长静置、就坐、换摆位和语音并行采样。 [BMI270 复测](sensor-lab.md#bmi270-静置复测) · [CSI 连续采样与恢复](sensor-lab.md#12-月-21-日连续采样) · [架构与开发管线](firmware-performance-architecture.md#后续开发管线)
 
 12 月 12 日的 `build-85znzbpb`＋r8 保留作工具性能对照。共享表盘、木鱼和形象工作台的场景进入 JSON，五种背景在启动时预生成。同机 34 步回归通过，四种工具首开完整刷新从 320.9–365.9 ms 降至 101.6–165.2 ms，菜单初始化增加约 0.54 s。 [工具实测](firmware-performance-architecture.md#2026-12-12--工具场景与背景预生成实测)
 
@@ -14,7 +26,7 @@
 
 2026-11-30 产品共识：[产品愿景](product-vision.md)作为持续维护的方向依据。核心是独立接触外界、自主选择与有后续的生活，共同支撑长期新奇感；世界规则、记忆延续和相处方式保持清晰，故事、交互与成长方向保持开放。后续模块从此推导，工程进度沿下方主线接续。
 
-据此接续：本仓先补齐日常联网表达与恢复，客户端继续验证选择、行动和结果的连续性。双方就绪后，用已有外界来源贯通“发现 → 行动 → 结果 → 分享 → 后续”，观察跨日相处中的新发现、重复与接续；随后验证常驻部署，再推进自然愿望到真实外壳的完整采用。
+客户端用已有外界来源验证「发现 → 自主选择 → 行动 → 结果 → 后续」。桌宠和小智复用近况接口，先选一段可回查的经历联测，观察主人隔天回来能否接着聊。随后验证常驻部署，再推进生活愿望到真实外壳的采用。 [小智近况接入](xiaozhi-cloud-life-bridge.md) · [共用日常上下文](daily-companion-integration.md)
 
 用户环境已确认以家中私人书桌为主。[画像与日常相处讨论](product-journey-20261116.md#谁会愿意把它留在桌边)从轻松陪伴、好奇后续、参与回响与共同积累细化使用动机；具体分享节奏和交互方案随讨论与首批试用确定。
 

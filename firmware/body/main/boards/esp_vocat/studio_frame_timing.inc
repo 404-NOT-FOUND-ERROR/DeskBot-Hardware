@@ -390,6 +390,9 @@ void deskbot_frame_timing_print_slow_frames(void)
     }
 }
 
+// The role player is optional in standalone GFX builds.
+extern void deskbot_voice_gaze_lcd_complete(uint64_t sample, int64_t completed_us) __attribute__((weak));
+
 void deskbot_frame_timing_pass(uint32_t elapsed_us)
 {
     TimingPass *pass = &timing_pass;
@@ -417,6 +420,8 @@ void deskbot_frame_timing_pass(uint32_t elapsed_us)
         timing_motion_gap = true;
         return;
     }
+    if (pass->frame.voice_gaze_sample && deskbot_voice_gaze_lcd_complete)
+        deskbot_voice_gaze_lcd_complete(pass->frame.voice_gaze_sample, pass->last_tile_us);
 #if DESKBOT_DISPLAY_LAB_TIMING
     deskbot_display_lab_gfx_done(pass->trace, pass->first_tile_us, pass->last_tile_us,
                                  pass->completed_px, pass->completed_tiles);

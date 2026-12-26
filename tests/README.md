@@ -1,5 +1,7 @@
 # 测试范围 / Test Scope
 
+当前模块、依赖和任务接续见[开发手册](../DEVELOPMENT.md#任务预检与接续)。下方各日期的固定环境、测试数量和设备记录供对应版本复现。主线测试选择以[模块登记](../contracts/dev-modules.v1.json)与[CI 定义](../.github/workflows/host-checks.yml)为准。
+
 ## 工作台统一视觉与动效 · 2026-11-16
 
 先用 Offline Python 运行 `scripts/build-deskbot-shell-workbench.py`，再用固定 Node/Playwright 运行 `tests/workbench-visual-browser.cjs`。160 项检查覆盖 9 个页面、深浅主题、1440/390/320px、非线性中间帧、快速导航、折叠反向、键盘焦点、草稿与画布、减少动画及零设备命令；包含有数据的采样项目与按钮悬停。结果在 `tmp/workbench-visual-qa/`。

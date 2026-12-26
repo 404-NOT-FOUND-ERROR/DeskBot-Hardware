@@ -12,6 +12,7 @@ import time
 from urllib.request import build_opener, ProxyHandler, Request
 
 from protocol import body_network_settings as network
+from protocol.studio_usb_maintenance import UsbMaintenance
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = 'deskbot.body_network_workbench/v1'
@@ -219,6 +220,27 @@ class NetworkRoutes:
         if self.allowed(): self.json(200, self.server.body_network.snapshot())
 
     def do_POST(self):
+        if self.path == '/api/body/maintenance':
+            if not self.allowed(): return
+            if (self.headers.get('Content-Type', '').split(';')[0].strip() != 'application/json'
+                    or self.headers.get('X-DeskBot-Studio') != 'e3c6' or self.headers.get('Transfer-Encoding')):
+                return self.json(415, dict(error='请从本机固件任务提交连接请求'))
+            try:
+                lengths = self.headers.get_all('Content-Length', [])
+                size = int(lengths[0]) if len(lengths) == 1 else -1
+                if not 0 < size <= 512: raise ValueError('invalid_usb_maintenance')
+                self.connection.settimeout(5)
+                raw = self.rfile.read(size)
+                if len(raw) != size: raise ValueError('invalid_usb_maintenance')
+                from protocol.studio_usb_session import _unique
+                value = json.loads(raw, object_pairs_hook=_unique)
+                self.json(200, self.server.usb_maintenance.request(value))
+            except (ValueError, TypeError, KeyError) as error:
+                busy = {'USB operation is busy', 'another device task owns USB maintenance',
+                        'a device command is still in progress', 'the workbench is connected to another device',
+                        'the registered head is unavailable'}
+                self.json(409 if str(error) in busy else 422, dict(error=str(error)))
+            return
         if self.path != '/api/body/network':
             if self.path in ('/api/body/connect', '/api/body/disconnect', '/api/studio/command'):
                 # Include body parsing and the old route's operation in the

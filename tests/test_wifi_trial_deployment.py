@@ -83,7 +83,32 @@ class WifiDeploymentTests(unittest.TestCase):
         self.assertEqual(bytes(self.runner.data[:app.START]), self.plan.snapshot[:app.START])
         self.assertEqual(bytes(self.runner.data[end:]), self.plan.snapshot[end:])
 
-    def invoke_install(self, *, display_lab, regression):
+    def test_sensor_experiment_and_csi_configuration_override_are_pinned(self):
+        build_path = ROOT / self.pins['profile'] / 'build/report.json'
+        baseline = json.loads(build_path.read_bytes())
+        cases = (
+            ({'sensor_lab': 'imu'}, True),
+            ({'sensor_lab': 'csi', 'effective_config_overrides': {'ESP_WIFI_CSI_ENABLED': True}}, True),
+            ({'sensor_lab': 'csi', 'effective_config_overrides': {}}, False),
+            ({'sensor_lab': 'imu', 'effective_config_overrides': {'ESP_WIFI_CSI_ENABLED': True}}, False),
+        )
+        for changes, accepted in cases:
+            report = baseline | changes
+            raw = app.canonical(report)
+            build_path.write_bytes(raw)
+            self.pins['build_report_sha256'] = app.sha(raw)
+            reviewed = ReviewedTrial(ROOT, self.pins)
+            with self.subTest(changes=changes), patch.object(reviewed, 'reviewed_candidate', return_value=b'candidate'):
+                if accepted:
+                    evidence = reviewed.check_build_evidence()
+                    self.assertEqual(evidence['sensor_lab'], changes['sensor_lab'])
+                else:
+                    with self.assertRaisesRegex(ValueError, 'wifi_trial_verified_build_required'):
+                        reviewed.check_build_evidence()
+        build_path.write_bytes(app.canonical(baseline))
+        self.pins['build_report_sha256'] = app.sha(app.canonical(baseline))
+
+    def invoke_install(self, *, display_lab, regression, defer_display=False):
         build = ROOT / self.pins['profile'] / 'build/report.json'
         report = json.loads(build.read_bytes())
         raw = app.canonical({**report, 'display_lab': display_lab, 'frame_timing': display_lab})
@@ -98,7 +123,10 @@ class WifiDeploymentTests(unittest.TestCase):
               patch.object(base, 'MenuTestDevice', return_value=self.device),
               patch('scripts.display_menu_observation.run_install_regression', side_effect=regression),
               redirect_stdout(output)):
-            status = self.module.main(['install', '--run', 'e3c-live-20261206-wifi-test'])
+            arguments = ['install', '--run', 'e3c-live-20261206-wifi-test']
+            if defer_display:
+                arguments.append('--defer-display-check')
+            status = self.module.main(arguments)
         return status, json.loads(output.getvalue())
 
     def test_ordinary_install_skips_display_regression(self):
@@ -106,6 +134,13 @@ class WifiDeploymentTests(unittest.TestCase):
         self.assertEqual(status, 0)
         self.assertEqual(result['result'], 'candidate_installed')
         self.assertNotIn('display_regression', result)
+
+    def test_task_can_defer_diagnostic_checks_until_after_reconnect(self):
+        status, result = self.invoke_install(display_lab=True, defer_display=True,
+                                            regression=AssertionError("inline regression"))
+        self.assertEqual(status, 0)
+        self.assertEqual(result["result"], "candidate_installed")
+        self.assertNotIn("display_regression", result)
 
     def test_diagnostic_regression_runs_after_commit_and_can_fail_independently(self):
         def fail_regression(folder, *, plan_id, hello, require_install_boot, frame_timing, suite):

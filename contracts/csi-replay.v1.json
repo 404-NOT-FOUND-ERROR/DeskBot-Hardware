@@ -1,0 +1,50 @@
+{
+  "schema": "deskbot.csi_replay_inputs/v1",
+  "reference_session": "fixed_path",
+  "config": {},
+  "references": [
+    {
+      "name": "ESPectre algorithms",
+      "commit": "9da5532bdbd8885b368ab5c7f4316e9329417207",
+      "url": "https://github.com/francescopace/espectre/blob/9da5532bdbd8885b368ab5c7f4316e9329417207/docs/ALGORITHMS.md",
+      "reuse": "Time coverage, site calibration and activity confirmation concepts. Independent Python implementation."
+    },
+    {
+      "name": "ESP-CSI router capture",
+      "commit": "8633d67152db2808f141cc1595970aa9cf406045",
+      "url": "https://github.com/espressif/esp-csi/tree/8633d67152db2808f141cc1595970aa9cf406045/examples/get-started/csi_recv_router"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "fixed_path",
+      "pass_kind": "crossing",
+      "name": {"zh": "固定链路", "en": "Fixed path"},
+      "context": {"zh": "三组静止与穿行。固定阈值的探索样本。", "en": "Three quiet/pass pairs used to select the fixed reference threshold."},
+      "index": "tmp/e3c-live-20261214-wifi-csi-path-r2/action-comparison.json",
+      "guide": "tmp/e3c-live-20261214-wifi-csi-path-r2/action-guide.json",
+      "device_id": "device-9046b3127b3c912b392774b8ffadd819",
+      "calibration": "tmp/agent-development/sensor-observations/csi-quiet-_2gdhggq/report.json"
+    },
+    {
+      "id": "general_desk",
+      "pass_kind": "desk_pass",
+      "name": {"zh": "普通桌面", "en": "Desk layout"},
+      "context": {"zh": "静置轮由脚本启动，现场人员状态待补记。", "en": "Quiet captures were started by script. Occupant state was unrecorded."},
+      "index": "tmp/e3c-live-20261220-wifi-csi-psram/action-comparison.json",
+      "guide": "tmp/e3c-live-20261220-wifi-csi-psram/action-guide.json",
+      "device_id": "device-9046b3127b3c912b392774b8ffadd819",
+      "calibration": "tmp/agent-development/sensor-observations/csi-quiet-jy7k9kwq/report.json"
+    },
+    {
+      "id": "layout_repeat",
+      "pass_kind": "crossing",
+      "name": {"zh": "热点约两米", "en": "Hotspot about 2 m away"},
+      "context": {"zh": "主人估计热点离桌约两米，站在两者之间。第六轮显示异常后结束。", "en": "Owner estimated 2 m from hotspot to desk and stood between them. Capture stopped after a display error in round six."},
+      "index": "tmp/e3c-live-20261214-wifi-csi-layout-r3-live/action-guide.json",
+      "guide": "tmp/e3c-live-20261214-wifi-csi-layout-r3-live/action-guide.json",
+      "device_id": "device-9046b3127b3c912b392774b8ffadd819",
+      "calibration": "tmp/agent-development/sensor-observations/csi-quiet-47hdevut/report.json"
+    }
+  ]
+}

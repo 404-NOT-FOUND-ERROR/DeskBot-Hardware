@@ -11,6 +11,8 @@ static char face_frame_log[1024];
 static unsigned face_frame_ids[32], face_frame_logs, dropped_logs;
 static char face_queue_log[64];
 static int64_t now_us = 1000000;
+extern void deskbot_voice_gaze_lcd_clear(void);
+extern int deskbot_voice_gaze_lcd_read(uint64_t* sample, int64_t* completed_us);
 
 static void capture_log(const char* tag, const char* format, ...) {
     va_list args;
@@ -61,6 +63,25 @@ int main(void) {
     deskbot_frame_timing_pass(500);
     assert(resume_logs == 2);
     assert(strcmp(resumed, "resumed lcd_px=0/21600 lcd_tiles=0/1 skipped_tiles=1") == 0);
+
+    const DeskBotFrameSample gaze = {.frame_id = 1, .voice_gaze_sample = 12345};
+    uint64_t shown_gaze = 0;
+    int64_t shown_gaze_us = 0;
+    deskbot_voice_gaze_lcd_clear();
+    deskbot_frame_timing_begin();
+    deskbot_frame_timing_draw(&gaze, 7000);
+    deskbot_frame_timing_tile(360 * 60, true, true, 7100);
+    deskbot_frame_timing_tile(360 * 60, true, false, 7200);
+    deskbot_frame_timing_pass(500);
+    assert(!deskbot_voice_gaze_lcd_read(&shown_gaze, &shown_gaze_us));
+
+    deskbot_frame_timing_begin();
+    deskbot_frame_timing_draw(&gaze, 8000);
+    deskbot_frame_timing_tile(360 * 60, true, true, 8100);
+    deskbot_frame_timing_tile(360 * 60, true, true, 8200);
+    deskbot_frame_timing_pass(500);
+    assert(deskbot_voice_gaze_lcd_read(&shown_gaze, &shown_gaze_us));
+    assert(shown_gaze == gaze.voice_gaze_sample && shown_gaze_us == 8200);
 
     memset(timing_windows, 0, sizeof(timing_windows));
     timing_previous_pose_us = 0;
@@ -181,7 +202,7 @@ int main(void) {
     // The frame is promoted one GFX pass before the first draw.
     const DeskBotFrameSample frame = {
         139100, 140000, 140050, 11, 14000, 30, 1900, deskbot_frame_timing_gfx_pass(), 139900,
-        119500, 124500, 125000
+        119500, 124500, 125000, 0
     };
     deskbot_frame_timing_begin();
     deskbot_frame_timing_worker(11, 14000, 900, 1900, false);

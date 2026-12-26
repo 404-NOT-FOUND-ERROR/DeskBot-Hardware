@@ -882,46 +882,48 @@ bool Application::UpgradeFirmware(Ota& ota, const std::string& url) {
     }
 }
 
-void Application::WakeWordInvoke(const std::string& wake_word) {
-    // Touch and timer callers can arrive while the event loop closes a session.
-    Schedule([this, wake_word]() { HandleVoiceWake(wake_word); });
+void Application::WakeWordInvoke(const std::string& wake_word, std::function<bool(bool)> guard) {
+    Schedule([this, wake_word, guard = std::move(guard)]() {
+        if (guard && guard(false)) HandleVoiceWake(wake_word, guard);
+    });
 }
 
-void Application::HandleVoiceWake(const std::string& wake_word) {
-    if (!protocol_) {
+void Application::HandleVoiceWake(const std::string& wake_word, const std::function<bool(bool)>& guard) {
+    // Software requests never interrupt an active turn. Hardware wake words
+    // keep their own interruption behavior in OnWakeWordDetected().
+    if (!protocol_ || GetDeviceState() != kDeviceStateIdle) return;
+    audio_service_.EncodeWakeWord();
+
+    const bool opening = !protocol_->IsAudioChannelOpened();
+    if (opening) {
+        SetDeviceState(kDeviceStateConnecting);
+        if (!OpenAudioChannel()) {
+            audio_service_.EnableWakeWordDetection(true);
+            return;
+        }
+    }
+    // A reminder can be dismissed even while using an existing channel.
+    const auto expected = opening ? kDeviceStateConnecting : kDeviceStateIdle;
+    if (GetDeviceState() != expected) return;
+    if (guard && !guard(true)) {
+        if (opening) CloseAudioChannel();
         return;
     }
 
-    if (device_state_ == kDeviceStateIdle) {
-        audio_service_.EncodeWakeWord();
-
-        if (!protocol_->IsAudioChannelOpened()) {
-            SetDeviceState(kDeviceStateConnecting);
-            if (!OpenAudioChannel()) {
-                audio_service_.EnableWakeWordDetection(true);
-                return;
-            }
-        }
-
-        ESP_LOGI(TAG, "Wake word detected: %s", wake_word.c_str());
+    ESP_LOGI(TAG, "Wake word detected: %s", wake_word.c_str());
 #if CONFIG_USE_AFE_WAKE_WORD || CONFIG_USE_CUSTOM_WAKE_WORD
-        // Encode and send the wake word data to the server
-        while (auto packet = audio_service_.PopWakeWordPacket()) {
-            protocol_->SendAudio(std::move(packet));
-        }
-        // Set the chat state to wake word detected
-        protocol_->SendWakeWordDetected(wake_word);
-        SetListeningMode(aec_mode_ == kAecOff ? kListeningModeAutoStop : kListeningModeRealtime);
-#else
-        SetListeningMode(aec_mode_ == kAecOff ? kListeningModeAutoStop : kListeningModeRealtime);
-        // Play the pop up sound to indicate the wake word is detected
-        audio_service_.PlaySound(Lang::Sounds::OGG_POPUP);
-#endif
-    } else if (device_state_ == kDeviceStateSpeaking) {
-        AbortSpeaking(kAbortReasonNone);
-    } else if (device_state_ == kDeviceStateListening) {
-        CloseAudioChannel();
+    // Encode and send the wake word data to the server
+    while (auto packet = audio_service_.PopWakeWordPacket()) {
+        protocol_->SendAudio(std::move(packet));
     }
+    // Set the chat state to wake word detected
+    protocol_->SendWakeWordDetected(wake_word);
+    SetListeningMode(aec_mode_ == kAecOff ? kListeningModeAutoStop : kListeningModeRealtime);
+#else
+    SetListeningMode(aec_mode_ == kAecOff ? kListeningModeAutoStop : kListeningModeRealtime);
+    // Play the pop up sound to indicate the wake word is detected
+    audio_service_.PlaySound(Lang::Sounds::OGG_POPUP);
+#endif
 }
 
 bool Application::CanEnterSleepMode() {

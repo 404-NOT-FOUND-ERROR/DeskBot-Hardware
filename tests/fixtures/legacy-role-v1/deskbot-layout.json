@@ -1,0 +1,24 @@
+{
+  "schema": "deskbot.asset_layouts/v1",
+  "role_id": "role-pack",
+  "assets": [
+    {
+      "resource_id": "Happy.eaf",
+      "resource_sha256": "2ed3a64ecdb7a78e2c9959bfc3758c2742d5447d4a2bcdc6d2bf072763deba5c",
+      "width": 125,
+      "height": 160,
+      "layout_id": "eye_anim",
+      "mirror": true,
+      "source": "automatic"
+    },
+    {
+      "resource_id": "winking.eaf",
+      "resource_sha256": "0969d76cd6dff1add4a140b4614025bf11703baa038b4b6190d0a22ea31eebd4",
+      "width": 125,
+      "height": 160,
+      "layout_id": "eye_anim",
+      "mirror": true,
+      "source": "automatic"
+    }
+  ]
+}

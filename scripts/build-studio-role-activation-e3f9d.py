@@ -32,28 +32,7 @@ DELTA = {"main/Kconfig.projbuild", "main/assets.cc", "main/display/emote_display
     "studio_role_graph.h", "studio_role_graph.cc", "studio_role_player.h", "studio_role_player.cc")), *NEW}
 
 GFX = "managed_components/espressif2022__esp_emote_gfx/src/widget/gfx_anim.c"
-
-def gfx_patch(raw):
-    text = raw.decode("utf-8")
-    before = "        gfx_anim_prepare_frame(obj);\n        anim->current_frame++;"
-    original_line = text[:text.index(before)].count("\n") + 1
-    include_line = text[:text.index('#include <string.h>')].count("\n") + 1
-    after = """#if CONFIG_DESKBOT_ROLE_ACTIVATION_ENABLE
-        if (gfx_anim_prepare_frame(obj) != ESP_OK) {
-            anim->is_playing = false;
-            if (ctx->callbacks.update_cb)
-                ctx->callbacks.update_cb(ctx, GFX_PLAYER_EVENT_ALL_FRAME_DONE, obj);
-            return;
-        }
-#else
-        gfx_anim_prepare_frame(obj);
-#endif
-        anim->current_frame++;"""
-    if text.count(before) != 1: raise ValueError("reviewed GFX timer anchor changed")
-    # ESP error macros embed __LINE__ in executable bytes. Preserve the original
-    # logical line numbers around the added include and conditional timer branch.
-    after = after.replace('        anim->current_frame++;', f'#line {original_line + 1}\n        anim->current_frame++;')
-    return text.replace('#include <string.h>', f'#include "sdkconfig.h"\n#line {include_line}\n#include <string.h>', 1).replace(before, after, 1).encode("utf-8")
+from protocol.gfx_role_timer import patch as gfx_patch
 
 DELTA.add(GFX)
 

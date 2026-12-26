@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>喵呜，第一次坐到你桌边</title>
+  <style>
+    :root {
+      font: 16px/1.6 "DM Sans", "Microsoft YaHei", system-ui, sans-serif;
+      background: #f6f3eb;
+      color: #252b27;
+      --secondary: #535d54;
+      --ink: #2f493e;
+      --line: #dfdacf;
+      --ease: cubic-bezier(.22, .8, .25, 1);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1120px; margin: auto; padding: clamp(28px, 6vw, 76px) clamp(16px, 4vw, 48px) 36px; }
+    header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; margin-bottom: 24px; }
+    h1, h2, p, figure { margin: 0; }
+    h1 { font-size: clamp(26px, 4.8vw, 52px); line-height: 1.2; letter-spacing: -.045em; }
+    header p { color: var(--secondary); margin-top: 12px; }
+
+    button {
+      font: inherit;
+      font-weight: 600;
+      background: transparent;
+      color: var(--ink);
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: color 180ms var(--ease), background 220ms var(--ease);
+    }
+    button:focus-visible, a:focus-visible { outline: 2px solid #557561; outline-offset: 4px; }
+    .screen-mode { display: flex; gap: 4px; border: 1px solid var(--line); padding: 4px; border-radius: 13px; background: #eeeae0; }
+    .screen-mode button[aria-pressed="true"] { background: var(--ink); color: #fffdf5; }
+    .screen-mode button[aria-pressed="false"]:hover { background: #e0e4d9; }
+
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: #fdfbf6; }
+    canvas { display: block; width: 100%; height: auto; background: #e8e3d7; }
+    figcaption { padding: clamp(14px, 2.6vw, 25px); }
+    .card-title { display: flex; align-items: center; justify-content: space-between; gap: 9px; }
+    h2 { font-size: clamp(20px, 2.8vw, 28px); line-height: 1.3; }
+    figcaption p { color: var(--secondary); margin-top: 10px; }
+    .touch { background: #e7eee5; min-width: 90px; }
+    .touch:hover:not(:disabled) { background: #d2e2d6; }
+    .touch:disabled { background: #eeebe3; color: #6d6c65; cursor: default; }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      justify-content: space-between;
+      padding: 16px 2px 0;
+      color: var(--secondary);
+      font-size: .875rem;
+    }
+    a { color: var(--ink); text-underline-offset: 4px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 620px) { .gallery { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>喵呜，第一次坐到你桌边</h1>
+        <p>先看息屏的轮廓，再亮屏试试它怎么回应。</p>
+      </div>
+      <div class="screen-mode" role="group" aria-label="圆屏状态">
+        <button type="button" data-screen="off" aria-pressed="true">息屏</button>
+        <button type="button" data-screen="on" aria-pressed="false">亮屏</button>
+      </div>
+    </header>
+
+    <section class="gallery" aria-label="同一只喵呜的两种造型">
+      <figure class="card" data-pose="peek">
+        <canvas width="920" height="600" role="img" aria-label="探头造型草图，前爪伸出半步，尾巴在身侧松开一点"></canvas>
+        <figcaption>
+          <div class="card-title">
+            <h2>探头</h2>
+            <button type="button" class="touch" aria-label="摸一下探头版的头" disabled>摸一下</button>
+          </div>
+          <p>一只爪往前伸了半步，像刚留意到什么。</p>
+        </figcaption>
+      </figure>
+      <figure class="card" data-pose="nest">
+        <canvas width="920" height="600" role="img" aria-label="窝着造型草图，两只前爪收在身前，尾巴贴着身侧"></canvas>
+        <figcaption>
+          <div class="card-title">
+            <h2>窝着</h2>
+            <button type="button" class="touch" aria-label="摸一下窝着版的头" disabled>摸一下</button>
+          </div>
+          <p>两只爪都收好了，像选中了台灯旁的位置。</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <p id="response" class="visually-hidden" role="status"></p>
+    <footer>
+      <p>造型与表情草图，按同一尺度呈现。</p>
+    </footer>
+  </main>
+
+  <script>
+    const poses = {
+      peek: {
+        tail: 'M183 231 C153 225 137 244 108 247 C90 249 86 228 100 220 C117 210 133 226 154 216 C165 210 178 213 183 231Z',
+        leftPaw: 'M199 224 C189 226 175 241 167 254 C158 268 169 278 188 275 C209 272 217 264 221 246 C224 237 213 222 199 224Z',
+        rightPaw: 'M241 224 C252 223 268 235 274 248 C281 264 270 271 251 268 C233 266 228 256 228 245 C228 235 233 225 241 224Z',
+        torso: 'M168 243 C168 216 187 193 220 188 C252 183 278 212 284 241 C291 269 240 271 218 271 C190 271 161 263 168 243Z',
+        response: '喵呜先往一旁瞟了一眼，随后放松下来。'
+      },
+      nest: {
+        tail: 'M182 231 C157 226 151 242 159 254 C170 270 197 268 217 259 C218 250 202 231 182 231Z',
+        leftPaw: 'M204 234 C192 234 182 245 183 256 C185 271 209 273 222 265 C229 261 229 251 223 243 C218 237 210 234 204 234Z',
+        rightPaw: 'M241 234 C253 233 266 246 265 257 C263 272 239 272 227 265 C219 260 220 250 225 243 C229 237 235 234 241 234Z',
+        torso: 'M171 243 C171 215 190 193 221 188 C252 183 272 211 279 239 C286 263 252 271 223 271 C194 271 165 264 171 243Z',
+        response: '喵呜抬起眼睛，短短弯了一下。'
+      }
+    };
+
+    const paths = {
+      notebookCover: new Path2D('M0 218 L66 215 L91 235 L0 240Z'),
+      notebookPages: new Path2D('M0 240 L91 235 L91 240 L0 246Z'),
+      notebookBack: new Path2D('M0 246 L91 240 L91 242 L0 248Z'),
+      head: new Path2D('M156 105 C153 97 146 58 153 48 C163 37 188 55 203 62 C219 58 239 58 255 62 C266 52 288 38 295 49 C301 61 297 86 296 105 C307 122 310 145 303 162 C294 190 265 206 228 207 C189 208 158 191 149 162 C143 144 146 121 156 105Z'),
+      leftEar: new Path2D('M158 55 C169 50 186 63 192 70 C180 75 170 83 161 95 C158 80 154 59 158 55Z'),
+      rightEar: new Path2D('M267 68 C276 60 288 54 291 57 C294 64 291 81 289 94 C282 81 274 72 267 68Z')
+    };
+
+    const cards = Array.from(document.querySelectorAll('.card'), (card) => {
+      const canvas = card.querySelector('canvas');
+      const pose = poses[card.dataset.pose];
+      const context = canvas.getContext('2d');
+      context.scale(2, 2);
+      return {
+        context,
+        pose,
+        peek: card.dataset.pose === 'peek',
+        touch: card.querySelector('.touch'),
+        outline: [pose.tail, pose.torso, pose.leftPaw, pose.rightPaw].map((path) => new Path2D(path)),
+        frame: 0,
+        timer: 0
+      };
+    });
+    const screenModes = document.querySelectorAll('[data-screen]');
+    const response = document.querySelector('#response');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let screenOn = false;
+
+    function radial(context, x, y, radius, colors) {
+      const gradient = context.createRadialGradient(x, y, 0, x, y, radius);
+      colors.forEach((color, index) => gradient.addColorStop(index / (colors.length - 1), color));
+      return gradient;
+    }
+
+    function ellipse(context, x, y, width, height, fill) {
+      context.beginPath();
+      context.ellipse(x, y, width, height, 0, 0, 2 * Math.PI);
+      context.fillStyle = fill;
+      context.fill();
+    }
+
+    function shape(context, path, fill) {
+      context.fillStyle = fill;
+      context.fill(path);
+    }
+
+    function desk(context) {
+      const wall = radial(context, 127, 78, 406, ['#f5f0e3', '#e1dfd5', '#dcdad1']);
+      context.fillStyle = wall;
+      context.fillRect(0, 0, 460, 300);
+      const worktop = context.createLinearGradient(0, 194, 0, 300);
+      worktop.addColorStop(0, '#ded5c6');
+      worktop.addColorStop(1, '#f0e7d7');
+      context.fillStyle = worktop;
+      context.fillRect(0, 194, 460, 106);
+      context.fillStyle = '#d4c9b9';
+      context.fillRect(0, 194, 460, 1);
+
+      // A quiet desk reference for both poses.
+      shape(context, paths.notebookCover, '#b0baac');
+      shape(context, paths.notebookPages, '#f2eee0');
+      shape(context, paths.notebookBack, '#9fa99b');
+
+      context.save();
+      context.translate(226, 265);
+      context.scale(1, .2);
+      ellipse(context, 0, 0, 152, 150,
+        radial(context, 0, 0, 152, ['#5144335e', '#74614c27', '#74614c00']));
+      context.restore();
+    }
+
+    function mouth(context, x, y, smile) {
+      context.beginPath();
+      context.moveTo(x - 6, y);
+      context.quadraticCurveTo(x, y + smile, x + 6, y);
+      context.strokeStyle = '#eee1af';
+      context.lineWidth = 2.5;
+      context.lineCap = 'round';
+      context.stroke();
+    }
+
+    function face(context, peek, reaction) {
+      const glass = radial(context, 204, 97, 112, ['#2a302d', '#1e2322', '#131617']);
+      ellipse(context, 227, 136, 64, 63, '#b5ad9d');
+      ellipse(context, 227, 136, 62, 61, glass);
+      if (!screenOn) return;
+
+      const eyeColor = '#f3e7ba';
+      const glance = peek ? -11 * reaction : 0;
+      const leftHeight = peek ? 9 - 4 * reaction : 5 + 3 * reaction;
+      const rightHeight = peek ? 9 + 3 * reaction : 5 + 2 * reaction;
+      const eyeY = 134 - 5 * reaction;
+      ellipse(context, 208 + glance, eyeY, 6.2, leftHeight, eyeColor);
+      ellipse(context, 246 + glance, eyeY, 6.2, rightHeight, eyeColor);
+      mouth(context, 227 + glance, 151 - 3 * reaction, 1 + (peek ? 2 : 9) * reaction);
+    }
+
+    function draw(card, reaction = 0) {
+      const { context, peek, outline } = card;
+      desk(context);
+      const [tail, torso, leftPaw, rightPaw] = outline;
+      shape(context, tail, radial(context, 150, 211, 61, ['#faf5e8', '#e4ddce', '#b9b1a2']));
+      shape(context, torso, radial(context, 214, 200, 99, ['#f9f3e6', '#e7e0d2', '#b7ad9d']));
+      shape(context, leftPaw, radial(context, 201, 229, 66, ['#fff9ee', '#ece4d6', '#bfb4a3']));
+      shape(context, rightPaw, radial(context, 240, 231, 62, ['#f9f2e4', '#e6ddce', '#b8ad9d']));
+      ellipse(context, 226, 224, 5.5, 5.5, radial(context, 224, 222, 10, ['#f3cf73', '#d0a54e', '#a0752c']));
+
+      shape(context, paths.head, radial(context, 191, 70, 177, ['#fffaf0', '#eae3d5', '#b7ae9e']));
+      shape(context, paths.leftEar, '#ddd5c2');
+      shape(context, paths.rightEar, '#dcd2bd');
+      face(context, peek, reaction);
+    }
+
+    function resetReaction(card) {
+      cancelAnimationFrame(card.frame);
+      clearTimeout(card.timer);
+    }
+
+    function setScreen(on) {
+      screenOn = on;
+      response.textContent = on ? '已亮屏，可以试摸头。' : '已息屏。';
+      screenModes.forEach((button) => {
+        button.setAttribute('aria-pressed', String((button.dataset.screen === 'on') === on));
+      });
+      cards.forEach((card) => {
+        resetReaction(card);
+        card.touch.disabled = !on;
+        draw(card);
+      });
+    }
+
+    function react(card) {
+      resetReaction(card);
+      response.textContent = card.pose.response;
+      if (reducedMotion.matches) {
+        draw(card, 1);
+        card.timer = setTimeout(() => draw(card), 850);
+        return;
+      }
+
+      const start = performance.now();
+      const duration = card.peek ? 980 : 1220;
+      const rise = card.peek ? .21 : .33;
+      const animate = (time) => {
+        const progress = Math.min(1, Math.max(0, (time - start) / duration));
+        const envelope = progress < rise
+          ? Math.sin(progress / rise * Math.PI / 2)
+          : (1 + Math.cos((progress - rise) / (1 - rise) * Math.PI)) / 2;
+        draw(card, envelope);
+        if (progress < 1) card.frame = requestAnimationFrame(animate);
+      };
+      card.frame = requestAnimationFrame(animate);
+    }
+
+    screenModes.forEach((button) => button.addEventListener('click', () => setScreen(button.dataset.screen === 'on')));
+    cards.forEach((card) => card.touch.addEventListener('click', () => react(card)));
+    cards.forEach((card) => draw(card));
+  </script>
+</body>
+</html>

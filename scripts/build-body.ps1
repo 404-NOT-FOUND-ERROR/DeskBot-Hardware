@@ -8,9 +8,11 @@ param(
     [string]$Action = 'All',
     [string]$N32R16PatchScript,
     [string]$EfcHappyDirectory,
+    [string]$SensorLab,
     [switch]$DisplayLab,
     [switch]$ProceduralFace,
     [switch]$FrameDeadline,
+    [switch]$SamplePages,
     [switch]$MemoFirstOpen
 )
 
@@ -88,10 +90,11 @@ $idfArgs = @(
 )
 if ($N32R16PatchScript) {
     $idfArgs += @('-D', "DESKBOT_N32R16_PATCH_SCRIPT=$N32R16PatchScript", '-D', "DESKBOT_DISPLAY_LAB=$([bool]$DisplayLab)")
+    $idfArgs += @('-D', "DESKBOT_SAMPLE_PAGES=$([bool]$SamplePages)")
     $idfArgs += @('-D', "DESKBOT_MEMO_FIRST_OPEN=$([bool]$MemoFirstOpen)")
     $idfArgs += @('-D', "DESKBOT_PROCEDURAL_FACE=$([bool]$ProceduralFace)")
     $idfArgs += @('-D', "DESKBOT_FRAME_DEADLINE=$([bool]$FrameDeadline)")
-    $idfArgs += @('-D', "DESKBOT_EFC_HAPPY_DIR=$EfcHappyDirectory")
+    $idfArgs += @('-D', "DESKBOT_EFC_HAPPY_DIR=$EfcHappyDirectory", '-D', "DESKBOT_SENSOR_LAB=$SensorLab")
 }
 
 Push-Location $project

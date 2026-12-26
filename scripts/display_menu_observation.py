@@ -7,6 +7,7 @@ import json
 from math import ceil
 from pathlib import Path
 import re
+import sys
 import tempfile
 from time import monotonic, sleep
 from uuid import uuid4
@@ -619,22 +620,43 @@ def presentation_summary(steps):
     return result
 
 
-def run_install_regression(folder, *, plan_id, hello, require_install_boot, frame_timing, suite="basic"):
+FOCUS_ROUTES = {
+    "listening-menu-back": ("start-listening", "return-idle"),
+    "reminder-stop": ("timer-test", "reminder-return-idle"),
+}
+
+
+def focus_steps(step, state):
+    """Replay a complete home-to-home segment. Widgets may already exist."""
+    if step not in FOCUS_ROUTES or state not in ("idle", "listening", "speaking"):
+        raise ValueError("unknown focus step or application state")
+    start, end = FOCUS_ROUTES[step]
+    order = [name for name, _, _ in TOOL_STEPS]
+    route = TOOL_STEPS[order.index(start):order.index(end) + 1]
+    return [(name, action, state if name == step else initial) for name, action, initial in route]
+
+
+def run_install_regression(folder, *, plan_id, hello, require_install_boot, frame_timing, suite="basic",
+                           focus=None, expected_boot=None):
     """Run one diagnostic sequence under an exclusive port and a single boot."""
+    if focus and (suite != "tools" or not expected_boot or require_install_boot):
+        raise ValueError("focus needs the verified tools boot")
+    steps = focus_steps(*focus) if focus else {"basic": BASE_STEPS, "tools": TOOL_STEPS, "latency": LATENCY_STEPS}[suite]
     directory = folder / "display-regression"
     directory.mkdir(exist_ok=True)
     run = Path(tempfile.mkdtemp(prefix="run-", dir=directory))
     report_path = run / "report.json"
     port = "COM4"
-    boot_id = hello["boot_id"] if require_install_boot else None
+    boot_id = hello["boot_id"] if require_install_boot else expected_boot
     expected_app = hello["firmware"]["app_elf_sha256"]
     timed = suite == "latency"
     tools = suite in ("tools", "latency")
-    steps = {"basic": BASE_STEPS, "tools": TOOL_STEPS, "latency": LATENCY_STEPS}[suite]
     report = dict(schema="deskbot.display_menu_install_check/v1", plan_id=plan_id, suite=suite,
                   port=port, device_id=hello["device_id"], app_elf_sha256=expected_app,
                   install_boot_id=hello["boot_id"], boot_id=None, steps=[], result="in_progress",
                   started_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    if focus:
+        report.update(suite="focus", focus=focus[0], target_state=focus[1])
     write_json(report_path, report)
     try:
         with open_observation_port(port) as connection:
@@ -644,13 +666,17 @@ def run_install_regression(folder, *, plan_id, hello, require_install_boot, fram
                 check_home_refresh = step == "menu-back" and frame_timing
                 return_idle = step in ("return-idle", "reminder-return-idle")
                 check_resumed_frame = tools and (check_home_refresh or touch == "reminder-stop")
-                require_presentation = timed and touch in DESTINATIONS
+                aligned = focus is not None and step == focus[0]
+                require_presentation = aligned or (timed and touch in DESTINATIONS)
                 retry_on_speech = tools and return_idle
                 duration = 26 if check_home_refresh else 20
                 if touch == "timer-test":
                     duration = 95
-                elif retry_on_speech:
+                elif retry_on_speech or aligned:
                     duration = 45
+                if aligned:
+                    hint = " · 请说一句话，等小智回答" if step == "listening-menu-back" and start == "speaking" else ""
+                    print(f"{step} · waiting for {start}{hint}", file=sys.stderr, flush=True)
                 row = capture_observation(port, duration, step_run, connection=connection,
                                           expected_app=expected_app, expected_device=hello["device_id"],
                                           expected_boot=boot_id, touch=touch, touch_from=start,
@@ -673,7 +699,7 @@ def run_install_regression(folder, *, plan_id, hello, require_install_boot, fram
                 elif result == "observed" and check_home_refresh and not row["home_refresh_tiles"]:
                     result = "home_refresh_unconfirmed"
                 memory_evidence = {}
-                if step in FIRST_OPEN:
+                if not focus and step in FIRST_OPEN:
                     memory = first_open_memory(row, FIRST_OPEN[step])
                     missing_phases = [phase for phase in ("before", "after") if phase not in memory]
                     memory_evidence = dict(first_open_memory=memory, missing_memory_phases=missing_phases)

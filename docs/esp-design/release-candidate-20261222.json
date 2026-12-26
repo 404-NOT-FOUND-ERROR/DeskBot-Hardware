@@ -1,0 +1,92 @@
+{
+  "schema": "deskbot.release_candidate/v1",
+  "candidate_id": "candidate-build-jb9zw_oc-25b39d74cd",
+  "status": "installed-awaiting-manual-acceptance",
+  "build": {
+    "run": "build-jb9zw_oc",
+    "recipe": "diagnostic",
+    "profile": "body-n32r16",
+    "source_revision": "a69f1ddc8178a6a1b09d676f8f991785b05b53e6",
+    "idf_revision": "b774170ff46c393eeb5e495ea37936038d3f4f4f",
+    "app_sha256": "76597b517119b8123467594c57a226bd4046b929b42d415242094320c256e287",
+    "app_elf_sha256": "c0c5776b81164642cd980e08ab9d5e9605d8c2c035a5d75f292a52a18a3610f9",
+    "app_bytes": 3692528,
+    "app_headroom_bytes": 2451472,
+    "report": "tmp/agent-development/build-runs/build-jb9zw_oc/report.json"
+  },
+  "target": {
+    "id": "esp-vocat-n32r16-upper-assets-8m-v1",
+    "chip": "esp32s3",
+    "board": "esp_vocat",
+    "flash_bytes": 33554432,
+    "psram_bytes": 16777216
+  },
+  "shape": {
+    "role_id": "airboat-face-v1",
+    "source_revision": "local-contour-20261123",
+    "format": "DFM1",
+    "master_canvas": 480,
+    "canvas": 360,
+    "semantics": 29,
+    "binary_bytes": 2218897,
+    "binary_sha256": "25b39d74cd08e29c0a2c2b954ffde67f20054b9dec17c60560ed476f40742d73",
+    "package_bytes": 3993973,
+    "partition_free_bytes": 4394635,
+    "image_sha256": "a787e600172c173313110ea191bf57c2af771dc496ef4b7876484ba7760a1638",
+    "graph_sha256": "d0be9242911015557b1269b6b362b7e66a38e0a09f8550ef68511f36e4d0225e",
+    "required_capabilities": [
+      "layered_face_v1",
+      "current_pose_transition_v1"
+    ],
+    "report": "artifacts/layered-face-20261124-r8/report.json",
+    "preview": "artifacts/layered-face-20261124-r8/index.html"
+  },
+  "voice": {
+    "transport_component": "deskbot-display/esp_udp.cc",
+    "transport_sha256": "b53f86000390bedd9aefb2a548d7986f24cab611274d5df835eaba6b51237d33",
+    "session_watchdog": true,
+    "session_cleanup": true,
+    "evidence": "docs/voice-handoff.md"
+  },
+  "gates": {
+    "face_checks": "passed",
+    "voice_checks": "passed",
+    "build": "passed",
+    "artifact_check": "passed",
+    "install": "passed",
+    "reconnect": "passed",
+    "automatic_regression": "passed",
+    "manual_screen": "pending",
+    "manual_three_round_voice": "pending"
+  },
+  "installation": {
+    "task_run": "task-mbrn0j5r",
+    "port": "COM4",
+    "device_id": "device-9046b3127b3c912b392774b8ffadd819",
+    "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+    "candidate_app_matches_build": true,
+    "installed_app_matches_candidate": true,
+    "nvs_preserved": true,
+    "pairing_preserved": true,
+    "client_identity_preserved": true,
+    "write_scope": "App and registered resource partition only"
+  },
+  "recovery": {
+    "available": true,
+    "command": "python scripts/dev-task.py recover task-mbrn0j5r",
+    "rollback_edition": "peer-paired",
+    "baseline_run": "tmp/e3c-live-20261214-wifi-peer-paired",
+    "preserves": [
+      "NVS",
+      "配对配置",
+      "客户端身份",
+      "共同记忆",
+      "闹钟与备忘录"
+    ]
+  },
+  "sources": {
+    "build_report_sha256": "d636e1a0bc2cf96028016fdf91a8f45bcc2e73ad63218e384716aea5b1cc6ae7",
+    "task_manifest_sha256": "95a94e1f532fd053edf3c405976981bc015e95dda50022879da0d7e8ec3429c3",
+    "shape_report_sha256": "ca719671054d6304e93751ed4b1c2c4f5897240a39959fb031d21d853b7ea4e6"
+  }
+}

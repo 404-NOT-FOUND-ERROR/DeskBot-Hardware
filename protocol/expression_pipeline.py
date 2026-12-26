@@ -5,8 +5,6 @@ import json
 import math
 from pathlib import Path
 import struct
-import subprocess
-import sys
 import threading
 import uuid
 import zipfile
@@ -161,7 +159,7 @@ def replace_clips(raw, edits):
     return header+records+table+b''.join(key_table)+payload
 
 
-def repack(baseline, binary, project, revision):
+def repack(baseline, binary, project, revision, *, source_report=None):
     """Use this exact installed package, retaining every shared system member."""
     parser, packer = resources.load_legacy_tools()
     image=(baseline/'assets-8m.bin').read_bytes()
@@ -169,7 +167,12 @@ def repack(baseline, binary, project, revision):
     original=dict(members)
     graph=json.loads(members['deskbot-roles.json'])
     graph['catalog_id']=sha(binary);graph['renderer']['sha256']=sha(binary)
-    graph['renderer']['source_project']=project;graph['renderer']['source_revision']=revision
+    if source_report is None:
+        graph['renderer'].update(source_project=project, source_revision=revision)
+    else:
+        graph['renderer'].pop('source_project', None)
+        for key in ('source_commit', 'source_afm_sha256', 'source_manifest_sha256', 'source_revision'):
+            graph['renderer'][key] = source_report[key]
     members['face-motion.dfm']=binary;members['deskbot-roles.json']=resources.canonical(graph)
     data=packer.build_legacy_package(members)
     if len(data)>0x800000: raise ValueError(f'资源包需要 {len(data)/1048576:.2f} MiB，超过 8 MiB，请缩短素材')
@@ -177,7 +180,9 @@ def repack(baseline, binary, project, revision):
     files={'assets-8m.bin':data+b'\xff'*(0x800000-len(data)), 'face-motion.dfm':binary,
            'deskbot-roles.json':members['deskbot-roles.json'], 'deskbot-layout.json':members['deskbot-layout.json']}
     baseline_report=json.loads((baseline/'report.json').read_bytes())
-    sprites,clips,flags=unpack(binary)
+    if source_report is not None:
+        baseline_report.update(source_report)
+    _, _, flags = unpack(binary)
     sprite_count,_,semantic_count,_,keyframe_count,_=struct.unpack_from('<6I',binary,16)
     report=dict(baseline_report,binary_sha256=sha(binary),binary_bytes=len(binary),
         sprites=sprite_count,semantics=semantic_count,keyframes=keyframe_count,flags=flags,
@@ -186,6 +191,38 @@ def repack(baseline, binary, project, revision):
         source_project=project,source_revision=revision,device_written=False,
         unchanged_members_verified=all(v==members[k] for k,v in original.items() if k not in ('face-motion.dfm','deskbot-roles.json')))
     return files,report
+
+
+def write_delivery(out, files, report, project, *, stage=None):
+    """Write the same preview and reviewable delivery for either asset workflow."""
+    out.mkdir()
+    for name, raw in files.items():
+        (out/name).write_bytes(raw)
+    atomic(out/'report.json', report)
+    from protocol.expression_pipeline_native import validate
+    check=validate(out/'face-motion.dfm')
+    if stage:
+        stage('生产播放器核验', **check)
+    app=files['xiaozhi.bin']
+    manifest=dict(schema='deskbot.expression_delivery/v1', project=project['id'], revision=project['revision'],
+        baseline_run=project['baseline_run'], baseline_package=project['baseline'], graph_sha256=report['graph_sha256'],
+        face_background_curve=report.get('face_background_curve', 'hsv'),
+        app_sha256=sha(app), app_bytes=len(app), resource_sha256=report['image_sha256'],
+        edits=project['bindings'], device_written=False)
+    if report.get('source_project') is None and report.get('source_manifest_sha256'):
+        manifest.update(source_afm_sha256=report['source_afm_sha256'],
+                        source_manifest_sha256=report['source_manifest_sha256'])
+    atomic(out/'delivery.json', manifest)
+    template=(ROOT/'scripts/layered-face-preview.html').read_text('utf-8')
+    (out/'index.html').write_text(template.replace('__DFM_BASE64__',base64.b64encode(files['face-motion.dfm']).decode())
+        .replace('__BUILD_REPORT__',json.dumps(report,ensure_ascii=False)).replace('__LABELS__',json.dumps(LABELS,ensure_ascii=False)),encoding='utf-8')
+    for name in ('preview.js','device.js'):
+        (out/name).write_bytes((ROOT/'scripts'/('layered-face-'+name)).read_bytes())
+    with zipfile.ZipFile(out/'deskbot-expression.zip','w',zipfile.ZIP_DEFLATED) as archive:
+        for name in (*files, 'delivery.json','report.json','index.html','preview.js','device.js'):
+            archive.write(out/name,name)
+    return dict(revision=project['revision'],folder=out.name,report=report,manifest=manifest,
+                files={f.name:sha(f.read_bytes()) for f in out.iterdir()},native=check,status='ready',installed=False)
 
 
 class ExpressionProjects:
@@ -209,22 +246,26 @@ class ExpressionProjects:
     def load(self,ident):
         return json.loads((self.folder(ident)/'project.json').read_bytes())
 
-    def catalog(self):
-        _,clips,_=unpack((self.baseline/'face-motion.dfm').read_bytes())
+    def catalog(self, binary=None):
+        if binary is None:
+            binary=(self.baseline/'face-motion.dfm').read_bytes()
+        _,clips,_=unpack(binary)
         return [dict(id=n,label=LABELS.get(n,n),loop=bool(c['loop']),mirror=bool(c['mirror']),
                      duration_ms=c['body']*40,alias=ALIASES.get(n),trigger=('底座重新连接' if n=='insert' else '客户端表情播放' if n=='eat' else '语音 / 客户端情绪' if n not in ('idle','neutral','listening','thinking','sleepy') else '系统状态')) for n,c in clips.items()]
 
     def state(self):
         with self.lock:
             projects=[json.loads(p.read_bytes()) for p in sorted(self.root.glob('*/project.json'),key=lambda p:p.stat().st_mtime,reverse=True)]
+            report=json.loads((self.baseline/'report.json').read_bytes())
             try:
                 from PIL import Image
                 image_ready=True
             except ImportError:image_ready=False
             return dict(catalog=self.catalog(),projects=projects,job=self.job,canvas=360,partition_bytes=0x800000,
                 baseline_run=str(self.baseline_run),
+                face_background_curve=report.get('face_background_curve', 'hsv'),
                 image_processing_ready=image_ready,
-                baseline_graph_sha256=json.loads((self.baseline/'report.json').read_bytes())['graph_sha256'])
+                baseline_graph_sha256=report['graph_sha256'])
 
     def save(self,p):
         atomic(self.folder(p['id'])/'project.json',p)
@@ -238,12 +279,31 @@ class ExpressionProjects:
                    baseline=str(self.baseline),baseline_run=str(self.baseline_run),installation=None)
             self.save(p);return p
 
+    def stage_pack(self, name, files, report, baseline, run):
+        with self.lock:
+            if (Path(baseline).resolve(), Path(run).resolve()) != (self.baseline, self.baseline_run):
+                raise ValueError('安装基线已更新，请按当前版本重新构建')
+            if self.job and self.job['status'] in ('running','recovery_required'):
+                raise ValueError('请先完成当前任务')
+            if not isinstance(name, str) or not 1 <= len(name.strip()) <= 60:
+                raise ValueError('方案名称应为 1–60 字')
+            ident=uuid.uuid4().hex
+            folder=self.folder(ident)
+            folder.mkdir()
+            project=dict(id=ident,name=name.strip(),revision=1,assets=[],bindings={},source_kind='afm',
+                catalog=self.catalog(files['face-motion.dfm']),
+                baseline=str(self.baseline),baseline_run=str(self.baseline_run),installation=None)
+            project['build']=write_delivery(folder/'build-1', files, report, project)
+            self.save(project)
+            return project
+
     def upload(self,ident,revision,name,raw):
         suffix=Path(name).suffix.lower()
         from PIL import Image
         timeline,info=decode(raw,suffix)
         with self.lock:
             p=self.checked(ident,revision);asset=uuid.uuid4().hex
+            if p.get('source_kind')=='afm':raise ValueError('请新建方案来替换单个表情')
             folder=self.folder(ident)/'sources';folder.mkdir(exist_ok=True)
             (folder/(asset+'.source'+suffix)).write_bytes(raw)
             # Source GIF preview is derived from the decoded 360px timeline.
@@ -262,6 +322,7 @@ class ExpressionProjects:
     def bind(self,ident,revision,semantic,asset,mirror,fps):
         with self.lock:
             p=self.checked(ident,revision)
+            if p.get('source_kind')=='afm':raise ValueError('请新建方案来替换单个表情')
             if semantic not in [c['id'] for c in self.catalog()] or type(mirror) is not bool or type(fps) is not int or not 1<=fps<=60:
                 raise ValueError('绑定、镜像或帧率不正确')
             target=ALIASES.get(semantic,semantic)
@@ -362,7 +423,10 @@ class ExpressionProjects:
         try:
             folder=self.folder(p['id']);baseline=Path(p['baseline']);run=Path(p['baseline_run'])
             snapshot,app,_,graph=installed_pair(run)
-            if sha((baseline/'deskbot-roles.json').read_bytes())!=graph:raise ValueError('方案基线与已安装记录不一致，请新建方案')
+            from protocol.airboat_role_deployment import START, SIZE
+            if (sha((baseline/'deskbot-roles.json').read_bytes()) != graph
+                    or (baseline/'assets-8m.bin').read_bytes() != snapshot[START:START+SIZE]):
+                raise ValueError('方案基线与已安装记录不一致，请新建方案')
             self.stage('核对已安装基线',app_sha256=sha(app),graph_sha256=graph)
             edits={}
             for semantic,binding in p['bindings'].items():
@@ -377,34 +441,14 @@ class ExpressionProjects:
             self.stage('打包与容量核对',bytes=report['package_bytes'],free_bytes=report['partition_free_bytes'])
             out=folder/('build-'+str(p['revision']))
             if out.exists():out.rename(folder/('incomplete-'+out.name+'-'+uuid.uuid4().hex[:8]))
-            out.mkdir()
-            for name,raw in files.items():(out/name).write_bytes(raw)
-            (out/'xiaozhi.bin').write_bytes(app)
+            files['xiaozhi.bin']=app
+            from protocol.expression_pipeline_install import installed_elf
+            report.update(app_sha256=sha(app),app_elf_sha256=installed_elf(run),app_bytes=len(app))
             report['mirror_overrides']={n:b['mirror'] for n,b in p['bindings'].items()}
-            atomic(out/'report.json',report)
-            # This exact production-parser validation is required before delivery.
-            from protocol.expression_pipeline_native import validate
-            check=validate(out/'face-motion.dfm')
-            self.stage('生产播放器核验',**check)
-            manifest=dict(schema='deskbot.expression_delivery/v1',project=p['id'],revision=p['revision'],
-                baseline_run=str(run),baseline_package=str(baseline),graph_sha256=report['graph_sha256'],
-                app_sha256=sha(app),app_bytes=len(app),resource_sha256=report['image_sha256'],
-                edits=p['bindings'],device_written=False)
-            atomic(out/'delivery.json',manifest)
-            template=(ROOT/'scripts/layered-face-preview.html').read_text('utf-8')
-            (out/'index.html').write_text(template.replace('__DFM_BASE64__',base64.b64encode(binary).decode())
-                .replace('__BUILD_REPORT__',json.dumps(report,ensure_ascii=False)).replace('__LABELS__',json.dumps(LABELS,ensure_ascii=False)),encoding='utf-8')
-            for n,source in (('preview.js','layered-face-preview.js'),('device.js','layered-face-device.js')):
-                (out/n).write_bytes((ROOT/'scripts'/source).read_bytes())
-            with zipfile.ZipFile(out/'deskbot-expression.zip','w',zipfile.ZIP_DEFLATED) as archive:
-                for name in ('xiaozhi.bin','assets-8m.bin','delivery.json','report.json','deskbot-roles.json',
-                             'deskbot-layout.json','face-motion.dfm','index.html','preview.js','device.js'):
-                    archive.write(out/name,name)
+            delivery=write_delivery(out,files,report,p,stage=self.stage)
             with self.lock:
                 current=self.load(p['id'])
-                hashes={f.name:sha(f.read_bytes()) for f in out.iterdir() if f.is_file()}
-                current['build']=dict(revision=p['revision'],folder=out.name,report=report,manifest=manifest,files=hashes,
-                    native=check,status='ready',installed=False)
+                current['build']=delivery
                 self.save(current);self.stage('配套安装包已生成');self.job['status']='completed';self.worker=None
         except Exception as error:
             with self.lock:self.job.update(status='failed',error=str(error));self.worker=None

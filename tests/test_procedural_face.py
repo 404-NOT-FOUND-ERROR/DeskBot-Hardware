@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 from tests.test_layered_runtime import LayeredRuntimeHarness, ROOT, BOARD
+from scripts.motion_preview import motion_data
 
 
 class ProceduralFaceTests(LayeredRuntimeHarness):
@@ -13,6 +14,23 @@ class ProceduralFaceTests(LayeredRuntimeHarness):
         result = subprocess.run([sys.executable, str(ROOT / 'scripts/build-procedural-face.py'), '--check'],
                                 capture_output=True, text=True, timeout=15)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_complete_motion_contract_drives_player_preview_and_base_actions(self):
+        report = motion_data()
+        source = report["data"]
+        self.assertEqual(source["schema"], "deskbot.procedural_motion/v2")
+        self.assertEqual(source["screen"], {"width": 360, "height": 360})
+        self.assertEqual(len(source["semanticOrder"]), 29)
+        self.assertEqual(len(source["clips"]), 19)
+        self.assertEqual(len(source["aliases"]), 10)
+        self.assertEqual(report["index"]["aliases"], source["aliases"])
+        self.assertEqual(report["labels"]["sleepy"], "困倦")
+        self.assertEqual(report["labels"]["tried"], "疲惫")
+        self.assertEqual(source["aliases"]["sleepy"], "tried")
+        self.assertEqual(source["lifecycle"]["transitionMs"], 360)
+        self.assertEqual(len(report["actions"]), 18)
+        self.assertTrue(report["input_sha256"])
+        self.assertTrue(report["header_sha256"])
 
     def test_native_pixel_motion_and_redraw_suite(self):
         spec = importlib.util.spec_from_file_location('face_compiler', ROOT/'scripts/test-expression-e1-26-cpp.py')

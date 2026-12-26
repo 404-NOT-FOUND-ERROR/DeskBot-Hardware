@@ -6,6 +6,7 @@ from protocol import airboat_role_deployment as paired
 from protocol import studio_app_deployment as app
 from protocol import studio_resource_package as resources
 from protocol import display_clock_e3f9d3 as display
+from protocol import studio_sensor_lab as sensor
 from protocol.storage_capacity import image_facts
 
 
@@ -73,8 +74,13 @@ class ReviewedTrial:
         if app.sha(raw) != self.pins['build_report_sha256']:
             raise ValueError('wifi_trial_build_report_changed')
         report = json.loads(raw)
+        sensor_lab = report.get("sensor_lab")
+        effective_config_overrides = report.get("effective_config_overrides", {})
+        expected_overrides = sensor.effective_overrides(sensor_lab)
         if (report['edition'] != self.EDITION or report['lab'] is not False
                 or report['effective_config_equal'] is not True or not all(report['protected_equal'].values())
+                or sensor_lab is not None and sensor_lab not in sensor.MODES
+                or effective_config_overrides != expected_overrides
                 or report['app'] != dict(bytes=self.pins['candidate_bytes'], sha256=self.pins['candidate_sha256'])
                 or report['app_elf_sha256'] != self.pins['app_elf_sha256']):
             raise ValueError('wifi_trial_verified_build_required')
@@ -97,6 +103,7 @@ class ReviewedTrial:
                     display_lab=report.get('display_lab') is True,
                     display_tools=report.get('display_tools') is True,
                     display_presentation_timing=report.get('display_presentation_timing') is True,
+                    sensor_lab=sensor_lab, effective_config_overrides=effective_config_overrides,
                     frame_timing=report.get('frame_timing') is True)
 
     def check_display_boot(self, log):

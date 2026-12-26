@@ -21,4 +21,4 @@
 
 App 回退使用本轮现场备份 `tmp/e3c-live-20261122-wifi-cred-live1`。先核对设备正在使用原凭据，再运行 `deploy-wifi-trial.py recover --run e3c-live-20261122-wifi-cred-live1`。回刷后恢复 `tmp/e3c-live-20261122-wifi-cred-off1/runtime-before.json` 对应的主机配套并重开后台和工作台。
 
-电量显示随电源模块接续。当前固件配置使用 I²C 地址 `0x55`，电量采集入口尚未启用，需先确认实板器件，再核对电量与充电状态。
+11 月凭据更新时，固件已配置 I²C 地址 `0x55`，电量采集留待后续接入。现行实现和实板核对方法见[主页叠层](display-menu-layout.md#主页叠层)。

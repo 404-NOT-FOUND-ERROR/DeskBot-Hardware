@@ -2,6 +2,7 @@
 
 import base64
 import json
+import runpy
 from pathlib import Path
 import struct
 import tempfile
@@ -17,7 +18,6 @@ from protocol.studio_resource_package import extract_package, load_legacy_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "tmp/agent-development/display-menu-preview/index.html"
-MEMO_OUTPUT = ROOT / "tmp/agent-development/device-memo-preview/index.html"
 SOURCE = ROOT / "firmware/body/main"
 ASSET_BYTES = 0x800000
 
@@ -39,6 +39,14 @@ def rgb565a8_pixels(raw, width, height, name):
 
 def encode_file(path):
     return base64.b64encode(path.read_bytes()).decode("ascii")
+
+
+def controller_wasm(folder, target):
+    """Keep independent lifetimes for memo reboot and the other controllers."""
+    output = folder / f"{target}.wasm"
+    builder = runpy.run_path(str(ROOT / "scripts/build-preview-wasm.py"))
+    builder["build"](output, target=target)
+    return encode_file(output)
 
 
 def image_png(path, width, height, rgba):
@@ -115,11 +123,10 @@ def prepare_home_assets(bindings, folder):
     }
 
 
-def build_preview(output=DEFAULT_OUTPUT, layout_path=LAYOUT, *, start_page="DUMMY"):
+def preview_html(layout_path=LAYOUT, *, start_page="DUMMY", embedded=False, tools_wasm=None):
+    """Embedded tools share the controls and renderer, without loading the home face package."""
     layout = load_layout(layout_path)
-    output = output.resolve()
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="display-menu-", dir=output.parent) as folder:
+    with tempfile.TemporaryDirectory(prefix="display-menu-") as folder:
         folder = Path(folder)
         theme = layout["tool_ui"]
         clock_size = CLOCK_ART_SIZE
@@ -149,9 +156,11 @@ def build_preview(output=DEFAULT_OUTPUT, layout_path=LAYOUT, *, start_page="DUMM
             ),
             "role_id": role_id,
             "start_page": start_page,
+            "memo_wasm": controller_wasm(folder, "memo"),
+            "tools_wasm": tools_wasm or controller_wasm(folder, "tools"),
             "sound": encode_file(SOURCE / "assets/common/muyu.ogg"),
             "menu_images": menu_images,
-            "home_assets": prepare_home_assets(layout["home_overlays"], folder),
+            "home_assets": None if embedded else prepare_home_assets(layout["home_overlays"], folder),
         }
         template = (ROOT / "scripts/display-menu-preview.html").read_text(encoding="utf-8")
         scene_data = json.dumps(data, separators=(",", ":")).replace("<", r"\u003c")
@@ -163,9 +172,17 @@ def build_preview(output=DEFAULT_OUTPUT, layout_path=LAYOUT, *, start_page="DUMM
             ("__HOME_PREVIEW__", "display-menu-home-preview.js"),
             ("__SCENE_INTERACTIONS__", "display-menu-preview.js"),
         ):
-            html = html.replace(token, (ROOT / "scripts" / script).read_text(encoding="utf-8"))
-        html = html.replace("__SCENE_DATA__", scene_data)
-        pending = folder / "index.html"
+            omit = embedded and token in {"__FACE_RENDERER__", "__HOME_PREVIEW__"}
+            html = html.replace(token, "" if omit else (ROOT / "scripts" / script).read_text(encoding="utf-8"))
+        return html.replace("__SCENE_DATA__", scene_data)
+
+
+def build_preview(output=DEFAULT_OUTPUT, layout_path=LAYOUT, *, start_page="DUMMY"):
+    html = preview_html(layout_path, start_page=start_page)
+    output = output.resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="display-menu-", dir=output.parent) as folder:
+        pending = Path(folder) / "index.html"
         pending.write_text(html, encoding="utf-8")
         pending.replace(output)
     return output

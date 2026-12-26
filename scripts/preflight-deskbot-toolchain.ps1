@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('Offline', 'Build', 'Flash')]
+    [ValidateSet('Offline', 'Build', 'Flash', 'IdfPython')]
     [string]$Mode = 'Build',
     [string]$Port,
     [string]$ComponentProject,
@@ -14,6 +14,14 @@ $toolRoot = if ($env:IDF_TOOLS_PATH) { $env:IDF_TOOLS_PATH } else { Split-Path -
 $idfPython = if ($env:IDF_PYTHON_ENV_PATH) {
     Join-Path $env:IDF_PYTHON_ENV_PATH 'Scripts\python.exe'
 } else { Join-Path $toolRoot 'python_env\idf5.5_py3.11_env\Scripts\python.exe' }
+if ($Mode -eq 'IdfPython') {
+    if (-not (Test-Path -LiteralPath $idfPython -PathType Leaf)) {
+        throw "Missing ESP-IDF Python interpreter: $idfPython"
+    }
+    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+    Write-Output (Resolve-Path -LiteralPath $idfPython).Path
+    return
+}
 $offlinePython = 'D:\Program Files (x86)\Python\Python 3.13.0\python.exe'
 $cmake = Join-Path $toolRoot 'tools\cmake\3.30.2\bin\cmake.exe'
 $ninja = Join-Path $toolRoot 'tools\ninja\1.12.1\ninja.exe'

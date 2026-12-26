@@ -29,10 +29,11 @@ def products():
         'scripts/deskbot-workbench-system.css', 'scripts/deskbot-body-network.css')) + '</style></head>')
     once('<script id="studio-data"', '<script>' + '\n'.join((ROOT / p).read_text('utf-8') for p in (
         'scripts/deskbot-shell-workbench.js', 'scripts/deskbot-characters.js', 'scripts/deskbot-shell-runtime.js', 'scripts/deskbot-shell-installation.js', 'scripts/deskbot-shell-characters.js',
-        'scripts/deskbot-workbench-motion.js', 'scripts/deskbot-body-network.js')) + '</script><script id="studio-data"')
+        'scripts/deskbot-workbench-motion.js', 'scripts/deskbot-body-network.js', 'scripts/deskbot-workbench-i18n.js')) + '</script><script id="studio-data"')
     once("roles:'角色',connection:", "roles:'角色',characters:'我的角色',shells:'外壳',capture:'采样工具',connection:")
     once('<a href="#roles" data-view="roles">', '<a href="#characters" data-view="characters"><span data-icon="roles"></span><span>我的角色</span></a>\n        <a href="#roles" data-view="roles">')
     once('<a href="#connection" data-view="connection">', '<a href="#shells" data-view="shells"><span data-icon="device"></span><span>外壳</span></a>\n        <a href="#connection" data-view="connection">')
+    once('<a href="#connection" data-view="connection">', '<a href="/sensors/csi/"><span data-icon="device"></span><span>CSI 实验</span></a>\n        <a href="#connection" data-view="connection">')
     once('  function rolesView(){return deviceRoles.view()', '  const shells=DeskBotShellWorkbench.create();\n  const shellCharacters=DeskBotShellCharacters.create();\n  const characters=DeskBotCharacters.create(D,JSON.parse($("runtime-roles-data").textContent));\n  function rolesView(){return deviceRoles.view()')
     once('  const shells=DeskBotShellWorkbench.create();', '  const bodyNetwork=DeskBotBodyNetwork.create({observation:()=>body.state()});\n  const shells=DeskBotShellWorkbench.create();')
     once('library,roles:rolesView,connection:', 'library,roles:rolesView,characters:()=>characters.view(),shells:()=>shellCharacters.view(),capture:()=>shells.view(),connection:')
@@ -86,6 +87,10 @@ def products():
         'docs/shell-switch-service-stage3b2.md', 'tests/test_shell_switch_service.py',
         'tests/serve_shell_switch_fixture.py', 'tests/shell-runtime-browser.cjs',
         'scripts/deskbot-workbench-system.css', 'scripts/deskbot-workbench-motion.js',
+        'scripts/deskbot-workbench-i18n.js', 'scripts/layered-face-preview.html',
+        'scripts/csi-replay.html', 'scripts/csi_replay.py', 'contracts/csi-replay.v1.json',
+        'artifacts/csi-replay/report.json',
+        'scripts/layered-face-preview.js',
         'docs/workbench-visual-system-20261116.md', 'tests/workbench-visual-browser.cjs',
         'protocol/shell_installation.py', 'protocol/shell_installation_http.py',
         'scripts/deskbot-shell-installation.js', 'docs/shell-installation-confirmation.md',

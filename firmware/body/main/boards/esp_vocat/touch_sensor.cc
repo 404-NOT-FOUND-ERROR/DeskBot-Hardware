@@ -19,6 +19,13 @@
 #include "display/display.h"
 #include "assets/lang_config.h"
 #include "application.h"
+#include "interaction_ticket.h"
+#if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE && DESKBOT_LAYERED_FACE
+#include <esp_random.h>
+#include "display/emote_display.h"
+#include "studio_role_player.h"
+#include "studio_runtime_state.h"
+#endif
 extern "C" { // temporary solution for eliminate compilation errors
 #include "touch_slider_sensor.h"
 }
@@ -36,6 +43,23 @@ static const uint32_t touch_channel_list[] = { // define touch channels
 
 // Touch button handles for multi-tap gestures
 static button_handle_t touch_btn_handle[2] = {NULL, NULL};
+
+#if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE && DESKBOT_LAYERED_FACE
+static void ScheduleHeadTouchResponse()
+{
+    using namespace deskbot_interaction;
+    const auto origin = deskbot_daily::Capture(true);
+    if (!origin.page || !origin.idle) return;
+    Application::GetInstance().Schedule([origin]() {
+        if (Decide(Event::Reaction, origin, deskbot_daily::Capture(true)) != Action::React) return;
+        auto* display = dynamic_cast<emote::EmoteDisplay*>(Board::GetInstance().GetDisplay());
+        if (display) {
+            if (const auto* played = deskbot_role::PlayIdleReaction(display->GetEmoteHandle(), esp_random()))
+                ESP_LOGI(TAG, "Head touch response: %s", played);
+        }
+    });
+}
+#endif
 
 // Touch button event callback
 static void touch_btn_event_cb(void *button_handle, void *usr_data)
@@ -55,30 +79,32 @@ static void touch_btn_event_cb(void *button_handle, void *usr_data)
     case BUTTON_PRESS_DOWN: {
         ESP_LOGI(TAG, "Press down:%d", press_down_count);
 
-        if (press_down_count == 0) {
+        if (press_down_count == 0 || now_ms - first_press_time_ms > PRESS_DOWN_TIME_WINDOW_MS) {
+            press_down_count = 0;
             first_press_time_ms = now_ms;
         }
 
-        press_down_count++;
-
-        if (now_ms - first_press_time_ms > PRESS_DOWN_TIME_WINDOW_MS) {
-            press_down_count = 1;
-            first_press_time_ms = now_ms;
-        }
-
-        if (press_down_count >= PRESS_DOWN_TRIGGER_COUNT) {
+        if (++press_down_count >= PRESS_DOWN_TRIGGER_COUNT) {
             ESP_LOGI(TAG, "Triple PRESS_DOWN detected!");
             deskbot_head_touch_wifi::Observe(static_cast<uint64_t>(now_ms));
 
             auto &app = Application::GetInstance();
-            if (app.GetDeviceState() == kDeviceStateIdle) {
-                std::string wake_word = "我在摸你猫头";
-                app.WakeWordInvoke(wake_word);
+            const auto origin = deskbot_daily::Capture(true);
+            if (origin.page && origin.idle) {
+                app.WakeWordInvoke("我在摸你猫头", [origin](bool after_open) {
+                    using namespace deskbot_interaction;
+                    const auto now = deskbot_daily::Capture(true);
+                    return after_open ? StillOwned(Event::Touch, origin, now)
+                                      : Decide(Event::Touch, origin, now) == Action::Wake;
+                });
             }
 
             press_down_count = 0;
             first_press_time_ms = 0;
         } else {
+#if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE && DESKBOT_LAYERED_FACE
+            if (press_down_count == 1) ScheduleHeadTouchResponse();
+#endif
             ESP_LOGI(TAG, "Press down count: %d", press_down_count);
         }
 

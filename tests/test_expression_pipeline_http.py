@@ -1,19 +1,18 @@
 """Exercise HTTP parsing, real decoding/builds, revision and delivery boundaries."""
 import http.client
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+import io
 import json
 from pathlib import Path
-import sys
 import tempfile
 import threading
-import time
 import unittest
 from urllib.parse import urlencode
+from zipfile import ZipFile
 
-sys.path.insert(0,str(Path.home()/'AppData/Local/DeskBot/expression-runtime/site-packages'))
-from protocol.expression_pipeline import ExpressionProjects,ROOT
+from protocol.expression_pipeline import ExpressionProjects,sha
 from protocol.expression_pipeline_http import ExpressionRoutes
-from tests.test_expression_pipeline import sample_gif, RUN
+from tests.expression_pipeline_fixture import R8, installed_run, sample_gif
 
 
 class Handler(ExpressionRoutes,BaseHTTPRequestHandler):
@@ -27,8 +26,9 @@ class Handler(ExpressionRoutes,BaseHTTPRequestHandler):
 
 class ExpressionHTTPTests(unittest.TestCase):
     def setUp(self):
-        self.temp=tempfile.TemporaryDirectory();self.store=ExpressionProjects(self.temp.name,
-            ROOT/'artifacts/layered-face-20261124-r8',ROOT/'tmp/layered-face-live-20261124-insert')
+        self.temp=tempfile.TemporaryDirectory()
+        root=Path(self.temp.name)
+        self.store=ExpressionProjects(root/'projects',R8,installed_run(root/'installed'))
         self.server=ThreadingHTTPServer(('127.0.0.1',0),Handler);self.server.expression_projects=self.store
         self.thread=threading.Thread(target=self.server.serve_forever);self.thread.start()
 
@@ -53,7 +53,6 @@ class ExpressionHTTPTests(unittest.TestCase):
         self.assertEqual(self.request('bind',raw=b'{"ident":"x","ident":"y"}')[0],422)
         self.assertEqual(self.request('file?'+urlencode({'project':'../escape','revision':1,'name':'xiaozhi.bin'}))[0],404)
 
-    @unittest.skipUnless((RUN/'plan.json').is_file(), 'requires local installed App/resource backup')
     def test_real_upload_build_download_and_reject_stale_or_incomplete_files(self):
         _,raw=self.request('create',{'name':'http'});p=json.loads(raw)
         incomplete=self.store.folder(p['id'])/'build-1';incomplete.mkdir();(incomplete/'xiaozhi.bin').write_bytes(b'partial')
@@ -67,9 +66,17 @@ class ExpressionHTTPTests(unittest.TestCase):
         status,raw=self.request('bind',bind);self.assertEqual(status,200);p=json.loads(raw)
         self.assertEqual(self.request('bind',bind)[0],422)
         self.assertEqual(self.request('build',{'ident':p['id'],'revision':3})[0],200)
-        self.store.worker.join(timeout=90);self.assertEqual(self.store.job['status'],'completed',self.store.job)
-        for name in ('delivery.json','deskbot-expression.zip','face-motion.dfm'):
-            self.assertEqual(self.request(path(3,name))[0],200)
+        worker=self.store.worker
+        if worker is not None:
+            worker.join(timeout=90)
+        self.assertEqual(self.store.job['status'],'completed',self.store.job)
+        files={}
+        for name in ('delivery.json','report.json','deskbot-expression.zip','face-motion.dfm'):
+            status,files[name]=self.request(path(3,name));self.assertEqual(status,200)
+        with ZipFile(io.BytesIO(files['deskbot-expression.zip'])) as package:
+            self.assertEqual(package.read('face-motion.dfm'),files['face-motion.dfm'])
+            self.assertEqual(package.read('delivery.json'),files['delivery.json'])
+            self.assertEqual(sha(files['face-motion.dfm']),json.loads(files['report.json'])['binary_sha256'])
         self.assertEqual(self.request(path(2,'xiaozhi.bin'))[0],404)
         self.assertEqual(self.request(path(3,'../project.json'))[0],404)
         output=self.store.folder(p['id'])/'build-3/xiaozhi.bin';output.write_bytes(b'tampered')

@@ -52,6 +52,8 @@ static std::atomic<uint32_t> gaze_point{0};
 static std::atomic<uint64_t> voice_gaze{0};
 static constexpr unsigned kGazePointBits = 18;
 static constexpr uint32_t kGazePointMask = (1u << kGazePointBits) - 1u;
+static portMUX_TYPE voice_gaze_lcd_lock = portMUX_INITIALIZER_UNLOCKED;
+static deskbot_face::VoiceGazePresentation voice_gaze_lcd;
 
 void SetGazePoint(int x, int y) {
     gaze_point.store(deskbot_face::EncodeGaze(x, y), std::memory_order_relaxed);
@@ -66,7 +68,27 @@ void SetVoiceGaze(uint32_t point, int64_t sampled_us) {
 }
 
 void ClearVoiceGaze() {
+    portENTER_CRITICAL(&voice_gaze_lcd_lock);
     voice_gaze.store(0, std::memory_order_relaxed);
+    voice_gaze_lcd = {};
+    portEXIT_CRITICAL(&voice_gaze_lcd_lock);
+}
+
+deskbot_face::VoiceGazePresentation ReadVoiceGazePresentation() {
+    portENTER_CRITICAL(&voice_gaze_lcd_lock);
+    const auto presentation = voice_gaze_lcd;
+    portEXIT_CRITICAL(&voice_gaze_lcd_lock);
+    return presentation;
+}
+
+extern "C" void deskbot_voice_gaze_lcd_complete(uint64_t sample, int64_t completed_us) {
+    const auto point = uint32_t(sample) & kGazePointMask;
+    portENTER_CRITICAL(&voice_gaze_lcd_lock);
+    const auto latest = voice_gaze.load(std::memory_order_relaxed);
+    if ((latest & kGazePointMask) == point && !gaze_point.load(std::memory_order_relaxed)) {
+        voice_gaze_lcd = {int64_t(sample >> kGazePointBits), completed_us, point};
+    }
+    portEXIT_CRITICAL(&voice_gaze_lcd_lock);
 }
 #endif
 namespace {
@@ -232,6 +254,62 @@ bool Replay(emote_handle_t handle, const char* semantic, esp_err_t& result) {
 #endif
     return Request(handle, semantic, result);
 }
+#if DESKBOT_LAYERED_FACE
+const char* PlayIdleReaction(emote_handle_t handle, uint32_t choice) {
+    Lock lock(handle);
+    if (!lock.held || !Match(handle) || state->listening || Blocked(*state)) return nullptr;
+
+    constexpr const char* reactions[] = {"happy", "winking", "embarrassed"};
+    const char* available[sizeof(reactions) / sizeof(*reactions)]{};
+    const Expression* packaged[sizeof(reactions) / sizeof(*reactions)]{};
+    unsigned count = 0;
+    const Role* role = state->face ? nullptr : &state->graph.roles[state->selected];
+    const auto is_short = [](const Expression& expression) {
+        if (!expression.clips[0].data) return false;
+        unsigned frames = expression.clips[0].records - 1;
+        if (expression.composite)
+            frames += expression.clips[1].records + expression.clips[2].records - 2;
+        return frames <= expression.fps * 4;
+    };
+    for (const char* name : reactions) {
+        if (role) {
+            size_t index = 0;
+            while (index < kSemantics && std::strcmp(name, kSemanticNames[index])) ++index;
+            if (index < kSemantics && is_short(role->expressions[index])) {
+                packaged[count] = &role->expressions[index];
+                available[count++] = name;
+            }
+        } else {
+#if DESKBOT_PROCEDURAL_FACE
+            const auto* clip = deskbot_face::FindProceduralClip(name);
+            if (clip && !clip->loop) available[count++] = name;
+#else
+            const auto& pack = state->face->pack;
+            const int clip_index = pack.Find(name);
+            if (clip_index >= 0 && !pack.GetClip(unsigned(clip_index)).loop) available[count++] = name;
+#endif
+        }
+    }
+    if (!count && role && !role->expressions[0].loop && is_short(role->expressions[0])) {
+        packaged[0] = &role->expressions[0];
+        available[count++] = kSemanticNames[0];
+    }
+    if (!count) return nullptr;
+    const unsigned selected = choice % count;
+    const char* name = available[selected];
+    esp_err_t result = ESP_OK;
+    bool started = false;
+    if (role) {
+        state->semantic = 0;
+        state->sequence.PlayOnce(*packaged[selected], role->expressions[0]);
+        result = Start(*state);
+        started = true;
+    } else {
+        started = FaceRequest(*state, name, true, result);
+    }
+    return started && result == ESP_OK ? name : nullptr;
+}
+#endif
 bool Cancel(emote_handle_t handle) {
 #if DESKBOT_LAYERED_FACE
     Lock lock(handle);

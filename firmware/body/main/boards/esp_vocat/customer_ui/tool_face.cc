@@ -11,6 +11,29 @@
 
 namespace deskbot_tool_face {
 namespace {
+void Pill(lv_obj_t* object, unsigned fill, lv_opa_t pressed_opacity) {
+    // Tool pages create widgets under the LVGL lock.
+    static lv_style_t shape, pressed;
+    static bool initialized = false;
+    if (!initialized) {
+        lv_style_init(&shape);
+        lv_style_set_bg_opa(&shape, LV_OPA_COVER);
+        lv_style_set_radius(&shape, LV_RADIUS_CIRCLE);
+        lv_style_init(&pressed);
+        lv_style_set_opa(&pressed, DESKBOT_TOOL_PILL_PRESSED_OPACITY);
+        initialized = true;
+    }
+    lv_obj_remove_style_all(object);
+    lv_obj_add_style(object, &shape, LV_PART_MAIN);
+    if (pressed_opacity == DESKBOT_TOOL_PILL_PRESSED_OPACITY) {
+        lv_obj_add_style(object, &pressed, LV_STATE_PRESSED);
+    } else {
+        lv_obj_set_style_opa(object, pressed_opacity, LV_STATE_PRESSED);
+    }
+    lv_obj_set_style_bg_color(object, lv_color_hex(fill), 0);
+    lv_obj_remove_flag(object, LV_OBJ_FLAG_SCROLLABLE);
+}
+
 constexpr lv_image_dsc_t sources[] = {
     Art(kWoodfishBackgroundPixels, kWoodfishBackgroundWidth, kWoodfishBackgroundHeight, LV_COLOR_FORMAT_RGB565),
     Art(kMemoBackground, DESKBOT_MEMO_ART_SIZE, DESKBOT_MEMO_ART_SIZE, LV_COLOR_FORMAT_RGB565),
@@ -73,6 +96,35 @@ lv_draw_buf_t* CachedBackground(lv_obj_t* page, BackgroundKind kind) {
 }
 #endif
 }  // namespace
+
+lv_obj_t* Button(lv_obj_t* parent, const deskbot_tool_scene::Object& spec,
+                 unsigned fill, unsigned ink, int surface_height) {
+    auto* button = lv_button_create(parent);
+    auto* surface = button;
+    if (surface_height > 0) {
+        lv_obj_remove_style_all(button);
+        lv_obj_remove_flag(button, LV_OBJ_FLAG_SCROLLABLE);
+        // Clock controls keep the surface first and the label second for page updates.
+        surface = lv_obj_create(button);
+    }
+    Pill(surface, fill, spec.pressed_opacity);
+    Place(button, spec);
+    if (surface_height > 0) {
+        lv_obj_remove_flag(surface, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_set_size(surface, spec.w, surface_height);
+        lv_obj_center(surface);
+        lv_obj_add_event_cb(button, [](lv_event_t* event) {
+            auto* surface = static_cast<lv_obj_t*>(lv_event_get_user_data(event));
+            const auto code = lv_event_get_code(event);
+            if (code == LV_EVENT_PRESSED) lv_obj_add_state(surface, LV_STATE_PRESSED);
+            else if (code == LV_EVENT_RELEASED || code == LV_EVENT_PRESS_LOST) {
+                lv_obj_remove_state(surface, LV_STATE_PRESSED);
+            }
+        }, LV_EVENT_ALL, surface);
+    }
+    lv_obj_center(Label(button, spec.text, ink));
+    return button;
+}
 
 void PreloadBackgrounds(lv_obj_t* parent) {
 #if DESKBOT_N32R16_PROFILE && DESKBOT_BACKGROUND_PRELOAD

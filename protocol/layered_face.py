@@ -86,15 +86,17 @@ def row_encode(pixels, w, h, channels):
     return struct.pack('<'+'I'*len(offsets), *offsets), bytes(payload)
 
 
-def build(source=SOURCE, mirror=None, expected_sha=AFM_SHA):
+def build(source=SOURCE, mirror=None, expected_sha=AFM_SHA, expected_manifest_sha=None):
     source = Path(source)
     manifest_raw = (source/'manifest.json').read_bytes()
     manifest = json.loads(manifest_raw)
     filename = manifest.get('binary', 'face-motion.afm')
-    if Path(filename).name != filename or expected_sha not in (AFM_SHA, CONTINUITY_SHA):
+    if expected_manifest_sha is None:
+        expected_manifest_sha = MANIFEST_SHA.get(expected_sha)
+    if not filename or Path(filename).name != filename or expected_manifest_sha is None:
         raise ValueError('pinned_source_required')
     raw = (source/filename).read_bytes()
-    if (sha(manifest_raw) != MANIFEST_SHA[expected_sha] or sha(raw) != expected_sha
+    if (sha(manifest_raw) != expected_manifest_sha or sha(raw) != expected_sha
             or manifest['binary_sha256'] != expected_sha or raw[:4] != b'AFM1'
             or struct.unpack_from('<III', raw, 4) != (1, len(manifest['sprites']), len(raw)-16)
             or manifest['canvas'] != 480 or manifest['fps'] != FPS):
@@ -172,7 +174,8 @@ def build(source=SOURCE, mirror=None, expected_sha=AFM_SHA):
         len(sprites),sprite_at,len(clips),clip_at,len(keys),key_at,payload_at,len(payload),flags,0,0,0)
     result = header+records+clip_bytes+b''.join(keys)+payload
     report = dict(schema='deskbot.layered_face_build/v1',source_commit=COMMIT if expected_sha==AFM_SHA else None,
-        source_revision='local-contour-20261123' if expected_sha==CONTINUITY_SHA else COMMIT,source_afm_sha256=expected_sha,
+        source_revision='local-contour-20261123' if expected_sha==CONTINUITY_SHA else COMMIT if expected_sha==AFM_SHA else None,
+        source_afm_sha256=expected_sha, source_manifest_sha256=expected_manifest_sha,
         source_files={p.name:sha(p.read_bytes()) for p in sorted(source.iterdir()) if p.is_file()},
         binary_sha256=sha(result),binary_bytes=len(result),canvas=SIDE,master_canvas=480,fps=FPS,
         transition_ms=TRANSITION_MS,semantics=len(clips),keyframes=len(keys),sprites=len(sprites),

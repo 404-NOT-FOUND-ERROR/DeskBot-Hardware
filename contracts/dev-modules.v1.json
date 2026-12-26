@@ -6,21 +6,37 @@
       "name": "本体圆屏与菜单",
       "build_profile": "body-n32r16",
       "sources": {
+        "battery_gauge": "firmware/body/main/boards/esp_vocat/charge.cc",
+        "battery_state": "firmware/body/main/boards/esp_vocat/battery_state.h",
+        "battery_display": "firmware/body/main/boards/esp_vocat/battery_display.cc",
+        "status_events": "firmware/body/main/display/emote_display.cc",
+        "interaction_policy": "firmware/body/main/boards/esp_vocat/customer_ui/interaction_policy.h",
         "canonical_display_scene": "firmware/body/main/boards/esp_vocat/display-menu-layout.json",
         "scene_generator": "firmware/body/scripts/display_menu_layout.py",
         "memo_scene_compiler": "firmware/body/scripts/display_scene.py",
         "gestures_and_pages": "firmware/body/main/boards/esp_vocat/ui_bridge.cc",
         "menu_registration": "firmware/body/main/boards/esp_vocat/customer_ui/alarm_manager.cc",
+        "sip_page": "firmware/body/main/boards/esp_vocat/customer_ui/sip_page.cc",
+        "sip_interface": "firmware/body/main/boards/esp_vocat/customer_ui/sip_page.h",
+        "sip_counter": "firmware/body/main/boards/esp_vocat/customer_ui/sip_counter.h",
+        "sip_store": "firmware/body/main/boards/esp_vocat/customer_ui/sip_store.h",
         "wooden_fish_page": "firmware/body/main/boards/esp_vocat/customer_ui/alarm_muyu.cc",
         "shell_page": "firmware/body/main/boards/esp_vocat/customer_ui/shell_page.cc",
+        "memo_storage": "firmware/body/main/boards/esp_vocat/customer_ui/memo_store.cc",
+        "memo_api": "firmware/body/main/boards/esp_vocat/customer_ui/memo_store.h",
+        "memo_row_order": "firmware/body/main/boards/esp_vocat/customer_ui/memo_rows.h",
         "memo_page": "firmware/body/main/boards/esp_vocat/customer_ui/memo_page.cc",
         "sleep_page": "firmware/body/main/boards/esp_vocat/customer_ui/alarm_sleep_24h.cc",
         "pomodoro_page": "firmware/body/main/boards/esp_vocat/customer_ui/alarm_pomodoro.cc",
         "alarm_reminder_page": "firmware/body/main/boards/esp_vocat/customer_ui/alarm_end.cc",
         "clock_widgets": "firmware/body/main/boards/esp_vocat/customer_ui/clock_face.cc",
+        "shared_widgets": "firmware/body/main/boards/esp_vocat/customer_ui/tool_face.h",
+        "shared_widget_implementation": "firmware/body/main/boards/esp_vocat/customer_ui/tool_face.cc",
+        "clock_widget_interface": "firmware/body/main/boards/esp_vocat/customer_ui/clock_face.h",
         "tool_scene_compiler": "firmware/body/scripts/tool_scenes.py",
         "tool_scene_layout": "firmware/body/main/boards/esp_vocat/display-menu-layout.json",
         "tool_background_cache": "firmware/body/main/boards/esp_vocat/customer_ui/tool_face.cc",
+        "tools_simulation": "scripts/tools_wasm.cc",
         "clock_state": "firmware/body/main/boards/esp_vocat/customer_ui/clock_state.h",
         "home_overlay_resource": "artifacts/layered-face-20261124-r8/assets-8m.bin",
         "wifi_provisioning_prompt": "firmware/body/main/boards/common/wifi_board.cc",
@@ -36,30 +52,53 @@
         "host_display_reader": "protocol/studio_display_query.py"
       },
       "check": [
+        "tests/test_sip_counter.py",
+        "tests/test_battery_status.py",
+        "tests/test_preview_controllers.py",
         "tests/test_display_menu_layout.py",
         "tests/test_alarm_management.py",
         "tests/test_studio_display_query.py",
         "tests/test_display_menu_observation.py",
         "tests/test_display_menu_performance.py",
+        "tests/test_display_menu_contract.py",
         "tests/test_wifi_trial_deployment.py",
         "tests/test_afe_memory_lifecycle.py",
         "tests/test_agent_development.py"
       ],
+      "check_python_imports": ["jsonschema"],
+      "check_inputs": [
+        "tests/cpp/memo_stubs/nvs.h",
+        "tests/host_stubs/esp_log.h",
+        "tests/cpp/sip_counter_test.cc",
+        "scripts/test-expression-e1-26-cpp.py",
+        "tests/cpp/sip_stubs/nvs.h",
+        "scripts/layered-face-preview.js",
+        "protocol/eaf_preview.py",
+        "protocol/studio_resource_package.py",
+        "firmware/body/main/assets/common/muyu.ogg",
+        "artifacts/layered-face-20261124-r8/deskbot-roles.json"
+      ],
       "preview": {
         "design_reference": "docs/round-ui/design-v2.1.html",
         "builder": "scripts/display_menu_preview.py",
+        "preview_compiler": "scripts/build-preview-wasm.py",
         "template": "scripts/display-menu-preview.html",
         "interactions": "scripts/display-menu-preview.js",
         "clock_interactions": "scripts/display-menu-clock-preview.js",
         "home_overlays": "scripts/display-menu-home-preview.js",
+        "memo_adapter": "scripts/memo_wasm.cc",
         "memo_interactions": "scripts/display-menu-memo-preview.js",
         "tool_art": "firmware/body/main/boards/esp_vocat/round-tool-art.json",
         "tool_art_generator": "scripts/render-round-tool-art.cjs",
+        "scene_contract": "scripts/display_menu_contract.py",
+        "browser_runtime": "scripts/browser-runtime.cjs",
         "browser_check": "tests/display-menu-layout-browser.cjs"
       },
       "observation": {
         "runner": "scripts/display_menu_observation.py",
         "performance_summary": "scripts/display_menu_performance.py",
+        "performance_budget": "scripts/performance_budget.py",
+        "performance_limits": "contracts/performance-budget.v1.json",
         "usb_transport": "tools/observe-studio-body-e3a.py",
         "device_touch": "firmware/body/main/boards/esp_vocat/studio_display_lab_input.inc",
         "lvgl_transfer_probe": "protocol/frame_timing_patch.py",
@@ -79,12 +118,19 @@
     {
       "id": "device-memo",
       "name": "桌宠备忘录",
+      "preview_feature": "memo",
       "build_profile": "body-n32r16",
       "sources": {
         "scene": "firmware/body/main/boards/esp_vocat/display-menu-layout.json",
         "scene_compiler": "firmware/body/scripts/display_scene.py",
+        "shared_widgets": "firmware/body/main/boards/esp_vocat/customer_ui/tool_face.h",
+        "shared_widget_implementation": "firmware/body/main/boards/esp_vocat/customer_ui/tool_face.cc",
+        "clock_widget_interface": "firmware/body/main/boards/esp_vocat/customer_ui/clock_face.h",
+        "tool_scene_compiler": "firmware/body/scripts/tool_scenes.py",
         "page": "firmware/body/main/boards/esp_vocat/customer_ui/memo_page.cc",
         "storage": "firmware/body/main/boards/esp_vocat/customer_ui/memo_store.cc",
+        "row_order": "firmware/body/main/boards/esp_vocat/customer_ui/memo_rows.h",
+        "simulation": "scripts/memo_wasm.cc",
         "voice_tools": "firmware/body/main/boards/esp_vocat/customer_ui/memo_tools.cc",
         "menu_registration": "firmware/body/main/boards/esp_vocat/customer_ui/alarm_manager.cc"
       },
@@ -93,9 +139,49 @@
         "page_lifecycle": "firmware/body/main/boards/esp_vocat/ui_bridge.h",
         "voice_protocol": "firmware/body/main/mcp_server.h"
       },
-      "check": ["tests/test_device_memo.py"],
+      "check": [
+        "tests/test_device_memo.py"
+      ],
+      "check_inputs": [
+        "tests/host_stubs/esp_log.h",
+        "tests/cpp/device_memo_test.cc",
+        "tests/memo-replay.cjs",
+        "scripts/tools_wasm.cc",
+        "firmware/body/main/boards/esp_vocat/customer_ui/clock_state.h",
+        "firmware/body/main/boards/esp_vocat/customer_ui/sip_counter.h",
+        "tests/cpp/memo_stubs/nvs.h",
+        "tests/cpp/memo_stubs/lvgl.h",
+        "tests/cpp/memo_stubs/mbedtls/base64.h",
+        "tests/vendor/studio_catalog/cjson/cJSON.c",
+        "tests/vendor/studio_catalog/cjson/cJSON.h",
+        "scripts/test-expression-e1-26-cpp.py",
+        "scripts/browser-runtime.cjs",
+        "scripts/display-menu-preview.js",
+        "scripts/display-menu-clock-preview.js",
+        "scripts/display-menu-home-preview.js",
+        "scripts/layered-face-preview.js",
+        "protocol/eaf_preview.py",
+        "protocol/studio_resource_package.py",
+        "firmware/body/scripts/display_menu_layout.py",
+        "firmware/body/scripts/tool_scenes.py",
+        "firmware/body/main/boards/esp_vocat/round-tool-art.json",
+        "firmware/body/main/assets/common/muyu.ogg",
+        "artifacts/layered-face-20261124-r8/assets-8m.bin",
+        "artifacts/layered-face-20261124-r8/deskbot-roles.json"
+      ],
+      "scenarios": {
+        "memo-capacity": {
+          "title": "备忘录满载时怎样保存",
+          "expectations": [
+            "八条都是待办时，保留原有记录，并提示「备忘录已满」。",
+            "已满且有已完成项时，以新待办替换录入最早的已完成项。",
+            "提交回执丢失时提示待确认，重启后从已提交的存档读回记录。"
+          ]
+        }
+      },
       "preview": {
         "builder": "scripts/display_menu_preview.py",
+        "preview_compiler": "scripts/build-preview-wasm.py",
         "template": "scripts/display-menu-preview.html",
         "interactions": "scripts/display-menu-memo-preview.js",
         "browser_check": "tests/display-menu-layout-browser.cjs"
@@ -132,10 +218,21 @@
         "tests/test_layered_face_continuity.py",
         "tests/test_layered_runtime.py"
       ],
+      "check_python_imports": [
+        "PIL.Image",
+        "jsonschema"
+      ],
       "check_environment": {
         "DESKBOT_LAYERED_ASSET": "artifacts/layered-face-20261124-r8"
       },
       "browser_check": "tests/run_expression_workbench_browser.py",
+      "check_inputs": [
+        "protocol/layered_face.py",
+        "artifacts/layered-face-20261124-r8/assets-8m.bin",
+        "artifacts/layered-face-20261124-r8/deskbot-roles.json",
+        "scripts/browser-runtime.cjs",
+        "tests/expression-pipeline-browser.cjs"
+      ],
       "history": {
         "workflow": "docs/expression-pipeline.md",
         "r8": "docs/expression-continuity-r8.md",
@@ -149,6 +246,8 @@
       "sources": {
         "motion_poses": "assets/procedural-face/motion.json",
         "motion_generator": "scripts/build-procedural-face.py",
+        "role_vocabulary": "firmware/body/main/boards/esp_vocat/studio_role_graph.h",
+        "emotion_actions": "firmware/body/main/display/emote_display.cc",
         "generated_motion_table": "firmware/body/main/boards/esp_vocat/studio_procedural_motion.h",
         "renderer": "firmware/body/main/boards/esp_vocat/studio_procedural_face.inc",
         "display_handoff": "firmware/body/main/boards/esp_vocat/studio_layered_runtime.inc",
@@ -160,7 +259,10 @@
         "player_api": "firmware/body/main/boards/esp_vocat/studio_role_player.h",
         "n32r16_build_adapter": "firmware/body/cmake/deskbot_n32r16.cmake"
       },
-      "check": ["tests/test_procedural_face.py"],
+      "check": [
+        "tests/test_procedural_face.py",
+        "tests/test_layered_face.py::LayeredFaceTests.test_gaze_uses_fresh_direction_and_matching_presentation"
+      ],
       "check_environment": {
         "DESKBOT_LAYERED_ASSET": "artifacts/layered-face-20261124-r8"
       },
@@ -193,6 +295,7 @@
       "check": [
         "tests/test_daily_interaction.py",
         "tests/test_afe_memory_lifecycle.py",
+        "tests/test_printf_portability_guard.py::PrintfPortabilityTests.test_voice_turn_logging_uses_nano_safe_arguments",
         "tests/test_device_memo.py::DeviceMemoTests.test_speech_progress_watchdog_deadline_and_reset",
         "tests/test_display_menu_observation.py::DisplayMenuObservationTests.test_reply_audio_telemetry_is_correlated_to_the_verified_device",
         "tests/test_display_menu_observation.py::DisplayMenuObservationTests.test_malformed_reply_audio_telemetry_is_ignored"
@@ -213,7 +316,17 @@
         "voice_conversation": "firmware/body/main/application.cc",
         "voice_receive_patch": "protocol/udp_receive_stack.py",
         "sound_direction": "firmware/body/main/boards/esp_vocat/audio_analysis.cc",
+        "gaze_filter": "firmware/body/main/boards/esp_vocat/studio_live_gaze.h",
+        "lcd_gaze_completion": "firmware/body/main/boards/esp_vocat/studio_frame_timing.inc",
+        "dock_angle_receiver": "firmware/base/source/software/common_components/control_serial/control_serial.c",
+        "voice_turn_report": "protocol/voice_gaze_turn.py",
+        "trace_reporter": "protocol/interaction_trace.py",
+        "device_identity": "firmware/body/main/boards/esp_vocat/studio_device_link.h",
+        "voice_audio": "firmware/body/main/audio/audio_service.cc",
         "touch_gaze": "firmware/body/main/boards/esp_vocat/ui_bridge.cc",
+        "interaction_policy": "firmware/body/main/boards/esp_vocat/customer_ui/interaction_policy.h",
+        "interaction_ticket": "firmware/body/main/boards/esp_vocat/interaction_ticket.h",
+        "alarm_reminder_page": "firmware/body/main/boards/esp_vocat/customer_ui/alarm_end.cc",
         "head_touch": "firmware/body/main/boards/esp_vocat/touch_sensor.cc",
         "base_heartbeat": "firmware/body/main/boards/esp_vocat/base_control.cc",
         "base_expression_build_patch": "protocol/base_insert_expression.py",
@@ -232,7 +345,11 @@
         "tests/test_daily_interaction.py",
         "tests/test_base_insert_expression.py",
         "tests/test_head_touch_wifi.py",
-        "tests/test_wifi_expression.py"
+        "tests/test_wifi_expression.py",
+        "tests/test_layered_face.py::LayeredFaceTests.test_gaze_uses_fresh_direction_and_matching_presentation",
+        "tests/test_display_menu_observation.py::DisplayMenuObservationTests.test_native_adapter_uses_existing_input_and_session",
+        "tests/test_voice_gaze_turn.py",
+        "tests/test_interaction_trace.py"
       ],
       "check_environment": {
         "DESKBOT_LAYERED_ASSET": "artifacts/layered-face-20261124-r8"
@@ -240,7 +357,96 @@
       "history": {
         "module_workflow": "docs/agent-development.md",
         "touch_regression": "docs/body-touch-wifi.md",
-        "device_regression": "docs/display-menu-device.md"
+        "device_regression": "docs/display-menu-device.md",
+        "voice_turn_trial": "docs/voice-gaze-turn.md"
+      },
+      "check_inputs": [
+        "docs/esp-design/interaction-trace-examples.json"
+      ],
+      "scenarios": {
+        "head-touch": {
+          "title": "摸一下，表情回应",
+          "precondition": "回到主页待机，采集窗口内只轻触头顶一次。",
+          "expectations": ["头顶触摸进入本体回调。", "短表情派发后，在圆屏观察实际回应。"],
+          "trace_steps": [
+            {"id": "head_press", "label": "头顶按下", "owner": "触摸回调", "source": "head_touch"},
+            {"id": "expression_dispatch", "label": "短表情派发", "owner": "表情播放器", "source": "display_ownership"},
+            {"id": "screen_observation", "label": "圆屏回应", "owner": "现场观察", "source": "display_ownership"}
+          ]
+        },
+        "touch-chat": {
+          "title": "三连触，开始聊天",
+          "precondition": "回到主页待机，在 1.5 秒内轻触并完全松开三次，只做一组。",
+          "expectations": ["三次触摸识别为一个开聊手势。", "唤醒进入小智聆听后，现场说一句话核对声音。"],
+          "trace_steps": [
+            {"id": "head_press", "label": "三次按下", "owner": "触摸回调", "source": "head_touch"},
+            {"id": "head_gesture", "label": "三连触识别", "owner": "触摸手势", "source": "head_touch"},
+            {"id": "wake_request", "label": "小智唤醒", "owner": "应用会话", "source": "voice_conversation"},
+            {"id": "listening", "label": "进入聆听", "owner": "应用会话", "source": "voice_conversation"},
+            {"id": "voice_observation", "label": "现场开聊", "owner": "现场观察", "source": "voice_audio"}
+          ]
+        },
+        "voice-turn": {
+          "title": "从侧面开口，眼睛与底座跟过来",
+          "precondition": "主页聆听时，从标记的左侧或右侧说一句话；本体和 C61 日志来自同一轮单次转向。",
+          "expectations": ["对应眼动帧完成送屏后，本体调用角度接口。", "按角度与顺序核对底座日志，在现场观察眼睛与实际起转。"],
+          "trace_steps": [
+            {"id": "lateral_direction", "label": "侧向方向", "owner": "双麦方向跟踪", "source": "sound_direction"},
+            {"id": "eye_frame", "label": "眼动帧送屏", "owner": "显示完成回执", "source": "lcd_gaze_completion"},
+            {"id": "angle_api", "label": "本体角度请求", "owner": "声源联动", "source": "sound_direction"},
+            {"id": "base_receipt", "label": "底座接收", "owner": "C61 UART", "source": "dock_angle_receiver"},
+            {"id": "base_execution", "label": "电机函数完成", "owner": "C61 电机控制", "source": "dock_angle_receiver"},
+            {"id": "physical_observation", "label": "先看后转", "owner": "现场观察", "source": "dock_angle_receiver"}
+          ]
+        }
+      },
+      "observation": {
+        "voice_gaze_trial": "scripts/voice-gaze-turn.py",
+        "interaction_trace": "scripts/interaction_trace.py"
+      }
+    },
+    {
+      "id": "sensor-lab",
+      "name": "IMU、Wi-Fi CSI 与近场相认实验",
+      "build_profile": "body-n32r16",
+      "sources": {
+        "imu_csi_sampler": "firmware/body/main/boards/esp_vocat/sensor_lab.cc",
+        "usb_experiment_commands": "firmware/body/main/boards/esp_vocat/studio_usb_session.h",
+        "build_options": "scripts/idf-build.py",
+        "build_configuration": "firmware/body/main/CMakeLists.txt",
+        "capture_tool": "scripts/sensor_lab.py",
+        "capture_contract": "protocol/studio_sensor_lab.py",
+        "offline_replay": "scripts/csi_replay.py",
+        "lcd_dma_policy": "protocol/lcd_spi_short_dma.py",
+        "offline_replay_inputs": "contracts/csi-replay.v1.json",
+        "offline_replay_view": "scripts/csi-replay.html"
+      },
+      "interfaces": {
+        "bmi270_bus": "firmware/body/main/boards/esp_vocat/config.h",
+        "usb_sensor_protocol": "protocol/studio_usb_session.py",
+        "firmware_sampler": "firmware/body/main/boards/esp_vocat/sensor_lab.h"
+      },
+      "check": [
+        "tests/test_sensor_lab.py",
+        "tests/test_csi_replay.py",
+        "tests/test_display_psram_e3f9d2.py::PsramDisplayTests.test_reserved_lcd_color_slots_keep_pixels_intact_when_runtime_dma_allocations_fail"
+      ],
+      "preview": {
+        "offline_report": "artifacts/csi-replay/index.html"
+      },
+      "browser_check": "tests/run_csi_replay_browser.py",
+      "check_inputs": [
+        "scripts/browser-runtime.cjs",
+        "tests/csi-replay-browser.cjs",
+        "scripts/serve-deskbot-shell-workbench.py",
+        "artifacts/csi-replay/report.json",
+        "tests/cpp/psram_display_dma_harness.c"
+      ],
+      "history": {
+        "experiment_procedure": "docs/sensor-lab.md",
+        "architecture": "docs/firmware-performance-architecture.md",
+        "device_identity": "docs/agent-development.md",
+        "voice_baseline": "docs/voice-handoff.md"
       }
     }
   ]

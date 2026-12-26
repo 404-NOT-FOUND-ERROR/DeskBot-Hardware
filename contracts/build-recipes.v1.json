@@ -1,0 +1,45 @@
+{
+  "schema": "deskbot.build_recipes/v1",
+  "recipes": [
+    {
+      "id": "daily",
+      "name": "日常固件",
+      "description": "全实时表情、帧时限调度和日常工具，使用本机配对配置。",
+      "profile": "body-n32r16",
+      "pairing": "local",
+      "features": {
+        "procedural_face": true,
+        "frame_deadline": true,
+        "display_lab": false,
+        "memo_first_open": false
+      }
+    },
+    {
+      "id": "diagnostic",
+      "name": "设备诊断固件",
+      "description": "在日常功能上启用 USB 固定触控和送屏观测，使用本机配对配置。",
+      "profile": "body-n32r16",
+      "pairing": "local",
+      "features": {
+        "procedural_face": true,
+        "frame_deadline": true,
+        "display_lab": true,
+        "memo_first_open": false
+      }
+    },
+    {
+      "id": "offline-ci",
+      "name": "CI 回环构建",
+      "description": "编译诊断功能和喝水计数样板，使用回环配对核对固件产物。",
+      "profile": "body-n32r16",
+      "pairing": "loopback",
+      "features": {
+        "sample_pages": true,
+        "procedural_face": true,
+        "frame_deadline": true,
+        "display_lab": true,
+        "memo_first_open": false
+      }
+    }
+  ]
+}

@@ -7,7 +7,7 @@
 
 namespace deskbot_face {
 namespace {
-constexpr uint32_t kTransitionMs = 360;
+constexpr uint32_t kTransitionMs = kProceduralTransitionMs;
 constexpr float kProceduralSide = 360.f;
 
 float PClamp(float value, float minimum = 0, float maximum = 1) {
@@ -228,7 +228,7 @@ std::array<unsigned, 3> BackgroundChannels(const ProceduralPose& pose) {
 
 bool ProceduralFace::Init() {
     *this = ProceduralFace{};
-    clip_ = FindProceduralClip("idle");
+    clip_ = FindProceduralClip(kProceduralIdleSemantic);
     if (!clip_) return false;
     current_ = 0;
     phase_ = Phase::Idle;
@@ -242,20 +242,21 @@ bool ProceduralFace::Request(const char* semantic, bool replay) {
     if (!initialized_ || !semantic) return false;
     const auto* target = FindProceduralClip(semantic);
     if (!target) return false;
-    const char* names[] = {"idle", "shocked", "happy", "confused", "look_around", "listening", "thinking",
-        "surprised", "question", "winking", "beat_swing", "funny", "loving", "embarrassed", "delicious",
-        "silly", "angry", "insert", "eat", "tried", "relaxed", "confident", "sad", "crying", "laughing",
-        "look_left", "look_right", "neutral", "sleepy"};
-    unsigned semantic_id = 0;
-    for (unsigned i = 0; i < sizeof(names)/sizeof(names[0]); ++i)
-        if (!std::strcmp(names[i], semantic)) semantic_id = i;
-    const bool continuous = target->loop || !std::strcmp(semantic,"thinking") || !std::strcmp(semantic,"sleepy");
+    const auto semantic_id = FindProceduralSemantic(semantic);
+    if (semantic_id >= kProceduralSemanticCount) return false;
+    const bool continuous = target->loop || ProceduralContinuous(semantic_id);
     if (!replay && target == clip_ && phase_ != Phase::Exit) {
+        // A shared loop can be in the blend back to its first key. Switching
+        // to the one-shot alias here must exit from the displayed pose.
+        if (!continuous && phase_ == Phase::Body && clock_ >= target->keys[target->count - 1].ms) {
+            Begin(FindProceduralClip(kProceduralReturnSemantic), 0, Phase::Exit);
+            return true;
+        }
         current_ = semantic_id;
         loop_ = continuous;
         return true;
     }
-    if (target == FindProceduralClip("idle")) {
+    if (target == FindProceduralClip(kProceduralIdleSemantic)) {
         if (phase_ == Phase::Idle || phase_ == Phase::Exit) return true;
         loop_ = true;
         Begin(target, 0, Phase::Exit);
@@ -267,7 +268,7 @@ bool ProceduralFace::Request(const char* semantic, bool replay) {
 }
 
 void ProceduralFace::Cancel() {
-    if (initialized_) Request("idle");
+    if (initialized_) Request(kProceduralCancelSemantic);
 }
 
 void ProceduralFace::Begin(const ProceduralClip* target, unsigned semantic, Phase phase) {
@@ -284,7 +285,7 @@ void ProceduralFace::Begin(const ProceduralClip* target, unsigned semantic, Phas
 void ProceduralFace::EvaluateBody() {
     const uint32_t last = clip_->keys[clip_->count-1].ms;
     if (loop_ && !clip_->loop && clock_ >= last) {
-        const float t = PSmooth(float(clock_-last)/360.f);
+        const float t = PSmooth(float(clock_-last)/kTransitionMs);
         ProceduralEye stopped[2]{};
         pose_ = MixPose(clip_->keys[clip_->count-1].pose, clip_->keys[0].pose, t, t, t, 0, stopped);
     } else {
@@ -330,7 +331,7 @@ void ProceduralFace::Advance(uint32_t elapsed_ms) {
     uint32_t remaining = std::min<uint32_t>(elapsed_ms, 60000u);
     while (remaining) {
         const uint32_t duration = phase_ == Phase::Entry || phase_ == Phase::Exit
-                                      ? kTransitionMs : clip_->keys[clip_->count - 1].ms + (loop_ && !clip_->loop ? 360 : 0);
+                                      ? kTransitionMs : clip_->keys[clip_->count - 1].ms + (loop_ && !clip_->loop ? kTransitionMs : 0);
         const uint32_t step = std::min(remaining, duration - clock_);
         clock_ += step;
         remaining -= step;
@@ -342,13 +343,13 @@ void ProceduralFace::Advance(uint32_t elapsed_ms) {
             phase_ = Phase::Body;
             EvaluateBody();
         } else if (phase_ == Phase::Exit) {
-            clip_ = FindProceduralClip("idle");
+            clip_ = FindProceduralClip(kProceduralIdleSemantic);
             current_ = 0;
             phase_ = Phase::Idle;
             EvaluateBody();
         } else if (!loop_) {
             loop_ = true;
-            Begin(FindProceduralClip("idle"), 0, Phase::Exit);
+            Begin(FindProceduralClip(kProceduralReturnSemantic), 0, Phase::Exit);
         }
     }
     if (sample_ms_) {
@@ -370,7 +371,7 @@ void ProceduralFace::DiscardMotionSample() {
 }
 
 bool ProceduralFace::AcceptsGaze() const {
-    return phase_ == Phase::Idle || (phase_ == Phase::Body && clip_ == FindProceduralClip("listening"));
+    return phase_ == Phase::Idle || (phase_ == Phase::Body && ProceduralAcceptsGaze(current_));
 }
 
 void ProceduralFace::SetGaze(GazeOffset gaze) {

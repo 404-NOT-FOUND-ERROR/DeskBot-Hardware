@@ -43,6 +43,7 @@ typedef struct {
     DeskBotGfxPass gfx;
     int64_t face_tick_us;
     int64_t worker_due_us, worker_start_us, worker_draw_us;
+    uint64_t voice_gaze_sample;
 } DeskBotFrameSample;
 
 void deskbot_frame_timing_draw(const DeskBotFrameSample *sample, int64_t started_us);

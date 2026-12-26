@@ -55,6 +55,8 @@ inline void Place(lv_obj_t* object, const deskbot_tool_scene::Object& spec) {
 
 void Background(lv_obj_t* page, BackgroundKind kind);
 void PreloadBackgrounds(lv_obj_t* parent);
+lv_obj_t* Button(lv_obj_t* parent, const deskbot_tool_scene::Object& spec,
+                 unsigned fill, unsigned ink, int surface_height = 0);
 
 inline void Surface(lv_obj_t* page, unsigned color = DESKBOT_TOOL_SURFACE) {
     lv_obj_remove_style_all(page);
@@ -62,25 +64,6 @@ inline void Surface(lv_obj_t* page, unsigned color = DESKBOT_TOOL_SURFACE) {
     lv_obj_set_style_bg_color(page, lv_color_hex(color), 0);
     lv_obj_set_style_bg_opa(page, LV_OPA_COVER, 0);
     lv_obj_remove_flag(page, LV_OBJ_FLAG_SCROLLABLE);
-}
-
-inline void Pill(lv_obj_t* button, unsigned fill) {
-    // Round tool pages create their widgets serially under the LVGL lock.
-    static lv_style_t shape, pressed;
-    static bool initialized = false;
-    if (!initialized) {
-        lv_style_init(&shape);
-        lv_style_set_bg_opa(&shape, LV_OPA_COVER);
-        lv_style_set_radius(&shape, LV_RADIUS_CIRCLE);
-        lv_style_init(&pressed);
-        lv_style_set_opa(&pressed, DESKBOT_TOOL_PILL_PRESSED_OPACITY);
-        initialized = true;
-    }
-    lv_obj_remove_style_all(button);
-    lv_obj_add_style(button, &shape, LV_PART_MAIN);
-    lv_obj_add_style(button, &pressed, LV_STATE_PRESSED);
-    lv_obj_set_style_bg_color(button, lv_color_hex(fill), 0);
-    lv_obj_remove_flag(button, LV_OBJ_FLAG_SCROLLABLE);
 }
 
 }  // namespace deskbot_tool_face

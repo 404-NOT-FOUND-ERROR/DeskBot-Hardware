@@ -10,6 +10,7 @@
 #include <atomic>
 #include <mutex>
 #include <deque>
+#include <functional>
 #include <memory>
 
 #include "protocol.h"
@@ -55,7 +56,8 @@ public:
     void StartListening();
     void StopListening();
     void Reboot();
-    void WakeWordInvoke(const std::string& wake_word);
+    // The guard runs on the app queue, then again after a blocking connection.
+    void WakeWordInvoke(const std::string& wake_word, std::function<bool(bool after_open)> guard);
     bool UpgradeFirmware(Ota& ota, const std::string& url = "");
     bool CanEnterSleepMode();
     void SendMcpMessage(const std::string& payload);
@@ -92,7 +94,7 @@ private:
     TaskHandle_t main_event_loop_task_handle_ = nullptr;
 
     void OnWakeWordDetected();
-    void HandleVoiceWake(const std::string& wake_word);
+    void HandleVoiceWake(const std::string& wake_word, const std::function<bool(bool)>& guard = {});
     void CheckNewVersion(Ota& ota);
     void CheckAssetsVersion();
     void ShowActivationCode(const std::string& code, const std::string& message);

@@ -18,10 +18,10 @@ def prepare(folder, host, port, device, character, graph, role, revision=None, *
         or not re.fullmatch(r"[a-f0-9]{64}", graph)
         or revision is not None and (type(revision) is not int or not 0 <= revision <= 9007199254740991)):
         raise ValueError("invalid_expression_binding")
-    result = touch.prepare(folder, host, port, lab=lab)
+    result = touch.prepare(folder, host, port, lab=lab, device=device)
     path = folder / "receiver.json"
     config = json.loads(path.read_bytes())
-    config.update(schema="deskbot.expression-wifi-config.v1", device_id=device, character_id=character,
+    config.update(schema="deskbot.expression-wifi-config.v1", character_id=character,
                   graph_sha256=graph, role_id=role, role_revision=revision)
     path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
     previous = folder / "head_touch_wifi.local.h"

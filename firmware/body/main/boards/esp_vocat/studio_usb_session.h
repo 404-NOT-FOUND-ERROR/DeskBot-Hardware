@@ -30,6 +30,9 @@
 #endif
 #include "studio_display_lab.h"
 #endif
+#ifdef DESKBOT_SENSOR_LAB_ENABLE
+#include "sensor_lab.h"
+#endif
 
 namespace deskbot_studio_session {
 constexpr char kSchema[] = "deskbot.studio_session/v1";
@@ -184,6 +187,9 @@ public:
     }
     void Disconnect() {
         active_ = false; expired_ = false;
+#ifdef DESKBOT_SENSOR_LAB_ENABLE
+        deskbot_sensor_lab::Stop();
+#endif
 #ifdef DESKBOT_DISPLAY_LAB_ENABLE
         deskbot_display_lab::CancelTouch();
 #endif
@@ -205,6 +211,9 @@ public:
         last_time_ = now;
         if (active_ && now - last_activity_ >= kLeaseMs) {
             active_ = false; expired_ = true;
+#ifdef DESKBOT_SENSOR_LAB_ENABLE
+            deskbot_sensor_lab::Stop();
+#endif
 #ifdef DESKBOT_DISPLAY_LAB_ENABLE
             deskbot_display_lab::CancelTouch();
 #endif
@@ -230,6 +239,9 @@ public:
                 ++epoch_;
                 std::snprintf(session_, sizeof(session_), "session-%s-%" PRIu32, boot_ + 5, epoch_);
                 std::memcpy(nonce_, request.client_nonce, std::strlen(request.client_nonce) + 1);
+#ifdef DESKBOT_SENSOR_LAB_ENABLE
+                deskbot_sensor_lab::Stop();
+#endif
 #ifdef DESKBOT_DISPLAY_LAB_ENABLE
                 deskbot_display_lab::CancelTouch();
                 touch_queued_ = false;
@@ -241,6 +253,10 @@ public:
         } else if (!std::strcmp(request.operation, "ping") || !std::strcmp(request.operation, "close")
                    || deskbot_body_network::Operation(request.operation)
                    || deskbot_body_credentials::Operation(request.operation)
+#ifdef DESKBOT_SENSOR_LAB_ENABLE
+                   || !std::strcmp(request.operation, deskbot_sensor_lab::kStartOperation)
+                   || !std::strcmp(request.operation, "sensor.stop")
+#endif
 #if CONFIG_DESKBOT_STUDIO_CATALOG_ENABLE
                    || catalog_query
 #endif
@@ -262,6 +278,9 @@ public:
             else if (!active_) reason = expired_ ? "lease_expired" : "session_closed";
             else if (!std::strcmp(request.operation, "close")) {
                 active_ = false; expired_ = false;
+#ifdef DESKBOT_SENSOR_LAB_ENABLE
+                deskbot_sensor_lab::Stop();
+#endif
 #ifdef DESKBOT_DISPLAY_LAB_ENABLE
                 deskbot_display_lab::CancelTouch();
 #endif
@@ -278,6 +297,19 @@ public:
                 } else {
                     reason = "touch_unavailable";
                 }
+            }
+#endif
+#ifdef DESKBOT_SENSOR_LAB_ENABLE
+            else if (!std::strcmp(request.operation, deskbot_sensor_lab::kStartOperation)) {
+                reason = deskbot_sensor_lab::Start(request.request_id);
+                if (!std::strcmp(reason, "sensor_started")) {
+                    state = "ready";
+                    last_activity_ = now;
+                }
+            } else if (!std::strcmp(request.operation, "sensor.stop")) {
+                deskbot_sensor_lab::Stop();
+                last_activity_ = now;
+                state = "ready"; reason = "sensor_stopping";
             }
 #endif
             else if (deskbot_body_network::Operation(request.operation)) {

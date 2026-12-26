@@ -1,6 +1,7 @@
 #include "memo_page.h"
 
 #include "application.h"
+#include "memo_rows.h"
 #include "memo_store.h"
 #include "system_info.h"
 #include "tool_face.h"
@@ -26,7 +27,7 @@ constexpr int kLabelWidth = scene::kMemoList.w - kLabelX - kRowInset;
 // UI state is owned by LVGL. Storage work runs on the application queue.
 EXT_RAM_BSS_ATTR Snapshot shown;
 std::array<lv_obj_t*, kCapacity> rows{}, markers{}, labels{};
-std::array<const Note*, kCapacity> displayed{};
+Rows displayed{};
 lv_obj_t *list, *summary, *empty, *scroll_arc, *confirm, *detail;
 constexpr int kScrollHalfAngle = DESKBOT_TOOL_MEMO_FACE_SCROLL_HALF_ANGLE;
 constexpr int kScrollSweep = kScrollHalfAngle * 2;
@@ -97,30 +98,25 @@ void Render(Status status = Status::Ok) {
     const auto scroll = lv_obj_get_scroll_y(list);
     std::size_t row = 0;
     std::size_t remaining = 0;
-    displayed.fill(nullptr);
-    // The stored array is oldest first. Reverse each group without copying notes.
-    for (bool done : {false, true}) {
-        for (std::size_t i = shown.count; i > 0; --i) {
-            const auto& note = shown.notes[i - 1];
-            if (note.done != done) continue;
-            remaining += !done;
-            displayed[row] = &note;
-            char text[kMaxTextBytes + 1];
-            DisplayText(note, text);
-            const int line_height = lv_font_get_line_height(&font_puhui_14_1);
-            lv_point_t size;
-            lv_text_get_size(&size, text, &font_puhui_14_1, 0, 0, kLabelWidth, LV_TEXT_FLAG_NONE);
-            lv_obj_set_height(labels[row], LV_CLAMP(line_height, size.y, 2 * line_height));
-            lv_label_set_text(labels[row], text);
-            lv_obj_set_style_text_color(labels[row], lv_color_hex(done ? DESKBOT_TOOL_MUTED : DESKBOT_TOOL_TEXT), 0);
-            lv_obj_set_style_text_decor(labels[row], done ? LV_TEXT_DECOR_STRIKETHROUGH : LV_TEXT_DECOR_NONE, 0);
-            lv_obj_set_style_bg_opa(markers[row], done ? LV_OPA_COVER : LV_OPA_TRANSP, 0);
-            lv_obj_set_style_border_color(markers[row], lv_color_hex(done ? DESKBOT_TOOL_MEMO : 0xffffff), 0);
-            lv_obj_set_style_border_opa(markers[row], done ? LV_OPA_COVER : LV_OPA_20, 0);
-            lv_label_set_text_static(markers[row], done ? LV_SYMBOL_OK : "");
-            lv_obj_remove_flag(rows[row], LV_OBJ_FLAG_HIDDEN);
-            ++row;
-        }
+    OrderRows(shown, displayed);
+    for (; row < shown.count; ++row) {
+        const auto& note = *displayed[row];
+        const bool done = note.done;
+        remaining += !done;
+        char text[kMaxTextBytes + 1];
+        DisplayText(note, text);
+        const int line_height = lv_font_get_line_height(&font_puhui_14_1);
+        lv_point_t size;
+        lv_text_get_size(&size, text, &font_puhui_14_1, 0, 0, kLabelWidth, LV_TEXT_FLAG_NONE);
+        lv_obj_set_height(labels[row], LV_CLAMP(line_height, size.y, 2 * line_height));
+        lv_label_set_text(labels[row], text);
+        lv_obj_set_style_text_color(labels[row], lv_color_hex(done ? DESKBOT_TOOL_MUTED : DESKBOT_TOOL_TEXT), 0);
+        lv_obj_set_style_text_decor(labels[row], done ? LV_TEXT_DECOR_STRIKETHROUGH : LV_TEXT_DECOR_NONE, 0);
+        lv_obj_set_style_bg_opa(markers[row], done ? LV_OPA_COVER : LV_OPA_TRANSP, 0);
+        lv_obj_set_style_border_color(markers[row], lv_color_hex(done ? DESKBOT_TOOL_MEMO : 0xffffff), 0);
+        lv_obj_set_style_border_opa(markers[row], done ? LV_OPA_COVER : LV_OPA_20, 0);
+        lv_label_set_text_static(markers[row], done ? LV_SYMBOL_OK : "");
+        lv_obj_remove_flag(rows[row], LV_OBJ_FLAG_HIDDEN);
     }
     for (; row < rows.size(); ++row) lv_obj_add_flag(rows[row], LV_OBJ_FLAG_HIDDEN);
     const bool available = status == Status::Ok || status == Status::Missing;
@@ -300,12 +296,9 @@ void CreateWidgets(lv_obj_t* page) {
     Place(detail, scene::kMemoDetail);
     lv_label_set_long_mode(detail, LV_LABEL_LONG_DOT);
     const auto add_button = [](const scene::Object& spec) {
-        auto* button = lv_button_create(confirm);
-        deskbot_tool_face::Pill(button, spec.primary ? DESKBOT_TOOL_MEMO : DESKBOT_TOOL_TRACK);
-        Place(button, spec);
-        lv_obj_center(Label(button, spec.text,
-                            spec.primary ? DESKBOT_TOOL_SURFACE : DESKBOT_TOOL_TEXT));
-        return button;
+        return deskbot_tool_face::Button(confirm, spec,
+                                         spec.primary ? DESKBOT_TOOL_MEMO : DESKBOT_TOOL_TRACK,
+                                         spec.primary ? DESKBOT_TOOL_SURFACE : DESKBOT_TOOL_TEXT);
     };
     DESKBOT_BIND_MEMO_CANCEL(add_button(scene::kMemoCancel), page);
     DESKBOT_BIND_MEMO_REMOVE(add_button(scene::kMemoRemove), page);

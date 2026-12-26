@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 from contextlib import contextmanager
+from datetime import datetime, timezone
 import hashlib
 import ipaddress
 import json
@@ -18,6 +19,9 @@ import sys
 import tempfile
 
 from build_log import ROOT, WORK, clean_log, diagnose, excerpt, new_run, print_excerpt, write_json
+
+sys.path.insert(0, str(ROOT))
+from scripts.build_recipes import CATALOG, firmware_python, load_recipes, resolve_recipe, verify_build_report
 
 
 SOURCE = ROOT / "firmware/body"
@@ -151,7 +155,8 @@ def n32r16_preflight() -> dict:
     }
 
 
-def daily_sdkconfig() -> bytes:
+def daily_sdkconfig(sensor_lab: str | None = None) -> bytes:
+    from protocol.studio_sensor_lab import effective_overrides
     from protocol.storage_octal import parse_config
 
     inputs = (SOURCE / DEFAULTS, DAILY_RELEASE / "sdkconfig.defaults", DAILY_RELEASE / "sdkconfig.daily")
@@ -163,6 +168,11 @@ def daily_sdkconfig() -> bytes:
                 "CONFIG_FLASHMODE_QIO", "CONFIG_APP_COMPILE_TIME_DATE", "CONFIG_BOOTLOADER_COMPILE_TIME_DATE"):
         config[key] = "n"
     config["CONFIG_PARTITION_TABLE_FILENAME"] = config["CONFIG_PARTITION_TABLE_CUSTOM_FILENAME"]
+    if sensor_lab == "csi":
+        # Kconfig migrates the legacy alias to the same option.
+        config.pop("CONFIG_ESP32_WIFI_CSI_ENABLED", None)
+    for key, value in effective_overrides(sensor_lab).items():
+        config[f"CONFIG_{key}"] = ("y" if value else "n") if type(value) is bool else str(value)
     return ("\n".join(f"# {key} is not set" if value == "n" else f"{key}={value}"
                       for key, value in config.items()) + "\n").encode("utf-8")
 
@@ -267,6 +277,8 @@ def build_action(action: str, project: Path, output: Path, env: dict, report: di
         command += ["-N32R16PatchScript", str(ROOT / "scripts/prepare-n32r16-display.py")]
         if report["display_lab"]:
             command.append("-DisplayLab")
+        if report.get("sample_pages"):
+            command.append("-SamplePages")
         if report.get("memo_first_open"):
             command.append("-MemoFirstOpen")
         if report.get("procedural_face"):
@@ -275,6 +287,8 @@ def build_action(action: str, project: Path, output: Path, env: dict, report: di
             command.append("-FrameDeadline")
         if report.get("efc_happy_directory"):
             command += ["-EfcHappyDirectory", report["efc_happy_directory"]]
+        if report.get("sensor_lab"):
+            command += ["-SensorLab", report["sensor_lab"]]
     result = subprocess.run(command, env=env, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
     if result.returncode:
         raise StepFailed(result.returncode)
@@ -327,7 +341,8 @@ def archive_outputs(output: Path, artifacts: list[Path], run: Path) -> dict:
         snapshot.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(artifact, snapshot)
         records[relative.as_posix()] = {
-            "path": str(snapshot), "bytes": snapshot.stat().st_size, "sha256": digest(snapshot),
+            "path": str(snapshot), "archive_path": snapshot.relative_to(run).as_posix(),
+            "bytes": snapshot.stat().st_size, "sha256": digest(snapshot),
         }
     return records
 
@@ -339,7 +354,8 @@ def build(report: dict, env: dict, lock: dict, log, run: Path) -> None:
     cache = DAILY_CACHE if daily else CACHE
     with cache_lock(cache):
         project, output = (cache / "p", cache / "b") if daily else (cache / "project", cache / "build")
-        report["stage"] = "prepare"
+        if report["stage"] != "prepare":
+            progress(report, run, "prepare")
         motion_header = None
         if daily and report.get("procedural_face"):
             motion_header, report["procedural_face_generation"] = generate_procedural_face_motion(run, log)
@@ -350,7 +366,7 @@ def build(report: dict, env: dict, lock: dict, log, run: Path) -> None:
             build_inputs.update({item["path"]: item["sha256"]
                                  for item in (generation["input"], generation["generator"])})
         shared = runpy.run_path(str(ROOT / "scripts/build-expression-e1-26-body.py"))
-        sdkconfig = daily_sdkconfig() if daily else (project / DEFAULTS).read_bytes()
+        sdkconfig = daily_sdkconfig(report.get("sensor_lab")) if daily else (project / DEFAULTS).read_bytes()
         if daily:
             write_input(project / DAILY_PARTITIONS, (DAILY_RELEASE / "partitions.csv").read_bytes())
         report["config_sha256"] = hashlib.sha256(sdkconfig).hexdigest()
@@ -376,10 +392,13 @@ def build(report: dict, env: dict, lock: dict, log, run: Path) -> None:
                                                   "studio_emote_pipeline.inc", "touch_sensor.cc"}})
             stage_daily_credentials(project, run / "wifi")
         configure_inputs = {"idf_revision": report["idf_revision"], "idf_path": env["IDF_PATH"],
+                            "sdkconfig_sha256": report["config_sha256"],
                             "inputs": inputs, "files": sorted(hashes),
                             "display_lab": report.get("display_lab", False), "procedural_face": report.get("procedural_face", False),
                             "frame_deadline": report.get("frame_deadline", False),
-                            "memo_first_open": report.get("memo_first_open", False)}
+                            "memo_first_open": report.get("memo_first_open", False),
+                            "sample_pages": report.get("sample_pages", False),
+                            "sensor_lab": report.get("sensor_lab")}
         if report.get("efc_happy_directory"):
             configure_inputs["efc_happy_directory"] = report["efc_happy_directory"]
             configure_inputs["efc_happy_sha256"] = report["efc_happy_sha256"]
@@ -392,7 +411,7 @@ def build(report: dict, env: dict, lock: dict, log, run: Path) -> None:
             stamp.unlink(missing_ok=True)
             output.mkdir(parents=True, exist_ok=True)
             (output / "sdkconfig").write_bytes(sdkconfig)
-            report["stage"] = "configure"
+            progress(report, run, "configure")
             build_action("Configure", project, output, env, report, log)
             shared["quote_image_effects_link_path"](output, project)
 
@@ -410,9 +429,9 @@ def build(report: dict, env: dict, lock: dict, log, run: Path) -> None:
         else:
             check_config(output / "sdkconfig")
         stamp.write_text(key, encoding="utf-8")
-        report["stage"] = "build"
+        progress(report, run, "build")
         build_action("Build", project, output, env, report, log)
-        report["stage"] = "verification"
+        progress(report, run, "verification")
         verify_lock()
         artifacts = verify_outputs(output, project, env, daily=daily)
         if daily:
@@ -535,7 +554,14 @@ def verify_daily_configuration(output: Path, report: dict, *, include_boot: bool
         config = json.loads(raw)
         effective_octal_config(config, 32)
         records[name] = hashlib.sha256(raw).hexdigest()
-        if records[name] != accepted[name]["sha256"]:
+        comparable = raw
+        if name == CONFIG_JSON and report.get("sensor_lab") == "csi":
+            # Allow exactly the app-side CSI option. Preserve the baseline
+            # hashes for bootloader config and every other generated setting.
+            comparable, edits = re.subn(rb'("ESP_WIFI_CSI_ENABLED"[ \t]*:[ \t]*)true\b', rb'\g<1>false', raw)
+            if edits != 1 or config.get("ESP_WIFI_CSI_ENABLED") is not True:
+                raise ValueError("CSI is missing from the effective app configuration")
+        if hashlib.sha256(comparable).hexdigest() != accepted[name]["sha256"]:
             raise ValueError(f"effective configuration differs from the accepted N32R16 baseline: {name}")
     report["effective_config"] = records
     return accepted
@@ -546,6 +572,7 @@ def verify_daily_artifacts(output: Path, env: dict, report: dict, hashes: dict,
     from firmware.body.scripts import display_menu_layout as layout
     from protocol.storage_capacity import image_facts
     from protocol.studio_app_deployment import PARTITION, START
+    from protocol.studio_sensor_lab import effective_overrides
 
     accepted = verify_daily_configuration(output, report, include_boot=True)
     protected = {name: digest(output / name) == accepted[name]["sha256"] for name in PROTECTED}
@@ -573,13 +600,26 @@ def verify_daily_artifacts(output: Path, env: dict, report: dict, hashes: dict,
         raise ValueError("the built display layout differs from the checked scene")
     compiled = [Path(row["file"]).resolve() for row in json.loads((output / "compile_commands.json").read_bytes())]
     report["compiled_replacements"] = {}
-    for name in ("esp_udp.cc", "lv_mem_core_clib.c", "lvgl_bridge_v9.c"):
+    replacement_sources = []
+    for name in ("esp_udp.cc", "lv_mem_core_clib.c", "lvgl_bridge_v9.c", "esp_lcd_panel_io_spi.c"):
         replacement = (output / "deskbot-display" / name).resolve()
         if [path for path in compiled if path.name == name] != [replacement]:
             raise ValueError(f"expected only the generated {name} in the compile database")
         report["compiled_replacements"][name] = {
             "path": f"deskbot-display/{name}", "sha256": digest(replacement),
         }
+        replacement_sources.append(replacement)
+    from protocol import lcd_spi_short_dma
+
+    lcd_driver = output / "deskbot-display/esp_lcd_panel_io_spi.c"
+    expected_driver = lcd_spi_short_dma.driver(
+        (Path(env["IDF_PATH"]) / lcd_spi_short_dma.SDK_SOURCE).read_bytes(),
+        reserve_color_dma=report.get("sensor_lab") == "csi")
+    if lcd_driver.read_bytes() != expected_driver:
+        raise ValueError("compiled LCD DMA policy differs from the selected experiment")
+    report["lcd_color_dma"] = {"reserved_at_startup": report.get("sensor_lab") == "csi",
+                               "bytes_per_slot": 2048 if report.get("sensor_lab") == "csi" else None,
+                               "queue_depth": 2}
     nm = report["toolchain"]["build_tools"]["nm"]["path"]
     symbols = subprocess.check_output([nm, "-C", str(elf)], env=env).decode("utf-8", errors="replace")
     required = ("deskbot_body_wifi::(anonymous namespace)::Run", "deskbot_body_credentials::Handle",
@@ -590,7 +630,18 @@ def verify_daily_artifacts(output: Path, env: dict, report: dict, hashes: dict,
                 "deskbot_memo::RegisterTools", "deskbot_memo::CreatePage", "deskbot_memo::Remove",
                 "lv_malloc_core", "heap_caps_malloc_prefer", "heap_caps_realloc_prefer")
     missing = [name for name in required if name not in symbols]
+    if ("deskbot_sip::CreatePage(" in symbols) != bool(report.get("sample_pages")):
+        raise ValueError("compiled sample pages differ from the selected recipe")
     has_display_lab = "deskbot_display_lab::" in symbols
+    sensor_lab = report.get("sensor_lab")
+    if ("deskbot_sensor_lab::Start(" in symbols) != bool(sensor_lab):
+        raise ValueError("sensor experiment differs from the selected build mode")
+    if sensor_lab:
+        drivers = {"imu": ("bmi270_sensor_create",), "csi": ("esp_wifi_set_csi",),
+                   "peer": ("esp_now_init", "esp_now_register_recv_cb", "esp_now_send")}
+        if any(not any(line.endswith(" " + driver) for line in symbols.splitlines())
+               for driver in drivers[sensor_lab]):
+            raise ValueError("sensor experiment driver was not linked")
     has_display_tools = "alarm_pomodoro_start_diagnostic_minute" in symbols
     has_presentation_timing = all(name in symbols for name in
                                   ("deskbot_display_lab_lvgl_done", "deskbot_display_lab_gfx_done"))
@@ -617,11 +668,12 @@ def verify_daily_artifacts(output: Path, env: dict, report: dict, hashes: dict,
     profiles = run / "wifi"
     work = profiles / "expression/build"
     work.mkdir()
-    records = archive_outputs(output, [table], run)
+    records = archive_outputs(output, [table, *replacement_sources], run)
     for path, sha in ((app, facts["sha256"]), (elf, elf_sha)):
         candidate = work / path.name
         shutil.copy2(path, candidate)
-        records[path.name] = {"path": str(candidate), "bytes": candidate.stat().st_size, "sha256": sha}
+        records[path.name] = {"path": str(candidate), "archive_path": candidate.relative_to(run).as_posix(),
+                              "bytes": candidate.stat().st_size, "sha256": sha}
     for channel in ("expression", "touch"):
         path = profiles / channel / "receiver.json"
         profile = json.loads(path.read_bytes())
@@ -630,6 +682,7 @@ def verify_daily_artifacts(output: Path, env: dict, report: dict, hashes: dict,
     # This receipt is compatible with the existing App-only installer. Source
     # records omit the generated headers that carry the local Wi-Fi pair.
     evidence = {
+        "sample_pages": report.get("sample_pages", False),
         "edition": "E3f-9d.7-network-settings", "lab": profile["lab"], "app_elf_sha256": elf_sha,
         "app": {"bytes": len(image), "sha256": facts["sha256"]}, "protected_equal": protected,
         "effective_config_equal": True, "flash": "32MB", "psram_mode": "octal", "worker_stack_bytes": 6144,
@@ -640,33 +693,86 @@ def verify_daily_artifacts(output: Path, env: dict, report: dict, hashes: dict,
         "memo_first_open": report.get("memo_first_open", False),
         "emote_strip_rows": 60, "emote_pipeline": True,
         "frame_deadline": report.get("frame_deadline", False), "lcd_short_dma": True,
+        "lcd_color_dma": report["lcd_color_dma"],
         "face_raster": True, "procedural_face": report.get("procedural_face", False), "display_menu_scene_sha256": report["layout"]["scene_sha256"],
         "display_menu_layout_sha256": report["layout"]["header_sha256"], "resources": report["resources"],
         "baseline_build_report_sha256": digest(DAILY_REFERENCE), "device_written": False,
         "physical_expression_verified": False, "source_sha256": hashes,
     }
+    if sensor_lab:
+        evidence["sensor_lab"] = sensor_lab
+    if overrides := effective_overrides(sensor_lab):
+        evidence["effective_config_overrides"] = overrides
     if report.get("efc_happy_directory"):
         evidence["efc_happy_sha256"] = report["efc_happy_sha256"]
     if "procedural_face_generation" in report:
         evidence["procedural_face_generation"] = report["procedural_face_generation"]
+    for key in ("recipe", "recipe_catalog_sha256", "task_run_id"):
+        if key in report:
+            evidence[key] = report[key]
     receipt = work / "report.json"
     write_json(receipt, evidence)
-    records["report.json"] = {"path": str(receipt), "bytes": receipt.stat().st_size, "sha256": digest(receipt)}
+    records["report.json"] = {"path": str(receipt), "archive_path": receipt.relative_to(run).as_posix(),
+                              "bytes": receipt.stat().st_size, "sha256": digest(receipt)}
     report.update(app_elf_sha256=elf_sha, app_headroom_bytes=headroom, artifacts=records,
                   display_presentation_timing=has_presentation_timing)
 
 
+def progress(report: dict, run: Path, stage: str) -> None:
+    report["stage"] = stage
+    report.setdefault("progress", []).append({"stage": stage, "started_at": datetime.now(timezone.utc).isoformat()})
+    write_json(run / "report.json", report)
+    print(f"{report['run']} · {stage}", flush=True)
+
+
+def loopback_profile(run: Path) -> Path:
+    resource = json.loads((R8 / "report.json").read_bytes())
+    binding = run / "loopback-binding.json"
+    write_json(binding, {
+        "schema": "deskbot.expression-wifi-config.v1",
+        "host": "127.0.0.1",
+        "device_id": "device-" + "0" * 32,
+        "character_id": "lab",
+        "graph_sha256": resource["graph_sha256"],
+        "role_id": resource["role_ids"][0],
+        "role_revision": None,
+        "lab": True,
+    })
+    paired = runpy.run_path(str(ROOT / "scripts/prepare-body-wifi.py"))
+    path = run / "loopback-pair"
+    paired["prepare"](path, binding, network_settings=True)
+    return path
+
+
 def execute(action: str, profile: str, *, wifi_profile: Path | None = None, display_lab: bool = False,
             memo_first_open: bool = False, procedural_face: bool = False, frame_deadline: bool = False,
-            component_cache: Path | None = None, efc_happy_directory: Path | None = None) -> int:
-    run = new_run("build-runs", action)
+            component_cache: Path | None = None, efc_happy_directory: Path | None = None,
+            sensor_lab: str | None = None, recipe: dict | None = None,
+            run_directory: Path | None = None, task_run_id: str | None = None) -> int:
+    run = run_directory if run_directory is not None else new_run("build-runs", action)
     raw, clean = run / "raw.log", run / "clean.log"
     report = {"schema": "deskbot.idf_build/v1", "run": run.name, "action": action,
               "profile": profile, "stage": "preflight", "raw_log": str(raw), "clean_log": str(clean),
-              "frame_deadline": frame_deadline}
+              "frame_deadline": frame_deadline, "state": "running"}
+    if recipe is not None:
+        if profile != recipe["profile"]:
+            raise ValueError("build profile differs from the recipe")
+        report.update(recipe=recipe, recipe_catalog_sha256=digest(CATALOG))
+        report.update(recipe["features"])
+        procedural_face = recipe["features"]["procedural_face"]
+        frame_deadline = recipe["features"]["frame_deadline"]
+        display_lab = recipe["features"]["display_lab"]
+        memo_first_open = recipe["features"]["memo_first_open"]
+    if task_run_id is not None:
+        report["task_run_id"] = task_run_id
     exit_code = 0
-    with raw.open("wb", buffering=0) as log:
+    with raw.open("xb", buffering=0) as log:
+        progress(report, run, "preflight")
         try:
+            if recipe is not None and (sensor_lab or efc_happy_directory):
+                raise ValueError("use the explicit profile entry for sensor and EFC experiments")
+            if recipe is not None and recipe["pairing"] == "loopback" and wifi_profile is not None:
+                raise ValueError("the loopback recipe generates its own pairing")
             info, env, lock = preflight(log, profile)
             report.update(info)
             if action == "build":
@@ -677,12 +783,25 @@ def execute(action: str, profile: str, *, wifi_profile: Path | None = None, disp
                     report["efc_happy_directory"] = str(folder)
                     report["efc_happy_sha256"] = {name: digest(folder / name) for name in EFC_HAPPY_INPUTS}
                 if profile == PROFILE:
-                    report["stage"] = "prepare"
+                    progress(report, run, "prepare")
                     report["display_lab"] = display_lab
+                    if sensor_lab:
+                        report["sensor_lab"] = sensor_lab
                     report["memo_first_open"] = memo_first_open
                     report["procedural_face"] = procedural_face
                     report["frame_deadline"] = frame_deadline
-                    report.update(prepare_daily_profile(wifi_profile, run, report["release_target"]))
+                    if recipe is not None and recipe["pairing"] == "loopback":
+                        with tempfile.TemporaryDirectory(prefix="loopback-", dir=run) as scratch:
+                            lab_profile = loopback_profile(Path(scratch))
+                            report.update(prepare_daily_profile(lab_profile, run, report["release_target"]))
+                    else:
+                        if wifi_profile is None:
+                            raise ValueError("N32R16 build requires --wifi-profile")
+                        report.update(prepare_daily_profile(wifi_profile, run, report["release_target"]))
+                        if recipe is not None:
+                            staged = json.loads((run / "wifi/expression/receiver.json").read_bytes())
+                            if staged["lab"] is not False:
+                                raise ValueError("the local recipe requires a device pairing with lab=false")
                 build(report, env, lock, log, run)
         except StepFailed as error:
             exit_code = error.returncode
@@ -696,7 +815,8 @@ def execute(action: str, profile: str, *, wifi_profile: Path | None = None, disp
     clean.write_text(contents, encoding="utf-8", newline="\n")
     diagnostic = diagnose(contents.splitlines()) if exit_code else None
     warning_count = sum("warning:" in line.lower() for line in contents.splitlines())
-    report.update(exit_code=exit_code, warning_count=warning_count, diagnostic=diagnostic)
+    report.update(exit_code=exit_code, warning_count=warning_count, diagnostic=diagnostic,
+                  state="failed" if exit_code else "passed", finished_at=datetime.now(timezone.utc).isoformat())
     write_json(run / "report.json", report)
     print(f"{profile} {action} {'failed' if exit_code else 'passed'} · {report['stage']}"
           f" · {warning_count} warnings")
@@ -735,10 +855,14 @@ def main() -> int:
     sys.path.insert(0, str(ROOT))
     parser = argparse.ArgumentParser(description=__doc__)
     subcommands = parser.add_subparsers(dest="action", required=True)
+    subcommands.add_parser("recipes", help="print the shared build recipe catalog")
     doctor = subcommands.add_parser("doctor")
     build_command = subcommands.add_parser("build")
     for command in (doctor, build_command):
-        command.add_argument("--profile", choices=(PROFILE, PUBLIC_PROFILE), default=PROFILE)
+        command.add_argument("--profile", choices=(PROFILE, PUBLIC_PROFILE))
+        command.add_argument("--recipe", choices=tuple(load_recipes()), help="use a declared build configuration")
+        command.add_argument("--run-id", help="use an allocated, empty build-runs directory")
+        command.add_argument("--task-run-id", help="associate this report with a dev-task run")
     build_command.add_argument("--wifi-profile", type=Path, help="paired local expression/touch profile")
     build_command.add_argument("--procedural-face", action="store_true", help="render role emotions from live geometry")
     build_command.add_argument("--frame-deadline", action="store_true",
@@ -748,8 +872,12 @@ def main() -> int:
                                help="create memo widgets on first visit for the memory comparison")
     build_command.add_argument("--component-cache", type=Path, help="optional unmodified managed_components directory")
     build_command.add_argument("--efc-happy-directory", type=Path, help="EFC happy body clip and pinned S3 decoder files")
+    from protocol.studio_sensor_lab import MODES
+    build_command.add_argument("--sensor-lab", choices=MODES, help="enable one USB sensor experiment")
     inspect_run = subcommands.add_parser("inspect")
     inspect_run.add_argument("--run", default="latest")
+    verify_run = subcommands.add_parser("verify", help="recheck the artifacts archived by one exact build run")
+    verify_run.add_argument("--run", required=True)
     analyze = subcommands.add_parser("analyze")
     analyze.add_argument("--log", type=Path, required=True)
     for command in (inspect_run, analyze):
@@ -759,26 +887,78 @@ def main() -> int:
         command.add_argument("--context", default=3, type=int, choices=range(0, 11),
                              metavar="0–10")
     args = parser.parse_args()
-    if args.action == "doctor":
-        return execute(args.action, args.profile)
+    if args.action == "recipes":
+        print(json.dumps(list(load_recipes().values()), ensure_ascii=False, indent=2))
+        return 0
+    if args.action == "verify":
+        if not re.fullmatch(r"build-[a-z0-9_]+", args.run):
+            verify_run.error("an exact build run ID is required")
+        try:
+            path = WORK / "build-runs" / args.run / "report.json"
+            result = verify_build_report(path)
+        except (OSError, ValueError, KeyError) as error:
+            verify_run.exit(1, f"Artifact verification error: {error}\n")
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
+    run_directory = None
+    recipe = None
+    if args.action in {"doctor", "build"}:
+        recipe = resolve_recipe(args.recipe) if args.recipe else None
+        if recipe is not None and args.profile is not None and args.profile != recipe["profile"]:
+            parser.error("--profile differs from --recipe")
+        args.profile = recipe["profile"] if recipe else args.profile or PROFILE
+        if args.task_run_id and not re.fullmatch(r"task-[a-z0-9_]{8}", args.task_run_id):
+            parser.error("invalid task run ID")
+        if args.run_id:
+            if not re.fullmatch(args.action + r"-[a-z0-9_]{8}", args.run_id):
+                parser.error("invalid allocated run ID")
+            run_directory = WORK / "build-runs" / args.run_id
+            if not run_directory.is_dir() or any(run_directory.iterdir()):
+                parser.error("--run-id must name an allocated, empty build-runs directory")
     if args.action == "build":
-        if args.profile == PROFILE and args.wifi_profile is None:
+        if recipe is not None:
+            if recipe["pairing"] == "loopback" and args.wifi_profile is not None:
+                build_command.error("the loopback recipe generates its own pairing")
+            if args.sensor_lab or args.efc_happy_directory:
+                build_command.error("sensor and EFC experiments use the explicit --profile build entry")
+            for name, enabled in recipe["features"].items():
+                if getattr(args, name, False) and not enabled:
+                    build_command.error(f"--{name.replace('_', '-')} differs from --recipe {args.recipe}")
+                setattr(args, name, enabled)
+        loopback = recipe is not None and recipe["pairing"] == "loopback"
+        if args.profile == PROFILE and args.wifi_profile is None and not loopback:
             build_command.error("N32R16 build requires --wifi-profile")
         if args.memo_first_open and not args.display_lab:
             build_command.error("--memo-first-open requires --display-lab")
+        if args.sensor_lab and args.profile != PROFILE:
+            build_command.error("--sensor-lab requires the N32R16 profile")
         if args.frame_deadline and args.profile != PROFILE:
             build_command.error("--frame-deadline requires the N32R16 profile")
         if args.profile == PUBLIC_PROFILE and (args.wifi_profile or args.display_lab or args.procedural_face or args.frame_deadline or args.efc_happy_directory):
             build_command.error("--wifi-profile, --display-lab and --efc-happy-directory are for N32R16 builds")
+    if args.action in {"doctor", "build"}:
+        try:
+            interpreter = firmware_python()
+            if Path(interpreter) != Path(sys.executable):
+                return subprocess.call([interpreter, "-B", str(Path(__file__).resolve()), *sys.argv[1:]])
+        except (OSError, ValueError, subprocess.CalledProcessError) as error:
+            detail = getattr(error, "stderr", None) or str(error)
+            parser.exit(1, f"ESP-IDF Python lookup failed: {detail.strip()}\n")
+        if args.action == "doctor":
+            return execute(args.action, args.profile, recipe=recipe,
+                           run_directory=run_directory, task_run_id=args.task_run_id)
         return execute(args.action, args.profile, wifi_profile=args.wifi_profile, display_lab=args.display_lab,
                        memo_first_open=args.memo_first_open, procedural_face=args.procedural_face,
                        frame_deadline=args.frame_deadline,
-                       component_cache=args.component_cache, efc_happy_directory=args.efc_happy_directory)
+                       component_cache=args.component_cache, efc_happy_directory=args.efc_happy_directory,
+                       sensor_lab=args.sensor_lab, recipe=recipe,
+                       run_directory=run_directory, task_run_id=args.task_run_id)
     if args.action == "inspect":
         runs = WORK / "build-runs"
         if args.run == "latest":
             # A run becomes inspectable after its report has been written.
-            completed = list(runs.glob("build-*/report.json"))
+            completed = [path for path in runs.glob("build-*/report.json")
+                         if "exit_code" in json.loads(path.read_bytes())]
             if not completed:
                 parser.error("no completed build run")
             receipt = max(completed, key=lambda entry: entry.stat().st_mtime_ns)
@@ -789,8 +969,13 @@ def main() -> int:
         if not receipt.is_file():
             parser.error(f"no completed run with ID {args.run}")
         path = receipt.with_name("clean.log")
+        if not path.is_file():
+            path = receipt.with_name("raw.log")
         if args.grep is None and not args.full:
             report = json.loads(receipt.read_bytes())
+            if "exit_code" not in report:
+                print(f"{report['run']} running · {report['stage']} · {report['raw_log']}")
+                return 0
             state = "failed" if report["exit_code"] else "passed"
             print(f"{report['profile']} {report['action']} {state} · {report['stage']}"
                   f" · {report['warning_count']} warnings")

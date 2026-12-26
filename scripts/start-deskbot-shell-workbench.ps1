@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([int]$Port = 8779, [switch]$Preview, [ValidateSet('characters', 'shells', 'capture', 'connection')][string]$View = 'characters', [string]$BodyNetworkProfile, [string]$InstalledPackage)
+param([int]$Port = 8779, [switch]$Preview, [ValidateSet('overview', 'editor', 'library', 'roles', 'characters', 'shells', 'capture', 'connection', 'publish')][string]$View = 'overview', [string]$BodyNetworkProfile, [string]$InstalledPackage, [string]$ExpressionBaselineRun)
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 if ($Preview -and -not $PSBoundParameters.ContainsKey('Port')) { $Port = 8780 }
@@ -47,6 +47,16 @@ try {
     if ($BodyNetworkProfile) {
         $resolvedProfile = (Resolve-Path -LiteralPath $BodyNetworkProfile).Path
         $serverArgs += @('--body-network-profile', ('"' + $resolvedProfile + '"'))
+    }
+    $activePath = Join-Path $root 'tmp/expression-projects/active.json'
+    if ((-not $InstalledPackage -or -not $ExpressionBaselineRun) -and (Test-Path -LiteralPath $activePath)) {
+        $active = Get-Content -LiteralPath $activePath -Raw | ConvertFrom-Json
+        if (-not $InstalledPackage) { $InstalledPackage = $active.package }
+        if (-not $ExpressionBaselineRun) { $ExpressionBaselineRun = $active.run }
+    }
+    if ($ExpressionBaselineRun) {
+        $resolvedRun = (Resolve-Path -LiteralPath $ExpressionBaselineRun).Path
+        $serverArgs += @('--expression-baseline-run', ('"' + $resolvedRun + '"'))
     }
     if ($InstalledPackage) {
         $resolvedPackage = (Resolve-Path -LiteralPath $InstalledPackage).Path

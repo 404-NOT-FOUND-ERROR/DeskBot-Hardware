@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import struct
 import subprocess
+import tempfile
 import unittest
 
 from protocol.layered_face import ROOT,AFM_SHA,sha,package
@@ -19,13 +20,18 @@ class LayeredFaceTests(unittest.TestCase):
         spec=importlib.util.spec_from_file_location('face_compiler',ROOT/'scripts/test-expression-e1-26-cpp.py')
         helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
         command,kind=helper.find_compiler()
-        cls.out=ROOT/'tmp'/ASSET.name/'native';cls.out.mkdir(parents=True,exist_ok=True)
+        scratch = ROOT / 'tmp'
+        scratch.mkdir(exist_ok=True)
+        output = tempfile.TemporaryDirectory(dir=scratch, prefix=f'{ASSET.name}-native-')
+        cls.addClassCleanup(output.cleanup)
+        cls.out=Path(output.name)
         cls.exe=cls.out/'face.exe'
         command+=['c++'] if kind=='zig-c++' else []
         cls.reference=cls.out/'face-reference.exe'
         for exe,flags in ((cls.exe,[]),(cls.reference,['-DDESKBOT_FACE_REFERENCE_MASKS=1'])):
             result=subprocess.run(command+['-O2','-std=c++17','-Wall','-Wextra','-Werror','-UNDEBUG','-I',str(BOARD),
-                *flags,str(ROOT/'tests/cpp/layered_face_test.cc'),'-o',str(exe)],capture_output=True,text=True,timeout=180)
+                '-DDESKBOT_FACE_RASTER=1',*flags,str(ROOT/'tests/cpp/layered_face_test.cc'),'-o',str(exe)],
+                capture_output=True,text=True,timeout=180)
             if result.returncode: raise RuntimeError(result.stdout+result.stderr)
         cls.raw=(ASSET/'face-motion.dfm').read_bytes()
         cls.report=json.loads((ASSET/'report.json').read_bytes())
@@ -64,6 +70,20 @@ class LayeredFaceTests(unittest.TestCase):
         result=self.run_native('damage-suite')
         self.assertEqual(result['damage_frames'],29*9)
         self.assertGreater(result['partial_frames'],29)
+
+    def test_retarget_preserves_movement_and_current_frame(self):
+        result = self.run_native('retarget-suite')
+        self.assertTrue(result['retarget'])
+        self.assertEqual(result['cadences'], 4)
+        self.assertGreater(result['validated_redraws'], 0)
+
+    def test_gaze_uses_fresh_direction_and_matching_presentation(self):
+        result = self.run_native('gaze-suite')
+        self.assertTrue(result['gaze'])
+        self.assertEqual(result['pupil_gaze'], bool(self.report.get('flags', 0) & 1))
+
+    def test_rgb_transition_and_wide_strips(self):
+        self.assertEqual(self.run_native('background-suite')['color_sequences'], 24)
 
     def test_mirror_change_interrupt_and_cancel_continuity(self):
         raw=bytearray(self.raw)

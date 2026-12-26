@@ -10,7 +10,7 @@ import unittest
 
 from protocol import expression_control as contract
 from protocol import studio_usb_session as session
-from tests.studio_source_config import select_config_branch, legacy_emote_owner
+from tests.studio_source_config import select_config_branch, legacy_ui_bridge_owner, legacy_emote_owner
 
 ROOT = Path(__file__).resolve().parents[1]
 MAIN = ROOT / 'firmware/body/main'
@@ -374,6 +374,8 @@ inline int mbedtls_sha256(const unsigned char* data, size_t size, unsigned char*
                 self.assertIn(old[name], {hashlib.sha256(value).hexdigest() for value in variants})
             else:
                 text=select_config_branch(source.decode('utf-8').replace('\r\n','\n'), 'DESKBOT_ROLE_PLAYER_ENABLE', False)
+                if name == 'main/boards/esp_vocat/ui_bridge.cc':
+                    text = legacy_ui_bridge_owner(text)
                 self.assertIn(old[name], {hashlib.sha256(value.encode()).hexdigest()
                     for value in (text,text.replace('\n','\r\n'))})
 

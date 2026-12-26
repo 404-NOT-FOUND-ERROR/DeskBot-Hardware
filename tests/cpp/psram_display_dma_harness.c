@@ -46,8 +46,14 @@ typedef struct { int id; dma_ctx_t *dma_ctx; bus_attr_t *bus_attr; } spi_host_t;
 typedef struct { void *user; size_t length,rxlength; const void *tx_buffer; void *rx_buffer;
                  uint32_t flags; uint8_t tx_data[4],rx_data[4]; } spi_transaction_t;
 typedef struct { spi_transaction_t *trans; const uint32_t *buffer_to_send; uint32_t *buffer_to_rcv; } spi_trans_priv_t;
-typedef struct { spi_transaction_t base; struct {int dc_gpio_level,en_trans_done_cb;} flags; } lcd_spi_trans_descriptor_t;
+typedef struct {
+    spi_transaction_t base;
+    struct { int dc_gpio_level, en_trans_done_cb; } flags;
+    uint8_t *color_tx;
+} lcd_spi_trans_descriptor_t;
 typedef struct { int unused; } esp_lcd_panel_io_t;
+typedef int esp_lcd_spi_bus_handle_t;
+typedef int spi_host_device_t;
 typedef struct {
     esp_lcd_panel_io_t base;
     void *spi_dev;
@@ -55,6 +61,7 @@ typedef struct {
     size_t num_trans_inflight,queue_size;
     lcd_spi_trans_descriptor_t trans_pool[2];
     size_t spi_trans_max_bytes,lcd_cmd_bits;
+    uint8_t *short_tx;
 } esp_lcd_panel_io_spi_t;
 
 typedef struct { void *ptr,*backing; size_t bytes; uint32_t caps; } allocation_t;
@@ -63,7 +70,9 @@ static _Alignas(64) uint8_t source[262272], received[262272];
 static uint8_t *begin;
 static size_t total, transferred, count, head, internal_requests, external_requests, freed, cache_syncs, done, queue_attempts;
 static size_t fail_queue_at;
+#ifndef DESKBOT_RESERVED_COLOR_DMA
 static size_t content_cases;
+#endif
 static bool fail_internal=true,fail_external=false,source_external=true;
 static spi_transaction_t *queued[2];
 static spi_trans_priv_t private_desc[2];
@@ -120,11 +129,28 @@ static void release_buffer(void *p) {
 #include "psram_dma_release.inc"
 #undef free
 
+#ifdef DESKBOT_RESERVED_COLOR_DMA
+#define ESP_LOGI(...) ((void)0)
+static size_t reserve_attempts, fail_reserve_at;
+static void *spi_bus_dma_memory_alloc(spi_host_device_t bus_id, size_t bytes, uint32_t caps) {
+    assert(bus_id == 2 && caps == MALLOC_CAP_INTERNAL);
+    if (++reserve_attempts == fail_reserve_at) return NULL;
+    return heap_caps_aligned_alloc(4, bytes, caps | MALLOC_CAP_DMA);
+}
+#define free release_buffer
+#include "reserved_color_dma.inc"
+#undef free
+#endif
+
 static esp_err_t spi_device_acquire_bus(void *dev,unsigned wait) { (void)dev;(void)wait;return ESP_OK; }
 static esp_err_t spi_device_release_bus(void *dev) { (void)dev;return ESP_OK; }
 static void spi_lcd_prepare_cmd_buffer(esp_lcd_panel_io_spi_t *obj,int *cmd) { (void)obj;(void)cmd; }
 static esp_err_t spi_device_polling_transmit(void *dev,spi_transaction_t *t) {
-    (void)dev;(void)t;assert(count==0);return ESP_OK;
+    (void)dev;(void)t;assert(count==0);
+#ifdef DESKBOT_RESERVED_COLOR_DMA
+    assert(t->tx_buffer == io.short_tx && io.short_tx);
+#endif
+    return ESP_OK;
 }
 static esp_err_t spi_device_get_trans_result(void *dev,spi_transaction_t **out,unsigned wait) {
     (void)dev;(void)wait;
@@ -161,7 +187,11 @@ static esp_err_t spi_device_queue_trans(void *dev,spi_transaction_t *t,unsigned 
 static void drain(void) {
     while(count) {spi_transaction_t *t=NULL;assert(spi_device_get_trans_result(NULL,&t,0)==ESP_OK);--io.num_trans_inflight;}
     assert(io.num_trans_inflight==0);
-    for(size_t i=0;i<8;i++) assert(!allocations[i].ptr);
+    for (size_t i = 0; i < 8; ++i) {
+        void *buffer = allocations[i].ptr;
+        assert(!buffer || buffer == io.short_tx || buffer == io.trans_pool[0].color_tx ||
+               buffer == io.trans_pool[1].color_tx);
+    }
 }
 static void reset(size_t bytes,size_t offset,bool direct,size_t alignment) {
     assert(count==0);
@@ -173,6 +203,7 @@ static void reset(size_t bytes,size_t offset,bool direct,size_t alignment) {
     for(size_t i=0;i<bytes;i++) begin[i]=(uint8_t)((i*31+13)%251);
     memset(received,0,bytes);
 }
+#ifndef DESKBOT_RESERVED_COLOR_DMA
 static void successful_send(size_t bytes,size_t offset,size_t alignment) {
     reset(bytes,offset,true,alignment);
     assert(panel_io_spi_tx_color(&io.base,0x32002c00,begin,bytes)==ESP_OK);
@@ -213,3 +244,60 @@ int main(void) {
     printf("psram_dma_native_passed: %zu full-content cases; baseline failure, allocation failure, queue recovery, completion lifetime\n",content_cases);
     return 0;
 }
+#else
+static void release_color_path(void) {
+    lcd_spi_free_color_buffers(&io);
+    release_buffer(io.short_tx);
+    for (size_t index = 0; index < 8; ++index) assert(!allocations[index].ptr);
+}
+
+static void reserve_color_path(void) {
+    fail_internal = false;
+    reserve_attempts = fail_reserve_at = 0;
+    io.short_tx = spi_bus_dma_memory_alloc(2, sizeof(uint32_t), MALLOC_CAP_INTERNAL);
+    assert(io.short_tx && lcd_spi_reserve_color_buffers(2, &io) == ESP_OK);
+    assert(io.spi_trans_max_bytes == 2048);
+    assert(io.trans_pool[0].color_tx && io.trans_pool[1].color_tx);
+    assert(io.trans_pool[0].color_tx != io.trans_pool[1].color_tx);
+    internal_requests = 0;
+    fail_internal = true;
+}
+
+int main(void) {
+    const size_t sizes[] = {2, 2050, 5760, 43200, 259200};
+    for (size_t index = 0; index < sizeof(sizes) / sizeof(sizes[0]); ++index) {
+        reset(sizes[index], 2, false, 1);
+        reserve_color_path();
+        assert(panel_io_spi_tx_color(&io.base, 0x32002c00, begin, total) == ESP_OK);
+        assert(done == 0);
+        drain();
+        assert(transferred == total && done == 1 && memcmp(received, begin, total) == 0);
+        assert(internal_requests == 0 && external_requests == 0);
+        release_color_path();
+    }
+
+    // Two occupied slots survive a rejected third chunk and are reused after drain.
+    reset(11520, 6, false, 1);
+    reserve_color_path();
+    fail_queue_at = 3;
+    assert(panel_io_spi_tx_color(&io.base, 0x32002c00, begin, total) == ESP_ERR_NO_MEM);
+    drain();
+    assert(done == 0 && transferred == 4096 && freed == 0);
+    fail_queue_at = transferred = 0;
+    assert(panel_io_spi_tx_color(&io.base, 0x32002c00, begin, total) == ESP_OK);
+    drain();
+    assert(transferred == total && done == 1 && memcmp(received, begin, total) == 0);
+    assert(internal_requests == 0 && external_requests == 0);
+    release_color_path();
+
+    reset(5760, 0, false, 1);
+    fail_internal = false;
+    reserve_attempts = 0;
+    fail_reserve_at = 2;
+    assert(lcd_spi_reserve_color_buffers(2, &io) == ESP_ERR_NO_MEM);
+    assert(io.trans_pool[0].color_tx && !io.trans_pool[1].color_tx);
+    release_color_path();
+    puts("reserved_color_dma_passed: full pixels, no runtime copies allocated, queue recovery and partial allocation cleanup");
+    return 0;
+}
+#endif

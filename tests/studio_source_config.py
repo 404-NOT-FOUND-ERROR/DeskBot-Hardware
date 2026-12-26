@@ -7,13 +7,16 @@ _DIRECTIVE = re.compile(r"^\s*#\s*(if|ifdef|ifndef|elif|else|endif)\b(.*)$")
 
 def select_config_branch(source, symbol, enabled):
     """Resolve CONFIG_<symbol> conditionals; leave unrelated directives intact."""
-    target = f"CONFIG_{symbol}"
+    return _select_branch(source, f"CONFIG_{symbol}", enabled)
+
+
+def _select_branch(source, target, enabled):
     lines = source.splitlines(keepends=True)
     output = []
     index = 0
     while index < len(lines):
         match = _DIRECTIVE.match(lines[index].rstrip("\r\n"))
-        if not match or match.group(1) != "if" or match.group(2).strip() != target:
+        if not match or match.group(1) not in ("if", "ifdef") or match.group(2).strip() != target:
             output.append(lines[index])
             index += 1
             continue
@@ -62,4 +65,25 @@ def legacy_emote_owner(source):
     source = source[:start] + source[body:].replace(
         "void EmoteDisplay::ApplyEmotion(const char* const emotion, bool replay)",
         "void EmoteDisplay::SetEmotion(const char* const emotion)", 1)
+    return source
+
+
+def legacy_ui_bridge_owner(source):
+    """Project the default UI bridge onto its historical layout."""
+    source = _select_branch(source, "DESKBOT_DISPLAY_LAB_ENABLE", False)
+    source = source.replace(
+        "/* Center icon container for event monitoring */",
+        "/* Center icon container for event monitoring (100x100) */",
+    )
+    source = source.replace(
+        "/* Create center icon container for event monitoring */",
+        "/* Create center icon container (100x100) for event monitoring */",
+    )
+    source = source.replace(
+        "lv_obj_set_size(s_center_icon, DESKBOT_DISPLAY_HOME_CHAT_WIDTH, DESKBOT_DISPLAY_HOME_CHAT_HEIGHT);\n"
+        "    lv_obj_align(s_center_icon, LV_ALIGN_CENTER,\n"
+        "                 DESKBOT_DISPLAY_HOME_CHAT_OFFSET_X, DESKBOT_DISPLAY_HOME_CHAT_OFFSET_Y);",
+        "lv_obj_set_size(s_center_icon, 100, 100);\n"
+        "    lv_obj_align(s_center_icon, LV_ALIGN_CENTER, 0, 0);  /* Center the icon */",
+    )
     return source

@@ -1,15 +1,12 @@
 # DeskBot 固件开发
 
-从 `python scripts/dev-module.py` 查找模块，再用模块 ID 打开对应源码、接口、测试和历史记录。`python scripts/dev-module.py display-menu check` 运行圆屏与菜单的电脑端专项检查。
+从 [ESPDesign](ESPDesign.md) 按需查规则，`python scripts/dev-module.py <模块ID>` 查实现、接口与测试。命令见 [DEVELOPMENT](DEVELOPMENT.md)，进度见[当前主线](docs/project-mainline.md)。
 
-本体默认使用 ESP32-S3 N32R16 配置。用 `python scripts/idf-build.py doctor` 核对环境，再用 `build --wifi-profile <本机配对配置目录>` 增量构建。构建失败时从摘要定位，再用 `inspect --run latest --grep 关键词` 展开相关行。
+- 按用户目标选择调查深度。讨论与只读诊断给出结论和依据。开发任务自主完成研究、计划、实现、验证和必要修正。已明确的选择与授权沿用到对应范围。
+- 模块卡片提供起点。可沿源码、调用方、构建输入与回执跨模块追查，合并验证相互依赖的改动。需要判定原因或比较性能时隔离变量。
+- 优先复用现有状态所有者、控件和生成器。接手时看工作树差异，保护并行的表情、语音与传感器改动。合并方式按实际差异选择。
+- 直接跑受影响的检查。需要交接或候选归档时用 `dev-task.py`，电脑端可连续完成。设备写入遵循已有授权与安装事务，核对身份、范围、NVS、回读和可用回退。
+- 固件合入按[语音交接](docs/voice-handoff.md)保留看门狗、会话清理和实际编译的 UDP 组件。构建、安装、自动观测、实屏及三轮有声问答分别标明同版证据。
+- 中文沟通简洁自然，说明关键选择、验证结果与遗留事项。工作流或公共契约变化时，同步 [ESPDesign 规则与指南](ESPDesign.md#可视化规则)。
 
-合并功能或更换固件底稿时，按[小智语音交接](docs/voice-handoff.md)核对应用会话、实际编译的 UDP 接收组件和同版实机问答。
-
-实时表情查 `realtime-face`，小智会话和回复音频查 `xiaozhi-voice`。交付时按[同版证据汇总](docs/agent-development.md#同版证据汇总)核对构建、安装、自动回归与人工验收。
-
-圆屏排查分别核对页面状态、触摸响应和像素传输。命令、构建配置和本轮验收记录见 [Agent 开发入口](docs/agent-development.md)。项目接续见 [当前开发主线](docs/project-mainline.md)。
-
-圆屏工具以 [360 × 360 设计原稿](docs/round-ui/design-v2.1.html) 为准。在布局 JSON 定义坐标、样式和触区，再用固件预览核对相同参数。专项检查保留关键状态截图，再走构建和实机验收。[圆屏页面规范](docs/display-menu-layout.md#备忘录场景)
-
-性能、显示及模块标准化的后续开发，以[固件架构与性能开发路线](docs/firmware-performance-architecture.md)和同版实机基线接续。
+表情的固件接入和性能诊断见[项目技能](.agents/skills/deskbot-firmware-face/SKILL.md)。圆屏工具以 [360 × 360 原稿](docs/round-ui/design-v2.1.html)和[共享布局](docs/display-menu-layout.md)为准。

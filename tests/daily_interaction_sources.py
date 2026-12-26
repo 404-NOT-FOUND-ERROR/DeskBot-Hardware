@@ -34,8 +34,12 @@ def write_inputs(root: Path, out: Path) -> None:
     include(display, "void EmoteDisplay::SetEmotion(", "    static const std::unordered_map",
             after="}")  # End at the independent actuator mapping.
     include(display, "void EmoteDisplay::SetStatus(", "void EmoteDisplay::ShowNotification(")
-    include(board / "touch_sensor.cc", "static void touch_btn_event_cb(", "#if TOUCH_SLIDER_ENABLED")
+    include(board / "touch_sensor.cc", "static void ScheduleHeadTouchResponse(", "#if TOUCH_SLIDER_ENABLED",
+            before="#if CONFIG_DESKBOT_ROLE_PLAYER_ENABLE && DESKBOT_LAYERED_FACE")
 
+    reminder = board / "customer_ui/alarm_end.cc"
+    include(reminder, "constexpr int kTimer =", "lv_obj_t *page", before="namespace reminder {")
+    include(reminder, "void ShowNext()", "void Snooze(", after="}")
     base = board / "base_control.cc"
     include(base, "            int64_t current_time = esp_timer_get_time()", "            break;",
             "#define DESKBOT_N32R16_PROFILE 1\nvoid BaseControl::ReceiveAlive() {\n"

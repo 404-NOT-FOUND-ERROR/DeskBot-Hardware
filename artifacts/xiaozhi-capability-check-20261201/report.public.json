@@ -1,0 +1,92 @@
+{
+  "schema": "deskbot.xiaozhi-capability-check.v1",
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "scope": "Current client source contracts, isolated host regressions and local service observation",
+  "hardware_head": "4f6bca6",
+  "client_source": {
+    "head": "0d8d4c5",
+    "working_tree_dirty": true,
+    "basis": "Uncommitted local source files; HEAD alone does not reproduce this verification",
+    "live_process_source_match": "not_verified",
+    "sha256": {
+      "apps/deskbot-service/src/xiaozhi-companion.mjs": "3b60fdccc5ab6aa687a7b564183de5bb6cfa5a97f4fb4b698025b91c28146e7c",
+      "apps/deskbot-service/src/companion-desktop.mjs": "d9f1b192cb1f4185b80e152de3400b4e8c779a9099701e2b9de7933b13f54a15",
+      "apps/deskbot-service/src/companion-memory.mjs": "91ac644067cf425ea5250c32c7fcf55be2743d53747e9c095be71621b0280070",
+      "apps/deskbot-service/src/owner-story.mjs": "4170176754c67784e7b6f6d880a876a8e674c0357a138c3fa2e5c865a694a04f",
+      "apps/deskbot-service/test/companion-context.test.mjs": "a382dcdc8a1686f0d79e4d84f798aa284e7d71517c7ea430ddcad719ad89ede8",
+      "apps/deskbot-service/test/companion-desktop.test.mjs": "ad4559d7455b2065f30bc1a5836c97eef3c24d39ff38903974267cb5dcc64d5a",
+      "apps/deskbot-service/test/companion-body.test.mjs": "339f78b6c719603cbe171c786974f4b206fe3dac53a309811394398cf68ccd5b",
+      "apps/deskbot-service/test/owner-story.test.mjs": "809c44011a19b7e411990c48d08a8dbe515c2de6ed30a344cfb26c933ef66a5f"
+    }
+  },
+  "host_regression": {
+    "node_version": "24.22.1",
+    "cwd_relative_to_client": "apps/deskbot-service",
+    "command": "node --test test/companion-context.test.mjs test/companion-desktop.test.mjs test/owner-story.test.mjs test/companion-body.test.mjs",
+    "exit_code": 0,
+    "tests": 27,
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0,
+    "duration_ms": 4908.4174,
+    "data_scope": "Fresh temporary SQLite fixtures and test peers",
+    "coverage": [
+      "Life projection identity, temporal boundaries and partial outages",
+      "One world revision and frozen installation within client text turns",
+      "Same projected facts through HTTP, MCP and client text prompt",
+      "Memory corrections, deletion, device sharing scope and replay",
+      "Explicit voice share transaction failure, retry and SQLite restart",
+      "MCP validation, WebSocket discovery and reconnection",
+      "HTTPS expression queue receipts, expiry and process recovery"
+    ]
+  },
+  "life_bridge_tools": [
+    "deskbot_get_recent_life",
+    "deskbot_find_shared_memory",
+    "deskbot_share_owner_story"
+  ],
+  "source_contract_boundaries": {
+    "cloud_context_before_every_reply": "No deterministic per-turn injection implemented in this bridge; context arrives when a model calls the life tool",
+    "owner_share_gate": "Explicit recording request required; stored sharing is distinct from completed world action",
+    "participation_and_world_action_tools": "Not exported by this life bridge",
+    "proactive_speech_and_cancel_api": "Not implemented by this life bridge; current cloud account API availability remains to be checked",
+    "current_focus_and_interest_reasons": "Not exposed by the current daily context projection",
+    "conversation_sync": "Firmware receives STT and TTS sentence text; this audit identified no forwarding to the client archive in that callback",
+    "tool_call_observation": "Only the last tool name, status and time are retained; no complete per-turn trace"
+  },
+  "live_observation": {
+    "context_as_of_utc": "2026-12-01T04:59:37.904Z",
+    "service_port": 4311,
+    "health": "ok",
+    "home_schema": "deskbot.companion-context.v1",
+    "life_status": "available",
+    "world_revision": 21303,
+    "life_progression": "not_enabled",
+    "world_observed_at_utc": "2026-10-26T00:06:03.531Z",
+    "activity_recency": "previous",
+    "confirmed_form_present": false,
+    "current_activity_present": false,
+    "xiaozhi_state": "ready",
+    "last_tool_at_utc": "2026-11-29T14:34:07.615Z",
+    "last_tool_call_present": false,
+    "body_listener_states": {"touch": "waiting_network", "expression": "waiting_network"},
+    "body_device_state": "offline",
+    "api_requests": "GET health, companion/home, companion/state, companion/body",
+    "existing_get_side_effect": "companion/body status expires queued commands through the existing output router"
+  },
+  "physical_acceptance_this_run": "pending",
+  "next_verification": [
+    "Confirm the active client world instance, store, continuous character identity and observation freshness",
+    "Observe natural greeting and explicit recent-life questions separately",
+    "Verify spoken share, edited recall, actual participation result and interruption on the device",
+    "Choose integration changes from the observed gaps before voice-engine comparisons"
+  ],
+  "operational_changes": {
+    "client_source_edits": false,
+    "production_test_writes": false,
+    "firmware_flash": false,
+    "service_restart": false,
+    "cloud_configuration_change": false
+  }
+}

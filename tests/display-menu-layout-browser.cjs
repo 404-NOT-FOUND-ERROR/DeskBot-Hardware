@@ -5,7 +5,7 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { chromium } = require(process.env.DESKBOT_PLAYWRIGHT_MODULE || 'playwright');
+const { chromium, launchOptions } = require('../scripts/browser-runtime.cjs').browserRuntime();
 
 const root = path.resolve(__dirname, '..');
 const defaultPreview = path.join(root, 'tmp/agent-development/display-menu-preview/firmware.html');
@@ -66,7 +66,29 @@ async function run(browser, variantFolder) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 820 }, timezoneId: 'UTC' });
   const checks = [];
   const errors = [];
+  let clockInstalled = false;
   page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => {
+    addEventListener('pointerdown', event => { window.previewPointerId = event.pointerId; }, true);
+    const context = CanvasRenderingContext2D.prototype;
+    const { beginPath, roundRect, fill } = context;
+    context.beginPath = function(...args) {
+      this.previewPillRect = null;
+      return beginPath.apply(this, args);
+    };
+    context.roundRect = function(x, y, w, h, ...args) {
+      this.previewPillRect = { x, y, w, h };
+      return roundRect.call(this, x, y, w, h, ...args);
+    };
+    context.fill = function(...args) {
+      if (this.canvas.id === 'scene' && this.previewPillRect) {
+        const fills = window.previewPillFills ||= [];
+        fills.push({ ...this.previewPillRect, alpha: this.globalAlpha });
+        if (fills.length > 100) fills.shift();
+      }
+      return fill.apply(this, args);
+    };
+  });
 
   async function load(file) {
     await page.goto(pathToFileURL(file).href);
@@ -102,6 +124,28 @@ async function run(browser, variantFolder) {
   async function drawing() {
     await page.clock.runFor(50);
     return page.evaluate(() => window.previewDrawing);
+  }
+
+  async function verifyButtonPress(point, rect, opacity, label) {
+    const canvas = page.locator('#scene');
+    const bounds = await canvas.boundingBox();
+    const x = bounds.x + (point[0] + 0.5) * bounds.width / 360;
+    const y = bounds.y + (point[1] + 0.5) * bounds.height / 360;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    async function lastFill() {
+      if (clockInstalled) await page.clock.runFor(50);
+      else await page.waitForTimeout(50);
+      return page.evaluate(([x, y, w, h]) => window.previewPillFills.filter(fill =>
+        fill.x === x + .5 && fill.y === y + .5 && fill.w === w - 1 && fill.h === h - 1).at(-1), rect);
+    }
+    const pressed = await lastFill();
+    assert.ok(pressed && Math.abs(pressed.alpha - opacity / 255) < 1e-6, label);
+    await canvas.evaluate(element => element.dispatchEvent(
+      new PointerEvent('pointercancel', { pointerId: window.previewPointerId })));
+    await page.mouse.up();
+    assert.equal((await lastFill()).alpha, 1, label + ' restores after cancellation');
+    checks.push(label);
   }
 
   async function verifyMemo() {
@@ -147,14 +191,43 @@ async function run(browser, variantFolder) {
     assert.ok(list.endsWith('✓ 任务 2'));
     assert.ok(!list.includes('周六带充电线'));
     checks.push('full list evicts the oldest completed item and retains the newer one');
+    await equals('#memo-change', '已替换「周六带充电线」', 'the receipt identifies the exact discarded item');
     await touch([180, 279], [180, 279], { hold: 440 });
     await equals('#status', '删除这条备忘录？', 'holding a completed row opens confirmation');
+    await verifyButtonPress([120, 280], [75, 256, 100, 48], 178,
+      'memo confirmation uses the shared pressed opacity');
     await memoCanvas.screenshot({ path: path.join(output, 'memo-delete.png') });
     await touch([120, 280]);
     await equals('#memo-position', '7 / 8', 'cancel preserves the task');
     await touch([180, 279], [180, 279], { hold: 440 });
     await touch([235, 280]);
     await equals('#memo-position', '7 / 7', 'confirm removes the selected task');
+    await equals('#status', '已删除', 'deletion reports its own result');
+    await page.locator('#memo-fault').selectOption('1');
+    await save('要带雨伞', '备忘录存储空间不足');
+    await equals('#memo-position', '7 / 7', 'out of space retains all seven notes');
+    assert.equal(await page.locator('#memo-fault').inputValue(), '0');
+    await page.locator('#memo-reboot').click();
+    await equals('#memo-position', '7 / 7', 'reboot sees deletion and discards the failed write');
+    await page.locator('#memo-fault').selectOption('2');
+    await save('要带雨伞', '保存结果待确认，请模拟重启后查看');
+    await equals('#memo-position', '待读回', 'unknown result has no misleading empty count');
+    assert.ok(await page.locator('#memo-scenario button').isDisabled());
+    await page.locator('#memo-reboot').click();
+    await equals('#memo-position', '8 / 8', 'late commit recovered after restart');
+    assert.match(await page.locator('#memo-note').textContent(), /^○ 要带雨伞/);
+    await save('要带雨伞', '这条笔记已保存');
+    await equals('#memo-count', '模拟存储 · 本次开机提交 0 次', 'duplicate performs no write');
+    await touch([180, 135]);
+    await equals('#memo-position', '7 / 8', 'complete the recovered row');
+    await touch([180, 180], [180, 119]);
+    await touch([180, 285], [180, 119]);
+    await touch([180, 279], [180, 279], { hold: 440 });
+    await equals('#memo-note', '要带雨伞', 'hold the completed row');
+    await save('替换已选行', '已保存');
+    assert.match(await page.locator('#memo-note').textContent(), /^○ 替换已选行/);
+    assert.doesNotMatch(await page.locator('#memo-note').textContent(), /要带雨伞/);
+    checks.push('a replaced row clears its deletion confirmation');
 
     await load(generateVariant(variantFolder));
     await forward();
@@ -168,6 +241,8 @@ async function run(browser, variantFolder) {
     await equals('#memo-position', '0 / 1', 'the first pixel of the generated list completes the row');
     await touch([180, 127], [180, 127], { hold: 440 });
     await equals('#memo-note', '检查列表位置', 'long press opens the narrow confirmation view');
+    await verifyButtonPress([110, 230], [101, 220, 74, 48], 199,
+      'edited shared opacity follows the relocated memo confirmation');
     await touch([125, 280]);
     await equals('#memo-note', '检查列表位置', 'old cancel control no longer closes confirmation');
     await touch([235, 280]);
@@ -272,7 +347,10 @@ async function run(browser, variantFolder) {
     };
     context.fillText = function(value, x, y, ...rest) {
       if (this.canvas.id === 'scene') {
-        window.previewDrawing.text.push({ value, x, y });
+        const metrics = this.measureText(value);
+        window.previewDrawing.text.push({ value, x, y, left: x - metrics.actualBoundingBoxLeft,
+          right: x + metrics.actualBoundingBoxRight, top: y - metrics.actualBoundingBoxAscent,
+          bottom: y + metrics.actualBoundingBoxDescent });
       }
       return fillText.call(this, value, x, y, ...rest);
     };
@@ -290,14 +368,35 @@ async function run(browser, variantFolder) {
     };
   });
   await page.clock.install({ time: timerTime });
+  clockInstalled = true;
   await page.clock.pauseAt(new Date(timerTime.getTime() + 1000));
   await load(previewPath);
   await page.locator('#charging').check();
   let frame = await drawing();
   assert.ok(frame.text.some(item => item.value === '07:59' && item.y === 60));
-  assert.ok(frame.text.some(item => item.value === '74' && item.y === 61));
+  assert.ok(frame.text.some(item => item.value === '74' && item.x === 78));
   assert.deepEqual(frame.images.slice(-2), [[62, 38, 36, 36], [100, 48, 16, 16]]);
   checks.push('standby clock, battery and charging icon follow the packaged GFX layout');
+  for (const level of ['0', '100']) {
+    await page.locator('#battery-level').fill(level);
+    frame = await drawing();
+    const number = frame.text.find(item => item.value === level);
+    assert.ok(number && number.left >= 67 && number.right <= 91 && number.top >= 49 && number.bottom <= 64,
+              'digits stay inside the battery outline at ' + level);
+    assert.equal(frame.images.some(([x,y]) => x === 100 && y === 48), level !== '100');
+  }
+  await page.locator('#battery-unknown').check();
+  frame = await drawing();
+  assert.ok(frame.text.some(item => item.value === '--'));
+  assert.ok(!frame.images.some(([x,y]) => (x === 62 && y === 38) || (x === 100 && y === 48)));
+  await page.locator('#battery-unknown').uncheck();
+  frame = await drawing();
+  assert.ok(frame.text.some(item => item.value === '100'));
+  assert.deepEqual(frame.images.at(-1), [62, 38, 36, 36]);
+  await page.locator('#battery-level').fill('74');
+  frame = await drawing();
+  assert.deepEqual(frame.images.slice(-2), [[62, 38, 36, 36], [100, 48, 16, 16]]);
+  checks.push('empty, full, unavailable and restored battery states are distinct');
   await touch([180, 180]);
   frame = await drawing();
   assert.deepEqual(frame.images.slice(-2), [[130, 25, 100, 46], [65, 38, 30, 30]]);
@@ -491,6 +590,9 @@ async function run(browser, variantFolder) {
   await onPage('POMODORO', 'Pomodoro still opens after editing the scene');
   await touch([180, 249]);
   await equals('#pomodoro-status', '25:00 · 待机', 'old action coordinate is outside the relocated control');
+  await verifyButtonPress([180, 250], [130, 257, 100, 34], 199,
+    'edited shared opacity reaches the timer through its full generated touch area');
+  await equals('#pomodoro-status', '25:00 · 待机', 'cancelled shared button keeps the timer ready');
   await touch([180, 250]);
   await equals('#pomodoro-status', '25:00 · 进行中', 'new action coordinate starts countdown');
   await page.locator('#show-bounds').check();
@@ -519,13 +621,90 @@ async function run(browser, variantFolder) {
   return checks;
 }
 
+async function verifyCupSample(browser, checks) {
+  const file = execFileSync(python, ['scripts/dev-feature.py', 'sip-counter', 'preview'],
+    {cwd: root, encoding: 'utf8'}).trim();
+  const tab = await browser.newPage({viewport: {width: 1200, height: 820}});
+  const errors = [];
+  tab.on('pageerror', error => errors.push(error.message));
+  try {
+    await tab.goto(pathToFileURL(file).href);
+    const screen = tab.locator('#scene');
+    const at = id => tab.locator('#scene[data-page="' + id + '"]').waitFor({timeout: 10000});
+    await at('SIP');
+    const layout = await tab.locator('#scene-data').evaluate(node => JSON.parse(node.textContent).layout);
+    const {sip, woodfish} = layout.compiled_scenes;
+    const {width, height} = layout.screen;
+    const box = await screen.boundingBox();
+    const point = (x, y) => [box.x + x * box.width / width, box.y + y * box.height / height];
+    const center = ({rect: [x, y, w, h]}) => point(x + w/2, y + h/2);
+    const tap = spec => tab.mouse.click(...center(spec));
+    const counts = async (cups, strikes, message) => {
+      assert.equal(await tab.locator('#cup-count').textContent(), String(cups), message);
+      assert.equal(await tab.locator('#count').textContent(), String(strikes), message);
+      checks.push(message);
+    };
+    const move = async direction => {
+      const [start, end] = direction === 'next' ? [14, 108] : [346, 252];
+      await tab.mouse.move(...point(start, height/2));
+      await tab.mouse.down();
+      await tab.mouse.move(...point(end, height/2), {steps: 4});
+      await tab.mouse.up();
+    };
+    await move('back');
+    await at('SHELL');
+    await move('next');
+    await at('SIP');
+    await counts(0, 0, 'the sample follows the shell workbench in the swipe cycle');
+    await tap(sip.add);
+    await tap(sip.add);
+    await tap(sip.undo);
+    await counts(1, 0, 'two cups minus one leave fish strikes untouched');
+    const [x, y] = center(sip.add);
+    await tab.mouse.move(x, y);
+    await tab.mouse.down();
+    await tab.mouse.move(x + (layout.tool_ui.sip.tap_slop + 10) * box.width / width, y);
+    await tab.mouse.move(x, y);
+    await tab.mouse.up();
+    await counts(1, 0, 'moving out of tolerance and back cancels the whole press');
+    await screen.evaluate(node => node.addEventListener('pointerdown', e => {
+      node.dataset.cupPointer = String(e.pointerId);
+    }, {once: true}));
+    await tab.mouse.down();
+    await screen.evaluate(node => node.dispatchEvent(new PointerEvent('pointercancel',
+      {pointerId: Number(node.dataset.cupPointer)})));
+    await tab.mouse.up();
+    await counts(1, 0, 'cancelled contact keeps the cup count');
+    await move('next');
+    await at('DUMMY');
+    await move('next');
+    await at('MUYU');
+    await tap(woodfish.strike);
+    await counts(1, 1, 'an actual woodfish strike leaves the cups unchanged');
+    await move('back');
+    await at('DUMMY');
+    await move('back');
+    await at('SIP');
+    await counts(1, 1, 'edge swipes leave and re-enter the sample without changing either count');
+    await tap(sip.add);
+    await tab.reload();
+    await at('SIP');
+    await counts(2, 1, 'a fresh preview restores two separate counters');
+    await screen.screenshot({path: path.join(output, 'sip-counter.png')});
+    assert.deepEqual(errors, []);
+  } finally {
+    await tab.close();
+  }
+}
+
 async function main() {
   const variantFolder = fs.mkdtempSync(path.join(output, 'layout-delta-'));
   const files = ['layout.json', 'layout.h', 'index.html'];
   let browser;
   try {
-    browser = await chromium.launch({ headless: true, executablePath: process.env.DESKBOT_BROWSER_EXECUTABLE });
+    browser = await chromium.launch({ headless: true, ...launchOptions });
     const checks = await run(browser, variantFolder);
+    if (!memoOnly) await verifyCupSample(browser, checks);
     fs.writeFileSync(path.join(output, 'browser-results.json'),
       JSON.stringify({ result: 'passed', checks, device_accessed: false }, null, 2));
     console.log('Passed ' + checks.length + ' browser checks');

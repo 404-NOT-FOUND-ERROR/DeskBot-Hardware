@@ -1,5 +1,13 @@
 # 固件与客户端架构 / Architecture
 
+本页记录系统分工和各版本的设计依据。当前开发从[主线进展](project-mainline.md)和[协作与执行](../ESPDesign.md#协作与执行)进入。32 MiB 本体的内存分工、显示与语音性能及 Mosaico 对照见[固件架构与性能开发路线](firmware-performance-architecture.md)。
+
+各轮记录中的端口、资源与设备参数只描述当时的版本。[基线状态](baseline-status.md)分别列出验收结果和实验结束后的恢复记录。实际连接时以设备回读为准。
+
+2026-12-01：[小智链路覆盖核对](xiaozhi-capability-check-20261201.md)完成 27 项电脑端回归。现有 MCP 支持近况、共同记忆查询和明确分享；现场日常入口仍读旧生活，本进程未启用生活推进。接续先对齐客户端正在运行的生活，再验普通交流、参与和取消。
+
+2026-11-30：[陪伴链路与语音方案评估](companion-architecture-options-20261130.md)比较当前小智云工具接入、兼容自托管语音、实时语音与全本地路线。保持现有日常基线，以逐轮上下文、主人参与的后续、身体协调和实际中文交流质量选择接续方案。
+
 2026-11-29：[日常陪伴集成](daily-companion-integration.md)已部署统一只读上下文。页面、小智近况工具与文字提示读取同一个体、世界修订、已确认形态及实际经历；每轮冻结快照，下一轮再采用新的安装状态。57 项自动回归、9 项浏览器流程通过，接续日常联网表达与恢复。
 
 ![日常接入、资源制作与设备表达](images/expression-pipeline.svg)
@@ -10,7 +18,7 @@
 
 2026-11-27：当前 App 已加入[语音闹钟管理](alarm-management.md)，每日提醒和番茄钟由设备自身维护，小智工具查询和操作同一状态。联网凭据以完整配套更新并保留恢复事务。表情构建读取当前闹钟修复 App＋r8 资源；仅供读取的组合引用不执行安装或恢复。
 
-## 当前运行与目标 · 2026-11-29
+## 运行与目标记录 · 2026-11-29
 
 [整体评估](project-readiness-20261118.md)核对两仓源码、现场接口和验收范围。小智云负责日常语音，4311 日常后台统一正式生活、共同记忆和身体联网；同一进程监听 4318／4319 的摸头与表情 HTTPS。8782 工作台管理唯一 USB 观察与连接设置。原 4316 验收服务已交接。[电脑端语音试用](xiaozhi-conversation-pilot.md)保留为实验对照。
 
@@ -68,19 +76,19 @@
 
 [E3f-7 常用表情](studio-common-e3f7-results.md)已安装，能力从三项扩展到八项，新增开心、难过、困倦、困惑、惊讶。385 项 Python/原生、19 项播放流程、40 项浏览器检查、32 项部署测试、双配置构建与独立复核通过。App 增加 112 B，内部静态数据保持 65,168 B；原资源、调度、附带动作、USB 接收、菜单 DMA 和播放器继续沿用。恢复从本轮原字节返回 E3f-5，并保留恢复时的 NVS。
 
-## 当前状态
+## 表情工具链实现记录
 
 [E3f-2 总览](role-expression-overview-e3f2.md)复用角色解析器，以同一连接快照核对全部 29 项表达。分析模式在命令构造前返回；实际播放仍由单项入口重新核对。全角色未接线时，已核验目录仍显示当前资源。角色、接线、来源、目录、会话或有效状态变化后清空旧结果。42 项离线测试和 36 项浏览器检查通过。
 
 [E3f-3 整链联测](role-expression-flow-e3f3.md)将生产 HTTP、部署事务、目录构建与 C++ 调度接到同一内存 Flash，14 项测试通过。实际 App 字节决定接口版本；安装或重启后清空连接与目录，重新读取。目录、显示和请求沿用同一设备会话；回退顺序为 App → 资源，并保留当下 NVS。原生显示入口的调度结果与圆屏播放分别验收。
 
-COM4 当前为 **E3f-9d.7 日常版 App＋高清分层 r7 资源**。日常版增加摸头与表情两路 HTTPS 配套更新，按设备实际回读接续和恢复，使用原 4311 后台与 SQLite 生活存档。触摸门槛为 1%，显示采用 PSRAM DMA、20 MHz QSPI、4,092 B 分块和队列深度 2。启动、联网回执和日常交互已通过。[日常版实测](body-credential-renewal.md)
+在[日常版实测](body-credential-renewal.md)期间，COM4 使用 **E3f-9d.7 日常版 App＋高清分层 r7 资源**。该版增加摸头与表情两路 HTTPS 配套更新，按实际回读接续和恢复，沿用 4311 后台与 SQLite 生活存档。触摸门槛为 1%，显示采用 PSRAM DMA、20 MHz QSPI、4,092 B 分块和队列深度 2。启动、联网回执和日常交互通过。
 
-后续表情、通信、音频与任务增量都按[显示与菜单检查表](development-pipeline-20261102.md#显示与菜单开发检查)评估异步完成路径、连续内存与联网负载；每份实测记录绑定当前 App 和实际操作。
+改动涉及显示并发或内存时，参考[显示与菜单检查表](development-pipeline-20261102.md#显示与菜单开发检查)检查异步完成路径、连续内存与联网负载。每份实测记录绑定当时的 App 和实际操作。
 
 E1.43b-2 在 E3c-3a 上完成三分钟自动映射、释放和原 App 恢复。[E3c-3b 探针](expression-e1-43b2-current-baseline-design-20261107.md)双配置构建与独立审计通过：关闭版精确复现已验收 App，开启版只增加 4,864 B，内部静态数据相同。本轮[资源读取专项](resource-read-specialty-20261108.md)复用该探针，8 块和 19 次采样通过，映射页数 189 → 61 → 189，随后精确恢复 E3d-2b。当前目录、平静回执与日常交互复测通过，平静画面稍后确认；资源安装的离线计划与测试通过。历史结果见[自动记录](../artifacts/expression-continuous-mmap-e1-43b2-e3c3a-20261107/live-result.json)与[人工记录](../artifacts/expression-continuous-mmap-e1-43b2-e3c3a-20261107/manual-verification.json)。
 
-当前设备提供 USB 会话、`state` 和 `display` 查询。[E3c-4b](studio-display-e3c4b-20261108.md)从 E3c-3b 组装单项显示查询，播放器创建、释放时更新 8 B 镜像，由原 USB 任务复制并回复。双配置构建、9 项候选原生测试、11 项部署测试与独立复核通过，开启版 App 为 4,490,272 B。[E3c-4a](studio-display-e3c4a-20261107.md)保留为历史离线候选。hello 的 edition 字段沿用 E3b；具体 App 版本按 App/ELF SHA-256 识别。
+E3c 阶段的设备提供 USB 会话、`state` 和 `display` 查询。[E3c-4b](studio-display-e3c4b-20261108.md)从 E3c-3b 组装单项显示查询，播放器创建、释放时更新 8 B 镜像，由原 USB 任务复制并回复。双配置构建、9 项候选原生测试、11 项部署测试与独立复核通过，开启版 App 为 4,490,272 B。[E3c-4a](studio-display-e3c4a-20261107.md)保留为历史离线候选。hello 的 edition 字段沿用 E3b；具体 App 版本按 App/ELF SHA-256 识别。
 
 COM4 单帧探针的会话 / 显示 / 关闭约 2.7 / 3.2 / 3.1 秒，含探针写入与刷新。固件沿用每 10 ms 读取 1 B；[电脑时序](studio-usb-timing-20261108.md)已将请求等待设为 8 秒、完整关联回复的有效期设为 2 秒，并计入本机进程传递耗时。生产 worker 连续查询与重连通过，显示往返约 3.34–3.41 秒。
 
@@ -253,16 +261,16 @@ flowchart TB
 
 ## UI 与并发约束
 
-历史实验曾在对话和菜单切换时出现 UI 冻结。当前路线是退回已验收边界、拆开研究模块：
+对话和菜单切换曾触发 UI 冻结。排查时逐项隔离显示、音频和通信，日常开发则围绕一次完整交互安排改动。以下约束保护运行时的并发与资源边界。
 
 1. UART/音频/计时器回调不直接操作 LVGL、弹窗、资源切换或页面导航。
 2. 回调只做有界解析与快照更新；持锁区不等待 UI、不做网络、不分配大对象。
 3. 只读查询复制快照后释放锁，再生成 JSON，不反向调用 UI 或动作。
-4. 同一增量不同时改显示播放器、音频管线、电机和协议；扩展必须使用原有所有者和调度机制。
+4. 播放器、音频、电机和协议可配套修改。沿原有状态所有者与调度机制交接，验证跨模块的完成、取消和恢复路径。
 5. 固定内存和队列上限；避免 UART 高频采样变成日志或通知风暴。
 6. 新资源只更换指定包成员，播放器源码和分区布局保持独立闸门。
 
-每轮验收包括对话中及结束后切菜单；源码、构建、回读、启动和人工交互分别记录。
+涉及对话、画面或菜单并发的实机验收覆盖对话中和结束后切菜单。源码、构建、回读、启动和人工交互分别记录。
 
 ## 表达不是一个文件名
 
@@ -370,9 +378,11 @@ E1.40 已在 COM4 仅部署显式 Octal 32 MiB bootloader/App；完整擦除范�
 
 ### 工具链环境行动指南
 
+当前主线按[任务范围](../ESPDesign.md#协作与执行)选检查，命令见[开发手册](../DEVELOPMENT.md#任务预检与接续)。日常固件用 `idf-build.py doctor/build` 自动选择 IDF Python，按锁解析组件。下表和后续清单记录 E1.40 至 E1.43 的容量实验环境，供复现原阶段时使用。
+
 语音联测使用已核对的 Node v24.22.1 和系统 Windows PowerShell 5.1，先查询已安装中文识别器与音色。`ws`／`opusscript` 由专用安装器经 Clash 获取锁定版本，保存原许可证并校验归档与逐文件摘要，运行在隔离目录。中文听写收集整段 WAV 的全部识别片段；短停顿回归与真人质量验收分别记录。复现命令见 [4b2b 模块说明](../integrations/client-4b2b/README.md)。
 
-本机的构建、刷写和离线审计必须先分流到正确的解释器；不要让 PowerShell 的 `python`、`py` 或 `$DeskBotPython` 未定义值决定固件工具链。固定入口如下：
+容量实验当时使用以下本机路径。复现时核对版本、原始输入和硬件身份。
 
 | 用途 | 固定入口 | 必须核对 |
 | --- | --- | --- |
@@ -386,16 +396,16 @@ E1.40 已在 COM4 仅部署显式 Octal 32 MiB bootloader/App；完整擦除范�
 | 主机 C++ 测试 | `scripts/test-expression-e1-43b-cpp.py` | 复用已有 Zig 0.15.2；找不到时通过 `DESKBOT_ZIG` 指定路径，先验证再编译 |
 | 仓库离线测试/JSON Schema | `D:\Program Files (x86)\Python\Python 3.13.0\python.exe` | Python 3.13；不用于 ESP-IDF 构建或刷写 |
 
-工作台生成报告包含上游源码和测试摘要。修改这些输入后，先重新生成受影响页面并核对产物，再运行完整回归；旧报告继续使用其冻结输入。
+工作台生成报告包含上游源码和测试摘要。输入变化时重新生成受影响页面，核对产物并运行相关回归。复现旧报告时使用对应的冻结输入。
 
-每次构建前先在仓库根目录执行：
+复现使用本地组件 donor 的历史构建时，从对应工作树执行以下预检。
 
 ```powershell
 Set-Location -LiteralPath "<DESKBOT_ROOT>"
 & .\scripts\preflight-deskbot-toolchain.ps1 -Mode Build
 ```
 
-先按工作类型运行独立预检：
+复现其他历史操作时，按需选择对应预检。
 
 ```powershell
 & .\scripts\preflight-deskbot-toolchain.ps1 -Mode Offline
@@ -404,7 +414,7 @@ Set-Location -LiteralPath "<DESKBOT_ROOT>"
 & .\scripts\preflight-deskbot-toolchain.ps1 -Mode Flash -Port COM4
 ```
 
-`Offline` 检查 Python 3.13 和 `jsonschema`；独立的 `preflight-magnetic-capture.ps1` 检查采集所需的 ESP-IDF Python 3.11 与 `pyserial`；`Build` 检查 ESP-IDF、Python 3.11、CMake、Ninja、编译器、`nm.exe` 及锁定组件 donor；`Flash` 检查 `esptool`、串口依赖和明确端口是否枚举。预检不会打开串口、复位或写设备。它输出 JSON，但子进程环境不会回写当前 PowerShell；实际构建必须由对应构建脚本在同一进程内设置 IDF 环境。当前构建 donor 是 `tmp\e139-octal-20261030\p`，以其中的 `dependencies.lock` 和 `managed_components` 为准；不存在的 `tmp\component-cache` 不是依赖。构建仍使用独立 `tmp/` 输出并关闭组件版本检查，不访问组件注册表或自动替换依赖。
+`Offline` 检查 Python 3.13 和 `jsonschema`；独立的 `preflight-magnetic-capture.ps1` 检查采集所需的 ESP-IDF Python 3.11 与 `pyserial`；`Build` 检查 ESP-IDF、Python 3.11、CMake、Ninja、编译器、`nm.exe` 及锁定组件 donor；`Flash` 检查 `esptool`、串口依赖和明确端口是否枚举。预检不会打开串口、复位或写设备。它输出 JSON，但子进程环境不会回写当前 PowerShell；实际构建必须由对应构建脚本在同一进程内设置 IDF 环境。历史构建 donor 是 `tmp\e139-octal-20261030\p`，以其中的 `dependencies.lock` 和 `managed_components` 为准；不存在的 `tmp\component-cache` 不是依赖。该阶段的构建使用独立 `tmp/` 输出并关闭组件版本检查，不访问组件注册表或自动替换依赖。
 
 测试按文件入口执行：下划线命名可用 `unittest discover`；带连字符的历史测试使用 `run-offline-checks.py` 或文件自身的 main。先确认实际测试数；`Ran 0 tests` 表示未找到测试。引用外层官方源码时使用已锚定的项目路径，工作树内的同名 `tmp/` 不是同一目录。
 
@@ -418,9 +428,9 @@ E1.42 历史只读探针使用 E1.40 全片回读作为固定参考，由 `scrip
 
 E1.42 最初的阶段报告与 [部署机器记录](../artifacts/expression-capacity-read-mmap-e1-42-20261031/live-result.json) 保留历史状态：当时仅 App 写入、回读与用户本体验收通过，缺少启动日志、MCP 完整分页和探针原始 JSON。后续 E1.42.3 已通过独立串口诊断补齐容量与 CPU read/mmap 运行 JSON及恢复启动日志，见本页顶部最新结果；MCP 完整分页/调用仍未取得。不能把语音“无权限/查不到”或串口报告当作 MCP 主机权限证据。
 
-### 固件工作轮次执行清单（强制）
+### E1.40 至 E1.43 容量实验复现清单
 
-每次从一个新的阶段编号开始时，按下面的顺序执行并在阶段报告中保存每一步的原始输出。任何一步失败都停止在该步，不用后续步骤的“看起来正常”替代它：
+复现该阶段时保留当时的工具版本、原始输出和先后依赖。失败结果只阻断依赖它的操作。写入前仍需核对授权、设备、分区、快照和回退点。日常主线的设备事务见[安装与验收](../ESPDesign.md#安装设备观察与交付)。
 
 1. **定位工作树**：`Set-Location -LiteralPath` 到带 `.git` 的阶段工作树；用 `Test-Path` 核对源码、锁文件、候选脚本和输出目录。所有生成物进入该工作树的 `tmp/` 或 `artifacts/`，不写 `D:\` 根目录。
 2. **分流预检**：离线测试运行 `-Mode Offline`；磁场采集运行独立的 `preflight-magnetic-capture.ps1`；构建运行 `-Mode Build`；刷写前运行 `-Mode Flash -Port COM4`。预检输出保存为阶段 JSON。
@@ -453,9 +463,9 @@ E1.43c-1 用文件模拟器验证写入、回读、日志失败及跨进程恢�
 
 当前 `CONFIG_USE_EMOTE_MESSAGE_STYLE=y`，资源由 `Assets::EmoteStrategy` 挂载。启动检查使用已验收日志中的标记；`LvglStrategy` 的分区大小与校验耗时日志不适用于此配置。资源回读、实际播放和模型功能各自验收。
 
-#### 环境和依赖防错
+#### 容量实验的环境和依赖防错
 
-每次新会话、切换工作树或出现依赖错误时，先从 Git 根目录确认位置并运行本仓库预检脚本；不要依赖之前会话遗留的环境变量。`Offline` 只验证离线 Python/JSON Schema 环境；`Build` 验证固定 ESP-IDF、IDF Python、构建工具、锁文件和本地组件 donor；`Flash` 只检查显式端口是否枚举，不会识别芯片、备份或刷写。
+重新运行旧实验时，按历史脚本所需的输入核对环境。`Offline` 核对离线 Python 与 JSON Schema，旧版 `Build` 核对 ESP-IDF、工具、锁文件及本地 donor，`Flash` 只确认指定端口已枚举。设备身份由安装事务另行核对。
 
 ```powershell
 git rev-parse --show-toplevel
@@ -468,7 +478,7 @@ Set-Location -LiteralPath '<上一步输出的仓库根目录>'
 
 PowerShell 运行外部程序时，不引用未在当前会话定义的变量，例如 `& $DeskBotPython`；使用预检脚本，或先以 `Test-Path -LiteralPath` 验证解释器的绝对路径。命令应从 Git 根目录调用仓库内脚本。遇到续行/引号报错时，先把命令改成单行；反引号必须是行尾最后字符，不能把 Markdown 的反斜杠续行符粘贴到 PowerShell。
 
-脚本参数不统一。运行可能构建、写报告或访问设备的脚本前，先读用途并调用 `-h` / `--help`，确认它是 `build`、`audit`、`--check` 还是部署入口；不能因为名字里有 audit 就认定为只读，也不能把 `idf.py build` 当成已刷写。依赖离线文件、回读、日志或 donor 的脚本必须先逐项 `Test-Path` 核验输入，缺文件时停止，不得从相似阶段或其他工作树捡取文件补齐。
+历史脚本的 `build`、`audit` 和 `--check` 有不同副作用。调用前按实际实现核对输入、输出与设备访问范围。缺失的现场记录和原始回读保留为证据缺口。
 
 参数查询也必须使用脚本所属环境。有些脚本会在解析 `-h` 前导入构建辅助模块；本轮将 `build-expression-e1-42-flash-probe.py -h` 交给 Offline Python 3.13，因辅助模块导入 `yaml` 而在显示帮助前报 `ModuleNotFoundError`。该命令没有构建、打开串口或写设备。此类脚本先完成 Build 预检，再使用预检报告里的固定 IDF Python 3.11；Offline Python 只用于声明为离线的测试和审计，不用它探测 IDF 脚本，也不为绕过错误临时安装依赖。
 
@@ -523,4 +533,4 @@ PowerShell 运行外部程序时，不引用未在当前会话定义的变量，
 | esptool 写入后设备未正常启动 | 部署脚本用 `--after no_reset` 时，板子仍可能停在下载模式。先检查捕获方案，再用固定 IDF Python 的 `esptool.reset.HardReset`/`--usb-reset` 启动；监听脚本的 `--no-reset` 只适用于已经运行的应用，不能作为下载后的启动步骤 |
 | 启动诊断等到超时却没有记录 | 查原始 `Application: STATE` 和任务退出原因。离线设备可能一直处于配网状态；不把未执行的探针判成失败，不把正常超时归因于权限。诊断可在稳定配网且音频队列为空时单独执行，仍须默认关闭、只读、有时限并与 MCP 主机验收分开 |
 
-阶段报告必须同时标记 `offline_passed`、`build_passed`、`flash_verified`、`boot_observed`、`tool_verified` 和 `hardware_accepted`；未取得的证据写 `pending`，不使用“正常”覆盖缺口。
+复现 E1 容量实验时，阶段报告保留 `offline_passed`、`build_passed`、`flash_verified`、`boot_observed`、`tool_verified` 和 `hardware_accepted` 六个字段。缺少证据的环节写 `pending`。当前任务按[交付范围](../ESPDesign.md#协作与执行)记录适用结果。

@@ -23,6 +23,7 @@ body[data-theme=dark] {
 }
 body {background:radial-gradient(ellipse at 90% 0,var(--accent-soft),transparent 50%),var(--bg);color:var(--ink)}
 .sidebar,.topbar {background:color-mix(in srgb,var(--surface) 96%,var(--bg))}
+.language-toggle {min-width:44px;padding-left:10px;padding-right:10px;font-family:Consolas,'Segoe UI',sans-serif;letter-spacing:.04em}
 #workspace {max-width:1510px;padding:36px clamp(20px,2.6vw,38px) 32px}
 #characters-root,.sc-root,.shell-workbench {max-width:none;padding:0 0 40px;color:var(--ink);animation:none}
 #workspace :is(.page-heading,.runtime-heading,.characters-heading,.sc-heading,.shell-head) {margin-bottom:26px;min-width:0}

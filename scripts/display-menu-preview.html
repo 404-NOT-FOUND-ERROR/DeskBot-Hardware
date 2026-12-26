@@ -49,9 +49,25 @@
     button:disabled, input:disabled { cursor: default; }
     .scenario { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .scenario[hidden] { display: none; }
+    #clock-scenario { justify-content:center; font-variant-numeric: tabular-nums; gap:6px; }
+    #clock-scenario span, #clock-scenario strong { flex-basis:100%; text-align:center; }
+    #clock-scenario button { font-size:13px; padding:7px; color:var(--accent); }
+    #clock-next:enabled { background:var(--accent); color:white; }
+    #clock-next:disabled { opacity:.6; }
+    .embedded #clock-scenario { --line:#d8d7ec; }
     #memo-scenario { align-items: end; }
     #memo-scenario label { flex: 1 0 100%; flex-direction: column; align-items: flex-start; }
     #memo-scenario textarea { width: 100%; resize: vertical; padding: 8px; border: 1px solid var(--line); border-radius: 9px; font: inherit; }
+    #memo-lab { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:10px; font-size:13px; }
+    #memo-lab[hidden] { display:none; }
+    #memo-lab button { padding:6px 1px; border-radius:6px; color:var(--accent); }
+    #memo-lab label, #memo-receipt { grid-column:1/-1; min-width:0; }
+    #memo-lab label { margin-top:3px; justify-content:space-between; }
+    #memo-lab select { flex:1; min-width:0; background:white; color:inherit; }
+    #memo-receipt { color:var(--muted); overflow-wrap:anywhere; text-align:center; font-size:12px; }
+    #memo-change { display:block; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; color:var(--accent); }
+    .embedded #memo-lab { font-size:12px; --line:#d8d7ec; --muted:#56566e; }
+    .embedded #memo-lab button:hover { background:#edebff; }
     select { max-width: 100%; border: 1px solid var(--line); border-radius: 9px; padding: 5px; font: inherit; }
     .cycle { display: flex; flex-wrap: wrap; gap: 6px; margin: 11px 0 18px; padding: 0; list-style: none; }
     .cycle li { border-radius: 15px; padding: 3px 9px; background: #eef3f0; color: var(--muted); }
@@ -72,6 +88,19 @@
       .workspace { grid-template-columns: 1fr; }
       .panel { padding: 16px; }
     }
+    .embedded { background: transparent; color: #151522; font-size: 13px; --accent: #342d82; }
+    .embedded main, .embedded .panel { padding: 0; border: 0; background: transparent; }
+    .embedded .workspace { display: block; }
+    .embedded h1, .embedded h2, .embedded .intro, .embedded .keys, .embedded .note,
+    .embedded dl, .embedded .cycle { display: none; }
+    .embedded .toolbar { margin: 0 auto 10px; max-width: 268px; }
+    .embedded .bezel { width: min(100%, 252px); padding: 5px; background: #010120; box-shadow: none; }
+    .embedded #memo-scenario { display: grid; gap: 6px; grid-template-columns: minmax(0, 1fr) auto; }
+    .embedded #memo-scenario[hidden] { display: none; }
+    .embedded #memo-scenario label { gap: 3px; font-size: 12px; }
+    .embedded #memo-input { height: 36px; padding: 6px; font: inherit; resize: none; border-radius: 4px; }
+    .embedded #memo-scenario button { height: 36px; color: #fff; background: #342d82; border-radius: 4px; }
+    .embedded .trace { color: #342d82; min-height: 0; padding: 0; margin: 10px 0 0; background: none; text-align: center; }
     @media (prefers-reduced-motion: reduce) { button { transition: none; } }
   </style>
 </head>
@@ -102,6 +131,7 @@
           <div class="fact"><dt>滑动最小位移</dt><dd id="swipe-distance"></dd></div>
           <div class="fact"><dt>木鱼敲击区</dt><dd id="muyu-hit"></dd></div>
           <div class="fact"><dt>模拟对话</dt><dd id="chat"></dd></div>
+          <div class="fact" id="cup-summary" hidden><dt>喝水杯数</dt><dd id="cup-count"></dd></div>
           <div class="fact"><dt>敲击次数</dt><dd id="count"></dd></div>
           <div class="fact" id="pomodoro-summary" hidden><dt>番茄钟</dt><dd id="pomodoro-status"></dd></div>
           <div class="fact" id="sleep-summary" hidden><dt>闹钟</dt><dd id="sleep-status"></dd></div>
@@ -120,15 +150,31 @@
               <option value="wifi_setup">配网提示</option>
             </select>
           </label>
-          <label><input id="charging" type="checkbox">充电</label>
+          <label>模拟电量 <input id="battery-level" type="number" min="0" max="100" step="1" value="74" style="width:5em">%</label>
+          <label><input id="charging" type="checkbox">充电中</label>
+          <label><input id="battery-unknown" type="checkbox">读数中断</label>
         </div>
-        <div class="scenario" id="alarm-scenario" hidden>
-          <button id="simulate-sleep-due">模拟本条闹钟响铃</button>
+        <div class="scenario" id="clock-scenario" hidden>
+          <span id="clock-now"></span>
+          <strong id="clock-readout"></strong>
+          <button id="clock-minute">快进 1 分钟</button>
+          <button id="clock-next">到下一次提醒</button>
         </div>
         <form class="scenario" id="memo-scenario" hidden>
           <label>模拟小智存入一条备忘录<textarea id="memo-input" rows="2"></textarea></label>
           <button>保存</button>
         </form>
+        <div id="memo-lab" hidden>
+          <button id="memo-fill" title="用示例补满剩余位置">填满示例</button>
+          <button id="memo-ninth" title="试存「周六带充电线」">试存第九条</button>
+          <button id="memo-reboot">模拟重启</button>
+          <label>下次写入<select id="memo-fault">
+            <option value="0">正常保存</option>
+            <option value="1">空间不足</option>
+            <option value="2">已写入，回执丢失</option>
+          </select></label>
+          <output id="memo-receipt" aria-live="polite"><span id="memo-count"></span><span id="memo-change"></span></output>
+        </div>
         <p id="status" class="trace" role="status">正在加载场景</p>
         <p id="pomodoro-hint" class="note" hidden>上下划读数或拖动圆环调时，再点开始。</p>
         <p id="sleep-hint" class="note" hidden>点圆点切换记录。上下划时分校时，再用开关启用。</p>

@@ -2,6 +2,9 @@
 #include "studio_role_graph.h"
 #include "gfx.h"
 #include "studio_runtime_snapshot.h"
+#if DESKBOT_FACE_RASTER
+#include "studio_live_gaze.h"
+#endif
 
 namespace deskbot_role {
 enum class Block : uint8_t { Menu = 1, Listening = 2, Sleep = 4 };
@@ -33,6 +36,10 @@ void Reset(emote_handle_t handle);
 bool Request(emote_handle_t handle, const char* semantic, esp_err_t& result);
 // Explicit playback events may replay the same semantic; status refreshes use Request.
 bool Replay(emote_handle_t handle, const char* semantic, esp_err_t& result);
+#if DESKBOT_LAYERED_FACE
+// Play an available short reaction and return its semantic if it started.
+const char* PlayIdleReaction(emote_handle_t handle, uint32_t choice);
+#endif
 bool Cancel(emote_handle_t handle);
 bool Select(emote_handle_t handle, const char* role_id);
 void SetBlocked(emote_handle_t handle, Block reason, bool value);
@@ -42,6 +49,7 @@ void SetGazePoint(int x, int y);
 void ReleaseGaze();
 void SetVoiceGaze(uint32_t point, int64_t sampled_us);
 void ClearVoiceGaze();
+deskbot_face::VoiceGazePresentation ReadVoiceGazePresentation();
 #endif
 void SyncOwners(emote_handle_t handle, Owners owners);
 void OnFrame(emote_handle_t handle, gfx_player_event_t event, const void* object);

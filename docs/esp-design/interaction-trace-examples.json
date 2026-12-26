@@ -1,0 +1,87 @@
+{
+  "source_kind": "fixed_input",
+  "description": "固定输入演示。虚拟设备身份与日志用于复跑解析器，现场观察由实际装机记录补齐。",
+  "hello": {
+    "schema": "deskbot.device_link/v1",
+    "message_type": "hello",
+    "device_id": "device-11111111111111111111111111111111",
+    "boot_id": "boot-22222222222222222222222222222222",
+    "sequence": 1,
+    "uptime_ms": 810,
+    "firmware": {"edition": "E3b", "version": "trace-example", "app_elf_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+    "hardware": {"chip": "esp32s3", "board": "esp_vocat", "flash_bytes": 33554432, "psram_bytes": 16777216},
+    "capabilities": ["device_identity"],
+    "transport": "usb_console",
+    "controls_available": false,
+    "catalog_id": null,
+    "limits": {"max_frame_bytes": 2048, "hello_interval_ms": 10000}
+  },
+  "examples": [
+    {
+      "id": "touch-response",
+      "label": "单触回应",
+      "scenario_id": "head-touch",
+      "body_lines": [
+        "I (1100) Application: STATE: idle",
+        "I (1200) Touch: Press down:0",
+        "I (1210) Touch: Head touch response: happy"
+      ]
+    },
+    {
+      "id": "touch-listening",
+      "label": "三连触开聊",
+      "scenario_id": "touch-chat",
+      "body_lines": [
+        "I (1100) Application: STATE: idle",
+        "I (1200) Touch: Press down:0",
+        "I (1210) Touch: Head touch response: happy",
+        "I (1350) Touch: Press down:1",
+        "I (1500) Touch: Press down:2",
+        "I (1500) Touch: Triple PRESS_DOWN detected!",
+        "I (1510) Application: STATE: connecting",
+        "I (1600) Application: Wake word detected: 我在摸你猫头",
+        "I (1610) Application: STATE: listening"
+      ]
+    },
+    {
+      "id": "touch-waiting",
+      "label": "聆听尚未接上",
+      "scenario_id": "touch-chat",
+      "body_lines": [
+        "I (1100) Application: STATE: idle",
+        "I (1200) Touch: Press down:0",
+        "I (1210) Touch: Head touch response: happy",
+        "I (1350) Touch: Press down:1",
+        "I (1500) Touch: Press down:2",
+        "I (1500) Touch: Triple PRESS_DOWN detected!",
+        "I (1600) Application: Wake word detected: 我在摸你猫头"
+      ]
+    },
+    {
+      "id": "gaze-turn",
+      "label": "先看后转",
+      "scenario_id": "voice-turn",
+      "speaker_side": "left",
+      "body_lines": [
+        "I (1100) Application: STATE: listening",
+        "I (1260) EchoBase: Set echo base angle: 45",
+        "I (1261) AudioAnalysis: Voice turn: angle=45.50 lcd_done_ms=1250 uart_ms=1260 result=ESP_OK"
+      ],
+      "base_lines": [
+        "I (500) Control Serial: Received target angle: 45, current 90.0, delta -45.0",
+        "I (620) Control Serial: Base rotated to absolute angle: 45 degrees"
+      ]
+    },
+    {
+      "id": "gaze-fallback",
+      "label": "送屏等待超时",
+      "scenario_id": "voice-turn",
+      "speaker_side": "left",
+      "body_lines": [
+        "I (1100) Application: STATE: listening",
+        "I (1260) EchoBase: Set echo base angle: 45",
+        "I (1261) AudioAnalysis: Voice turn: angle=45.50 lcd_done_ms=0 uart_ms=1260 result=ESP_OK"
+      ]
+    }
+  ]
+}

@@ -4,7 +4,9 @@
 
 [E3c-3a 实机对照](ui-menu-regression-20261106.md)：查询关闭与查询开启版菜单结果、当前回退点，以及仍待核对的 USB 会话回复。
 
-**当前入口：[8782 工作台](http://127.0.0.1:8782/#connection) · [高清分层表情](http://127.0.0.1:8782/layered-face/)**。29 种表情支持完整进入、主体、收尾、中途切换和取消，保留左右眼独立节奏。离线可打开[同包预览](../artifacts/layered-face-20261122/index.html)，圆屏步骤见[本轮接入](layered-face-integration.md)。原节点编辑、角色、连接与发布入口继续保留。
+**当前入口：[8782 统一工作台](http://127.0.0.1:8782/#overview) · [高清分层表情](http://127.0.0.1:8782/layered-face/)**。总览、节点、素材、角色、外壳、连接、发布和采样已经收进同一工作区，顶部支持 `EN` / `中` 切换，内嵌分层预览同步切换。29 种表情支持完整进入、主体、收尾、中途切换和取消，保留左右眼独立节奏。离线可打开[同包预览](../artifacts/layered-face-20261122/index.html)，圆屏步骤见[本轮接入](layered-face-integration.md)。
+
+在 [ESPDesign 架构指南](../artifacts/esp-design/index.html) 查看模块登记、声明式输入、低噪构建、设备会话和同版验收。实时形态发布从[试眼神](../artifacts/esp-design/index.html#motion-workbench)进入，候选、安装回读与恢复从[发布页](../artifacts/esp-design/index.html#release-candidate)进入。排查案例复盘点脸开聊后重启的修复过程。 [ESPDesign.md](../ESPDesign.md)
 
 USB 会话、状态查询和平静请求说明见[USB 使用说明](deskbot-studio-e3c6-20261105.md)；当前设备状态以[基线记录](baseline-status.md)为准。E3d-2 本机工作台使用 [8772 端口](http://127.0.0.1:8772/#connection)。
 
@@ -57,7 +59,7 @@ python -m http.server 8080 --bind 127.0.0.1
 | [E1.28 表情语义审查工作台](expression-semantic-review-e1-28-20261027.md) | 将 `happy`、`embarrassed`、`sleepy`、`neutral` 的入口、`SetEmotion`、EAF、动作请求和圆屏参考帧放在同一页；共享资源与动态入口单独标注 | 只读源码关系与参考合成；不证明 LCD/电机完成，不访问设备或授权刷写 |
 | [E1.29 MCP 捕获链路工作台](expression-mcp-capture-e1-29-20261028.md) | 逐层查看成对 MCP 请求/响应、JSON-RPC、原始 text block、规范化快照与来源证明；合成样例可交给 E1.27 导入测试 | 离线合成样例，不是真实设备捕获；页面不联网，测试不连接设备 |
 
-工作台主要 UI 为中文，仓库介绍可切换中英。没有承诺工作台本身已完成全界面国际化。
+统一工作台的主要界面支持中英文切换，选择保存在当前浏览器。历史独立页面仍按各自版本保留。
 
 ![表达节点与发布链路原创示意](images/expression-pipeline.svg)
 

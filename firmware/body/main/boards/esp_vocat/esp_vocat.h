@@ -16,6 +16,7 @@
 class EspS3Cat : public WifiBoard {
 public:
     EspS3Cat();
+    bool GetBatteryLevel(int& level, bool& charging, bool& discharging) override;
 
     virtual AudioCodec* GetAudioCodec() override;
     virtual Display* GetDisplay() override;
@@ -36,7 +37,7 @@ public:
 private:
     i2c_master_bus_handle_t i2c_bus_;
     Cst816sTouch* cst816s_touch_ = nullptr;
-    Charge* charge_;
+    Charge* charge_ = nullptr;
     Button boot_button_;
     Display* display_;
     PwmBacklight* backlight_;

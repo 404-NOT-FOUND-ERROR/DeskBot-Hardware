@@ -86,13 +86,19 @@ int main(int argc, char** argv) {
     assert(ProceduralFace::Damage(before_color, after_color, color_damage) == 1);
     assert(color_damage[0].w == kSide && color_damage[0].h == kSide);
 
-    const char* semantics[] = {"idle", "shocked", "happy", "confused", "look_around", "listening",
-        "thinking", "surprised", "question", "winking", "beat_swing", "funny", "loving", "embarrassed",
-        "delicious", "silly", "angry", "insert", "eat", "tried", "relaxed", "confident", "sad", "crying",
-        "laughing", "look_left", "look_right", "neutral", "sleepy"};
+    static_assert(kProceduralSemanticCount == 29);
+    for (unsigned i = 0; i < kProceduralSemanticCount; ++i)
+        assert(FindProceduralSemantic(kProceduralSemanticNames[i]) == i);
+    ProceduralFace doze;
+    assert(doze.Init() && doze.Request("sleepy"));
+    doze.Advance(kProceduralTransitionMs + motion_tried[sizeof(motion_tried)/sizeof(ProceduralKey)-1].ms + kProceduralTransitionMs/2);
+    const auto bridge = Frame(doze);
+    assert(doze.Request("tried") && doze.GetPhase() == Phase::Exit && Frame(doze) == bridge);
+    doze.Advance(kProceduralTransitionMs);
+    assert(doze.GetPhase() == Phase::Idle);
     unsigned redraws = 0, switches = 0, avoided_full_redraws = 0;
     for (unsigned cadence : {40u, 65u, 95u, 120u}) {
-        for (const auto* semantic : semantics) {
+        for (const auto* semantic : kProceduralSemanticNames) {
             const auto before = Frame(face);
             assert(face.Request(semantic, true));
             assert(Frame(face) == before);

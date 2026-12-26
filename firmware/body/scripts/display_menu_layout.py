@@ -57,6 +57,7 @@ TOOL_UI = {
     "title_y": (20, 78), "memo_top": (100, 124), "memo_width": (180, 236),
     "memo_height": (144, 192), "row_height": (48, 64), "action_y": (226, 263),
     "memo_face": MEMO_FACE,
+    "sip": {"tap_slop": (4, 14), "max_cups": (1, 9999)},
     "clock": CLOCK,
     "woodfish": {
         "edge": COLOR, "glow": COLOR, "x": (80, 110), "y": (80, 103),
@@ -501,12 +502,22 @@ def parse_layout(raw):
             if isinstance(field, dict):
                 field.pop("asset", None)
     # Old descriptions may retain their paper scene for tooling that reads an archived layout.
-    display_scene.fields(layout, base_fields | {"shared", "tool_ui"}, {"memo", "tool_scenes", "backgrounds"}, "layout")
+    display_scene.fields(layout, base_fields | {"shared", "tool_ui"}, {"memo", "tool_scenes", "backgrounds", "sample_pages"}, "layout")
     if layout["schema"] != SCHEMA:
         raise ValueError(f"schema must be {SCHEMA}")
     defaults = json.loads(LAYOUT.read_bytes())
+    # Optional examples have a separate registry so archived and daily page orders stay identical.
+    samples = layout.setdefault("sample_pages", defaults["sample_pages"])
+    if not isinstance(samples, list) or len(samples) != 1:
+        raise ValueError("sample_pages: expected the SIP sample")
+    sample = samples[0]
+    require_fields(sample, {"id", "label", "source", "layout", "in_swipe_cycle"}, "sample_pages")
+    if (sample["id"] != "SIP" or sample["layout"] != "tool_ui" or sample["in_swipe_cycle"] is not True
+            or sample["source"] != "customer_ui/sip_page.cc"
+            or not isinstance(sample["label"], str) or not sample["label"].strip()):
+        raise ValueError("sample_pages: invalid SIP page")
     if isinstance(layout["tool_ui"], dict):
-        for name in ("memo_face", "clock", "woodfish", "shell_face"):
+        for name in ("memo_face", "clock", "woodfish", "shell_face", "sip"):
             layout["tool_ui"].setdefault(name, defaults["tool_ui"][name])
         memo_face = layout["tool_ui"]["memo_face"]
         if isinstance(memo_face, dict):
@@ -514,9 +525,20 @@ def parse_layout(raw):
                 memo_face.setdefault(name, defaults["tool_ui"]["memo_face"][name])
     for name in ("tool_scenes", "backgrounds"):
         layout.setdefault(name, defaults[name])
+    needs_default_button = schema != SCHEMA
     if isinstance(layout["tool_scenes"], dict):
         # Earlier v7 layouts described the memo list with tool_ui tokens alone.
         layout["tool_scenes"].setdefault("memo", defaults["tool_scenes"]["memo"])
+        layout["tool_scenes"].setdefault("sip", defaults["tool_scenes"]["sip"])
+        for objects in layout["tool_scenes"].values():
+            if isinstance(objects, dict):
+                for spec in objects.values():
+                    if isinstance(spec, dict) and spec.get("type") == "button":
+                        needs_default_button = needs_default_button or "component" not in spec
+                        spec.setdefault("component", "pill_button")
+    shared = layout.get("shared")
+    if needs_default_button and isinstance(shared, dict) and isinstance(shared.get("components"), dict):
+        shared["components"].setdefault("pill_button", defaults["shared"]["components"]["pill_button"])
     validate_backgrounds(layout["backgrounds"])
     apply_shared_layout(layout)
     validate_fields(layout["tool_ui"], TOOL_UI, "tool_ui")
@@ -532,6 +554,14 @@ def parse_layout(raw):
             or shell["archive_values_y"] + 3 * shell["archive_row_height"] > shell["details_y"]):
         raise ValueError("shell_face: conflicting figure, readings, or action bands")
     memo_face = tool_ui["memo_face"]
+    sip = compiled["sip"]
+    for name, spec in sip.items():
+        x, y, w, h = spec["rect"]
+        if max(abs(x - 180), abs(x + w - 180)) ** 2 + max(abs(y - 180), abs(y + h - 180)) ** 2 > 172 ** 2:
+            raise ValueError(f"sip.{name} exceeds the content safe radius")
+    a, b = sip["undo"]["rect"], sip["add"]["rect"]
+    if a[0] + a[2] > b[0] or min(*a[2:], *b[2:]) < 48:
+        raise ValueError("sip buttons overlap or have a small touch area")
     memo = compiled["memo"]
     for name, spec in memo.items():
         x, y, width, height = spec["rect"]
@@ -644,6 +674,8 @@ def header_text(layout):
     memo = next(scene for scene in layout["scenes"] if scene["id"] == "MEMO")
     lines += [f'#define DESKBOT_DISPLAY_MEMO_PAGE_ID "{memo["id"]}"',
               f'#define DESKBOT_DISPLAY_MEMO_IN_SWIPE_CYCLE {int(memo["in_swipe_cycle"])}']
+    for sample in layout["sample_pages"]:
+        lines.append(f'#define DESKBOT_DISPLAY_{sample["id"]}_PAGE_ID "{sample["id"]}"')
     lines.extend(("#ifdef __cplusplus", tool_scenes.header(layout)))
     lines.append(f'#define DESKBOT_BACKGROUND_CACHE_BYTES {layout["backgrounds"]["max_bytes"]}')
     lines.append(f'#define DESKBOT_BACKGROUND_PRELOAD {int(layout["backgrounds"]["policy"] == "startup")}')

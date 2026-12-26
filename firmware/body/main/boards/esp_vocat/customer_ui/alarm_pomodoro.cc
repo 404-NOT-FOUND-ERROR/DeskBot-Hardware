@@ -108,14 +108,8 @@ void StartMinutes(int minutes) {
 
 void Control(lv_event_t* event) {
     const auto now = lv_tick_get();
-    if (lv_event_get_user_data(event)) {
-        countdown.Prepare(preset[mode]);
-    } else if (countdown.phase == Phase::Running) {
-        if (countdown.FinishIfDue(now)) alarm_time_up_queue_timer();
-        else countdown.Pause(now);
-    } else {
-        if (countdown.phase == Phase::Done) countdown.Prepare(preset[mode]);
-        countdown.Start(now);
+    if (countdown.Control(now, preset[mode], lv_event_get_user_data(event) != nullptr)) {
+        alarm_time_up_queue_timer();
     }
     Update(now);
 }

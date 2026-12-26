@@ -38,6 +38,12 @@ def connected_head(bridge,*,recovering=False):
     return row['port'],row['key']
 
 
+def installed_elf(run):
+    # installed_pair has already verified the selected plan and image identity.
+    record = 'wifi-pins.json' if (run/'wifi-pins.json').is_file() else 'plan.json'
+    return json.loads((run/record).read_bytes())['app_elf_sha256']
+
+
 def reviewed(project,folder):
     build=project['build'];out=folder/build['folder']
     if (build.get('folder')!=f"build-{project['revision']}" or out.is_symlink()
@@ -58,6 +64,8 @@ def reviewed(project,folder):
             or report['image_sha256']!=sha(image)
             or sha((out/'deskbot-roles.json').read_bytes())!=manifest['graph_sha256']):
         raise ValueError('安装产物摘要已变化，请重新生成')
+    if 'face_background_curve' in manifest and manifest['face_background_curve']!=report.get('face_background_curve','hsv'):
+        raise ValueError('预览和安装包的颜色曲线不同')
     from protocol.expression_pipeline_native import validate
     if sha((out/'face-motion.dfm').read_bytes())!=report['binary_sha256']:raise ValueError('预览与安装资源不同')
     from protocol import studio_resource_package as resources
@@ -79,7 +87,7 @@ def install(store,project,bridge):
     old_graph=json.loads((Path(project['baseline'])/'report.json').read_bytes())['graph_sha256']
     if settings.get('graph_sha256')!=old_graph:raise ValueError('主机表情摘要与当前安装基线不一致')
     active_before=store.active.read_bytes() if store.active.exists() else None
-    old_plan=json.loads((store.baseline_run/'plan.json').read_bytes());elf=old_plan['app_elf_sha256']
+    elf=installed_elf(store.baseline_run)
     adapter=device_adapter()
     run=Path(store.job.get('run') or ROOT/'tmp'/('expression-live-'+uuid.uuid4().hex))
     port,key=connected_head(bridge)
@@ -216,20 +224,20 @@ def recover(store,bridge):
             if state.get('phase')!='restored' or state.get('boot_verified') is not True:
                 raise ValueError('旧版本尚未完成启动核验')
         else:
-            previous_plan=json.loads((previous_run/'plan.json').read_bytes())
             expected,_,identity,_=installed_pair(previous_run)
+            previous_elf=installed_elf(previous_run)
             run.mkdir(exist_ok=True)
             device=adapter.Device(run)
             try:
                 device.read_verified(expected)
             except BaseException:
                 if device._identity and device._identity.digest==identity:
-                    device.boot(previous_plan['app_elf_sha256'])
+                    device.boot(previous_elf)
                 raise
             if not device._identity or device._identity.digest!=identity:raise ValueError('头部身份未核验')
             # Read-only verification enters the ROM loader too. Return the
             # known head to its retained App before adopting the old host graph.
-            if not device.boot(previous_plan['app_elf_sha256']):raise ValueError('设备原版本启动未核验')
+            if not device.boot(previous_elf):raise ValueError('设备原版本启动未核验')
             state=dict(phase='unchanged',boot_verified=True)
         restored=True;store.stage('旧版本与资源已恢复',**state)
         old_graph=json.loads((previous_package/'report.json').read_bytes())['graph_sha256']

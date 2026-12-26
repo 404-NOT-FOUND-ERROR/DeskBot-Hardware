@@ -1,0 +1,1630 @@
+{
+  "schema": "deskbot.display_menu_performance_comparison/v1",
+  "suite": "tools",
+  "baseline": {
+    "boot_id": "boot-e1673eba9793916291d3275a138146d4",
+    "app_elf_sha256": "cd01388fa6f805c44003b832b08143469ca7928890c61028559c0cc5b115127d",
+    "display_regression": "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/report.json"
+  },
+  "candidate": {
+    "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+    "app_elf_sha256": "c0c5776b81164642cd980e08ab9d5e9605d8c2c035a5d75f292a52a18a3610f9",
+    "display_regression": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+  },
+  "page_presentations": [
+    {
+      "action": "menu-open",
+      "application": "idle",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 15937,
+            "p95": 15937,
+            "max": 15937
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 13354,
+            "p95": 13354,
+            "max": 13354
+          },
+          "p95_delta": -2583
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 86788,
+            "p95": 86788,
+            "max": 86788
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 81156,
+            "p95": 81156,
+            "max": 81156
+          },
+          "p95_delta": -5632
+        }
+      }
+    },
+    {
+      "action": "muyu-tap",
+      "application": "idle",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 90640,
+            "p95": 90640,
+            "max": 90640
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 86444,
+            "p95": 86444,
+            "max": 86444
+          },
+          "p95_delta": -4196
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 117985,
+            "p95": 117985,
+            "max": 117985
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 112915,
+            "p95": 112915,
+            "max": 112915
+          },
+          "p95_delta": -5070
+        }
+      }
+    },
+    {
+      "action": "memo-open",
+      "application": "idle",
+      "visit": "created",
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 74561,
+            "p95": 74561,
+            "max": 74561
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 73571,
+            "p95": 73571,
+            "max": 73571
+          },
+          "p95_delta": -990
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 136046,
+            "p95": 136046,
+            "max": 136046
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 136052,
+            "p95": 136052,
+            "max": 136052
+          },
+          "p95_delta": 6
+        }
+      }
+    },
+    {
+      "action": "alarm-open",
+      "application": "idle",
+      "visit": "created",
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 48596,
+            "p95": 48596,
+            "max": 48596
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 63257,
+            "p95": 63257,
+            "max": 63257
+          },
+          "p95_delta": 14661
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 150974,
+            "p95": 150974,
+            "max": 150974
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 148557,
+            "p95": 148557,
+            "max": 148557
+          },
+          "p95_delta": -2417
+        }
+      }
+    },
+    {
+      "action": "timer-open",
+      "application": "idle",
+      "visit": "created",
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 71129,
+            "p95": 71129,
+            "max": 71129
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 69775,
+            "p95": 69775,
+            "max": 69775
+          },
+          "p95_delta": -1354
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 173251,
+            "p95": 173251,
+            "max": 173251
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 156953,
+            "p95": 156953,
+            "max": 156953
+          },
+          "p95_delta": -16298
+        }
+      }
+    },
+    {
+      "action": "timer-back",
+      "application": "idle",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 35190,
+            "p95": 35190,
+            "max": 35190
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 18468,
+            "p95": 18468,
+            "max": 18468
+          },
+          "p95_delta": -16722
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 121436,
+            "p95": 121436,
+            "max": 121436
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 100498,
+            "p95": 100498,
+            "max": 100498
+          },
+          "p95_delta": -20938
+        }
+      }
+    },
+    {
+      "action": "alarm-back",
+      "application": "idle",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 14872,
+            "p95": 14872,
+            "max": 14872
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 31961,
+            "p95": 31961,
+            "max": 31961
+          },
+          "p95_delta": 17089
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 75595,
+            "p95": 75595,
+            "max": 75595
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 92899,
+            "p95": 92899,
+            "max": 92899
+          },
+          "p95_delta": 17304
+        }
+      }
+    },
+    {
+      "action": "memo-back",
+      "application": "idle",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 13666,
+            "p95": 13666,
+            "max": 13666
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 13141,
+            "p95": 13141,
+            "max": 13141
+          },
+          "p95_delta": -525
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 98007,
+            "p95": 98007,
+            "max": 98007
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 79791,
+            "p95": 79791,
+            "max": 79791
+          },
+          "p95_delta": -18216
+        }
+      }
+    },
+    {
+      "action": "menu-back",
+      "application": "idle",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 22715,
+            "p95": 22715,
+            "max": 22715
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 19701,
+            "p95": 19701,
+            "max": 19701
+          },
+          "p95_delta": -3014
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 59875,
+            "p95": 59875,
+            "max": 59875
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 60033,
+            "p95": 60033,
+            "max": 60033
+          },
+          "p95_delta": 158
+        }
+      }
+    },
+    {
+      "action": "menu-open",
+      "application": "listening",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 13985,
+            "p95": 13985,
+            "max": 13985
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 18148,
+            "p95": 18148,
+            "max": 18148
+          },
+          "p95_delta": 4163
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 69795,
+            "p95": 69795,
+            "max": 69795
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 69955,
+            "p95": 69955,
+            "max": 69955
+          },
+          "p95_delta": 160
+        }
+      }
+    },
+    {
+      "action": "menu-back",
+      "application": "speaking",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 24194,
+            "p95": 24194,
+            "max": 24194
+          },
+          "candidate": null,
+          "p95_delta": null
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 49651,
+            "p95": 49651,
+            "max": 49651
+          },
+          "candidate": null,
+          "p95_delta": null
+        }
+      }
+    },
+    {
+      "action": "timer-test",
+      "application": "idle",
+      "visit": "created",
+      "origin": "reminder_due",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 96201,
+            "p95": 96201,
+            "max": 96201
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 31977,
+            "p95": 31977,
+            "max": 31977
+          },
+          "p95_delta": -64224
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 165714,
+            "p95": 165714,
+            "max": 165714
+          },
+          "candidate": {
+            "samples": 1,
+            "p50": 100185,
+            "p95": 100185,
+            "max": 100185
+          },
+          "p95_delta": -65529
+        }
+      }
+    },
+    {
+      "action": "reminder-stop",
+      "application": "speaking",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 57160,
+            "p95": 57160,
+            "max": 57160
+          },
+          "candidate": null,
+          "p95_delta": null
+        },
+        "frame_delay_us": {
+          "baseline": {
+            "samples": 1,
+            "p50": 107131,
+            "p95": 107131,
+            "max": 107131
+          },
+          "candidate": null,
+          "p95_delta": null
+        }
+      }
+    },
+    {
+      "action": "menu-back",
+      "application": "listening",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": null,
+          "candidate": {
+            "samples": 1,
+            "p50": 21570,
+            "p95": 21570,
+            "max": 21570
+          },
+          "p95_delta": null
+        },
+        "frame_delay_us": {
+          "baseline": null,
+          "candidate": {
+            "samples": 1,
+            "p50": 42209,
+            "p95": 42209,
+            "max": 42209
+          },
+          "p95_delta": null
+        }
+      }
+    },
+    {
+      "action": "reminder-stop",
+      "application": "listening",
+      "visit": null,
+      "origin": "touch_release",
+      "timings_us": {
+        "first_delay_us": {
+          "baseline": null,
+          "candidate": {
+            "samples": 1,
+            "p50": 21632,
+            "p95": 21632,
+            "max": 21632
+          },
+          "p95_delta": null
+        },
+        "frame_delay_us": {
+          "baseline": null,
+          "candidate": {
+            "samples": 1,
+            "p50": 56608,
+            "p95": 56608,
+            "max": 56608
+          },
+          "p95_delta": null
+        }
+      }
+    }
+  ],
+  "memory_floor": {
+    "dma_largest": {
+      "baseline": 4352,
+      "candidate": 8192,
+      "delta": 3840
+    },
+    "internal_free": {
+      "baseline": 25407,
+      "candidate": 26059,
+      "delta": 652
+    },
+    "internal_min": {
+      "baseline": 16116,
+      "candidate": 17260,
+      "delta": 1144
+    },
+    "psram_free": {
+      "baseline": 13382136,
+      "candidate": 13366852,
+      "delta": -15284
+    }
+  },
+  "display": {
+    "display_errors": {
+      "baseline": 0,
+      "candidate": 0,
+      "delta": 0
+    },
+    "uncompleted_tiles": {
+      "baseline": 0,
+      "candidate": 0,
+      "delta": 0
+    }
+  },
+  "face_modes": {
+    "idle": {
+      "active_lcd_interval": {
+        "baseline": {
+          "windows": 49,
+          "samples": 2538,
+          "max_window_p95_us": 80000,
+          "max_us": 88257,
+          "source": "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/menu-open/report.json"
+        },
+        "candidate": {
+          "windows": 12,
+          "samples": 656,
+          "max_window_p95_us": 80000,
+          "max_us": 90017,
+          "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/timer-test/report.json"
+        },
+        "max_window_p95_us_delta": 0
+      }
+    },
+    "listening": {
+      "active_lcd_interval": {
+        "baseline": {
+          "windows": 26,
+          "samples": 2699,
+          "max_window_p95_us": 60000,
+          "max_us": 112574,
+          "source": "tmp/agent-development/device-observations/display-menu-vxzc1zqt/report.json"
+        },
+        "candidate": null,
+        "max_window_p95_us_delta": null
+      }
+    },
+    "speaking": {
+      "active_lcd_interval": {
+        "baseline": {
+          "windows": 9,
+          "samples": 495,
+          "max_window_p95_us": 76818,
+          "max_us": 89995,
+          "source": "tmp/agent-development/device-observations/display-menu-vxzc1zqt/report.json"
+        },
+        "candidate": null,
+        "max_window_p95_us_delta": null
+      }
+    }
+  },
+  "reply_audio": {
+    "samples": {
+      "baseline": 3,
+      "candidate": 0
+    },
+    "metrics": {
+      "first_write_ms": {
+        "baseline": {
+          "samples": 3,
+          "p50": 1933,
+          "p95": 2905,
+          "max": 2905
+        },
+        "candidate": null,
+        "p95_delta": null
+      }
+    }
+  },
+  "budget": {
+    "schema": "deskbot.performance_result/v1",
+    "id": "n32r16-tools-01",
+    "policy_sha256": "de39dd5a99940fb84eacd30602ab2e75ed570e6f5b51511e51f40bb46d66d0dd",
+    "policy": "contracts/performance-budget.v1.json",
+    "status": "pending",
+    "counts": {
+      "passed": 29,
+      "pending": 19
+    },
+    "first_issue": {
+      "group": "memory",
+      "metric": "speaking.internal_free",
+      "label": "说话时 · 内部 SRAM 空闲",
+      "baseline": 26479,
+      "candidate": null,
+      "limit": 20480,
+      "operator": ">=",
+      "unit": "B",
+      "samples": 0,
+      "required": 1,
+      "status": "pending",
+      "reason": "补采候选",
+      "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+    },
+    "checks": [
+      {
+        "group": "display",
+        "metric": "display_errors",
+        "label": "显示错误",
+        "baseline": 0,
+        "candidate": 0,
+        "limit": 0,
+        "operator": "<=",
+        "unit": "次",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+      },
+      {
+        "group": "display",
+        "metric": "uncompleted_tiles",
+        "label": "未完成送屏块",
+        "baseline": 0,
+        "candidate": 0,
+        "limit": 0,
+        "operator": "<=",
+        "unit": "次",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+      },
+      {
+        "group": "memory",
+        "metric": "internal_free",
+        "label": "内部 SRAM 空闲",
+        "baseline": 27635,
+        "candidate": 26059,
+        "limit": 20480,
+        "operator": ">=",
+        "unit": "B",
+        "samples": 16,
+        "required": 16,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/return-idle/report.json"
+      },
+      {
+        "group": "memory",
+        "metric": "internal_min",
+        "label": "内部 SRAM 低水位",
+        "baseline": 16116,
+        "candidate": 17260,
+        "limit": 12288,
+        "operator": ">=",
+        "unit": "B",
+        "samples": 16,
+        "required": 16,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/alarm-back/report.json"
+      },
+      {
+        "group": "memory",
+        "metric": "dma_largest",
+        "label": "连续 DMA 余量",
+        "baseline": 4352,
+        "candidate": 8192,
+        "limit": 4096,
+        "operator": ">=",
+        "unit": "B",
+        "samples": 16,
+        "required": 16,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/alarm-back/report.json"
+      },
+      {
+        "group": "memory",
+        "metric": "psram_free",
+        "label": "PSRAM 空闲",
+        "baseline": 13388356,
+        "candidate": 13366852,
+        "limit": 12582912,
+        "operator": ">=",
+        "unit": "B",
+        "samples": 16,
+        "required": 16,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/timer-test/report.json"
+      },
+      {
+        "group": "memory",
+        "metric": "speaking.internal_free",
+        "label": "说话时 · 内部 SRAM 空闲",
+        "baseline": 26479,
+        "candidate": null,
+        "limit": 20480,
+        "operator": ">=",
+        "unit": "B",
+        "samples": 0,
+        "required": 1,
+        "status": "pending",
+        "reason": "补采候选",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+      },
+      {
+        "group": "memory",
+        "metric": "speaking.internal_min",
+        "label": "说话时 · 内部 SRAM 低水位",
+        "baseline": 16116,
+        "candidate": null,
+        "limit": 12288,
+        "operator": ">=",
+        "unit": "B",
+        "samples": 0,
+        "required": 1,
+        "status": "pending",
+        "reason": "补采候选",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+      },
+      {
+        "group": "memory",
+        "metric": "speaking.dma_largest",
+        "label": "说话时 · 连续 DMA 余量",
+        "baseline": 4352,
+        "candidate": null,
+        "limit": 4096,
+        "operator": ">=",
+        "unit": "B",
+        "samples": 0,
+        "required": 1,
+        "status": "pending",
+        "reason": "补采候选",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+      },
+      {
+        "group": "memory",
+        "metric": "speaking.psram_free",
+        "label": "说话时 · PSRAM 空闲",
+        "baseline": 13382652,
+        "candidate": null,
+        "limit": 12582912,
+        "operator": ">=",
+        "unit": "B",
+        "samples": 0,
+        "required": 1,
+        "status": "pending",
+        "reason": "补采候选",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "menu-open.first_delay_us",
+        "label": "打开木鱼 · 首块",
+        "baseline": 15937,
+        "candidate": 13354,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/menu-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "menu-open.frame_delay_us",
+        "label": "打开木鱼 · 整屏",
+        "baseline": 86788,
+        "candidate": 81156,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/menu-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "muyu-tap.first_delay_us",
+        "label": "敲木鱼 · 首块",
+        "baseline": 90640,
+        "candidate": 86444,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/muyu-tap/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "muyu-tap.frame_delay_us",
+        "label": "敲木鱼 · 整屏",
+        "baseline": 117985,
+        "candidate": 112915,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/muyu-tap/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "memo-open.first_delay_us",
+        "label": "打开备忘录 · 首块",
+        "baseline": 74561,
+        "candidate": 73571,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/memo-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "memo-open.frame_delay_us",
+        "label": "打开备忘录 · 整屏",
+        "baseline": 136046,
+        "candidate": 136052,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/memo-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "alarm-open.first_delay_us",
+        "label": "打开闹钟 · 首块",
+        "baseline": 48596,
+        "candidate": 63257,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/alarm-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "alarm-open.frame_delay_us",
+        "label": "打开闹钟 · 整屏",
+        "baseline": 150974,
+        "candidate": 148557,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/alarm-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "timer-open.first_delay_us",
+        "label": "打开番茄钟 · 首块",
+        "baseline": 71129,
+        "candidate": 69775,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/timer-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "timer-open.frame_delay_us",
+        "label": "打开番茄钟 · 整屏",
+        "baseline": 173251,
+        "candidate": 156953,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/timer-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "timer-back.first_delay_us",
+        "label": "离开番茄钟 · 首块",
+        "baseline": 35190,
+        "candidate": 18468,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/timer-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "timer-back.frame_delay_us",
+        "label": "离开番茄钟 · 整屏",
+        "baseline": 121436,
+        "candidate": 100498,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/timer-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "alarm-back.first_delay_us",
+        "label": "离开闹钟 · 首块",
+        "baseline": 14872,
+        "candidate": 31961,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/alarm-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "alarm-back.frame_delay_us",
+        "label": "离开闹钟 · 整屏",
+        "baseline": 75595,
+        "candidate": 92899,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/alarm-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "memo-back.first_delay_us",
+        "label": "离开备忘录 · 首块",
+        "baseline": 13666,
+        "candidate": 13141,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/memo-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "memo-back.frame_delay_us",
+        "label": "离开备忘录 · 整屏",
+        "baseline": 98007,
+        "candidate": 79791,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/memo-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "menu-back.first_delay_us",
+        "label": "回主页 · 首块",
+        "baseline": 22715,
+        "candidate": 19701,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/menu-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "menu-back.frame_delay_us",
+        "label": "回主页 · 整屏",
+        "baseline": 59875,
+        "candidate": 60033,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/menu-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "listening-menu-open.first_delay_us",
+        "label": "聆听中打开木鱼 · 首块",
+        "baseline": 13985,
+        "candidate": 18148,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/listening-menu-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "listening-menu-open.frame_delay_us",
+        "label": "聆听中打开木鱼 · 整屏",
+        "baseline": 69795,
+        "candidate": 69955,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/listening-menu-open/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "listening-menu-back.first_delay_us",
+        "label": "对话中回主页 · 首块",
+        "baseline": null,
+        "candidate": 21570,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "pending",
+        "reason": "补采相同状态和触发方式",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/listening-menu-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "listening-menu-back.frame_delay_us",
+        "label": "对话中回主页 · 整屏",
+        "baseline": null,
+        "candidate": 42209,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "pending",
+        "reason": "补采相同状态和触发方式",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/listening-menu-back/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "timer-test.first_delay_us",
+        "label": "番茄钟到时 · 首块",
+        "baseline": 96201,
+        "candidate": 31977,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/timer-test/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "timer-test.frame_delay_us",
+        "label": "番茄钟到时 · 整屏",
+        "baseline": 165714,
+        "candidate": 100185,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/timer-test/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "reminder-stop.first_delay_us",
+        "label": "停止提醒 · 首块",
+        "baseline": null,
+        "candidate": 21632,
+        "limit": 120000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "pending",
+        "reason": "补采相同状态和触发方式",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/reminder-stop/report.json"
+      },
+      {
+        "group": "page",
+        "metric": "reminder-stop.frame_delay_us",
+        "label": "停止提醒 · 整屏",
+        "baseline": null,
+        "candidate": 56608,
+        "limit": 200000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 1,
+        "required": 1,
+        "status": "pending",
+        "reason": "补采相同状态和触发方式",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/reminder-stop/report.json"
+      },
+      {
+        "group": "face",
+        "metric": "idle",
+        "label": "待机 · 送屏间隔",
+        "baseline": 80000,
+        "candidate": 80000,
+        "limit": 100000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 12,
+        "required": 1,
+        "status": "passed",
+        "reason": "预算内",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/timer-test/report.json"
+      },
+      {
+        "group": "face",
+        "metric": "listening",
+        "label": "聆听 · 送屏间隔",
+        "baseline": 60000,
+        "candidate": null,
+        "limit": 100000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 0,
+        "required": 1,
+        "status": "pending",
+        "reason": "补采候选",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+      },
+      {
+        "group": "face",
+        "metric": "speaking",
+        "label": "说话 · 送屏间隔",
+        "baseline": 76818,
+        "candidate": null,
+        "limit": 100000,
+        "operator": "<=",
+        "unit": "us",
+        "samples": 0,
+        "required": 1,
+        "status": "pending",
+        "reason": "补采候选",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+      },
+      {
+        "group": "voice",
+        "metric": "first_write_ms",
+        "label": "回复首段写入",
+        "baseline": 2905,
+        "candidate": null,
+        "limit": 3500,
+        "operator": "<=",
+        "unit": "ms",
+        "samples": 0,
+        "required": 3,
+        "status": "pending",
+        "reason": "补采候选三轮问答",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+      },
+      {
+        "group": "voice",
+        "metric": "max_receive_gap_ms",
+        "label": "收包间隔",
+        "baseline": 184,
+        "candidate": null,
+        "limit": 350,
+        "operator": "<=",
+        "unit": "ms",
+        "samples": 0,
+        "required": 3,
+        "status": "pending",
+        "reason": "补采候选三轮问答",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+      },
+      {
+        "group": "voice",
+        "metric": "max_write_gap_ms",
+        "label": "播放写入间隔",
+        "baseline": 3,
+        "candidate": null,
+        "limit": 120,
+        "operator": "<=",
+        "unit": "ms",
+        "samples": 0,
+        "required": 3,
+        "status": "pending",
+        "reason": "补采候选三轮问答",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+      },
+      {
+        "group": "voice",
+        "metric": "decode_errors",
+        "label": "解码错误",
+        "baseline": 0,
+        "candidate": null,
+        "limit": 0,
+        "operator": "<=",
+        "unit": "次",
+        "samples": 0,
+        "required": 3,
+        "status": "pending",
+        "reason": "补采候选三轮问答",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+      },
+      {
+        "group": "voice",
+        "metric": "missing_frames",
+        "label": "缺帧",
+        "baseline": 1,
+        "candidate": null,
+        "limit": 0,
+        "operator": "<=",
+        "unit": "次",
+        "samples": 0,
+        "required": 3,
+        "status": "pending",
+        "reason": "补采候选三轮问答",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+      },
+      {
+        "group": "voice",
+        "metric": "concealed_frames",
+        "label": "补帧",
+        "baseline": 1,
+        "candidate": null,
+        "limit": 0,
+        "operator": "<=",
+        "unit": "次",
+        "samples": 0,
+        "required": 3,
+        "status": "pending",
+        "reason": "补采候选三轮问答",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+      },
+      {
+        "group": "voice",
+        "metric": "rejected",
+        "label": "拒收帧",
+        "baseline": 0,
+        "candidate": null,
+        "limit": 0,
+        "operator": "<=",
+        "unit": "次",
+        "samples": 0,
+        "required": 3,
+        "status": "pending",
+        "reason": "补采候选三轮问答",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+      },
+      {
+        "group": "voice",
+        "metric": "empty_pcm_with_input",
+        "label": "有输入时播放队列见底",
+        "baseline": 0,
+        "candidate": null,
+        "limit": 0,
+        "operator": "<=",
+        "unit": "次",
+        "samples": 0,
+        "required": 3,
+        "status": "pending",
+        "reason": "补采候选三轮问答",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+      },
+      {
+        "group": "voice",
+        "metric": "written",
+        "label": "每段写出帧数",
+        "baseline": 75,
+        "candidate": null,
+        "limit": 1,
+        "operator": ">=",
+        "unit": "帧",
+        "samples": 0,
+        "required": 3,
+        "status": "pending",
+        "reason": "补采候选三轮问答",
+        "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+      }
+    ]
+  },
+  "page_steps": {
+    "menu-open": {
+      "baseline": {
+        "action": "menu-open",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 15937,
+        "frame_delay_us": 86788
+      },
+      "candidate": {
+        "action": "menu-open",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 13354,
+        "frame_delay_us": 81156
+      }
+    },
+    "muyu-tap": {
+      "baseline": {
+        "action": "muyu-tap",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 90640,
+        "frame_delay_us": 117985
+      },
+      "candidate": {
+        "action": "muyu-tap",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 86444,
+        "frame_delay_us": 112915
+      }
+    },
+    "memo-open": {
+      "baseline": {
+        "action": "memo-open",
+        "application": "idle",
+        "visit": "created",
+        "origin": "touch_release",
+        "first_delay_us": 74561,
+        "frame_delay_us": 136046
+      },
+      "candidate": {
+        "action": "memo-open",
+        "application": "idle",
+        "visit": "created",
+        "origin": "touch_release",
+        "first_delay_us": 73571,
+        "frame_delay_us": 136052
+      }
+    },
+    "alarm-open": {
+      "baseline": {
+        "action": "alarm-open",
+        "application": "idle",
+        "visit": "created",
+        "origin": "touch_release",
+        "first_delay_us": 48596,
+        "frame_delay_us": 150974
+      },
+      "candidate": {
+        "action": "alarm-open",
+        "application": "idle",
+        "visit": "created",
+        "origin": "touch_release",
+        "first_delay_us": 63257,
+        "frame_delay_us": 148557
+      }
+    },
+    "timer-open": {
+      "baseline": {
+        "action": "timer-open",
+        "application": "idle",
+        "visit": "created",
+        "origin": "touch_release",
+        "first_delay_us": 71129,
+        "frame_delay_us": 173251
+      },
+      "candidate": {
+        "action": "timer-open",
+        "application": "idle",
+        "visit": "created",
+        "origin": "touch_release",
+        "first_delay_us": 69775,
+        "frame_delay_us": 156953
+      }
+    },
+    "timer-back": {
+      "baseline": {
+        "action": "timer-back",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 35190,
+        "frame_delay_us": 121436
+      },
+      "candidate": {
+        "action": "timer-back",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 18468,
+        "frame_delay_us": 100498
+      }
+    },
+    "alarm-back": {
+      "baseline": {
+        "action": "alarm-back",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 14872,
+        "frame_delay_us": 75595
+      },
+      "candidate": {
+        "action": "alarm-back",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 31961,
+        "frame_delay_us": 92899
+      }
+    },
+    "memo-back": {
+      "baseline": {
+        "action": "memo-back",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 13666,
+        "frame_delay_us": 98007
+      },
+      "candidate": {
+        "action": "memo-back",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 13141,
+        "frame_delay_us": 79791
+      }
+    },
+    "menu-back": {
+      "baseline": {
+        "action": "menu-back",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 22715,
+        "frame_delay_us": 59875
+      },
+      "candidate": {
+        "action": "menu-back",
+        "application": "idle",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 19701,
+        "frame_delay_us": 60033
+      }
+    },
+    "listening-menu-open": {
+      "baseline": {
+        "action": "menu-open",
+        "application": "listening",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 13985,
+        "frame_delay_us": 69795
+      },
+      "candidate": {
+        "action": "menu-open",
+        "application": "listening",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 18148,
+        "frame_delay_us": 69955
+      }
+    },
+    "listening-menu-back": {
+      "baseline": {
+        "action": "menu-back",
+        "application": "speaking",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 24194,
+        "frame_delay_us": 49651
+      },
+      "candidate": {
+        "action": "menu-back",
+        "application": "listening",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 21570,
+        "frame_delay_us": 42209
+      }
+    },
+    "timer-test": {
+      "baseline": {
+        "action": "timer-test",
+        "application": "idle",
+        "visit": "created",
+        "origin": "reminder_due",
+        "first_delay_us": 96201,
+        "frame_delay_us": 165714
+      },
+      "candidate": {
+        "action": "timer-test",
+        "application": "idle",
+        "visit": "created",
+        "origin": "reminder_due",
+        "first_delay_us": 31977,
+        "frame_delay_us": 100185
+      }
+    },
+    "reminder-stop": {
+      "baseline": {
+        "action": "reminder-stop",
+        "application": "speaking",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 57160,
+        "frame_delay_us": 107131
+      },
+      "candidate": {
+        "action": "reminder-stop",
+        "application": "listening",
+        "visit": null,
+        "origin": "touch_release",
+        "first_delay_us": 21632,
+        "frame_delay_us": 56608
+      }
+    }
+  },
+  "baseline_gaps": []
+}

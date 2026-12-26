@@ -1,9 +1,75 @@
 {
-  "schema": "deskbot.procedural_motion/v1",
-  "source": "Real-time-ESP-reaction-workspace 5b90269",
+  "schema": "deskbot.procedural_motion/v2",
+  "source": "DeskBot · Real-time-ESP-reaction-workspace 5b90269 + DeskBot extensions",
+  "screen": {
+    "width": 360,
+    "height": 360
+  },
+  "lifecycle": {
+    "transitionMs": 360,
+    "idle": "idle",
+    "returnTo": "idle",
+    "cancelTo": "idle",
+    "continuous": [
+      "idle",
+      "listening",
+      "thinking",
+      "sleepy"
+    ],
+    "gaze": [
+      "idle",
+      "listening"
+    ]
+  },
+  "semanticOrder": [
+    "idle",
+    "shocked",
+    "happy",
+    "confused",
+    "look_around",
+    "listening",
+    "thinking",
+    "surprised",
+    "question",
+    "winking",
+    "beat_swing",
+    "funny",
+    "loving",
+    "embarrassed",
+    "delicious",
+    "silly",
+    "angry",
+    "insert",
+    "eat",
+    "tried",
+    "relaxed",
+    "confident",
+    "sad",
+    "crying",
+    "laughing",
+    "look_left",
+    "look_right",
+    "neutral",
+    "sleepy"
+  ],
+  "aliases": {
+    "shocked": "surprised",
+    "question": "confused",
+    "insert": "winking",
+    "silly": "funny",
+    "eat": "funny",
+    "delicious": "funny",
+    "crying": "sad",
+    "laughing": "happy",
+    "neutral": "idle",
+    "sleepy": "tried"
+  },
   "clips": {
     "idle": {
       "loop": true,
+      "mirror": false,
+      "shapeLead": 0,
+      "pupilLead": 0,
       "keys": [
         [
           0,
@@ -829,6 +895,8 @@
     "listening": {
       "loop": true,
       "pupilLead": 0.45,
+      "mirror": false,
+      "shapeLead": 0,
       "keys": [
         [
           0,
@@ -1185,6 +1253,9 @@
     },
     "happy": {
       "pupilLead": 0.2,
+      "mirror": false,
+      "loop": false,
+      "shapeLead": 0,
       "keys": [
         [
           0,
@@ -1581,6 +1652,8 @@
     "surprised": {
       "shapeLead": 0.82,
       "pupilLead": 0.95,
+      "mirror": false,
+      "loop": false,
       "keys": [
         [
           0,
@@ -1976,6 +2049,9 @@
     },
     "thinking": {
       "pupilLead": 0.94,
+      "mirror": false,
+      "loop": false,
+      "shapeLead": 0,
       "keys": [
         [
           0,
@@ -2402,6 +2478,3511 @@
               102,
               121,
               255
+            ],
+            "accent": 0
+          }
+        ]
+      ]
+    },
+    "tried": {
+      "loop": false,
+      "pupilLead": 0.5,
+      "mirror": false,
+      "shapeLead": 0,
+      "keys": [
+        [
+          0,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 193,
+                "w": 124,
+                "h": 80,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 12,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 193,
+                "w": 124,
+                "h": 80,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 12,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              164,
+              130,
+              240
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          420,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 207,
+                "w": 124,
+                "h": 48,
+                "radius": 58,
+                "tilt": -0.12,
+                "px": 0,
+                "py": 14,
+                "pw": 65,
+                "ph": 29,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 207,
+                "w": 124,
+                "h": 48,
+                "radius": 58,
+                "tilt": 0.12,
+                "px": 0,
+                "py": 14,
+                "pw": 65,
+                "ph": 29,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              164,
+              130,
+              240
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          780,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 214,
+                "w": 124,
+                "h": 18,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 3,
+                "pw": 65,
+                "ph": 10,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 214,
+                "w": 124,
+                "h": 18,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 3,
+                "pw": 65,
+                "ph": 10,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              164,
+              130,
+              240
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1230,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 192,
+                "w": 124,
+                "h": 94,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 19,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 204,
+                "w": 124,
+                "h": 56,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 15,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              164,
+              130,
+              240
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1470,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 177,
+                "w": 124,
+                "h": 121,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 19,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 185,
+                "w": 124,
+                "h": 100,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 17,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              164,
+              130,
+              240
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1730,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 199,
+                "w": 124,
+                "h": 63,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 13,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 199,
+                "w": 124,
+                "h": 63,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 13,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              164,
+              130,
+              240
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          2260,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 207,
+                "w": 124,
+                "h": 48,
+                "radius": 58,
+                "tilt": -0.12,
+                "px": 0,
+                "py": 14,
+                "pw": 65,
+                "ph": 29,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 207,
+                "w": 124,
+                "h": 48,
+                "radius": 58,
+                "tilt": 0.12,
+                "px": 0,
+                "py": 14,
+                "pw": 65,
+                "ph": 29,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              164,
+              130,
+              240
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          2440,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 216,
+                "w": 124,
+                "h": 10,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 0,
+                "pw": 65,
+                "ph": 4,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 216,
+                "w": 124,
+                "h": 10,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 0,
+                "pw": 65,
+                "ph": 4,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              164,
+              130,
+              240
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          2780,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 197,
+                "w": 124,
+                "h": 68,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 17,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 197,
+                "w": 124,
+                "h": 68,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 17,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              164,
+              130,
+              240
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          3300,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 207,
+                "w": 124,
+                "h": 48,
+                "radius": 58,
+                "tilt": -0.12,
+                "px": 0,
+                "py": 14,
+                "pw": 65,
+                "ph": 29,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 207,
+                "w": 124,
+                "h": 48,
+                "radius": 58,
+                "tilt": 0.12,
+                "px": 0,
+                "py": 14,
+                "pw": 65,
+                "ph": 29,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              164,
+              130,
+              240
+            ],
+            "accent": 0
+          }
+        ]
+      ]
+    },
+    "sad": {
+      "loop": false,
+      "pupilLead": 0.5,
+      "mirror": false,
+      "shapeLead": 0,
+      "keys": [
+        [
+          0,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 185,
+                "w": 124,
+                "h": 104,
+                "radius": 58,
+                "tilt": 0.22,
+                "px": 0,
+                "py": 23,
+                "pw": 73,
+                "ph": 64,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 185,
+                "w": 124,
+                "h": 104,
+                "radius": 58,
+                "tilt": -0.22,
+                "px": 0,
+                "py": 23,
+                "pw": 73,
+                "ph": 64,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              90,
+              158,
+              245
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          320,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 199,
+                "w": 124,
+                "h": 83,
+                "radius": 58,
+                "tilt": 0.31,
+                "px": 0,
+                "py": 25,
+                "pw": 74,
+                "ph": 62,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 199,
+                "w": 124,
+                "h": 83,
+                "radius": 58,
+                "tilt": -0.31,
+                "px": 0,
+                "py": 25,
+                "pw": 74,
+                "ph": 62,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              90,
+              158,
+              245
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          520,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 191,
+                "w": 124,
+                "h": 106,
+                "radius": 58,
+                "tilt": 0.2,
+                "px": -5,
+                "py": 22,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 191,
+                "w": 124,
+                "h": 106,
+                "radius": 58,
+                "tilt": -0.2,
+                "px": 5,
+                "py": 22,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              90,
+              158,
+              245
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          720,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 198,
+                "w": 124,
+                "h": 88,
+                "radius": 58,
+                "tilt": 0.25,
+                "px": 4,
+                "py": 24,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 198,
+                "w": 124,
+                "h": 88,
+                "radius": 58,
+                "tilt": -0.25,
+                "px": -4,
+                "py": 24,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              90,
+              158,
+              245
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          920,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 196,
+                "w": 124,
+                "h": 94,
+                "radius": 58,
+                "tilt": 0.24,
+                "px": -2,
+                "py": 23,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 196,
+                "w": 124,
+                "h": 94,
+                "radius": 58,
+                "tilt": -0.24,
+                "px": 2,
+                "py": 23,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              90,
+              158,
+              245
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1500,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 201,
+                "w": 124,
+                "h": 75,
+                "radius": 58,
+                "tilt": 0.27,
+                "px": 0,
+                "py": 23,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 201,
+                "w": 124,
+                "h": 75,
+                "radius": 58,
+                "tilt": -0.27,
+                "px": 0,
+                "py": 23,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              90,
+              158,
+              245
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1930,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 189,
+                "w": 124,
+                "h": 108,
+                "radius": 58,
+                "tilt": 0.19,
+                "px": 0,
+                "py": 18,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 189,
+                "w": 124,
+                "h": 108,
+                "radius": 58,
+                "tilt": -0.19,
+                "px": 0,
+                "py": 18,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              90,
+              158,
+              245
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          2530,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 195,
+                "w": 124,
+                "h": 91,
+                "radius": 58,
+                "tilt": 0.24,
+                "px": 0,
+                "py": 24,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 195,
+                "w": 124,
+                "h": 91,
+                "radius": 58,
+                "tilt": -0.24,
+                "px": 0,
+                "py": 24,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              90,
+              158,
+              245
+            ],
+            "accent": 0
+          }
+        ]
+      ]
+    },
+    "embarrassed": {
+      "loop": false,
+      "pupilLead": 0.5,
+      "mirror": false,
+      "shapeLead": 0,
+      "keys": [
+        [
+          0,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 188,
+                "w": 124,
+                "h": 102,
+                "radius": 58,
+                "tilt": 0,
+                "px": -18,
+                "py": 19,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 188,
+                "w": 124,
+                "h": 102,
+                "radius": 58,
+                "tilt": 0,
+                "px": 18,
+                "py": 19,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              126,
+              170
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          180,
+          {
+            "eyes": [
+              {
+                "x": 115,
+                "y": 198,
+                "w": 124,
+                "h": 82,
+                "radius": 58,
+                "tilt": 0.13,
+                "px": -29,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 245,
+                "y": 198,
+                "w": 124,
+                "h": 82,
+                "radius": 58,
+                "tilt": -0.13,
+                "px": 29,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              126,
+              170
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          450,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 189,
+                "w": 124,
+                "h": 107,
+                "radius": 58,
+                "tilt": 0.08,
+                "px": -24,
+                "py": 18,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 189,
+                "w": 124,
+                "h": 107,
+                "radius": 58,
+                "tilt": -0.08,
+                "px": 24,
+                "py": 18,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              126,
+              170
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          820,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 184,
+                "w": 124,
+                "h": 116,
+                "radius": 58,
+                "tilt": -0.08,
+                "px": 24,
+                "py": 19,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 184,
+                "w": 124,
+                "h": 116,
+                "radius": 58,
+                "tilt": 0.08,
+                "px": -24,
+                "py": 19,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              126,
+              170
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1030,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 197,
+                "w": 124,
+                "h": 62,
+                "radius": 58,
+                "tilt": 0,
+                "px": 18,
+                "py": 18,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 191,
+                "w": 124,
+                "h": 95,
+                "radius": 58,
+                "tilt": 0,
+                "px": 18,
+                "py": 20,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              126,
+              170
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1280,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 187,
+                "w": 124,
+                "h": 112,
+                "radius": 58,
+                "tilt": 0,
+                "px": 21,
+                "py": 18,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 187,
+                "w": 124,
+                "h": 112,
+                "radius": 58,
+                "tilt": 0,
+                "px": -21,
+                "py": 18,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              126,
+              170
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1920,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 195,
+                "w": 124,
+                "h": 86,
+                "radius": 58,
+                "tilt": 0.1,
+                "px": -18,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 195,
+                "w": 124,
+                "h": 86,
+                "radius": 58,
+                "tilt": -0.1,
+                "px": 18,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              126,
+              170
+            ],
+            "accent": 0
+          }
+        ]
+      ]
+    },
+    "winking": {
+      "loop": false,
+      "pupilLead": 0.5,
+      "mirror": false,
+      "shapeLead": 0,
+      "keys": [
+        [
+          0,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 19,
+                "py": 4,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": -19,
+                "py": 4,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          200,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 174,
+                "w": 124,
+                "h": 144,
+                "radius": 58,
+                "tilt": 0,
+                "px": 17,
+                "py": 7,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 250,
+                "y": 180,
+                "w": 124,
+                "h": 48,
+                "radius": 58,
+                "tilt": 0.13,
+                "px": 0,
+                "py": 1,
+                "pw": 65,
+                "ph": 22,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          380,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 164,
+                "w": 124,
+                "h": 148,
+                "radius": 58,
+                "tilt": 0,
+                "px": 15,
+                "py": 3,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 251,
+                "y": 183,
+                "w": 132,
+                "h": 10,
+                "radius": 58,
+                "tilt": 0.12,
+                "px": 0,
+                "py": 0,
+                "pw": 65,
+                "ph": 4,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0.6
+          }
+        ],
+        [
+          690,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 176,
+                "w": 124,
+                "h": 130,
+                "radius": 58,
+                "tilt": 0,
+                "px": 17,
+                "py": 9,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 250,
+                "y": 180,
+                "w": 124,
+                "h": 20,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 0,
+                "pw": 65,
+                "ph": 8,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          980,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 170,
+                "w": 124,
+                "h": 143,
+                "radius": 58,
+                "tilt": 0,
+                "px": 5,
+                "py": 16,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 170,
+                "w": 124,
+                "h": 143,
+                "radius": 58,
+                "tilt": 0,
+                "px": -5,
+                "py": 16,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1450,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ]
+      ]
+    },
+    "angry": {
+      "loop": false,
+      "pupilLead": 0.5,
+      "mirror": false,
+      "shapeLead": 0,
+      "keys": [
+        [
+          0,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 182,
+                "w": 124,
+                "h": 91,
+                "radius": 58,
+                "tilt": -0.28,
+                "px": 0,
+                "py": -2,
+                "pw": 49,
+                "ph": 59,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 182,
+                "w": 124,
+                "h": 91,
+                "radius": 58,
+                "tilt": 0.28,
+                "px": 0,
+                "py": -2,
+                "pw": 49,
+                "ph": 59,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              151,
+              56
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          150,
+          {
+            "eyes": [
+              {
+                "x": 116,
+                "y": 177,
+                "w": 130,
+                "h": 84,
+                "radius": 58,
+                "tilt": -0.38,
+                "px": 5,
+                "py": -3,
+                "pw": 44,
+                "ph": 56,
+                "pupilArc": 0
+              },
+              {
+                "x": 244,
+                "y": 177,
+                "w": 130,
+                "h": 84,
+                "radius": 58,
+                "tilt": 0.38,
+                "px": -5,
+                "py": -3,
+                "pw": 44,
+                "ph": 56,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              151,
+              56
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          310,
+          {
+            "eyes": [
+              {
+                "x": 109,
+                "y": 185,
+                "w": 124,
+                "h": 95,
+                "radius": 58,
+                "tilt": -0.31,
+                "px": -4,
+                "py": 1,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 251,
+                "y": 185,
+                "w": 124,
+                "h": 95,
+                "radius": 58,
+                "tilt": 0.31,
+                "px": 4,
+                "py": 1,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              151,
+              56
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          440,
+          {
+            "eyes": [
+              {
+                "x": 114,
+                "y": 180,
+                "w": 124,
+                "h": 89,
+                "radius": 58,
+                "tilt": -0.35,
+                "px": 3,
+                "py": 0,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 246,
+                "y": 180,
+                "w": 124,
+                "h": 89,
+                "radius": 58,
+                "tilt": 0.35,
+                "px": -3,
+                "py": 0,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              151,
+              56
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          600,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 184,
+                "w": 124,
+                "h": 87,
+                "radius": 58,
+                "tilt": -0.3,
+                "px": 0,
+                "py": 3,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 184,
+                "w": 124,
+                "h": 87,
+                "radius": 58,
+                "tilt": 0.3,
+                "px": 0,
+                "py": 3,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              151,
+              56
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1120,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 179,
+                "w": 124,
+                "h": 104,
+                "radius": 58,
+                "tilt": -0.24,
+                "px": 0,
+                "py": 2,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 179,
+                "w": 124,
+                "h": 104,
+                "radius": 58,
+                "tilt": 0.24,
+                "px": 0,
+                "py": 2,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              151,
+              56
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1780,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 185,
+                "w": 124,
+                "h": 88,
+                "radius": 58,
+                "tilt": -0.3,
+                "px": 0,
+                "py": 3,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 185,
+                "w": 124,
+                "h": 88,
+                "radius": 58,
+                "tilt": 0.3,
+                "px": 0,
+                "py": 3,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              151,
+              56
+            ],
+            "accent": 0
+          }
+        ]
+      ]
+    },
+    "relaxed": {
+      "loop": false,
+      "pupilLead": 0.5,
+      "mirror": false,
+      "shapeLead": 0,
+      "keys": [
+        [
+          0,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 185,
+                "w": 124,
+                "h": 94,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 17,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 185,
+                "w": 124,
+                "h": 94,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 17,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          600,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 196,
+                "w": 124,
+                "h": 67,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 13,
+                "pw": 71,
+                "ph": 43,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 196,
+                "w": 124,
+                "h": 67,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 13,
+                "pw": 71,
+                "ph": 43,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1150,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 190,
+                "w": 124,
+                "h": 89,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 19,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 190,
+                "w": 124,
+                "h": 89,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 19,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1600,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 185,
+                "w": 124,
+                "h": 102,
+                "radius": 58,
+                "tilt": 0,
+                "px": 9,
+                "py": 18,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 185,
+                "w": 124,
+                "h": 102,
+                "radius": 58,
+                "tilt": 0,
+                "px": -9,
+                "py": 18,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          2300,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 191,
+                "w": 124,
+                "h": 84,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 15,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 191,
+                "w": 124,
+                "h": 84,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 15,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ]
+      ]
+    },
+    "confident": {
+      "loop": false,
+      "pupilLead": 0.5,
+      "mirror": false,
+      "shapeLead": 0,
+      "keys": [
+        [
+          0,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 178,
+                "w": 124,
+                "h": 109,
+                "radius": 58,
+                "tilt": -0.15,
+                "px": 0,
+                "py": 8,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 178,
+                "w": 124,
+                "h": 109,
+                "radius": 58,
+                "tilt": 0.15,
+                "px": 0,
+                "py": 8,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              186,
+              227,
+              57
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          240,
+          {
+            "eyes": [
+              {
+                "x": 108,
+                "y": 163,
+                "w": 124,
+                "h": 116,
+                "radius": 58,
+                "tilt": -0.21,
+                "px": 14,
+                "py": 3,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 250,
+                "y": 177,
+                "w": 124,
+                "h": 81,
+                "radius": 58,
+                "tilt": 0.17,
+                "px": 12,
+                "py": 4,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              186,
+              227,
+              57
+            ],
+            "accent": 0.6
+          }
+        ],
+        [
+          560,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 177,
+                "w": 124,
+                "h": 96,
+                "radius": 58,
+                "tilt": -0.17,
+                "px": 10,
+                "py": 9,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 177,
+                "w": 124,
+                "h": 96,
+                "radius": 58,
+                "tilt": 0.17,
+                "px": -10,
+                "py": 9,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              186,
+              227,
+              57
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1000,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 170,
+                "w": 124,
+                "h": 107,
+                "radius": 58,
+                "tilt": -0.13,
+                "px": 8,
+                "py": 7,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 170,
+                "w": 124,
+                "h": 107,
+                "radius": 58,
+                "tilt": 0.13,
+                "px": -8,
+                "py": 7,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              186,
+              227,
+              57
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1750,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 177,
+                "w": 124,
+                "h": 96,
+                "radius": 58,
+                "tilt": -0.16,
+                "px": 0,
+                "py": 9,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 177,
+                "w": 124,
+                "h": 96,
+                "radius": 58,
+                "tilt": 0.16,
+                "px": 0,
+                "py": 9,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              186,
+              227,
+              57
+            ],
+            "accent": 0
+          }
+        ]
+      ]
+    },
+    "look_around": {
+      "loop": false,
+      "pupilLead": 0.5,
+      "mirror": false,
+      "shapeLead": 0,
+      "keys": [
+        [
+          0,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          120,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": -28,
+                "py": 3,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": -27,
+                "py": 4,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          380,
+          {
+            "eyes": [
+              {
+                "x": 103,
+                "y": 177,
+                "w": 124,
+                "h": 119,
+                "radius": 58,
+                "tilt": -0.14,
+                "px": -24,
+                "py": 7,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 239,
+                "y": 180,
+                "w": 124,
+                "h": 125,
+                "radius": 58,
+                "tilt": -0.12,
+                "px": -23,
+                "py": 6,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          840,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": -19,
+                "py": 7,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": -18,
+                "py": 6,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1000,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 28,
+                "py": -7,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 27,
+                "py": -6,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1280,
+          {
+            "eyes": [
+              {
+                "x": 119,
+                "y": 170,
+                "w": 124,
+                "h": 143,
+                "radius": 58,
+                "tilt": 0.13,
+                "px": 23,
+                "py": -4,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 256,
+                "y": 173,
+                "w": 124,
+                "h": 131,
+                "radius": 58,
+                "tilt": 0.1,
+                "px": 23,
+                "py": -3,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1890,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ]
+      ]
+    },
+    "confused": {
+      "loop": false,
+      "pupilLead": 0.5,
+      "mirror": false,
+      "shapeLead": 0,
+      "keys": [
+        [
+          0,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": -13,
+                "py": 2,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": -13,
+                "py": 3,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              151,
+              125,
+              241
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          160,
+          {
+            "eyes": [
+              {
+                "x": 108,
+                "y": 162,
+                "w": 122,
+                "h": 154,
+                "radius": 58,
+                "tilt": -0.13,
+                "px": -22,
+                "py": -6,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 249,
+                "y": 187,
+                "w": 124,
+                "h": 83,
+                "radius": 58,
+                "tilt": -0.12,
+                "px": -21,
+                "py": -3,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              151,
+              125,
+              241
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          400,
+          {
+            "eyes": [
+              {
+                "x": 115,
+                "y": 180,
+                "w": 124,
+                "h": 102,
+                "radius": 58,
+                "tilt": 0.15,
+                "px": 18,
+                "py": 7,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 252,
+                "y": 163,
+                "w": 124,
+                "h": 145,
+                "radius": 58,
+                "tilt": 0.15,
+                "px": 18,
+                "py": 5,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              151,
+              125,
+              241
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          580,
+          {
+            "eyes": [
+              {
+                "x": 109,
+                "y": 169,
+                "w": 124,
+                "h": 140,
+                "radius": 58,
+                "tilt": -0.1,
+                "px": -13,
+                "py": -2,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 247,
+                "y": 185,
+                "w": 124,
+                "h": 95,
+                "radius": 58,
+                "tilt": -0.12,
+                "px": -13,
+                "py": 1,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              151,
+              125,
+              241
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          820,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 178,
+                "w": 124,
+                "h": 119,
+                "radius": 58,
+                "tilt": 0.07,
+                "px": 8,
+                "py": 4,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 178,
+                "w": 124,
+                "h": 119,
+                "radius": 58,
+                "tilt": -0.07,
+                "px": -8,
+                "py": 4,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              151,
+              125,
+              241
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1820,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 176,
+                "w": 124,
+                "h": 129,
+                "radius": 58,
+                "tilt": 0,
+                "px": 5,
+                "py": 9,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 176,
+                "w": 124,
+                "h": 129,
+                "radius": 58,
+                "tilt": 0,
+                "px": -5,
+                "py": 9,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              151,
+              125,
+              241
+            ],
+            "accent": 0
+          }
+        ]
+      ]
+    },
+    "funny": {
+      "loop": false,
+      "pupilLead": 0.5,
+      "mirror": false,
+      "shapeLead": 0,
+      "keys": [
+        [
+          0,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 176,
+                "w": 126,
+                "h": 125,
+                "radius": 58,
+                "tilt": 0,
+                "px": -13,
+                "py": 2,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 176,
+                "w": 126,
+                "h": 125,
+                "radius": 58,
+                "tilt": 0,
+                "px": 13,
+                "py": 2,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              57,
+              219,
+              133
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          200,
+          {
+            "eyes": [
+              {
+                "x": 106,
+                "y": 159,
+                "w": 111,
+                "h": 161,
+                "radius": 30,
+                "tilt": -0.18,
+                "px": -20,
+                "py": -5,
+                "pw": 44,
+                "ph": 84,
+                "pupilArc": 0
+              },
+              {
+                "x": 250,
+                "y": 191,
+                "w": 142,
+                "h": 76,
+                "radius": 28,
+                "tilt": 0.13,
+                "px": 17,
+                "py": 8,
+                "pw": 82,
+                "ph": 35,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              57,
+              219,
+              133
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          430,
+          {
+            "eyes": [
+              {
+                "x": 116,
+                "y": 199,
+                "w": 141,
+                "h": 70,
+                "radius": 30,
+                "tilt": 0.14,
+                "px": 19,
+                "py": 5,
+                "pw": 84,
+                "ph": 31,
+                "pupilArc": 0
+              },
+              {
+                "x": 244,
+                "y": 155,
+                "w": 111,
+                "h": 163,
+                "radius": 30,
+                "tilt": -0.14,
+                "px": -16,
+                "py": -4,
+                "pw": 43,
+                "ph": 84,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              57,
+              219,
+              133
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          670,
+          {
+            "eyes": [
+              {
+                "x": 108,
+                "y": 165,
+                "w": 124,
+                "h": 148,
+                "radius": 58,
+                "tilt": -0.1,
+                "px": -11,
+                "py": 7,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 252,
+                "y": 187,
+                "w": 124,
+                "h": 94,
+                "radius": 58,
+                "tilt": 0.1,
+                "px": 14,
+                "py": 1,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              57,
+              219,
+              133
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          920,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 180,
+                "w": 124,
+                "h": 115,
+                "radius": 58,
+                "tilt": 0,
+                "px": 8,
+                "py": 11,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 180,
+                "w": 124,
+                "h": 115,
+                "radius": 58,
+                "tilt": 0,
+                "px": -8,
+                "py": 11,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              57,
+              219,
+              133
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1500,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 174,
+                "w": 124,
+                "h": 137,
+                "radius": 58,
+                "tilt": 0,
+                "px": -7,
+                "py": 10,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 174,
+                "w": 124,
+                "h": 137,
+                "radius": 58,
+                "tilt": 0,
+                "px": 7,
+                "py": 10,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              57,
+              219,
+              133
+            ],
+            "accent": 0
+          }
+        ]
+      ]
+    },
+    "loving": {
+      "loop": false,
+      "pupilLead": 0.5,
+      "mirror": false,
+      "shapeLead": 0,
+      "keys": [
+        [
+          0,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 178,
+                "w": 124,
+                "h": 133,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 9,
+                "pw": 76,
+                "ph": 77,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 178,
+                "w": 124,
+                "h": 133,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 9,
+                "pw": 76,
+                "ph": 77,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              126,
+              170
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          260,
+          {
+            "eyes": [
+              {
+                "x": 117,
+                "y": 165,
+                "w": 128,
+                "h": 148,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 4,
+                "pw": 84,
+                "ph": 84,
+                "pupilArc": 0
+              },
+              {
+                "x": 244,
+                "y": 169,
+                "w": 128,
+                "h": 144,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 6,
+                "pw": 84,
+                "ph": 84,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              126,
+              170
+            ],
+            "accent": 0.8
+          }
+        ],
+        [
+          500,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 185,
+                "w": 124,
+                "h": 117,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 10,
+                "pw": 76,
+                "ph": 73,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 185,
+                "w": 124,
+                "h": 117,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 10,
+                "pw": 76,
+                "ph": 73,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              126,
+              170
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          780,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 173,
+                "w": 124,
+                "h": 139,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 7,
+                "pw": 81,
+                "ph": 80,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 173,
+                "w": 124,
+                "h": 139,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 7,
+                "pw": 81,
+                "ph": 80,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              126,
+              170
+            ],
+            "accent": 0.5
+          }
+        ],
+        [
+          1130,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 183,
+                "w": 124,
+                "h": 122,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 9,
+                "pw": 77,
+                "ph": 75,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 183,
+                "w": 124,
+                "h": 122,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 9,
+                "pw": 77,
+                "ph": 75,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              126,
+              170
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          2050,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 178,
+                "w": 124,
+                "h": 129,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 10,
+                "pw": 77,
+                "ph": 73,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 178,
+                "w": 124,
+                "h": 129,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 10,
+                "pw": 77,
+                "ph": 73,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              255,
+              126,
+              170
+            ],
+            "accent": 0
+          }
+        ]
+      ]
+    },
+    "beat_swing": {
+      "loop": false,
+      "pupilLead": 0.5,
+      "mirror": false,
+      "shapeLead": 0,
+      "keys": [
+        [
+          0,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          200,
+          {
+            "eyes": [
+              {
+                "x": 103,
+                "y": 162,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": -0.22,
+                "px": -14,
+                "py": 4,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 239,
+                "y": 183,
+                "w": 124,
+                "h": 111,
+                "radius": 58,
+                "tilt": -0.18,
+                "px": -14,
+                "py": 6,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          470,
+          {
+            "eyes": [
+              {
+                "x": 121,
+                "y": 190,
+                "w": 124,
+                "h": 107,
+                "radius": 58,
+                "tilt": 0.2,
+                "px": 15,
+                "py": 8,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 257,
+                "y": 163,
+                "w": 124,
+                "h": 144,
+                "radius": 58,
+                "tilt": 0.22,
+                "px": 14,
+                "py": 5,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          760,
+          {
+            "eyes": [
+              {
+                "x": 106,
+                "y": 168,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": -0.15,
+                "px": -10,
+                "py": 10,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 242,
+                "y": 186,
+                "w": 124,
+                "h": 117,
+                "radius": 58,
+                "tilt": -0.13,
+                "px": -10,
+                "py": 9,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1030,
+          {
+            "eyes": [
+              {
+                "x": 116,
+                "y": 183,
+                "w": 124,
+                "h": 120,
+                "radius": 58,
+                "tilt": 0.1,
+                "px": 7,
+                "py": 12,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 252,
+                "y": 170,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0.1,
+                "px": 7,
+                "py": 10,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1400,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ]
+      ]
+    },
+    "look_left": {
+      "loop": false,
+      "pupilLead": 0.5,
+      "mirror": false,
+      "shapeLead": 0,
+      "keys": [
+        [
+          0,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          130,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": -28,
+                "py": 5,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": -28,
+                "py": 5,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          380,
+          {
+            "eyes": [
+              {
+                "x": 106.4,
+                "y": 175,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": -0.112,
+                "px": -22.400000000000002,
+                "py": 8,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 242.4,
+                "y": 178,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": -0.112,
+                "px": -22.400000000000002,
+                "py": 8,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1400,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ]
+      ]
+    },
+    "look_right": {
+      "loop": false,
+      "pupilLead": 0.5,
+      "mirror": false,
+      "shapeLead": 0,
+      "keys": [
+        [
+          0,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          130,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 28,
+                "py": 5,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 28,
+                "py": 5,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          380,
+          {
+            "eyes": [
+              {
+                "x": 117.6,
+                "y": 175,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0.112,
+                "px": 22.400000000000002,
+                "py": 8,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 253.6,
+                "y": 178,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0.112,
+                "px": 22.400000000000002,
+                "py": 8,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
+            ],
+            "accent": 0
+          }
+        ],
+        [
+          1400,
+          {
+            "eyes": [
+              {
+                "x": 112,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              },
+              {
+                "x": 248,
+                "y": 176,
+                "w": 124,
+                "h": 132,
+                "radius": 58,
+                "tilt": 0,
+                "px": 0,
+                "py": 21,
+                "pw": 65,
+                "ph": 61,
+                "pupilArc": 0
+              }
+            ],
+            "color": [
+              40,
+              207,
+              96
             ],
             "accent": 0
           }
