@@ -1,5 +1,6 @@
 """Summarize LCD, frame timing, heap and audio from one verified device run."""
 
+import hashlib
 import json
 from math import ceil
 from pathlib import Path
@@ -10,6 +11,7 @@ from scripts.display_menu_observation import BASE_STEPS, HEAP_FIELDS, LATENCY_ST
 
 INSTALL_SCHEMA = "deskbot.display_menu_install_check/v1"
 OBSERVATION_SCHEMA = "deskbot.display_menu_observation/v1"
+REPEAT_SCHEMA = "deskbot.display_menu_performance_repeat/v1"
 SUITES = {"basic": BASE_STEPS, "tools": TOOL_STEPS, "latency": LATENCY_STEPS}
 IDENTITY = ("port", "device_id", "boot_id", "app_elf_sha256")
 OBSERVED = ("observed", "already_idle")
@@ -170,6 +172,141 @@ def write_performance_summary(display_report: Path, observations, output: Path |
     print(f"{summary['suite']} · {len(summary['observations'])} observations"
           f" · {len(summary['logged_long_frames'])} logged long frames"
           f" · {len(summary['reply_audio'])} replies · {output}")
+    return output
+
+
+def repeat_performance(display_reports, observations=()) -> tuple[dict, set[Path]]:
+    """Aggregate repeated page timings from one device and one App ELF."""
+    paths = [Path(path).resolve() for path in display_reports]
+    observation_paths = [Path(path).resolve() for path in observations]
+    if not paths:
+        raise ValueError("repeat needs a complete display regression report")
+    if len(paths) + len(observation_paths) < 2:
+        raise ValueError("repeat needs at least two measurements")
+    if len(set(paths)) != len(paths):
+        raise ValueError("repeat reports must be unique")
+    if set(paths) & set(observation_paths):
+        raise ValueError("a display regression report cannot also be an observation")
+
+    summaries = []
+    inputs = set()
+    identity = None
+    for path in paths:
+        summary, sources = summarize_performance(path)
+        current = {field: summary[field] for field in ("port", "device_id", "app_elf_sha256")}
+        if identity is None:
+            identity = current
+        elif current != identity:
+            raise ValueError("repeat requires the same device, port and App ELF")
+        summaries.append(summary)
+        inputs.update(sources)
+
+    grouped = {}
+    seen = {}
+    duplicates = []
+    for summary in summaries:
+        for row in summary["observations"]:
+            presentation = row.get("presentation")
+            if not presentation:
+                continue
+            context = page_context(row)
+            observation_path = Path(row["report"])
+            if not observation_path.is_absolute():
+                observation_path = ROOT / observation_path
+            digest = hashlib.sha256(observation_path.read_bytes()).hexdigest()
+            duplicate_key = (context, digest)
+            source = {"report": summary["display_regression"], "observation": row["report"]}
+            if duplicate_key in seen:
+                duplicates.append({**source, "sha256": digest, "duplicate_of": seen[duplicate_key]})
+                continue
+            seen[duplicate_key] = source
+            sample = {
+                **source,
+                "kind": "regression_observation",
+                "suite": summary["suite"],
+                "boot_id": summary["boot_id"],
+                "sha256": digest,
+                "timings_us": {field: presentation[field] for field in PAGE_TIMINGS if field in presentation},
+            }
+            grouped.setdefault(context, []).append(sample)
+
+    direct_observations = []
+    for path in observation_paths:
+        report = read_report(path, OBSERVATION_SCHEMA)
+        if (not report.get("boot_id") or any(report.get(field) != value for field, value in identity.items())):
+            raise ValueError(f"{path}: observation is from another device, port or App ELF")
+        if (report.get("result") not in OBSERVED or report.get("connection_error")
+                or report.get("display_errors") != 0 or report.get("uncompleted_tiles") != 0):
+            raise ValueError(f"{path}: repeat observation did not complete cleanly")
+        touch = report.get("touch") or {}
+        presentation = touch.get("presentation") or {}
+        if (presentation.get("state") != "completed" or not touch.get("action")
+                or not touch.get("initial_application")
+                or any(type(presentation.get(field)) is not int for field in ("first_delay_us", "frame_delay_us"))):
+            raise ValueError(f"{path}: repeat observation needs a completed page action and both timings")
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        context = (touch["action"], touch["initial_application"], None, presentation.get("origin"))
+        source_path_name = source_path(path)
+        source = {"report": source_path_name, "observation": source_path_name}
+        duplicate_key = (context, digest)
+        if duplicate_key in seen:
+            duplicates.append({**source, "sha256": digest, "duplicate_of": seen[duplicate_key]})
+            direct_observations.append(source_path_name)
+            inputs.add(path)
+            continue
+        seen[duplicate_key] = source
+        grouped.setdefault(context, []).append({
+            **source,
+            "kind": "standalone_observation",
+            "suite": None,
+            "boot_id": report["boot_id"],
+            "sha256": digest,
+            "timings_us": {field: presentation[field] for field in PAGE_TIMINGS if field in presentation},
+        })
+        direct_observations.append(source_path_name)
+        inputs.add(path)
+
+    groups = []
+    for (action, application, visit, origin), samples in sorted(grouped.items(), key=lambda item: tuple(str(v) for v in item[0])):
+        timings = {}
+        for field in PAGE_TIMINGS:
+            values = [sample["timings_us"][field] for sample in samples
+                      if type(sample["timings_us"].get(field)) is int]
+            if values:
+                timings[field] = distribution(values)
+        groups.append({
+            "action": action,
+            "application": application,
+            "visit": visit,
+            "origin": origin,
+            "samples": len(samples),
+            "timings_us": timings,
+            "records": samples,
+        })
+
+    return {
+        "schema": REPEAT_SCHEMA,
+        **identity,
+        "reports": [{
+            "report": summary["display_regression"],
+            "suite": summary["suite"],
+            "boot_id": summary["boot_id"],
+        } for summary in summaries],
+        "direct_observations": direct_observations,
+        "boot_ids": sorted({summary["boot_id"] for summary in summaries} |
+                            {read_report(path, OBSERVATION_SCHEMA)["boot_id"] for path in observation_paths}),
+        "unique_samples": sum(group["samples"] for group in groups),
+        "duplicate_samples": len(duplicates),
+        "duplicates": duplicates,
+        "groups": groups,
+    }, inputs
+
+
+def write_performance_repeat(display_reports, output: Path | None, observations=()) -> Path:
+    report, inputs = repeat_performance(display_reports, observations)
+    output = save_report(output or Path(display_reports[-1]).resolve().with_name("performance-repeat.json"), inputs, report)
+    print(f"{len(report['reports'])} regressions · {len(report['groups'])} contexts · "
+          f"{report['unique_samples']} unique samples · {report['duplicate_samples']} duplicates · {output}")
     return output
 
 

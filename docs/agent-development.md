@@ -29,6 +29,8 @@
 | `python scripts/dev-module.py daily-interaction check` | r8、固定事件与日志、电脑端 Python 和 C++ 编译器 | 小智、摸头、入座、眼动和菜单交接的回归报告 |
 | `python scripts/dev-module.py daily-interaction trace --scenario touch-chat` | 模块登记的场景 | 事件、状态所有者、实际源码及观察步骤 |
 | `python scripts/dev-module.py daily-interaction trace --scenario touch-chat --log <日志> --app <ELF SHA-256>` | 一次触发的本体原始日志与预期 App | 各环节结果、行号、输入摘要和首个待查步骤，可用 `--output` 导出完整报告 |
+| `python scripts/sync-head-touch.py --folder <同步目录> --export <outbox.json>` | 已运行的摸头同步目录 | 只读导出最近 256 条事件编号、设备与开机身份、触发时刻、投递状态和回执摘要 |
+| `python scripts/dev-module.py daily-interaction trace --scenario touch-chat --log <日志> --app <ELF SHA-256> --outbox <outbox.json>` | 同次触摸的本体日志与客户端 outbox 导出 | 以设备、开机、App ELF 和触发时刻关联队列事件及在线回执 |
 | `python scripts/dev-module.py daily-interaction observe --port COM4 --app <ELF SHA-256> --side left` | 已装机固件、带 pyserial 的 Python 和一次单侧说话 | 绑定设备与开机的短报告及原始串口记录 |
 | `python scripts/dev-module.py realtime-face check` | 动作描述、生成器和 C++17 编译器 | 动作表与生产渲染器回归 |
 | `python scripts/dev-module.py xiaozhi-voice check` | 会话、音频任务、UDP 派生逻辑和观测用例 | 会话清理、回复进度与音频回归 |
@@ -134,6 +136,18 @@ python scripts/dev-module.py display-menu summarize --display-report "$deskbotDi
 
 命令读取回归记录和各步观测，按端口、设备 ID、开机 ID 与 ELF 校验后写入同目录的 `performance-summary.json`。可重复传入 `--observation <报告>` 加入同次开机的独立采样。每个长帧保留帧号、阶段时延和报告路径。P95 为各固件统计窗口的最高 P95，样本数随指标一并保留。[实测口径与结果](firmware-performance-architecture.md#12-月-18-日圆屏性能基线)
 
+同一 App 的多次完整回归可用 `repeat` 汇总。第一份用 `--display-report`，其余重复传入 `--repeat-report`。设备、串口和 App ELF 必须一致，开机编号可以不同。报告按动作、起始应用状态、控件首次创建情况与触发来源分组，给出首块、整屏等时延的样本数、P50、P95、最大值和原始路径。完全相同的观测文件按 SHA-256 去重，并在报告中保留去重来源。
+
+```powershell
+python scripts/dev-module.py display-menu repeat `
+  --display-report 'tmp/<第一轮>/display-regression/report.json' `
+  --repeat-report 'tmp/<另一份完整回归>/display-regression/report.json' `
+  --observation 'tmp/<单项观测>/report.json' `
+  --output 'tmp/agent-development/display-menu-performance-repeat.json'
+```
+
+也可以用 `--observation <单项观测>` 加入已完成的独立动作。完整回归与单项观测都按端口、设备 ID 和 App ELF 校验。中断回归里的有效单项可以计入分布，失败整轮仍不会成为回归样本。报告会显示报告数、单项数、开机数与来源。完全相同的观测文件只统计一次。这份报告可导入 ESPDesign 的「同版重复」视图。不同页面或聆听状态会分开展示，样本数不足时仍保留实际数量，不把其他动作并进同一分布。
+
 前后版本用独立的完整回归报告比较。两份报告必须来自同一设备和同一套场景，工具会再次核对每个观测的端口、设备、开机编号和 App ELF。输出会按页面动作、首次创建或复用、内存低水位、送屏错误、表情统计窗口和回复音频列出基线、候选与差值。
 
 ```powershell
@@ -196,6 +210,26 @@ python scripts/dev-module.py display-menu compare `
 ## 阶段 7 · 日常交互回归
 
 `python scripts/dev-module.py daily-interaction check` 用固定时钟和 r8 资源，把触摸回调、小智消息处理和底座心跳分支接到生产播放器的同步渲染路径。测试模拟按键、网络和音频，菜单按生产接口请求接管。
+
+## 单次交互与联网回执
+
+三连触回放与客户端 outbox 按设备 ID、boot ID、App ELF SHA-256 和触发 `uptime_ms` 关联。先从正在运行的同步目录生成不含凭证和其他内容的事件视图，再把它交给同一轮串口日志的回放：
+
+```powershell
+python scripts/sync-head-touch.py --folder '<同步目录>' --export '<本轮>/outbox.json'
+python scripts/dev-module.py daily-interaction trace `
+  --scenario touch-chat `
+  --log '<本轮>/body-serial.log' `
+  --app '<App ELF SHA-256>' `
+  --outbox '<本轮>/outbox.json' `
+  --output '<本轮>/interaction-trace.json'
+```
+
+回放分别显示本机队列和在线回执。导出最多包含最近 256 条，若省略了较早记录，报告会提醒补充更窄范围的队列快照。`pending` 表示已经入队、正在等待在线服务。`recorded` 只有在回执编号与同一触摸事件一致时才算完成。`expired`、重复身份以及触发时刻不一致会留下明确原因。联网入档依赖在线接收服务，断线时保留原事件并按已有退避策略重试，服务恢复后按同一编号收敛，不生成离线存档记录。
+
+本机 USB 观察器当前固定绑定 `234334de…` 版本；12 月 24 日已验收安装的 `d36e1b91…` 尚未加入该观察器与客户端配对。因此这版可复跑示例和同事件关联器已通过电脑验证，当前 App 的新摸头记录还没有真实 outbox 对照。本轮 TLS 测试验证的是固件直连 HTTPS 接收路径，和 USB 观察器队列分开记录。更新配对后再为当前 App 采一条同事件日志，才可补上这一段实机闭环。
+
+客户端 TLS、真实存档事务与丢回执后的服务端防重由客户端的 `head-touch-wifi.test.mjs` 和 `body-wifi-combined.test.mjs` 覆盖。固件工作台的 SQLite 队列、只读导出、事件身份关联、浏览器呈现和回执丢失后的真实 HTTP 重试由 `tests/test_client_head_touch.py` 与 `tests/test_interaction_trace.py` 覆盖，22 项通过；HTTP 重试在本机环回接收器中验证，TLS 与存档事务在客户端 Node 联测中验证。客户端 Phase 6 工作树的两项 Node 测试 6 项通过；该工作树仍有未提交开发，合并后复跑。本轮没有新增真机在线采样。
 
 | 场景 | 验证结果 |
 | --- | --- |

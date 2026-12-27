@@ -35,6 +35,7 @@ OUTPUT = ROOT / "artifacts/esp-design/index.html"
 REGISTRY = ROOT / "contracts/dev-modules.v1.json"
 WORKFLOW = ROOT / ".github/workflows/host-checks.yml"
 PERFORMANCE_EXAMPLE = ROOT / "docs/esp-design/performance-example.json"
+PERFORMANCE_REPEAT = ROOT / "docs/esp-design/performance-repeat-20261224.json"
 OFFLINE_CANDIDATE = ROOT / "docs/esp-design/release-offline-20261224.json"
 BUILD_SAMPLE = {
     "id": "build-fe_rs469",
@@ -422,6 +423,8 @@ def page(output: Path) -> str:
         "performance_path": PERFORMANCE.relative_to(ROOT).as_posix(),
         "performance_example": json.loads(PERFORMANCE_EXAMPLE.read_bytes()),
         "performance_current": current,
+        "performance_repeat_path": PERFORMANCE_REPEAT.relative_to(ROOT).as_posix(),
+        "performance_repeat_current": json.loads(PERFORMANCE_REPEAT.read_bytes()),
         "verification": verification_guide(current),
         "build_recipes": list(load_recipes().values()),
         "ci_jobs": read_ci_jobs(),

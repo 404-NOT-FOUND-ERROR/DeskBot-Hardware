@@ -10,7 +10,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from protocol.client_head_touch import DEVICE, FIRMWARE, TouchOutbox, observed_touches, json_request
+from protocol.client_head_touch import DEVICE, FIRMWARE, TouchOutbox, observed_touches, json_request, export_outbox
 
 
 def sync_cycle(outbox, *, studio_state, client_health, send, now_ms):
@@ -119,6 +119,8 @@ if __name__ == "__main__":
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument("--status", action="store_true")
     actions.add_argument("--stop", action="store_true")
+    actions.add_argument("--export", type=Path, metavar="JSON",
+                         help="read outbox event identities and delivery receipts without changing the queue")
     parser.add_argument("--studio-port", type=int, default=8780)
     parser.add_argument("--client-port", type=int, default=4311)
     args = parser.parse_args()
@@ -129,6 +131,22 @@ if __name__ == "__main__":
         args.folder.mkdir(parents=True, exist_ok=True)
         (args.folder / "stop").touch()
         print('{"run_state":"stopping"}')
+    elif args.export:
+        source = args.folder / "outbox.sqlite"
+        output = args.export.resolve()
+        protected = {source.resolve(), source.with_suffix(source.suffix + ".lock").resolve()}
+        if output in protected or output.with_suffix(output.suffix + ".tmp").resolve() in protected:
+            parser.error("outbox export would overwrite its database or sender lock")
+        try:
+            document = export_outbox(source)
+            payload = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+            output.parent.mkdir(parents=True, exist_ok=True)
+            temporary = output.with_suffix(output.suffix + ".tmp")
+            temporary.write_text(payload, encoding="utf-8")
+            temporary.replace(output)
+        except (OSError, ValueError) as failure:
+            parser.error(str(failure))
+        print(output)
     else:
         if not args.token_file or not (1 <= args.studio_port <= 65535 and 1 <= args.client_port <= 65535):
             parser.error("运行需要本机凭证和有效端口")

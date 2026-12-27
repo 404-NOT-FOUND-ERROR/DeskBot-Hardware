@@ -44,6 +44,23 @@
       ]
     },
     {
+      "id": "touch-saved",
+      "label": "联网回执接续同一触摸",
+      "scenario_id": "touch-chat",
+      "outbox_uptime_ms": 1500,
+      "body_lines": [
+        "I (1100) Application: STATE: idle",
+        "I (1200) Touch: Press down:0",
+        "I (1210) Touch: Head touch response: happy",
+        "I (1350) Touch: Press down:1",
+        "I (1500) Touch: Press down:2",
+        "I (1500) Touch: Triple PRESS_DOWN detected!",
+        "I (1510) Application: STATE: connecting",
+        "I (1600) Application: Wake word detected: 我在摸你猫头",
+        "I (1610) Application: STATE: listening"
+      ]
+    },
+    {
       "id": "touch-waiting",
       "label": "聆听尚未接上",
       "scenario_id": "touch-chat",

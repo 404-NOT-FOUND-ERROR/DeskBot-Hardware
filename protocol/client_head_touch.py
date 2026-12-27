@@ -13,6 +13,7 @@ from urllib.request import Request, urlopen
 DEVICE = "device-9046b3127b3c912b392774b8ffadd819"
 FIRMWARE = "234334de23ae70abc98b5838666ddb13df72c3569f2eaa4ba01018e0b0004e97"
 MAX_PENDING_AGE_MS = 300_000
+MAX_OUTBOX_EXPORT = 256
 
 
 def milliseconds(value):
@@ -159,6 +160,69 @@ class TouchOutbox:
                     import fcntl
                     fcntl.flock(self.lock.fileno(), fcntl.LOCK_UN)
             self.lock.close()
+
+
+def export_outbox(path):
+    """Read a bounded, secret-free event view without taking the sender lock."""
+    path = Path(path).resolve()
+    if not path.is_file():
+        raise ValueError("head_touch_outbox_missing")
+    try:
+        connection = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)
+    except sqlite3.Error:
+        raise ValueError("head_touch_outbox_read_failed") from None
+    connection.row_factory = sqlite3.Row
+    try:
+        columns = {row[1] for row in connection.execute("PRAGMA table_info(touches)")}
+        required = {"id", "body", "status", "receipt", "attempts"}
+        if not required.issubset(columns):
+            raise ValueError("head_touch_outbox_schema_invalid")
+        retry_column = "retry_after_ms" if "retry_after_ms" in columns else "0 AS retry_after_ms"
+        total = connection.execute("SELECT COUNT(*) FROM touches").fetchone()[0]
+        rows = connection.execute(
+            f"SELECT id,body,status,receipt,attempts,{retry_column} FROM touches ORDER BY rowid DESC LIMIT {MAX_OUTBOX_EXPORT}"
+        ).fetchall()
+    except sqlite3.Error:
+        raise ValueError("head_touch_outbox_read_failed") from None
+    finally:
+        connection.close()
+    rows.reverse()
+
+    events = []
+    counts = {"pending": 0, "recorded": 0, "expired": 0}
+    for row in rows:
+        try:
+            body = json.loads(row["body"])
+            if not isinstance(body, dict):
+                raise ValueError
+            identity = [body[key] for key in ("device_id", "boot_id", "firmware_sha256", "uptime_ms")]
+            if (not isinstance(identity[0], str) or not isinstance(identity[1], str)
+                    or not isinstance(identity[2], str) or type(identity[3]) is not int
+                    or not isinstance(body.get("observed_at"), str)):
+                raise ValueError
+            digest = hashlib.sha256(json.dumps(identity, separators=(",", ":")).encode()).hexdigest()
+            if row["id"] != digest or row["status"] not in counts:
+                raise ValueError
+            receipt = json.loads(row["receipt"]) if row["receipt"] else None
+            if receipt is not None and not isinstance(receipt, dict):
+                raise ValueError
+            safe_receipt = None
+            if receipt is not None:
+                safe_receipt = {key: receipt.get(key) for key in ("status", "event_id")}
+                if (safe_receipt["status"] is not None and not isinstance(safe_receipt["status"], str)
+                        or safe_receipt["event_id"] is not None and not isinstance(safe_receipt["event_id"], str)):
+                    raise ValueError
+            counts[row["status"]] += 1
+            events.append(dict(
+                event_id="head-touch:" + digest,
+                device_id=identity[0], boot_id=identity[1], firmware_sha256=identity[2],
+                uptime_ms=identity[3], observed_at=body["observed_at"], status=row["status"],
+                attempts=row["attempts"], retry_after_ms=row["retry_after_ms"], receipt=safe_receipt,
+            ))
+        except (KeyError, TypeError, ValueError, json.JSONDecodeError):
+            raise ValueError("head_touch_outbox_record_invalid") from None
+    return dict(schema="deskbot.head-touch-outbox/v1", events=events, counts=counts,
+                truncated=total > MAX_OUTBOX_EXPORT, omitted_records=max(0, total - len(events)))
 
 
 def json_request(url, body=None, *, token=None, timeout=8):

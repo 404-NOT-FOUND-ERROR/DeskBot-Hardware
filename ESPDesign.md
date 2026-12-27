@@ -141,7 +141,11 @@ GitHub Actions 运行模块专项、原生核对、浏览器预览、规范和�
 
 恢复沿原安装任务，在设备写入授权内运行 `python scripts/dev-task.py recover <运行编号>`。只恢复原 App，保留资源分区与恢复前的 NVS。回执记录原 App 回读、设备身份和新开机编号。按新开机复验工具与语音。`python scripts/build-esp-design.py --check` 核对离线指南与公开快照。
 
-比较页面、音频和显示资源时，用 `display-menu compare` 读取同一设备、同一串口、同一场景套件的两轮独立开机报告。分别观察首次创建与重复进入，保留应用状态、源报告和样本数。内部 SRAM 低水位、连续 DMA 和 PSRAM 余量逐项对照。图上缺少的实测数据标为「待采集」。 [性能对照](artifacts/esp-design/index.html#performance) · [复跑命令](docs/agent-development.md#圆屏性能汇总)
+比较页面、音频和显示资源时，用 `display-menu compare` 读取同一设备、同一串口、同一场景套件的两轮独立开机报告。分别观察首次创建与重复进入，保留应用状态、源报告和样本数。内部 SRAM 低水位、连续 DMA 和 PSRAM 余量逐项对照。图上缺少的实测数据标为「待采集」。
+
+同一版本重复测量时，用 `display-menu repeat` 汇总完整回归与独立动作观测。按设备、App ELF、动作、起始状态、控件创建情况和触发来源分组，报告样本数、P50、P95、最大值与来源。原始观测按 SHA-256 去重，防止同一回执经多个检查点汇入后重复计数。 [性能对照与重复测量](artifacts/esp-design/index.html#performance) · [复跑命令](docs/agent-development.md#圆屏性能汇总)
+
+一次三连触现在可以从本体日志追到客户端队列与在线回执。关联键由设备、开机、App ELF 和触发时刻共同组成。回放将 outbox 中对应的一条事件和回执接到同一条时间线上；身份或时刻不合时会显示待核对，不把相邻触摸误认成同一事件。`sync-head-touch.py --export` 只读导出最近 256 条必要事件编号、触发时刻、队列状态和回执摘要，不带本机凭证或其他内容；被省略的历史会标成待核对。联机接收是这项能力的工作条件，队列在短暂断线时保留原编号，服务恢复后重试并以相同回执收敛，不另造离线行为。[交互追踪](artifacts/esp-design/index.html#interaction-trace) · [导出与回放命令](docs/agent-development.md#单次交互与联网回执) · [联网摸头身份](docs/body-touch-wifi.md) · [第二阶段路线](docs/agent-standardization-roadmap.md#接下来的开发顺序)
 
 N32R16 诊断版跑完 `tools`，给 `compare` 加 `--budget`。传入两侧各自的同次开机问答观察，读 `budget.first_issue` 定位原记录。先核对完整性，再看余量与时延。固定 16 步和额外问答分开，首块与整屏分开。对话状态不同或缺样本的动作按提示复测。中断后按 App 与开机编号接续，重启后重新配对当次工具和问答记录。待采项保留原因与来源。[同版示例](docs/firmware-performance-architecture.md#12-月-24-日实时形态实测)可在性能页与历史样例切换。需要自动阻断时使用 `--require-budget`。 [预算定义](contracts/performance-budget.v1.json) · [样本口径](docs/firmware-performance-architecture.md#性能预算)
 

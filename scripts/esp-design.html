@@ -1549,12 +1549,13 @@
     <section class="section" id="performance" aria-labelledby="performance-title">
       <div class="section-heading">
         <h2 id="performance-title">进页有多快，内存还剩多少</h2>
-        <p class="quiet">第一次进页会创建控件，再次进入可以复用。沿同一台设备和同一套场景采集，分别看首块、整屏和内存余量。</p>
+        <p class="quiet">第一次进页会创建控件，再次进入可以复用。对照不同版本时看改动影响；同一版本重复测量时按相同动作与状态合并样本。</p>
       </div>
       <article class="panel comparison-panel">
         <div class="metric-switch" role="group" aria-label="切换实测记录">
           <button class="button" type="button" data-record="current" aria-pressed="true">12 月 24 日 · 实时形态</button>
           <button class="button" type="button" data-record="history" aria-pressed="false">12 月 12 日 · 工具首开</button>
+          <button class="button" type="button" data-record="repeat" aria-pressed="false">12 月 24 日 · 同版重复</button>
         </div>
         <div class="comparison-head">
           <div>
@@ -1595,7 +1596,7 @@
         </div>
         <details class="benchmark-import">
           <summary>查看自己的性能报告</summary>
-          <label class="task-file" for="comparison-file">选择 <code>performance-comparison.json</code>
+          <label class="task-file" for="comparison-file">选择性能报告 <code>performance-comparison.json</code> 或 <code>performance-repeat.json</code>
             <input type="file" id="comparison-file" accept=".json,application/json">
           </label>
           <p class="status" id="comparison-status" role="status"></p>
@@ -2961,6 +2962,16 @@
         triple_touch_missing: '继续查三连触手势。',
         touch_wake_missing: '手势已记录，继续查小智唤醒。',
         listening_after_touch_wake_missing: '唤醒已发出，等待聆听状态。',
+        same_event_in_outbox: '设备、开机、固件与触发时刻都对应同一条客户端队列事件。',
+        idempotent_receipt_matched: '接收端回执与事件编号一致，重试仍回到这一条记录。',
+        awaiting_network_receipt: '事件已进入本机队列，等待在线接收端回执。',
+        matching_outbox_event_missing: '回放已识别这次触摸，客户端队列里还没有对应事件。',
+        awaiting_matching_outbox_event: '等待同一触摸事件进入客户端队列。',
+        awaiting_matching_touch_event: '客户端有同设备事件，触发时刻还未与本次回放对应。',
+        touch_uptime_mismatch: '同设备队列事件的触发时刻与本次手势不一致。',
+        outbox_history_truncated: '导出只含最近的队列事件，当前日志对应的旧记录可能已被省略。',
+        event_expired: '队列事件超过有效等待时间，未收到接收回执。',
+        duplicate_event_identity: '找到重复的同身份事件，需检查队列编号与数据。',
         lcd_completed_before_angle_api: '对应眼动帧已完成送屏，随后调用角度接口。',
         lcd_fallback_or_invalid_order: '继续核对送屏完成时间和保底转向分支。',
         not_provided: '补充同一轮的 C61 串口记录。',
@@ -2990,6 +3001,7 @@
           command += ' --log "<本体 serial.log>" --app ' + report.expected_app_elf_sha256;
           if (report.scenario_id === 'voice-turn') command += ' --side ' + report.speaker_side;
           if (report.source_sha256?.base) command += ' --base-log "<C61 serial.log>"';
+          if (report.evidence?.outbox_report) command += ' --outbox "<客户端 outbox 导出.json>"';
         }
         byId('trace-command').textContent = command + ' --step ' + id;
         byId('trace-copy-status').textContent = '';
@@ -2998,7 +3010,9 @@
       function showReport() {
         const definition = data.contract.scenarios[report.scenario_id];
         byId('trace-origin').textContent = imported
-          ? '本机报告 · 单次触发窗口关联。本体与底座分别使用自己的时钟。'
+          ? report.source_sha256?.outbox
+            ? '本机报告 · 触摸时刻、设备身份与客户端 outbox 回执已关联。'
+            : '本机报告 · 单次触发窗口关联。本体与底座分别使用自己的时钟。'
           : data.description;
         const missing = definition.steps.find(item => item.id === report.first_missing_step);
         byId('trace-result').textContent = missing ? '接下来查看「' + missing.label + '」' : '各环节均有记录';
@@ -3186,7 +3200,11 @@
       const validValue = value => typeof value === 'number' && Number.isFinite(value) && value >= 0;
       const ms = value => validValue(value) ? (value / 1000).toFixed(1) + ' ms' : '待采集';
       const bytes = value => validValue(value) ? value.toLocaleString('zh-CN') + ' B' : '待采集';
-      const records = {current: guide.performance_current, history: performanceExample};
+      const records = {
+        current: guide.performance_current,
+        history: performanceExample,
+        repeat: guide.performance_repeat_current,
+      };
       let selected = 'current';
       let report = records[selected];
       let metric = 'frame_delay_us';
@@ -3276,7 +3294,106 @@
         return row;
       }
 
+      function repeatSeries(sample, max) {
+        const row = document.createElement('div');
+        row.className = 'chart-series candidate';
+        const label = document.createElement('span');
+        label.className = 'chart-label';
+        label.textContent = '重复样本';
+        const track = document.createElement('div');
+        track.className = 'chart-track';
+        track.setAttribute('aria-hidden', 'true');
+        const bar = document.createElement('span');
+        const sampled = validValue(sample?.p95);
+        bar.style.setProperty('--bar-width', (sampled ? sample.p95 / max * 100 : 0) + '%');
+        track.append(bar);
+        const value = document.createElement('code');
+        value.className = 'chart-value';
+        value.textContent = sampled
+          ? 'P50 ' + ms(sample.p50) + ' · P95 ' + ms(sample.p95) + ' · 最大 ' + ms(sample.max) + ' · n=' + sample.samples
+          : '待采集';
+        row.append(label, track, value);
+        return row;
+      }
+
+      function renderRepeat() {
+        const builtIn = report === records.repeat;
+        selectButtons('record', builtIn ? 'repeat' : '');
+        byId('comparison-title').textContent = '同版重复测量 · ' + report.app_elf_sha256.slice(0, 12);
+        byId('comparison-source').textContent = report.reports.length + ' 份完整回归 · ' +
+          report.direct_observations.length + ' 条单项观测 · ' + report.boot_ids.length + ' 次开机 · ' +
+          report.unique_samples + ' 个去重后的动作样本';
+        renderLinks(byId('comparison-links'), builtIn ? [
+          ['查看样例数据', guide.performance_repeat_path],
+          ['性能口径与实测', 'docs/firmware-performance-architecture.md#12-月-25-日同版重复测量'],
+        ] : []);
+        byId('comparison-legend').replaceChildren(Object.assign(document.createElement('span'), {
+          textContent: '同一 App ELF · ' + report.app_elf_sha256.slice(0, 10),
+        }));
+        byId('comparison-legend').firstElementChild.title = report.boot_ids.join('\n');
+        byId('budget-summary').hidden = true;
+        byId('budget-details').open = false;
+        reset.hidden = builtIn;
+        selectButtons('metric', metric);
+
+        const rows = report.groups.filter(row => row.timings_us?.[metric]);
+        const max = Math.max(1, ...rows.map(row => row.timings_us[metric].p95).filter(validValue));
+        const chart = byId('comparison-chart');
+        chart.setAttribute('aria-label', '同版重复测量的分布');
+        chart.replaceChildren(...rows.map(row => {
+          const item = document.createElement('li');
+          const title = document.createElement('strong');
+          const condition = [visits[row.visit], applications[row.application],
+            row.origin === 'reminder_due' ? '到时触发' : row.origin === 'touch_release' ? '触摸松开' : ''];
+          title.textContent = [actions[row.action] || row.action, ...condition.filter(Boolean)].join(' · ');
+          item.append(title, repeatSeries(row.timings_us[metric], max));
+          const evidence = document.createElement('details');
+          const summary = document.createElement('summary');
+          summary.textContent = '查看 ' + row.samples + ' 条原始记录';
+          const sources = document.createElement('ol');
+          sources.replaceChildren(...row.records.map(record => {
+            const entry = document.createElement('li');
+            const path = document.createElement('code');
+            path.textContent = record.observation;
+            const value = document.createElement('span');
+            value.textContent = ms(record.timings_us?.[metric]) + ' · ' + record.boot_id +
+              ' · ' + (record.kind === 'standalone_observation' ? '单项观测' : record.suite + ' 回归');
+            entry.append(path, value);
+            return entry;
+          }));
+          evidence.append(summary, sources);
+          item.append(evidence);
+          return item;
+        }));
+        if (!rows.length) {
+          const item = document.createElement('li');
+          item.textContent = '本轮没有可比较的同版动作样本。';
+          chart.append(item);
+        }
+        const resources = [
+          ['App ELF', report.app_elf_sha256],
+          ['回归报告', String(report.reports.length)],
+          ['开机编号', String(report.boot_ids.length)],
+          ['单项观测', String(report.direct_observations.length)],
+          ['去重动作样本', String(report.unique_samples)],
+          ['完全重复记录', String(report.duplicate_samples)],
+        ];
+        byId('comparison-resources').replaceChildren(...resources.map(([label, value]) => {
+          const entry = document.createElement('div');
+          const term = document.createElement('dt');
+          term.textContent = label;
+          const detail = document.createElement('dd');
+          detail.textContent = value;
+          entry.append(term, detail);
+          return entry;
+        }));
+      }
+
       function render() {
+        if (report?.schema === 'deskbot.display_menu_performance_repeat/v1') {
+          renderRepeat();
+          return;
+        }
         const builtIn = report === records[selected];
         const current = report === records.current;
         selectButtons('record', builtIn ? selected : '');
@@ -3303,6 +3420,7 @@
         const times = rows.flatMap(row => [row.timings_us[metric].baseline?.p95, row.timings_us[metric].candidate?.p95]);
         const max = Math.max(1, ...times.filter(validValue));
         const chart = byId('comparison-chart');
+        chart.setAttribute('aria-label', '基线与候选的时延对照');
         chart.replaceChildren(...rows.map(row => {
           const item = document.createElement('li');
           const title = document.createElement('strong');
@@ -3371,7 +3489,7 @@
         (data.status === 'passed' ? data.first_issue === null :
           data.checks.some(row => row.status === data.status && row.metric === data.first_issue?.metric &&
             row.reason === data.first_issue.reason && row.label === data.first_issue.label));
-      const isReport = data => data?.schema === 'deskbot.display_menu_performance_comparison/v1' &&
+      const isComparisonReport = data => data?.schema === 'deskbot.display_menu_performance_comparison/v1' &&
         ['basic', 'tools', 'latency'].includes(data.suite) && Array.isArray(data.page_presentations) &&
         ['baseline', 'candidate'].every(side => /^[a-f0-9]{64}$/.test(data[side]?.app_elf_sha256 ?? '') &&
           /^boot-[a-f0-9]{32}$/.test(data[side]?.boot_id ?? '')) &&
@@ -3380,6 +3498,18 @@
         (!Object.hasOwn(data, 'budget') || validBudget(data.budget)) &&
         data.page_presentations.every(row => typeof row?.action === 'string' && row.timings_us &&
           ['first_delay_us', 'frame_delay_us'].every(key => !Object.hasOwn(row.timings_us, key) || isPair(row.timings_us[key])));
+      const isRepeatReport = data => data?.schema === 'deskbot.display_menu_performance_repeat/v1' &&
+        /^[a-f0-9]{64}$/.test(data.app_elf_sha256 ?? '') && typeof data.device_id === 'string' &&
+        typeof data.port === 'string' && Array.isArray(data.reports) && data.reports.length > 0 &&
+        Array.isArray(data.boot_ids) && data.boot_ids.length > 0 && Array.isArray(data.groups) &&
+        Array.isArray(data.direct_observations) && Number.isSafeInteger(data.unique_samples) &&
+        Number.isSafeInteger(data.duplicate_samples) && data.groups.every(group => group &&
+          typeof group.action === 'string' && (group.application === null || typeof group.application === 'string') &&
+          Number.isSafeInteger(group.samples) && group.samples > 0 && group.timings_us &&
+          Array.isArray(group.records) && group.records.length === group.samples &&
+          Object.values(group.timings_us).every(stats => stats && Number.isSafeInteger(stats.samples) &&
+            stats.samples > 0 && ['p50', 'p95', 'max'].every(key => validValue(stats[key]))));
+      const isReport = data => isComparisonReport(data) || isRepeatReport(data);
 
       input.addEventListener('change', async () => {
         status.textContent = '';

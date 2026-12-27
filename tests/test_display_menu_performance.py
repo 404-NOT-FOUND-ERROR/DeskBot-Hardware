@@ -7,8 +7,10 @@ import unittest
 from scripts.display_menu_observation import BASE_STEPS, TOOL_STEPS, FIRST_OPEN
 from scripts.display_menu_performance import (
     compare_performance,
+    repeat_performance,
     summarize_performance,
     write_performance_comparison,
+    write_performance_repeat,
     write_performance_summary,
 )
 
@@ -106,6 +108,17 @@ class DisplayMenuPerformanceTests(unittest.TestCase):
                 }]
             self.write_json(observation_path, observation)
         self.write_json(report_path, report)
+
+    def repeated_run(self, name, *, boot_id, app_elf, first_delay, frame_delay, application="idle"):
+        root = self.run / name / "display-regression"
+        shutil.copytree(self.display_dir, root)
+        self.add_measurements(root, boot_id=boot_id, app_elf=app_elf,
+                              ready_delay=first_delay, frame_delay=frame_delay, first_write=0)
+        observation = root / "menu-open" / "report.json"
+        raw = json.loads(observation.read_text(encoding="utf-8"))
+        raw["touch"]["initial_application"] = application
+        self.write_json(observation, raw)
+        return root / "report.json"
 
     def test_comparison_reports_page_memory_display_and_audio_deltas(self):
         self.add_measurements(self.display_dir, boot_id="boot-baseline",
@@ -207,6 +220,83 @@ class DisplayMenuPerformanceTests(unittest.TestCase):
     def test_summary_never_overwrites_a_measurement_report(self):
         with self.assertRaisesRegex(ValueError, "overwrite an input report"):
             write_performance_summary(self.display_report, (), self.display_report)
+
+    def test_repeat_aggregates_same_context_percentiles_across_boots(self):
+        first = self.repeated_run("repeat-a", boot_id="boot-repeat-a", app_elf="a" * 64,
+                                  first_delay=10_000, frame_delay=100_000)
+        second = self.repeated_run("repeat-b", boot_id="boot-repeat-b", app_elf="a" * 64,
+                                   first_delay=20_000, frame_delay=80_000)
+
+        report, inputs = repeat_performance([first, second])
+
+        self.assertEqual(report["schema"], "deskbot.display_menu_performance_repeat/v1")
+        self.assertEqual(report["boot_ids"], ["boot-repeat-a", "boot-repeat-b"])
+        menu = next(row for row in report["groups"] if row["action"] == "menu-open")
+        self.assertEqual(menu["samples"], 2)
+        self.assertEqual(menu["timings_us"]["first_delay_us"], {
+            "samples": 2, "p50": 10_000, "p95": 20_000, "max": 20_000,
+        })
+        self.assertEqual(menu["timings_us"]["frame_delay_us"], {
+            "samples": 2, "p50": 80_000, "p95": 100_000, "max": 100_000,
+        })
+        self.assertEqual(len(inputs), 12)
+
+    def test_repeat_accepts_a_clean_standalone_observation_from_the_same_app(self):
+        full = self.repeated_run("repeat-full", boot_id="boot-repeat-a", app_elf="a" * 64,
+                                 first_delay=10_000, frame_delay=100_000)
+        standalone = self.repeated_run("repeat-observed", boot_id="boot-repeat-b", app_elf="a" * 64,
+                                       first_delay=20_000, frame_delay=80_000)
+        observation = standalone.parent / "menu-open" / "report.json"
+
+        report, _ = repeat_performance([full], [observation])
+
+        menu = next(row for row in report["groups"] if row["action"] == "menu-open")
+        self.assertEqual(menu["samples"], 2)
+        self.assertEqual({row["kind"] for row in menu["records"]}, {
+            "regression_observation", "standalone_observation",
+        })
+        self.assertEqual(report["boot_ids"], ["boot-repeat-a", "boot-repeat-b"])
+
+    def test_repeat_separates_contexts_and_deduplicates_identical_observations(self):
+        first = self.repeated_run("repeat-a", boot_id="boot-repeat-a", app_elf="a" * 64,
+                                  first_delay=10_000, frame_delay=100_000)
+        second = self.run / "repeat-duplicate" / "display-regression"
+        shutil.copytree(first.parent, second)
+
+        report, _ = repeat_performance([first, second / "report.json"])
+
+        menu = next(row for row in report["groups"] if row["action"] == "menu-open")
+        self.assertEqual(menu["samples"], 1)
+        self.assertEqual(report["unique_samples"], 1)
+        self.assertEqual(report["duplicate_samples"], 1)
+        self.assertEqual(report["duplicates"][0]["duplicate_of"]["report"], menu["records"][0]["report"])
+
+        listening = self.repeated_run("repeat-listening", boot_id="boot-repeat-b", app_elf="a" * 64,
+                                      first_delay=20_000, frame_delay=80_000, application="listening")
+        separated, _ = repeat_performance([first, listening])
+        matching = [row for row in separated["groups"] if row["action"] == "menu-open"]
+        self.assertEqual({row["application"] for row in matching}, {"idle", "listening"})
+        self.assertTrue(all(row["samples"] == 1 for row in matching))
+
+    def test_repeat_rejects_another_app_elf_and_output_overwrite(self):
+        first = self.repeated_run("repeat-a", boot_id="boot-repeat-a", app_elf="a" * 64,
+                                  first_delay=10_000, frame_delay=100_000)
+        second = self.repeated_run("repeat-b", boot_id="boot-repeat-b", app_elf="b" * 64,
+                                   first_delay=20_000, frame_delay=80_000)
+        with self.assertRaisesRegex(ValueError, "same device, port and App ELF"):
+            repeat_performance([first, second])
+
+        second = self.repeated_run("repeat-c", boot_id="boot-repeat-c", app_elf="a" * 64,
+                                   first_delay=20_000, frame_delay=80_000)
+        with self.assertRaisesRegex(ValueError, "overwrite an input report"):
+            write_performance_repeat([first, second], first)
+
+        observation = second.parent / "menu-open" / "report.json"
+        raw = json.loads(observation.read_text(encoding="utf-8"))
+        raw["display_errors"] = 1
+        self.write_json(observation, raw)
+        with self.assertRaisesRegex(ValueError, "did not complete cleanly"):
+            repeat_performance([first], [observation])
 
 
     def tools(self, name):

@@ -857,6 +857,13 @@ async function main() {
       assert.deepEqual(JSON.parse(await page.locator('#trace-events').innerText()), observed.events);
       assert.match(await page.locator('#trace-step-source a').getAttribute('href'), /firmware\/body/);
     }
+    const savedTouch = traceData.examples.find(row => row.id === 'touch-saved').report;
+    assert.equal(savedTouch.steps.find(row => row.id === 'client_queue').status, 'observed');
+    assert.equal(savedTouch.steps.find(row => row.id === 'network_receipt').reason, 'idempotent_receipt_matched');
+    await traceSelector.selectOption('touch-saved');
+    await page.locator('[data-trace-step="network_receipt"]').click();
+    assert.match(await page.locator('#trace-step-owner').innerText(), /接收端回执与事件编号一致/);
+    assert.match(await page.locator('#trace-step-source a').getAttribute('href'), /body-touch-wifi\.md$/);
     const importedTrace = structuredClone(traceData.examples.find(row => row.id === 'touch-waiting').report);
     importedTrace.steps[0].source = 'javascript:alert(1)';
     const traceFile = page.locator('#trace-report-file');
@@ -871,6 +878,15 @@ async function main() {
     await page.locator('#copy-trace-command').click();
     await page.waitForFunction(() => document.querySelector('#trace-copy-status').textContent === '已复制');
     assert.equal(await page.evaluate(() => window.copiedText), await page.locator('#trace-command').innerText());
+    const importedJoined = structuredClone(savedTouch);
+    importedJoined.source_sha256.outbox = 'f'.repeat(64);
+    importedJoined.evidence.outbox_report = 'outbox.json';
+    await traceFile.setInputFiles({
+      name: 'interaction-trace-with-outbox.json', mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(importedJoined)),
+    });
+    await page.locator('#trace-restore').waitFor();
+    assert.match(await page.locator('#trace-command').innerText(), /--outbox "<客户端 outbox 导出\.json>"/);
     for (const invalid of [{}, {...importedTrace, steps: importedTrace.steps.slice(0, 1)}]) {
       await traceFile.setInputFiles({
         name: 'invalid-trace.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(invalid)),
@@ -986,6 +1002,20 @@ async function main() {
     assert.equal(await candidateValue.innerText(), (memo.timings_us.frame_delay_us.candidate.p95 / 1000).toFixed(1) + " ms · n=1");
     await page.locator('[data-metric="first_delay_us"]').click();
     assert.equal(await candidateValue.innerText(), (memo.timings_us.first_delay_us.candidate.p95 / 1000).toFixed(1) + " ms · n=1");
+    const repeat = guide.performance_repeat_current;
+    await page.locator('[data-record="repeat"]').click();
+    assert.equal(await page.locator("#budget-summary").isVisible(), false);
+    assert.match(await page.locator("#comparison-title").innerText(), /同版重复测量/);
+    assert.match(await page.locator("#comparison-source").innerText(), /33 个去重后的动作样本/);
+    const repeatMenu = chart.locator("li").filter({hasText:"打开木鱼 · 待机 · 触摸松开"});
+    assert.equal(await repeatMenu.count(), 1);
+    await page.locator('[data-metric="frame_delay_us"]').click();
+    assert.match(await repeatMenu.innerText(), /P50 84\.1 ms · P95 110\.4 ms · 最大 110\.4 ms · n=5/);
+    await repeatMenu.locator("details > summary").click();
+    assert.match(await repeatMenu.innerText(), /run-wrh7itaf\/menu-open\/report\.json/);
+    await page.locator('[data-metric="first_delay_us"]').click();
+    assert.match(await repeatMenu.innerText(), /P50 14\.9 ms · P95 31\.9 ms · 最大 31\.9 ms · n=5/);
+    await page.locator('[data-record="history"]').click();
     await page.locator(".benchmark-import summary").click();
     const comparisonFile = page.locator("#comparison-file");
     const report = JSON.parse(JSON.stringify(performance));
@@ -1031,6 +1061,12 @@ async function main() {
     assert.equal(await chart.locator("li").count(), 1);
     await page.locator("#restore-comparison").click();
     assert.equal(await chart.locator("li").count(), performance.page_presentations.length);
+    await comparisonFile.setInputFiles({
+      name: "performance-repeat.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(repeat)),
+    });
+    await page.waitForFunction(() => document.querySelector("#comparison-title").textContent.includes("同版重复测量"));
+    await page.locator('[data-metric="frame_delay_us"]').click();
+    assert.match(await chart.innerText(), /P50 84\.1 ms · P95 110\.4 ms · 最大 110\.4 ms · n=5/);
     await page.locator('#release-performance').click();
     assert.equal(await chart.locator("li").count(), current.page_presentations.length);
     assert.equal(await page.locator("#budget-summary").isVisible(), true);

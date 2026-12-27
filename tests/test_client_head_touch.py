@@ -1,12 +1,19 @@
 import hashlib
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 import importlib.util
 import sqlite3
+import socket
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from protocol.client_head_touch import TouchOutbox, observed_touches, milliseconds, DEVICE, FIRMWARE
+from protocol.client_head_touch import (
+    TouchOutbox, observed_touches, milliseconds, DEVICE, FIRMWARE, export_outbox, json_request,
+)
 from protocol.studio_identity_observation import IdentityObservation
 from protocol.studio_identity_bridge import IdentityBridge
 
@@ -125,6 +132,97 @@ class HeadTouchTests(unittest.TestCase):
                 self.assertEqual(box.last_error, "ValueError")
             finally:
                 box.close()
+
+    def test_outbox_export_is_read_only_and_limits_fields_to_event_evidence(self):
+        self.connect()
+        self.touch()
+        value = {**observed_touches(self.reader.snapshot(), now_ms=milliseconds(NOW))[0],
+                 "private_payload": "must not leave the local outbox"}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "outbox.sqlite"
+            box = TouchOutbox(path)
+            try:
+                box.observe([value])
+                before = path.read_bytes()
+                report = export_outbox(path)
+                after = path.read_bytes()
+                self.assertEqual(before, after)
+                self.assertEqual(report["schema"], "deskbot.head-touch-outbox/v1")
+                self.assertEqual(report["counts"], {"pending": 1, "recorded": 0, "expired": 0})
+                self.assertEqual(report["events"][0]["uptime_ms"], 11000)
+                self.assertNotIn("private_payload", json.dumps(report))
+                self.assertEqual(report["events"][0]["receipt"], None)
+                snapshot = Path(directory) / "snapshot.json"
+                command = [sys.executable, "-B", str(Path(__file__).parents[1] / "scripts/sync-head-touch.py"),
+                           "--folder", str(directory), "--export", str(snapshot)]
+                result = subprocess.run(command, cwd=Path(__file__).parents[1], capture_output=True,
+                                        text=True, encoding="utf-8", check=True)
+                self.assertEqual(Path(result.stdout.strip()), snapshot.resolve())
+                self.assertEqual(json.loads(snapshot.read_text(encoding="utf-8")), report)
+            finally:
+                box.close()
+
+    def test_outbox_retries_a_lost_http_receipt_with_the_same_event_identity(self):
+        self.connect()
+        self.touch()
+        event = observed_touches(self.reader.snapshot(), now_ms=milliseconds(NOW))[0]
+        requests = []
+        committed = set()
+
+        class Receiver(BaseHTTPRequestHandler):
+            def do_POST(self):
+                value = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                identity = [value[key] for key in ("device_id", "boot_id", "firmware_sha256", "uptime_ms")]
+                digest = hashlib.sha256(json.dumps(identity, separators=(",", ":")).encode()).hexdigest()
+                event_id = "head-touch:" + digest
+                requests.append(value)
+                committed.add(event_id)
+                if len(requests) == 1:
+                    self.close_connection = True
+                    self.connection.shutdown(socket.SHUT_RDWR)
+                    self.connection.close()
+                    return
+                payload = json.dumps({"status": "recorded", "event_id": event_id}).encode()
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(payload)))
+                self.end_headers()
+                self.wfile.write(payload)
+
+            def log_message(self, *_args):
+                pass
+
+        receiver = ThreadingHTTPServer(("127.0.0.1", 0), Receiver)
+        receiver_thread = threading.Thread(target=receiver.serve_forever, daemon=True)
+        receiver_thread.start()
+        try:
+            with tempfile.TemporaryDirectory() as directory:
+                box = TouchOutbox(Path(directory) / "outbox.sqlite")
+                try:
+                    box.observe([event])
+                    url = f"http://127.0.0.1:{receiver.server_port}/api/hardware/head-touch"
+
+                    def send(body):
+                        return json_request(url, body, timeout=2)
+
+                    box.tick(send, milliseconds(NOW))
+                    self.assertEqual(box.status(), {"pending": 1})
+                    self.assertEqual(len(committed), 1)
+                    box.tick(send, milliseconds(NOW) + 999)
+                    self.assertEqual(len(requests), 1)
+                    box.tick(send, milliseconds(NOW) + 1000)
+                    self.assertEqual(box.status(), {"recorded": 1})
+                    self.assertEqual(len(requests), 2)
+                    self.assertEqual(requests[0], requests[1])
+                    self.assertEqual(len(committed), 1)
+                    self.assertEqual(box.latest()["event_id"], next(iter(committed)))
+                    box.tick(lambda _: self.fail("recorded event sent a third time"), milliseconds(NOW) + 2000)
+                    self.assertEqual(len(requests), 2)
+                finally:
+                    box.close()
+        finally:
+            receiver.shutdown()
+            receiver.server_close()
+            receiver_thread.join(timeout=2)
 
     def test_reconnect_cycle_holds_queue_until_both_services_return(self):
         self.connect()

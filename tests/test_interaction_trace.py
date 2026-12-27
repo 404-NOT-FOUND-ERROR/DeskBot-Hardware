@@ -9,7 +9,11 @@ import tempfile
 import unittest
 
 from scripts.build_log import ROOT
-from scripts.interaction_trace import build_contract, guide_examples, replay_trace, select_step
+from scripts.interaction_trace import (
+    attach_touch_outbox, build_contract, example_outbox, guide_examples, replay_trace,
+    select_step,
+)
+from protocol.client_head_touch import TouchOutbox, milliseconds
 from tests.test_voice_gaze_turn import APP, ANGLE, TURN, BASE_RECEIPT, BASE_DONE, hello
 
 
@@ -99,8 +103,40 @@ class InteractionTraceTests(unittest.TestCase):
     def test_visual_examples_are_generated_by_the_same_replay(self):
         examples = guide_examples()
         self.assertEqual(examples["source_kind"], "fixed_input")
-        self.assertEqual(len(examples["examples"]), 5)
+        self.assertEqual(len(examples["examples"]), 6)
         self.assertEqual(examples["examples"][-1]["report"]["result"], "failed")
+        saved = next(row["report"] for row in examples["examples"] if row["id"] == "touch-saved")
+        self.assertEqual(next(row for row in saved["steps"] if row["id"] == "client_queue")["status"], "observed")
+        self.assertEqual(next(row for row in saved["steps"] if row["id"] == "network_receipt")["reason"],
+                         "idempotent_receipt_matched")
+
+    def test_touch_outbox_joins_only_the_same_device_boot_app_and_gesture_tick(self):
+        report = replay_trace([hello(), TRIPLE + WAKE + LISTEN], "touch-chat", APP)
+        outbox = example_outbox(report["identity"], 1500)
+        linked = attach_touch_outbox(report, outbox, source_sha256="1" * 64)
+        queue = next(row for row in linked["steps"] if row["id"] == "client_queue")
+        receipt = next(row for row in linked["steps"] if row["id"] == "network_receipt")
+        self.assertEqual(queue["events"][0]["uptime_ms"], 1500)
+        self.assertEqual(receipt["events"][0]["event_id"], queue["events"][0]["event_id"])
+        self.assertEqual(receipt["status"], "observed")
+        pending = attach_touch_outbox(
+            replay_trace([hello(), TRIPLE + WAKE + LISTEN], "touch-chat", APP),
+            example_outbox(report["identity"], 1500, status="pending"))
+        self.assertEqual(next(row for row in pending["steps"] if row["id"] == "network_receipt")["status"], "pending")
+        mismatched = attach_touch_outbox(
+            replay_trace([hello(), TRIPLE + WAKE + LISTEN], "touch-chat", APP),
+            example_outbox({**report["identity"], "boot_id": "boot-" + "f" * 32}, 1500))
+        self.assertEqual(next(row for row in mismatched["steps"] if row["id"] == "client_queue")["reason"],
+                         "matching_outbox_event_missing")
+        truncated = example_outbox({**report["identity"], "boot_id": "boot-" + "f" * 32}, 1500)
+        truncated.update(truncated=True, omitted_records=1)
+        limited = attach_touch_outbox(replay_trace([hello(), TRIPLE], "touch-chat", APP), truncated)
+        self.assertEqual(next(row for row in limited["steps"] if row["id"] == "client_queue")["reason"],
+                         "outbox_history_truncated")
+        with self.assertRaisesRegex(ValueError, "receipt_mismatch"):
+            invalid = example_outbox(report["identity"], 1500)
+            invalid["events"][0]["receipt"]["event_id"] = "head-touch:" + "0" * 64
+            attach_touch_outbox(replay_trace([hello(), TRIPLE], "touch-chat", APP), invalid)
 
     def test_module_cli_queries_and_exports_a_replay(self):
         command = [sys.executable, "-B", str(ROOT / "scripts/dev-module.py"), "daily-interaction", "trace"]
@@ -128,6 +164,45 @@ class InteractionTraceTests(unittest.TestCase):
                 self.assertEqual(rejected.returncode, 2)
                 self.assertIn("overwrite an input", rejected.stderr)
                 self.assertEqual(source.read_bytes(), before)
+
+    def test_module_cli_joins_a_read_only_outbox_report(self):
+        command = [sys.executable, "-B", str(ROOT / "scripts/dev-module.py"),
+                   "daily-interaction", "trace", "--scenario", "touch-chat",
+                   "--app", APP]
+        with tempfile.TemporaryDirectory() as folder:
+            log = Path(folder) / "serial.log"
+            sync_folder = Path(folder) / "sync"
+            sync_folder.mkdir()
+            database = sync_folder / "outbox.sqlite"
+            outbox = Path(folder) / "outbox.json"
+            output = Path(folder) / "joined.json"
+            log.write_bytes(hello() + TRIPLE + WAKE + LISTEN)
+            identity = replay_trace([hello(), TRIPLE + WAKE + LISTEN], "touch-chat", APP)["identity"]
+            observed_at = "2026-12-24T12:00:00.000+00:00"
+            box = TouchOutbox(database)
+            try:
+                body = dict(device_id=identity["device_id"], boot_id=identity["boot_id"],
+                            firmware_sha256=identity["app_elf_sha256"], uptime_ms=1500,
+                            observed_at=observed_at)
+                box.observe([body])
+                key = sha256(json.dumps([body[key] for key in (
+                    "device_id", "boot_id", "firmware_sha256", "uptime_ms")], separators=(",", ":")).encode()).hexdigest()
+                box.tick(lambda _: {"status": "recorded", "event_id": "head-touch:" + key}, milliseconds(observed_at))
+            finally:
+                box.close()
+            export_command = [sys.executable, "-B", str(ROOT / "scripts/sync-head-touch.py"),
+                              "--folder", str(sync_folder), "--export", str(outbox)]
+            subprocess.run(export_command, cwd=ROOT, capture_output=True, text=True,
+                           encoding="utf-8", check=True)
+            run = subprocess.run([*command, "--log", str(log), "--outbox", str(outbox),
+                                  "--output", str(output)], cwd=ROOT, capture_output=True,
+                                 text=True, encoding="utf-8", check=True)
+            report = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(report["source_sha256"]["outbox"], sha256(outbox.read_bytes()).hexdigest())
+            self.assertEqual(report["evidence"]["outbox_report"], str(outbox.resolve()))
+            self.assertEqual(next(row for row in report["steps"] if row["id"] == "network_receipt")["status"],
+                             "observed")
+            self.assertNotIn("Traceback", run.stdout)
 
     def test_cli_rejects_missing_identity_wrong_scenario_and_inapplicable_flags(self):
         command = [sys.executable, "-B", str(ROOT / "scripts/dev-module.py")]

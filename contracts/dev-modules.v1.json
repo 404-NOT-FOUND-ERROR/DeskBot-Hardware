@@ -321,6 +321,8 @@
         "dock_angle_receiver": "firmware/base/source/software/common_components/control_serial/control_serial.c",
         "voice_turn_report": "protocol/voice_gaze_turn.py",
         "trace_reporter": "protocol/interaction_trace.py",
+        "client_touch_queue": "protocol/client_head_touch.py",
+        "touch_delivery": "docs/body-touch-wifi.md",
         "device_identity": "firmware/body/main/boards/esp_vocat/studio_device_link.h",
         "voice_audio": "firmware/body/main/audio/audio_service.cc",
         "touch_gaze": "firmware/body/main/boards/esp_vocat/ui_bridge.cc",
@@ -349,6 +351,7 @@
         "tests/test_layered_face.py::LayeredFaceTests.test_gaze_uses_fresh_direction_and_matching_presentation",
         "tests/test_display_menu_observation.py::DisplayMenuObservationTests.test_native_adapter_uses_existing_input_and_session",
         "tests/test_voice_gaze_turn.py",
+        "tests/test_client_head_touch.py",
         "tests/test_interaction_trace.py"
       ],
       "check_environment": {
@@ -383,7 +386,9 @@
             {"id": "head_gesture", "label": "三连触识别", "owner": "触摸手势", "source": "head_touch"},
             {"id": "wake_request", "label": "小智唤醒", "owner": "应用会话", "source": "voice_conversation"},
             {"id": "listening", "label": "进入聆听", "owner": "应用会话", "source": "voice_conversation"},
-            {"id": "voice_observation", "label": "现场开聊", "owner": "现场观察", "source": "voice_audio"}
+            {"id": "voice_observation", "label": "现场开聊", "owner": "现场观察", "source": "voice_audio"},
+            {"id": "client_queue", "label": "本机待发队列", "owner": "客户端 outbox", "source": "client_touch_queue"},
+            {"id": "network_receipt", "label": "联网回执与入档", "owner": "在线接收服务", "source": "touch_delivery"}
           ]
         },
         "voice-turn": {

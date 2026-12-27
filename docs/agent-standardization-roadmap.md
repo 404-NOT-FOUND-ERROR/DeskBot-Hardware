@@ -93,7 +93,13 @@ flowchart LR
 
 [回环构建](../tmp/agent-development/build-runs/build-2yejd45a/report.json) `build-2yejd45a` 通过八项产物核对。App 3,694,336 B，分区余 2,449,664 B。电脑端通过[日常交互 40 项](../tmp/agent-development/module-checks/daily-interaction-xv2265sr/report.json)、[圆屏 139 项](../tmp/agent-development/module-checks/display-menu-ouu3iqds/report.json)、[语音 21 项](../tmp/agent-development/module-checks/xiaozhi-voice-s9drhdo4/report.json)和圆屏浏览器 115 项检查。实机结果见[同版记录](voice-handoff.md#交互调度与主页电量)。
 
-**05 的结果**　12 月 22 日，装机后首次打开番茄钟，整屏送完用了 156.953 ms。问答暂停后，性能页保留已有时延与内存样本，指出还需补采哪些场景。[本轮记录](firmware-performance-architecture.md#12-月-22-日主页电量实测)
+**05 的结果**　性能预算已经接到 16 步工具回归、表情送屏、语音与内存报告。第二阶段先给同版重复测量建立分布入口，按设备、App、动作和起始状态聚合 P50、P95、最大值及证据来源。12 月 24 日实时形态版的木鱼打开已有 5 个有效样本，P50 为 84.121 ms，P95 为 110.356 ms；现在能看见中位表现和尾部波动，也能过滤同一回执的重复引用。[本轮记录](firmware-performance-architecture.md#同版重复测量入口) · [性能复跑命令](agent-development.md#圆屏性能汇总)
+
+**第二阶段 · 2.1 同版性能分布已完成**　完整回归与独立动作按设备和 App ELF 汇总 P50、P95、最大值及来源，重复回执只计一次。木鱼打开的五次有效样本已进入性能视图。[样本报告](esp-design/performance-repeat-20261224.json)
+
+**2.2 单次交互追踪**　三连触回放现可与只读导出的客户端 outbox 对接。设备、开机、固件摘要和触发时刻四项都相同，才会把队列事件连到这一次手势；再用稳定事件编号查看是否收到了在线回执。ESPDesign 已展示各环节状态、状态所有者和可复跑命令。现有 outbox 是电脑端 USB 观察队列；固件直接 HTTPS 队列由 2.3 联测单独覆盖。USB 观察器仍固定绑定 11 月已测固件摘要 `234334de…`，12 月 24 日当前装机为 `d36e1b91…`，两者没有合并成新的实机事件报告。[回放与示例](../artifacts/esp-design/index.html#interaction-trace) · [导出步骤与版本边界](agent-development.md#单次交互与联网回执)
+
+**2.3 联网闭环**　联网入档按在线能力验收。电脑端联测覆盖 TLS 接收、回执丢失后的原编号重试、服务重开后的去重，以及摸头记录只入档一次。短暂断线时本机队列保留事件并重试，服务恢复后复用同一事件编号与回执。断网期间显示待送达，不提供另一套离线交互。固件工作台追加了本机环回 HTTP 联测，模拟服务已收事件但客户端没拿到回执的情况，验证退避后重发原事件并收敛到单条回执；另有 TLS 与存档事务测试。本轮电脑端 22 项 Python 及 6 项 Node 联测通过。客户端 Phase 6 工作树尚有未提交改动，合并后复跑。本轮没有新增真机在线采样，因此实机传输和现场体验沿用既有同版记录。[队列与回执规则](body-touch-wifi.md)
 
 在[性能对照](../artifacts/esp-design/index.html#performance)里，点开一个值得复测的动作。能看到它在哪种状态下发生、等了多久、和上次差多少，以及采样来自哪一步。16 步工具、表情送屏和三轮问答一起出报告。内存按固定路线和说话状态分开，语音单独取同次开机的问答。 [预算依据](firmware-performance-architecture.md#性能预算) · [命令](agent-development.md#同板性能预算)
 
