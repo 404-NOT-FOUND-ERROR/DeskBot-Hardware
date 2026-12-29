@@ -45,6 +45,12 @@
           "reason": "12 月主线完善设备协议与任务交接；本记录连接当前接口来源，历史构建与现场证据保持原样。"
         },
         {
+          "path": "scripts/build-deskbot-studio-e2b.py",
+          "before_sha256": "59f61495e023bbfb6713a23199796e66b24b0d010d0baa5b62c1d1fa98f3c902",
+          "after_sha256": "6f3b3ae07aef409e0d6edd73149b881cfe5e54d8dedd6e9d15d99c527c36afe7",
+          "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
+        },
+        {
           "path": "scripts/build-deskbot-studio-e2c.py",
           "before_sha256": "f9444640b58b952b3ba323809f75c79db3a545ae5ad023210297168064472231",
           "after_sha256": "e98b97c35a09ca835e933f5a2b7c6565e5b04669c1db72a070bbed31bd063366",
@@ -185,7 +191,7 @@
         {
           "path": "tests/test_studio_expression_control.py",
           "before_sha256": "658d183301642e63cd93d93591837a807dec683348d2e02eae118512b7fffa59",
-          "after_sha256": "25aef6bd6f14026e822387ff57c4649ae73a0b226b2d06081562e964854de7e6",
+          "after_sha256": "d1bba06d1df82cccdf9ffe9140ea2e5d2111f818e60bbde587441e99b85650aa",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -347,13 +353,13 @@
         {
           "path": "tests/test_studio_runtime_query.py",
           "before_sha256": "e1c7af7b8e15f45415c8669ffc21616d6ca5baa88dd469af76cc3cd0e53011b4",
-          "after_sha256": "353f0d68de4b987b623574912301ea95ef12329ff2e9692f0b07334f73b62047",
+          "after_sha256": "609086f430c72260009944d3cd7e3e237ef0b6cccfc2dbbde18d29ec438807a5",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
           "path": "tests/test_studio_runtime_snapshot.py",
           "before_sha256": "1dc4884a53af845f8223f13728fadb8c444aa0f25fdc80a39c75b683839bb5f7",
-          "after_sha256": "c52b3895cda677fa81a72c21705a332211ef5728ae1beb979da517ef43914958",
+          "after_sha256": "4ed8d8e0f31fa54ed6ac1f9d02738be9347ce30b709966be2c4af4e47720c6b2",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         }
       ]
@@ -503,7 +509,7 @@
         {
           "path": "scripts/publication_evidence.py",
           "before_sha256": "2972b9f2a46506b8ceba6a8317bf3a869a336be3f3d834bb15a26523b1470222",
-          "after_sha256": "57264d6e3a7c44ff15990b22c16894fa179f7a5f046e2e4a8b4150610a7ba0a4",
+          "after_sha256": "00f956b8ca9f6cefca2e4afef4f36124cebf063d723bd51a248e7de8b1b1ef26",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -539,7 +545,7 @@
         {
           "path": "tests/test_publication_evidence.py",
           "before_sha256": "392f3b94a79d56b14a49ca90cc209dad77f647b386bd52ca85fef0f39ed20e2e",
-          "after_sha256": "ea068db105b03207dd923e716d6cab4406273449b14e47ee169a3a6fb614593e",
+          "after_sha256": "9534860f8a0e33399c1c97d59a46e89f2023bab7448cdfd96c2a61cf9736987a",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -557,13 +563,13 @@
         {
           "path": "tests/test_studio_runtime_query.py",
           "before_sha256": "fe9951c1e1fc9d4b8f74ce1d8a561d855266a71e887c84e5976b866ea12f6d90",
-          "after_sha256": "353f0d68de4b987b623574912301ea95ef12329ff2e9692f0b07334f73b62047",
+          "after_sha256": "609086f430c72260009944d3cd7e3e237ef0b6cccfc2dbbde18d29ec438807a5",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
           "path": "tests/test_studio_runtime_snapshot.py",
           "before_sha256": "1dc4884a53af845f8223f13728fadb8c444aa0f25fdc80a39c75b683839bb5f7",
-          "after_sha256": "c52b3895cda677fa81a72c21705a332211ef5728ae1beb979da517ef43914958",
+          "after_sha256": "4ed8d8e0f31fa54ed6ac1f9d02738be9347ce30b709966be2c4af4e47720c6b2",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -785,7 +791,7 @@
         {
           "path": "scripts/publication_evidence.py",
           "before_sha256": "2972b9f2a46506b8ceba6a8317bf3a869a336be3f3d834bb15a26523b1470222",
-          "after_sha256": "57264d6e3a7c44ff15990b22c16894fa179f7a5f046e2e4a8b4150610a7ba0a4",
+          "after_sha256": "00f956b8ca9f6cefca2e4afef4f36124cebf063d723bd51a248e7de8b1b1ef26",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -821,7 +827,7 @@
         {
           "path": "tests/test_publication_evidence.py",
           "before_sha256": "392f3b94a79d56b14a49ca90cc209dad77f647b386bd52ca85fef0f39ed20e2e",
-          "after_sha256": "ea068db105b03207dd923e716d6cab4406273449b14e47ee169a3a6fb614593e",
+          "after_sha256": "9534860f8a0e33399c1c97d59a46e89f2023bab7448cdfd96c2a61cf9736987a",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -839,13 +845,13 @@
         {
           "path": "tests/test_studio_runtime_query.py",
           "before_sha256": "fe9951c1e1fc9d4b8f74ce1d8a561d855266a71e887c84e5976b866ea12f6d90",
-          "after_sha256": "353f0d68de4b987b623574912301ea95ef12329ff2e9692f0b07334f73b62047",
+          "after_sha256": "609086f430c72260009944d3cd7e3e237ef0b6cccfc2dbbde18d29ec438807a5",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
           "path": "tests/test_studio_runtime_snapshot.py",
           "before_sha256": "1dc4884a53af845f8223f13728fadb8c444aa0f25fdc80a39c75b683839bb5f7",
-          "after_sha256": "c52b3895cda677fa81a72c21705a332211ef5728ae1beb979da517ef43914958",
+          "after_sha256": "4ed8d8e0f31fa54ed6ac1f9d02738be9347ce30b709966be2c4af4e47720c6b2",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -1067,7 +1073,7 @@
         {
           "path": "scripts/publication_evidence.py",
           "before_sha256": "2972b9f2a46506b8ceba6a8317bf3a869a336be3f3d834bb15a26523b1470222",
-          "after_sha256": "57264d6e3a7c44ff15990b22c16894fa179f7a5f046e2e4a8b4150610a7ba0a4",
+          "after_sha256": "00f956b8ca9f6cefca2e4afef4f36124cebf063d723bd51a248e7de8b1b1ef26",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -1103,7 +1109,7 @@
         {
           "path": "tests/test_publication_evidence.py",
           "before_sha256": "392f3b94a79d56b14a49ca90cc209dad77f647b386bd52ca85fef0f39ed20e2e",
-          "after_sha256": "ea068db105b03207dd923e716d6cab4406273449b14e47ee169a3a6fb614593e",
+          "after_sha256": "9534860f8a0e33399c1c97d59a46e89f2023bab7448cdfd96c2a61cf9736987a",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -1121,13 +1127,13 @@
         {
           "path": "tests/test_studio_runtime_query.py",
           "before_sha256": "fe9951c1e1fc9d4b8f74ce1d8a561d855266a71e887c84e5976b866ea12f6d90",
-          "after_sha256": "353f0d68de4b987b623574912301ea95ef12329ff2e9692f0b07334f73b62047",
+          "after_sha256": "609086f430c72260009944d3cd7e3e237ef0b6cccfc2dbbde18d29ec438807a5",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
           "path": "tests/test_studio_runtime_snapshot.py",
           "before_sha256": "1dc4884a53af845f8223f13728fadb8c444aa0f25fdc80a39c75b683839bb5f7",
-          "after_sha256": "c52b3895cda677fa81a72c21705a332211ef5728ae1beb979da517ef43914958",
+          "after_sha256": "4ed8d8e0f31fa54ed6ac1f9d02738be9347ce30b709966be2c4af4e47720c6b2",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -1349,7 +1355,7 @@
         {
           "path": "scripts/publication_evidence.py",
           "before_sha256": "2972b9f2a46506b8ceba6a8317bf3a869a336be3f3d834bb15a26523b1470222",
-          "after_sha256": "57264d6e3a7c44ff15990b22c16894fa179f7a5f046e2e4a8b4150610a7ba0a4",
+          "after_sha256": "00f956b8ca9f6cefca2e4afef4f36124cebf063d723bd51a248e7de8b1b1ef26",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -1379,7 +1385,13 @@
         {
           "path": "tests/test-expression-e1-28-semantic-review.py",
           "before_sha256": "c15e433f3e5754832fa240b2437f3cee259ea991702b88f0012e2938128eaf08",
-          "after_sha256": "fe3a5e8b39396582a46e85ed78e2343f8ce0c255891f566d60b211f55bb512b7",
+          "after_sha256": "ffb69c401b5e0c4940a0c29bb74c41134fef510636c824976bd2042b3fe75575",
+          "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
+        },
+        {
+          "path": "tests/test_deskbot_studio_e2b.py",
+          "before_sha256": "095fd299dfffcaf73b89b017e217e29d2ef9bfefbb5ab2d9f53d150ecf5a405a",
+          "after_sha256": "14b3d6db5102a1a2db4e10ce6636284c7eac2af99b19bf3cc54596fcf20a110a",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -1427,7 +1439,7 @@
         {
           "path": "tests/test_publication_evidence.py",
           "before_sha256": "392f3b94a79d56b14a49ca90cc209dad77f647b386bd52ca85fef0f39ed20e2e",
-          "after_sha256": "ea068db105b03207dd923e716d6cab4406273449b14e47ee169a3a6fb614593e",
+          "after_sha256": "9534860f8a0e33399c1c97d59a46e89f2023bab7448cdfd96c2a61cf9736987a",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -1493,19 +1505,19 @@
         {
           "path": "tests/test_studio_expression_control.py",
           "before_sha256": "658d183301642e63cd93d93591837a807dec683348d2e02eae118512b7fffa59",
-          "after_sha256": "25aef6bd6f14026e822387ff57c4649ae73a0b226b2d06081562e964854de7e6",
+          "after_sha256": "d1bba06d1df82cccdf9ffe9140ea2e5d2111f818e60bbde587441e99b85650aa",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
           "path": "tests/test_studio_runtime_query.py",
           "before_sha256": "fe9951c1e1fc9d4b8f74ce1d8a561d855266a71e887c84e5976b866ea12f6d90",
-          "after_sha256": "353f0d68de4b987b623574912301ea95ef12329ff2e9692f0b07334f73b62047",
+          "after_sha256": "609086f430c72260009944d3cd7e3e237ef0b6cccfc2dbbde18d29ec438807a5",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
           "path": "tests/test_studio_runtime_snapshot.py",
           "before_sha256": "1dc4884a53af845f8223f13728fadb8c444aa0f25fdc80a39c75b683839bb5f7",
-          "after_sha256": "c52b3895cda677fa81a72c21705a332211ef5728ae1beb979da517ef43914958",
+          "after_sha256": "4ed8d8e0f31fa54ed6ac1f9d02738be9347ce30b709966be2c4af4e47720c6b2",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -1691,7 +1703,7 @@
         {
           "path": "scripts/publication_evidence.py",
           "before_sha256": "5dd195809d225e4aa6e4e882792f5ece3cced2e9900193387e2ef073af870c0f",
-          "after_sha256": "57264d6e3a7c44ff15990b22c16894fa179f7a5f046e2e4a8b4150610a7ba0a4",
+          "after_sha256": "00f956b8ca9f6cefca2e4afef4f36124cebf063d723bd51a248e7de8b1b1ef26",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -1751,7 +1763,7 @@
         {
           "path": "tests/test_publication_evidence.py",
           "before_sha256": "30fdcde743c3c510bc451e131a98388aef36673bddcd1d3d062690a239567226",
-          "after_sha256": "ea068db105b03207dd923e716d6cab4406273449b14e47ee169a3a6fb614593e",
+          "after_sha256": "9534860f8a0e33399c1c97d59a46e89f2023bab7448cdfd96c2a61cf9736987a",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -1769,13 +1781,13 @@
         {
           "path": "tests/test_studio_runtime_query.py",
           "before_sha256": "fe9951c1e1fc9d4b8f74ce1d8a561d855266a71e887c84e5976b866ea12f6d90",
-          "after_sha256": "353f0d68de4b987b623574912301ea95ef12329ff2e9692f0b07334f73b62047",
+          "after_sha256": "609086f430c72260009944d3cd7e3e237ef0b6cccfc2dbbde18d29ec438807a5",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
           "path": "tests/test_studio_runtime_snapshot.py",
           "before_sha256": "1dc4884a53af845f8223f13728fadb8c444aa0f25fdc80a39c75b683839bb5f7",
-          "after_sha256": "c52b3895cda677fa81a72c21705a332211ef5728ae1beb979da517ef43914958",
+          "after_sha256": "4ed8d8e0f31fa54ed6ac1f9d02738be9347ce30b709966be2c4af4e47720c6b2",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -1979,7 +1991,7 @@
         {
           "path": "scripts/publication_evidence.py",
           "before_sha256": "5dd195809d225e4aa6e4e882792f5ece3cced2e9900193387e2ef073af870c0f",
-          "after_sha256": "57264d6e3a7c44ff15990b22c16894fa179f7a5f046e2e4a8b4150610a7ba0a4",
+          "after_sha256": "00f956b8ca9f6cefca2e4afef4f36124cebf063d723bd51a248e7de8b1b1ef26",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -2045,7 +2057,7 @@
         {
           "path": "tests/test_publication_evidence.py",
           "before_sha256": "30fdcde743c3c510bc451e131a98388aef36673bddcd1d3d062690a239567226",
-          "after_sha256": "ea068db105b03207dd923e716d6cab4406273449b14e47ee169a3a6fb614593e",
+          "after_sha256": "9534860f8a0e33399c1c97d59a46e89f2023bab7448cdfd96c2a61cf9736987a",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -2063,19 +2075,19 @@
         {
           "path": "tests/test_studio_expression_control.py",
           "before_sha256": "6d6ecf5d7b39b7eaf3fd282ba8ff786c72bc9a99b44c4cde27fbf94adb4bd7d2",
-          "after_sha256": "25aef6bd6f14026e822387ff57c4649ae73a0b226b2d06081562e964854de7e6",
+          "after_sha256": "d1bba06d1df82cccdf9ffe9140ea2e5d2111f818e60bbde587441e99b85650aa",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
           "path": "tests/test_studio_runtime_query.py",
           "before_sha256": "bbb2f6728059ac0e260afaccda96a20b702150e63f18866c4e60ea211c48b50c",
-          "after_sha256": "353f0d68de4b987b623574912301ea95ef12329ff2e9692f0b07334f73b62047",
+          "after_sha256": "609086f430c72260009944d3cd7e3e237ef0b6cccfc2dbbde18d29ec438807a5",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
           "path": "tests/test_studio_runtime_snapshot.py",
           "before_sha256": "1dc4884a53af845f8223f13728fadb8c444aa0f25fdc80a39c75b683839bb5f7",
-          "after_sha256": "c52b3895cda677fa81a72c21705a332211ef5728ae1beb979da517ef43914958",
+          "after_sha256": "4ed8d8e0f31fa54ed6ac1f9d02738be9347ce30b709966be2c4af4e47720c6b2",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -2279,7 +2291,7 @@
         {
           "path": "scripts/publication_evidence.py",
           "before_sha256": "5dd195809d225e4aa6e4e882792f5ece3cced2e9900193387e2ef073af870c0f",
-          "after_sha256": "57264d6e3a7c44ff15990b22c16894fa179f7a5f046e2e4a8b4150610a7ba0a4",
+          "after_sha256": "00f956b8ca9f6cefca2e4afef4f36124cebf063d723bd51a248e7de8b1b1ef26",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -2339,7 +2351,7 @@
         {
           "path": "tests/test_publication_evidence.py",
           "before_sha256": "30fdcde743c3c510bc451e131a98388aef36673bddcd1d3d062690a239567226",
-          "after_sha256": "ea068db105b03207dd923e716d6cab4406273449b14e47ee169a3a6fb614593e",
+          "after_sha256": "9534860f8a0e33399c1c97d59a46e89f2023bab7448cdfd96c2a61cf9736987a",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -2357,19 +2369,19 @@
         {
           "path": "tests/test_studio_expression_control.py",
           "before_sha256": "6d6ecf5d7b39b7eaf3fd282ba8ff786c72bc9a99b44c4cde27fbf94adb4bd7d2",
-          "after_sha256": "25aef6bd6f14026e822387ff57c4649ae73a0b226b2d06081562e964854de7e6",
+          "after_sha256": "d1bba06d1df82cccdf9ffe9140ea2e5d2111f818e60bbde587441e99b85650aa",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
           "path": "tests/test_studio_runtime_query.py",
           "before_sha256": "bbb2f6728059ac0e260afaccda96a20b702150e63f18866c4e60ea211c48b50c",
-          "after_sha256": "353f0d68de4b987b623574912301ea95ef12329ff2e9692f0b07334f73b62047",
+          "after_sha256": "609086f430c72260009944d3cd7e3e237ef0b6cccfc2dbbde18d29ec438807a5",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
           "path": "tests/test_studio_runtime_snapshot.py",
           "before_sha256": "1dc4884a53af845f8223f13728fadb8c444aa0f25fdc80a39c75b683839bb5f7",
-          "after_sha256": "c52b3895cda677fa81a72c21705a332211ef5728ae1beb979da517ef43914958",
+          "after_sha256": "4ed8d8e0f31fa54ed6ac1f9d02738be9347ce30b709966be2c4af4e47720c6b2",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -2915,7 +2927,7 @@
         {
           "path": "protocol/layered_face.py",
           "before_sha256": "9e43e0f84654034d52da6314b6b806c2094cd572b0f96163fcb3dccacb41d711",
-          "after_sha256": "2e72351c80041a180025addc989ce88fc28d3a5edd43ae4fa6c200e90d062f4c",
+          "after_sha256": "93223517d5569f51604a6b97f1e7796aeeaa73c0f6e9a4b9e7a05424d5a7a433",
           "reason": "12 月主线完善设备协议与任务交接；本记录连接当前接口来源，历史构建与现场证据保持原样。"
         },
         {
@@ -2945,13 +2957,13 @@
         {
           "path": "protocol/wifi_trial_deployment.py",
           "before_sha256": "bd358209ae9cffc4d32fd51c112c6ab67b4f63186c458b91e99031ec32ffb86a",
-          "after_sha256": "12b50cb7a1041e9b9d5c944264a8ad59a1c4a8860ab1905e214f1ffb1dafaa61",
+          "after_sha256": "f4e46577f73a1ca3cf39dda11435ae9b3a31907a673b11cd27a79e0702d63c98",
           "reason": "12 月主线完善设备协议与任务交接；本记录连接当前接口来源，历史构建与现场证据保持原样。"
         },
         {
           "path": "scripts/archived_products.py",
           "before_sha256": "10e84b3d7531b55d2ad7c54e4eb8d125734933c476425c8aad972ef00c226523",
-          "after_sha256": "53a8e84fe7e4e20246442267a4ef1046cbcc038f4df16d00d464f29305ce57cd",
+          "after_sha256": "feca9976ee885da7827d5b7a9f262908e015b05e0abe46c8698f27c276d14a3d",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -2967,6 +2979,12 @@
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
+          "path": "scripts/build-deskbot-studio-e2b.py",
+          "before_sha256": "59f61495e023bbfb6713a23199796e66b24b0d010d0baa5b62c1d1fa98f3c902",
+          "after_sha256": "6f3b3ae07aef409e0d6edd73149b881cfe5e54d8dedd6e9d15d99c527c36afe7",
+          "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
+        },
+        {
           "path": "scripts/build-head-touch-wifi.py",
           "before_sha256": "69b19a7c0012803fab225e17f4a14c159190c487901e987a1c36e834f3aa9f7f",
           "after_sha256": "db72a00fdc355b4d06b359e92a6bb473334ff16bf99a99f0736380d439659382",
@@ -2975,7 +2993,7 @@
         {
           "path": "scripts/build-layered-face.py",
           "before_sha256": "787c45333672ecb07cb01c156040bff524e4744e92c0fc2e17da3692d93bf557",
-          "after_sha256": "47531ee0cc97ed268556ddf8c0c6bd6f30ea13aef085f24e887cab58a5b235e4",
+          "after_sha256": "e6fa163279adb5678620940facbd17461da711136944c093de6676a95213a75e",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -3053,7 +3071,7 @@
         {
           "path": "scripts/publication_evidence.py",
           "before_sha256": "c5f64bbba19402d41d17e56946809b7683b5e35130524e643dc6bf56710799bd",
-          "after_sha256": "57264d6e3a7c44ff15990b22c16894fa179f7a5f046e2e4a8b4150610a7ba0a4",
+          "after_sha256": "00f956b8ca9f6cefca2e4afef4f36124cebf063d723bd51a248e7de8b1b1ef26",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -3117,6 +3135,12 @@
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
+          "path": "tests/fixtures/expression-e1-28/manifest.json",
+          "before_sha256": "ca7d78c75b2b5904cd2be22091b7a593af29a43ba7dcb9a11f822c6f9f41da35",
+          "after_sha256": "bbbf4c664bdbc6f0f593d70b62ad94b48ab4a73388cb07b3fb2aab4d00ab5eaa",
+          "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
+        },
+        {
           "path": "tests/layered-face-browser.cjs",
           "before_sha256": "e6c6641987a8f3850ff5fd88b7c5a9931410709587d220a7f6d44443bbe432e5",
           "after_sha256": "66c4a2ee2f5bf207424f11a128324085c9e37338db3b1443f99b6ab860331781",
@@ -3132,6 +3156,12 @@
           "path": "tests/test-expression-e1-26-audit.py",
           "before_sha256": "761fd9d1952e8711a1543815c3cddaf4eebbae5d1673e41071865965d0e0cd33",
           "after_sha256": "0691d55237885bb7c8b7607d70f26267d6b9b895080790e27dde78726aa7f8b1",
+          "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
+        },
+        {
+          "path": "tests/test-expression-e1-28-semantic-review.py",
+          "before_sha256": "fe3a5e8b39396582a46e85ed78e2343f8ce0c255891f566d60b211f55bb512b7",
+          "after_sha256": "ffb69c401b5e0c4940a0c29bb74c41134fef510636c824976bd2042b3fe75575",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -3156,6 +3186,12 @@
           "path": "tests/test_client_head_touch.py",
           "before_sha256": "949aadd3c784bd7c2cd461382aa263c72fe3ae671b214f6bdf4bb935bed38404",
           "after_sha256": "2fd2ea2c6989d109bbc010c4ba2e821319f29595b35b92dab30ac8cdb421bd35",
+          "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
+        },
+        {
+          "path": "tests/test_deskbot_studio_e2b.py",
+          "before_sha256": "095fd299dfffcaf73b89b017e217e29d2ef9bfefbb5ab2d9f53d150ecf5a405a",
+          "after_sha256": "14b3d6db5102a1a2db4e10ce6636284c7eac2af99b19bf3cc54596fcf20a110a",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -3185,7 +3221,7 @@
         {
           "path": "tests/test_publication_evidence.py",
           "before_sha256": "4274938364cbc411cdad00c69e34ded376570b9dec04f511c320614a3476bba2",
-          "after_sha256": "ea068db105b03207dd923e716d6cab4406273449b14e47ee169a3a6fb614593e",
+          "after_sha256": "9534860f8a0e33399c1c97d59a46e89f2023bab7448cdfd96c2a61cf9736987a",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -3209,7 +3245,7 @@
         {
           "path": "tests/test_studio_expression_control.py",
           "before_sha256": "3a4c654e77e1dbbd44d9225e72f4f3b6f7158999e089a45b24562d274cc3a25b",
-          "after_sha256": "25aef6bd6f14026e822387ff57c4649ae73a0b226b2d06081562e964854de7e6",
+          "after_sha256": "d1bba06d1df82cccdf9ffe9140ea2e5d2111f818e60bbde587441e99b85650aa",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -3221,13 +3257,13 @@
         {
           "path": "tests/test_studio_runtime_query.py",
           "before_sha256": "5c9e969e66eeb74368fc14c4fb35b58155329cc0c20e787f02395b4b4e3928bd",
-          "after_sha256": "353f0d68de4b987b623574912301ea95ef12329ff2e9692f0b07334f73b62047",
+          "after_sha256": "609086f430c72260009944d3cd7e3e237ef0b6cccfc2dbbde18d29ec438807a5",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
           "path": "tests/test_studio_runtime_snapshot.py",
           "before_sha256": "9e5da3806209b6a2054d440861e44d6dfc39ca9e971e730c9b189cf8ca2e505d",
-          "after_sha256": "c52b3895cda677fa81a72c21705a332211ef5728ae1beb979da517ef43914958",
+          "after_sha256": "4ed8d8e0f31fa54ed6ac1f9d02738be9347ce30b709966be2c4af4e47720c6b2",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -3335,7 +3371,7 @@
         {
           "path": "docs/expression-pipeline.md",
           "before_sha256": "4ab10aa7101ae72224d08375179b4570698f3de3d05ef60f2f09a74867410b07",
-          "after_sha256": "8b05a982e3209ab16e0ed83bf829819d90c270a5548dde7bcd6d8013e5b9d2b0",
+          "after_sha256": "0c5ae4b1abaa1449135810cb6847675bb7ad3a39a8444682811b06ca87fd164f",
           "reason": "主线说明已按当前能力与 Agent 工作流更新；归档报告仍指向原版本来源。"
         },
         {
@@ -3701,7 +3737,7 @@
         {
           "path": "protocol/expression_pipeline.py",
           "before_sha256": "67fe81ddfa9b2f97a55c8f2a1bdc1ed4ca8054ae5f23742e094af21d31d8e7ac",
-          "after_sha256": "65092390348f1b29164ee709137daebe52cc8a7134bec5a56d67d5f7ad6828ba",
+          "after_sha256": "77e8d37aaa73fa84d84d7c832e1e53e1f3188d3a3faeef9b706ac768cec46ce7",
           "reason": "12 月主线完善设备协议与任务交接；本记录连接当前接口来源，历史构建与现场证据保持原样。"
         },
         {
@@ -3713,7 +3749,7 @@
         {
           "path": "protocol/layered_face.py",
           "before_sha256": "e00ebfa71bf1dca20f10a8a6db7923a2f36b60e5f7178eb6580cd93232e32cc0",
-          "after_sha256": "2e72351c80041a180025addc989ce88fc28d3a5edd43ae4fa6c200e90d062f4c",
+          "after_sha256": "93223517d5569f51604a6b97f1e7796aeeaa73c0f6e9a4b9e7a05424d5a7a433",
           "reason": "12 月主线完善设备协议与任务交接；本记录连接当前接口来源，历史构建与现场证据保持原样。"
         },
         {
@@ -3737,13 +3773,13 @@
         {
           "path": "protocol/wifi_trial_deployment.py",
           "before_sha256": "d178684aef3aa7aa6168c35979da699c9724ddb1191fcf3a4b131689539e74e4",
-          "after_sha256": "12b50cb7a1041e9b9d5c944264a8ad59a1c4a8860ab1905e214f1ffb1dafaa61",
+          "after_sha256": "f4e46577f73a1ca3cf39dda11435ae9b3a31907a673b11cd27a79e0702d63c98",
           "reason": "12 月主线完善设备协议与任务交接；本记录连接当前接口来源，历史构建与现场证据保持原样。"
         },
         {
           "path": "scripts/archived_products.py",
           "before_sha256": "b55de09c8ea199c34717a640d74f8ce91393b4b9c3fb9c91fe00cd74283e2e21",
-          "after_sha256": "53a8e84fe7e4e20246442267a4ef1046cbcc038f4df16d00d464f29305ce57cd",
+          "after_sha256": "feca9976ee885da7827d5b7a9f262908e015b05e0abe46c8698f27c276d14a3d",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -3759,6 +3795,12 @@
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
+          "path": "scripts/build-deskbot-studio-e2b.py",
+          "before_sha256": "59f61495e023bbfb6713a23199796e66b24b0d010d0baa5b62c1d1fa98f3c902",
+          "after_sha256": "6f3b3ae07aef409e0d6edd73149b881cfe5e54d8dedd6e9d15d99c527c36afe7",
+          "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
+        },
+        {
           "path": "scripts/build-head-touch-wifi.py",
           "before_sha256": "69b19a7c0012803fab225e17f4a14c159190c487901e987a1c36e834f3aa9f7f",
           "after_sha256": "db72a00fdc355b4d06b359e92a6bb473334ff16bf99a99f0736380d439659382",
@@ -3767,7 +3809,7 @@
         {
           "path": "scripts/build-layered-face.py",
           "before_sha256": "e6b9b1ee53bcb889821d29d3bc8a47f509a79768472acda042f70531f630c864",
-          "after_sha256": "47531ee0cc97ed268556ddf8c0c6bd6f30ea13aef085f24e887cab58a5b235e4",
+          "after_sha256": "e6fa163279adb5678620940facbd17461da711136944c093de6676a95213a75e",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -3803,7 +3845,7 @@
         {
           "path": "scripts/expression-pipeline.js",
           "before_sha256": "aa838dda88a7d04b53da092d46c352a88cbacb27452388ad5100b35c7c8d87c1",
-          "after_sha256": "d7a7ad9ca638c501113bcda0d8c99f63ded8fb0e0eeabcbb6c380a4ea0fd26be",
+          "after_sha256": "39e51191efc2a183fbb600666ca7afbbda6764b7c21287e7c49c89d04151d484",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -3845,7 +3887,7 @@
         {
           "path": "scripts/publication_evidence.py",
           "before_sha256": "2ab48597fbfbc632d544019ce81fe4bc70953a357b52c005c7799f23432bc075",
-          "after_sha256": "57264d6e3a7c44ff15990b22c16894fa179f7a5f046e2e4a8b4150610a7ba0a4",
+          "after_sha256": "00f956b8ca9f6cefca2e4afef4f36124cebf063d723bd51a248e7de8b1b1ef26",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -3903,6 +3945,12 @@
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
+          "path": "tests/fixtures/expression-e1-28/manifest.json",
+          "before_sha256": "ca7d78c75b2b5904cd2be22091b7a593af29a43ba7dcb9a11f822c6f9f41da35",
+          "after_sha256": "bbbf4c664bdbc6f0f593d70b62ad94b48ab4a73388cb07b3fb2aab4d00ab5eaa",
+          "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
+        },
+        {
           "path": "tests/studio_source_config.py",
           "before_sha256": "cd23e8a3f9a3a87dc396c18a50cbf1ca760e698a41f99680fd37487daad007de",
           "after_sha256": "87e27e1bf3f2c4359d33f4907935fcf56f3e7cd1d9890d8c47deeefa35f92a4b",
@@ -3912,6 +3960,12 @@
           "path": "tests/test-expression-e1-26-audit.py",
           "before_sha256": "761fd9d1952e8711a1543815c3cddaf4eebbae5d1673e41071865965d0e0cd33",
           "after_sha256": "0691d55237885bb7c8b7607d70f26267d6b9b895080790e27dde78726aa7f8b1",
+          "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
+        },
+        {
+          "path": "tests/test-expression-e1-28-semantic-review.py",
+          "before_sha256": "fe3a5e8b39396582a46e85ed78e2343f8ce0c255891f566d60b211f55bb512b7",
+          "after_sha256": "ffb69c401b5e0c4940a0c29bb74c41134fef510636c824976bd2042b3fe75575",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -3936,6 +3990,12 @@
           "path": "tests/test_client_head_touch.py",
           "before_sha256": "949aadd3c784bd7c2cd461382aa263c72fe3ae671b214f6bdf4bb935bed38404",
           "after_sha256": "2fd2ea2c6989d109bbc010c4ba2e821319f29595b35b92dab30ac8cdb421bd35",
+          "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
+        },
+        {
+          "path": "tests/test_deskbot_studio_e2b.py",
+          "before_sha256": "095fd299dfffcaf73b89b017e217e29d2ef9bfefbb5ab2d9f53d150ecf5a405a",
+          "after_sha256": "14b3d6db5102a1a2db4e10ce6636284c7eac2af99b19bf3cc54596fcf20a110a",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -3977,7 +4037,7 @@
         {
           "path": "tests/test_publication_evidence.py",
           "before_sha256": "4274938364cbc411cdad00c69e34ded376570b9dec04f511c320614a3476bba2",
-          "after_sha256": "ea068db105b03207dd923e716d6cab4406273449b14e47ee169a3a6fb614593e",
+          "after_sha256": "9534860f8a0e33399c1c97d59a46e89f2023bab7448cdfd96c2a61cf9736987a",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -4001,7 +4061,7 @@
         {
           "path": "tests/test_studio_expression_control.py",
           "before_sha256": "3a4c654e77e1dbbd44d9225e72f4f3b6f7158999e089a45b24562d274cc3a25b",
-          "after_sha256": "25aef6bd6f14026e822387ff57c4649ae73a0b226b2d06081562e964854de7e6",
+          "after_sha256": "d1bba06d1df82cccdf9ffe9140ea2e5d2111f818e60bbde587441e99b85650aa",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -4013,13 +4073,13 @@
         {
           "path": "tests/test_studio_runtime_query.py",
           "before_sha256": "5c9e969e66eeb74368fc14c4fb35b58155329cc0c20e787f02395b4b4e3928bd",
-          "after_sha256": "353f0d68de4b987b623574912301ea95ef12329ff2e9692f0b07334f73b62047",
+          "after_sha256": "609086f430c72260009944d3cd7e3e237ef0b6cccfc2dbbde18d29ec438807a5",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
           "path": "tests/test_studio_runtime_snapshot.py",
           "before_sha256": "9e5da3806209b6a2054d440861e44d6dfc39ca9e971e730c9b189cf8ca2e505d",
-          "after_sha256": "c52b3895cda677fa81a72c21705a332211ef5728ae1beb979da517ef43914958",
+          "after_sha256": "4ed8d8e0f31fa54ed6ac1f9d02738be9347ce30b709966be2c4af4e47720c6b2",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -4095,6 +4155,12 @@
           "reason": "当前可视化与资源记录随已完成能力演进；此处只登记来源变化，不改写历史验收内容。"
         },
         {
+          "path": "artifacts/publication-20261129/regeneration.json",
+          "before_sha256": "11cbb88597d0b229c8430ed8b90b0e351088c55776afb9798b78ccc3b2c8abbb",
+          "after_sha256": "0c3dde4ce6dd3e43467ce253de7dcb030f07dbf3d2041f28c042a8144258f374",
+          "reason": "当前可视化与资源记录随已完成能力演进；此处只登记来源变化，不改写历史验收内容。"
+        },
+        {
           "path": "docs/alarm-management.md",
           "before_sha256": "b120d35ba70eb0b56f61017f1b13ea04b4cd11862a8054f4be8e566d19702165",
           "after_sha256": "021a88753fbaf61885aeed76a2e157d387fae026509eb0d0ee894f41389c27c8",
@@ -4127,7 +4193,7 @@
         {
           "path": "docs/expression-pipeline.md",
           "before_sha256": "4ab10aa7101ae72224d08375179b4570698f3de3d05ef60f2f09a74867410b07",
-          "after_sha256": "8b05a982e3209ab16e0ed83bf829819d90c270a5548dde7bcd6d8013e5b9d2b0",
+          "after_sha256": "0c5ae4b1abaa1449135810cb6847675bb7ad3a39a8444682811b06ca87fd164f",
           "reason": "主线说明已按当前能力与 Agent 工作流更新；归档报告仍指向原版本来源。"
         },
         {
@@ -4481,7 +4547,7 @@
         {
           "path": "protocol/expression_pipeline.py",
           "before_sha256": "67fe81ddfa9b2f97a55c8f2a1bdc1ed4ca8054ae5f23742e094af21d31d8e7ac",
-          "after_sha256": "65092390348f1b29164ee709137daebe52cc8a7134bec5a56d67d5f7ad6828ba",
+          "after_sha256": "77e8d37aaa73fa84d84d7c832e1e53e1f3188d3a3faeef9b706ac768cec46ce7",
           "reason": "12 月主线完善设备协议与任务交接；本记录连接当前接口来源，历史构建与现场证据保持原样。"
         },
         {
@@ -4493,7 +4559,7 @@
         {
           "path": "protocol/layered_face.py",
           "before_sha256": "e00ebfa71bf1dca20f10a8a6db7923a2f36b60e5f7178eb6580cd93232e32cc0",
-          "after_sha256": "2e72351c80041a180025addc989ce88fc28d3a5edd43ae4fa6c200e90d062f4c",
+          "after_sha256": "93223517d5569f51604a6b97f1e7796aeeaa73c0f6e9a4b9e7a05424d5a7a433",
           "reason": "12 月主线完善设备协议与任务交接；本记录连接当前接口来源，历史构建与现场证据保持原样。"
         },
         {
@@ -4517,8 +4583,14 @@
         {
           "path": "protocol/wifi_trial_deployment.py",
           "before_sha256": "d178684aef3aa7aa6168c35979da699c9724ddb1191fcf3a4b131689539e74e4",
-          "after_sha256": "12b50cb7a1041e9b9d5c944264a8ad59a1c4a8860ab1905e214f1ffb1dafaa61",
+          "after_sha256": "f4e46577f73a1ca3cf39dda11435ae9b3a31907a673b11cd27a79e0702d63c98",
           "reason": "12 月主线完善设备协议与任务交接；本记录连接当前接口来源，历史构建与现场证据保持原样。"
+        },
+        {
+          "path": "scripts/archived_products.py",
+          "before_sha256": "53a8e84fe7e4e20246442267a4ef1046cbcc038f4df16d00d464f29305ce57cd",
+          "after_sha256": "feca9976ee885da7827d5b7a9f262908e015b05e0abe46c8698f27c276d14a3d",
+          "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
           "path": "scripts/build-body.ps1",
@@ -4533,6 +4605,12 @@
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
+          "path": "scripts/build-deskbot-studio-e2b.py",
+          "before_sha256": "59f61495e023bbfb6713a23199796e66b24b0d010d0baa5b62c1d1fa98f3c902",
+          "after_sha256": "6f3b3ae07aef409e0d6edd73149b881cfe5e54d8dedd6e9d15d99c527c36afe7",
+          "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
+        },
+        {
           "path": "scripts/build-head-touch-wifi.py",
           "before_sha256": "69b19a7c0012803fab225e17f4a14c159190c487901e987a1c36e834f3aa9f7f",
           "after_sha256": "db72a00fdc355b4d06b359e92a6bb473334ff16bf99a99f0736380d439659382",
@@ -4541,7 +4619,7 @@
         {
           "path": "scripts/build-layered-face.py",
           "before_sha256": "e6b9b1ee53bcb889821d29d3bc8a47f509a79768472acda042f70531f630c864",
-          "after_sha256": "47531ee0cc97ed268556ddf8c0c6bd6f30ea13aef085f24e887cab58a5b235e4",
+          "after_sha256": "e6fa163279adb5678620940facbd17461da711136944c093de6676a95213a75e",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -4577,7 +4655,7 @@
         {
           "path": "scripts/expression-pipeline.js",
           "before_sha256": "aa838dda88a7d04b53da092d46c352a88cbacb27452388ad5100b35c7c8d87c1",
-          "after_sha256": "d7a7ad9ca638c501113bcda0d8c99f63ded8fb0e0eeabcbb6c380a4ea0fd26be",
+          "after_sha256": "39e51191efc2a183fbb600666ca7afbbda6764b7c21287e7c49c89d04151d484",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -4619,7 +4697,7 @@
         {
           "path": "scripts/publication_evidence.py",
           "before_sha256": "e5cbee89a80d69ec4e66cfdddff0c65db0edcb3c5536dcac166f396722a4d7ab",
-          "after_sha256": "57264d6e3a7c44ff15990b22c16894fa179f7a5f046e2e4a8b4150610a7ba0a4",
+          "after_sha256": "00f956b8ca9f6cefca2e4afef4f36124cebf063d723bd51a248e7de8b1b1ef26",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -4677,9 +4755,21 @@
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
+          "path": "tests/fixtures/expression-e1-28/manifest.json",
+          "before_sha256": "ca7d78c75b2b5904cd2be22091b7a593af29a43ba7dcb9a11f822c6f9f41da35",
+          "after_sha256": "bbbf4c664bdbc6f0f593d70b62ad94b48ab4a73388cb07b3fb2aab4d00ab5eaa",
+          "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
+        },
+        {
           "path": "tests/studio_source_config.py",
           "before_sha256": "cd23e8a3f9a3a87dc396c18a50cbf1ca760e698a41f99680fd37487daad007de",
           "after_sha256": "87e27e1bf3f2c4359d33f4907935fcf56f3e7cd1d9890d8c47deeefa35f92a4b",
+          "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
+        },
+        {
+          "path": "tests/test-expression-e1-28-semantic-review.py",
+          "before_sha256": "fe3a5e8b39396582a46e85ed78e2343f8ce0c255891f566d60b211f55bb512b7",
+          "after_sha256": "ffb69c401b5e0c4940a0c29bb74c41134fef510636c824976bd2042b3fe75575",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -4698,6 +4788,12 @@
           "path": "tests/test_client_head_touch.py",
           "before_sha256": "949aadd3c784bd7c2cd461382aa263c72fe3ae671b214f6bdf4bb935bed38404",
           "after_sha256": "2fd2ea2c6989d109bbc010c4ba2e821319f29595b35b92dab30ac8cdb421bd35",
+          "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
+        },
+        {
+          "path": "tests/test_deskbot_studio_e2b.py",
+          "before_sha256": "095fd299dfffcaf73b89b017e217e29d2ef9bfefbb5ab2d9f53d150ecf5a405a",
+          "after_sha256": "14b3d6db5102a1a2db4e10ce6636284c7eac2af99b19bf3cc54596fcf20a110a",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -4739,7 +4835,7 @@
         {
           "path": "tests/test_publication_evidence.py",
           "before_sha256": "4274938364cbc411cdad00c69e34ded376570b9dec04f511c320614a3476bba2",
-          "after_sha256": "ea068db105b03207dd923e716d6cab4406273449b14e47ee169a3a6fb614593e",
+          "after_sha256": "9534860f8a0e33399c1c97d59a46e89f2023bab7448cdfd96c2a61cf9736987a",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -4757,7 +4853,7 @@
         {
           "path": "tests/test_studio_expression_control.py",
           "before_sha256": "3a4c654e77e1dbbd44d9225e72f4f3b6f7158999e089a45b24562d274cc3a25b",
-          "after_sha256": "25aef6bd6f14026e822387ff57c4649ae73a0b226b2d06081562e964854de7e6",
+          "after_sha256": "d1bba06d1df82cccdf9ffe9140ea2e5d2111f818e60bbde587441e99b85650aa",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -4769,13 +4865,13 @@
         {
           "path": "tests/test_studio_runtime_query.py",
           "before_sha256": "5c9e969e66eeb74368fc14c4fb35b58155329cc0c20e787f02395b4b4e3928bd",
-          "after_sha256": "353f0d68de4b987b623574912301ea95ef12329ff2e9692f0b07334f73b62047",
+          "after_sha256": "609086f430c72260009944d3cd7e3e237ef0b6cccfc2dbbde18d29ec438807a5",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
           "path": "tests/test_studio_runtime_snapshot.py",
           "before_sha256": "9e5da3806209b6a2054d440861e44d6dfc39ca9e971e730c9b189cf8ca2e505d",
-          "after_sha256": "c52b3895cda677fa81a72c21705a332211ef5728ae1beb979da517ef43914958",
+          "after_sha256": "4ed8d8e0f31fa54ed6ac1f9d02738be9347ce30b709966be2c4af4e47720c6b2",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {

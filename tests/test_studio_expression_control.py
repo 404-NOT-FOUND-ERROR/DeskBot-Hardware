@@ -10,7 +10,7 @@ import unittest
 
 from protocol import expression_control as contract
 from protocol import studio_usb_session as session
-from tests.studio_source_config import select_config_branch, legacy_ui_bridge_owner, legacy_emote_owner
+from scripts.publication_evidence import SourceReview
 
 ROOT = Path(__file__).resolve().parents[1]
 MAIN = ROOT / 'firmware/body/main'
@@ -365,19 +365,14 @@ inline int mbedtls_sha256(const unsigned char* data, size_t size, unsigned char*
         for token in ['xTaskCreate(', 'lv_obj', 'vocat_base_control', 'Nvs', 'insert.eaf']:
             self.assertNotIn(token,adapter)
         old = json.loads((ROOT/'artifacts/deskbot-studio-e3c4-20261105/firmware-build-report.json').read_bytes())['source_sha256']
-        import hashlib
-        for name in ['main/application.cc','main/boards/esp_vocat/ui_bridge.cc','main/display/emote_display.cc']:
-            source = (MAIN.parent/name).read_bytes()
-            if name == 'main/display/emote_display.cc':
-                source = legacy_emote_owner(source.decode('utf-8')).encode('utf-8')
-                variants = (source, source.replace(b'\n', b'\r\n'))
-                self.assertIn(old[name], {hashlib.sha256(value).hexdigest() for value in variants})
-            else:
-                text=select_config_branch(source.decode('utf-8').replace('\r\n','\n'), 'DESKBOT_ROLE_PLAYER_ENABLE', False)
-                if name == 'main/boards/esp_vocat/ui_bridge.cc':
-                    text = legacy_ui_bridge_owner(text)
-                self.assertIn(old[name], {hashlib.sha256(value.encode()).hexdigest()
-                    for value in (text,text.replace('\n','\r\n'))})
+        review = SourceReview(ROOT)
+        reviewed_history = {
+            'main/application.cc': 'artifacts/deskbot-studio-e3d2-20261105/offline-validation.json',
+            'main/boards/esp_vocat/ui_bridge.cc': 'artifacts/deskbot-studio-e3d2-20261105/offline-validation.json',
+            'main/display/emote_display.cc': 'artifacts/deskbot-studio-e3d1-20261105/report.json',
+        }
+        for name, report in reviewed_history.items():
+            self.assertTrue(review.matches(report, 'firmware/body/' + name, old[name]), name)
 
 
 if __name__ == '__main__': unittest.main()

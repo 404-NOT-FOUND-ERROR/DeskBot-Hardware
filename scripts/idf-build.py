@@ -62,7 +62,9 @@ CONFIG = {
     "CONFIG_PARTITION_TABLE_FILENAME": f'"{PARTITIONS}"',
     "CONFIG_ESPTOOLPY_FLASHSIZE": '"16MB"',
 }
-POWERSHELL = ["powershell.exe", "-NoProfile", "-File"]
+# Use the workflow's PowerShell Core when available so native stderr remains in
+# the captured preflight output. Keep Windows PowerShell for older host setups.
+POWERSHELL = [shutil.which("pwsh") or "powershell.exe", "-NoProfile", "-File"]
 
 
 class StepFailed(Exception):

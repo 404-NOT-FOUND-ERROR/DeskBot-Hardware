@@ -85,7 +85,8 @@ class DraftTests(unittest.TestCase):
         first = B.products()
         self.assertEqual(first, B.products())
         for name, raw in first.items():
-            self.assertEqual((B.PUBLIC / name).read_bytes(), raw)
+            from scripts.archived_products import product_matches
+            self.assertTrue(product_matches((B.PUBLIC / name).read_bytes(), raw, B.PUBLIC / name), name)
         self.assertNotIn(b"__STUDIO_", first["index.html"])
         self.assertIn(b'package-report-file', first["index.html"])
         self.assertLess(first["index.html"].index(b'<input id="package-report-file"'),

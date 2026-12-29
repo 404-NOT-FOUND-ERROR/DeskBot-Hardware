@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 LEGACY_REVIEW = "artifacts/deskbot-studio-e3d2-20261105/source-review.json"
@@ -20,6 +21,52 @@ def source_pairs(report):
     return pairs
 
 
+def git_text_attributes(root, paths):
+    """Read text normalization policies from the repository's .gitattributes."""
+    names = sorted(set(paths))
+    if not names:
+        return {}
+    try:
+        result = subprocess.run(
+            ["git", "check-attr", "--stdin", "-z", "text"], cwd=root,
+            input=b"\0".join(name.encode("utf-8") for name in names) + b"\0",
+            capture_output=True, check=False,
+        )
+    except OSError:
+        return {}
+    if result.returncode != 0:
+        return {}
+    fields = result.stdout.split(b"\0")
+    if fields and not fields[-1]:
+        fields.pop()
+    attributes = {}
+    for index in range(0, len(fields) - 2, 3):
+        name, attribute, value = (field.decode("utf-8") for field in fields[index:index + 3])
+        if attribute == "text":
+            attributes[name] = value
+    return attributes
+
+
+def source_bytes(root, relative, text_attributes=None):
+    """Hash Git's logical text content while preserving exact binary bytes."""
+    name = Path(relative).as_posix()
+    raw = (Path(root) / name).read_bytes()
+    attributes = text_attributes if text_attributes is not None else git_text_attributes(root, [name])
+    policy = attributes.get(name)
+    if policy == "set" or (policy == "auto" and b"\0" not in raw):
+        return raw.replace(b"\r\n", b"\n")
+    return raw
+
+
+def source_sha256(root, relative, text_attributes=None):
+    return hashlib.sha256(source_bytes(root, relative, text_attributes)).hexdigest()
+
+
+def raw_sha256(root, relative):
+    """Hash a producer's byte-exact report input on the current host."""
+    return hashlib.sha256((Path(root) / Path(relative).as_posix()).read_bytes()).hexdigest()
+
+
 class SourceReview:
     def __init__(self, root=ROOT, review=REVIEW, verify_sources=True):
         self.root = Path(root).resolve()
@@ -33,6 +80,11 @@ class SourceReview:
         self.current_report = self.relative(data["current_report"])
         self.changes = set()
         self.report_paths = set()
+        attribute_paths = {name for name, _ in current}
+        for report in data["reports"]:
+            attribute_paths.add(self.relative(report["path"]))
+            attribute_paths.update(self.relative(row["path"]) for row in report["changes"])
+        self.text_attributes = git_text_attributes(self.root, attribute_paths)
         for report in data["reports"]:
             relative = self.relative(report["path"])
             if relative in self.report_paths:
@@ -62,7 +114,7 @@ class SourceReview:
         return self.path(path).relative_to(self.root).as_posix()
 
     def digest(self, name):
-        return hashlib.sha256(self.path(name).read_bytes()).hexdigest()
+        return source_sha256(self.root, self.relative(name), self.text_attributes)
 
     def matches(self, report, name, before):
         after = self.digest(name)
@@ -80,7 +132,7 @@ class SourceReview:
             after = new_map[name]
             if before == after:
                 continue
-            if not self.matches(report, name, before) or self.digest(name) != after:
+            if not self.matches(report, name, before) or raw_sha256(self.root, name) != after:
                 return False
             old_map[name] = after
         return True
@@ -99,7 +151,7 @@ class SourceReview:
                 continue
             if (before.keys() != after.keys() or before.get("path") != after.get("path")
                     or not self.matches(report, before["path"], before["sha256"])
-                    or self.digest(after["path"]) != after["sha256"]):
+                    or raw_sha256(self.root, after["path"]) != after["sha256"]):
                 return False
             before["sha256"] = after["sha256"]
         return old == new

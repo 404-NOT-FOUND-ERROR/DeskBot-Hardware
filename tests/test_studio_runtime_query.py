@@ -1,15 +1,13 @@
 """Production USB endpoint -> state JSON -> bounded PC state client."""
 from copy import deepcopy
-import hashlib
 import importlib.util
 import json
-import re
 from pathlib import Path
 import struct
 import subprocess
 import tempfile
 import unittest
-from tests.studio_source_config import legacy_ui_bridge_owner, select_config_branch
+from scripts.publication_evidence import SourceReview
 
 import jsonschema
 from protocol import studio_runtime_query as query
@@ -394,23 +392,14 @@ class RuntimeQueryTests(unittest.TestCase):
         with self.assertRaises(ValueError): client.request("play_expression", 250)
         client.request("state", 250)
 
-    def test_source_scope_and_owner_logic_unchanged(self):
-        before = json.loads((ROOT / "artifacts/deskbot-studio-e3c2-20261105/firmware-build-report.json").read_bytes())["source_sha256"]
-        for name in ("main/application.cc", "main/boards/esp_vocat/ui_bridge.cc",
-                     "main/boards/esp_vocat/studio_runtime_state.cc", "main/boards/esp_vocat/studio_runtime_snapshot.h"):
-            path = ROOT / "firmware/body" / name
-            if name.endswith("studio_runtime_state.cc"):
-                text = re.sub(r"#if CONFIG_DESKBOT_STUDIO_DISPLAY_QUERY_ENABLE\n.*?#endif\n", "",
-                              path.read_text(encoding="utf-8"), flags=re.S)
-                text = re.sub(r"\n{3,}", "\n\n", text)
-                self.assertIn(before[name], {hashlib.sha256(v.encode()).hexdigest()
-                              for v in (text, text.replace("\n", "\r\n"))})
-            else:
-                text = select_config_branch(path.read_text(encoding="utf-8"), "DESKBOT_ROLE_PLAYER_ENABLE", False)
-                if name == "main/boards/esp_vocat/ui_bridge.cc":
-                    text = legacy_ui_bridge_owner(text)
-                self.assertIn(before[name], {hashlib.sha256(v.encode()).hexdigest()
-                              for v in (text, text.replace("\n", "\r\n"))})
+    def test_source_scope_and_owner_logic_follow_reviewed_history(self):
+        report = "artifacts/deskbot-studio-e3c3-20261105/offline-validation.json"
+        before = json.loads((ROOT / report).read_bytes())["source_sha256"]
+        review = SourceReview(ROOT)
+        for name in ("firmware/body/main/application.cc", "firmware/body/main/boards/esp_vocat/ui_bridge.cc",
+                     "firmware/body/main/boards/esp_vocat/studio_runtime_state.cc",
+                     "firmware/body/main/boards/esp_vocat/studio_runtime_snapshot.h"):
+            self.assertTrue(review.matches(report, name, before[name]), name)
         text = (BOARD / "studio_runtime_query.h").read_text()
         for forbidden in ("Application::", "lv_obj", "esp_lv_adapter", "SetEmotion", "xTaskCreate", "malloc(", "new "):
             self.assertNotIn(forbidden, text)

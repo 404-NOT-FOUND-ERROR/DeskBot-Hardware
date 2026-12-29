@@ -3,7 +3,9 @@
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -507,7 +509,13 @@ class DisplayMenuObservationTests(unittest.TestCase):
                 (widget / f"deskbot_frame_timing.{suffix}").write_bytes(
                     (main / "boards/esp_vocat" / f"studio_frame_timing.{suffix}").read_bytes())
             exe = temp / "frame-timing.exe"
-            result = subprocess.run(command + (["cc"] if kind == "zig-c++" else ["-x", "c"]) + [
+            if kind == "zig-c++":
+                c_command = command + ["cc"]
+            else:
+                c_compiler = os.environ.get("DESKBOT_CC") or shutil.which("cc")
+                self.assertTrue(c_compiler, "C compiler required for the frame timing C test")
+                c_command = [c_compiler]
+            result = subprocess.run(c_command + [
                 "-std=c11", "-Wall", "-Wextra", "-Werror", "-I", str(temp),
                 str(root / "tests/cpp/frame_timing_test.c"),
                 str(root / "tests/cpp/frame_timing_voice_gaze_stub.c"), "-o", str(exe)],

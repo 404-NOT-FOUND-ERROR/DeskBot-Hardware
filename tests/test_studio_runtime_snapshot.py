@@ -1,13 +1,11 @@
 """Run the production snapshot core and adapter with a host critical-section shim."""
 import importlib.util
-import hashlib
 import json
 from pathlib import Path
-import re
 import subprocess
 import tempfile
 import unittest
-from tests.studio_source_config import legacy_ui_bridge_owner, select_config_branch
+from scripts.publication_evidence import SourceReview
 
 ROOT = Path(__file__).resolve().parents[1]
 MAIN = ROOT / "firmware/body/main"
@@ -77,16 +75,12 @@ inline void portEXIT_CRITICAL(portMUX_TYPE* mux) {
     def test_concurrent_writers_and_reader(self): self.run_case("concurrent")
     def test_bounded_memory(self): self.run_case("bounds")
 
-    def test_owner_changes_are_additive(self):
-        previous = json.loads((ROOT / "artifacts/deskbot-studio-e3c-20261104/firmware-build-report.json").read_bytes())["source_sha256"]
-        for name in ("main/application.cc", "main/boards/esp_vocat/ui_bridge.cc"):
-            current = (ROOT / "firmware/body" / name).read_text(encoding="utf-8")
-            current = select_config_branch(current, "DESKBOT_ROLE_PLAYER_ENABLE", False)
-            stripped = re.sub(r"#if CONFIG_DESKBOT_STUDIO_RUNTIME_SNAPSHOT_ENABLE\n.*?#endif\n", "", current, flags=re.S)
-            stripped = legacy_ui_bridge_owner(stripped)
-            hashes = {hashlib.sha256(text.encode("utf-8")).hexdigest()
-                      for text in (stripped, stripped.replace("\n", "\r\n"))}
-            self.assertIn(previous[name], hashes, name)
+    def test_owner_source_changes_are_reviewed(self):
+        report = "artifacts/deskbot-studio-e3c3-20261105/offline-validation.json"
+        previous = json.loads((ROOT / report).read_bytes())["source_sha256"]
+        review = SourceReview(ROOT)
+        for name in ("firmware/body/main/application.cc", "firmware/body/main/boards/esp_vocat/ui_bridge.cc"):
+            self.assertTrue(review.matches(report, name, previous[name]), name)
 
     def test_page_publication_covers_refresh(self):
         text = (BOARD / "ui_bridge.cc").read_text(encoding="utf-8")

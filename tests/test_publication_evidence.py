@@ -2,11 +2,12 @@
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from scripts.publication_evidence import SourceReview
+from scripts.publication_evidence import SourceReview, source_sha256
 
 
 def encoded(value):
@@ -83,6 +84,17 @@ class SourceEvidenceTests(unittest.TestCase):
         self.save()
         with self.assertRaisesRegex(ValueError, "outside repository"):
             self.load()
+
+    def test_source_digest_follows_gitattributes_text_policy(self):
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        (self.root / ".gitattributes").write_text(
+            "*.py text eol=lf\n*.bin -text\n", encoding="ascii")
+        text_raw = b"one\r\ntwo\r\n"
+        binary_raw = b"one\r\ntwo\r\n\0"
+        (self.root / "sample.py").write_bytes(text_raw)
+        (self.root / "sample.bin").write_bytes(binary_raw)
+        self.assertEqual(source_sha256(self.root, "sample.py"), sha(b"one\ntwo\n"))
+        self.assertEqual(source_sha256(self.root, "sample.bin"), sha(binary_raw))
 
     def test_later_edition_has_its_own_exact_review_and_preserves_history(self):
         historical = (self.root / "review.json").read_bytes()

@@ -4,11 +4,46 @@
   "historical_results_rewritten": false,
   "products": [
     {
-      "builder": "scripts/build-deskbot-studio-e2c.py",
-      "path": "artifacts/deskbot-studio-e2c-20261104/report.json",
+      "builder": "scripts/build-deskbot-studio-e2b.py",
+      "path": "artifacts/deskbot-studio-e2b-20261104/report.json",
       "variant": "public",
-      "archived_sha256": "c2c97b5e0a80752090b7e23277216ff23c03811d7d1e2b30c0074ad9502402e5",
-      "generated_sha256": "08973842becda37169b0d2b418fafdf752d23d87ca07e9b08b8673d04366a53d",
+      "archived_sha256": "d2e8eb6a361b2329d9bb9f4c47da291367ddc14b84d97d29ce89f2c2248db84e",
+      "generated_sha256": "d3112f4a7097c8df853ef7fd69364c3fd4a041fb3448ea2a5d5e4e6a9218ddd3",
+      "reason": "Current shared playback UI and source records; original stage artifact retained.",
+      "report_delta": {
+        "sources": [
+          {
+            "before": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "59f61495e023bbfb6713a23199796e66b24b0d010d0baa5b62c1d1fa98f3c902"
+            },
+            "after": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "6f3b3ae07aef409e0d6edd73149b881cfe5e54d8dedd6e9d15d99c527c36afe7"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "f919d787395e713273f4155f20a5d4d8718964e4fdaa7632f8509665e9f1c73f"
+            },
+            "after": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "43af4ee870fb53d32b9cf44291fe6e95373969de475e778d6dbb2a6764562144"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          }
+        ],
+        "parent_report": null
+      }
+    },
+    {
+      "builder": "scripts/build-deskbot-studio-e2b.py",
+      "path": "artifacts/deskbot-studio-e2b-20261104/report.json",
+      "variant": "local",
+      "archived_sha256": "15c8967c22c02af91f6b88a3ad92eaac61903424b285d2a4ea7167f7b3b6f137",
+      "generated_sha256": "c2fdc0832b33663275749a580eea72feeb8e006233e04b529297c1bfa28831cd",
       "reason": "Current shared playback UI and source records; original stage artifact retained.",
       "report_delta": {
         "sources": [
@@ -20,6 +55,74 @@
             "after": {
               "path": "protocol/studio_resource_package.py",
               "sha256": "65ff4aa265b68bb5d1e192970e02f8df2f086ea084f71881781d1d239c7fdb43"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "59f61495e023bbfb6713a23199796e66b24b0d010d0baa5b62c1d1fa98f3c902"
+            },
+            "after": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "6f3b3ae07aef409e0d6edd73149b881cfe5e54d8dedd6e9d15d99c527c36afe7"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "f919d787395e713273f4155f20a5d4d8718964e4fdaa7632f8509665e9f1c73f"
+            },
+            "after": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "43af4ee870fb53d32b9cf44291fe6e95373969de475e778d6dbb2a6764562144"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          }
+        ],
+        "parent_report": null
+      }
+    },
+    {
+      "builder": "scripts/build-deskbot-studio-e2c.py",
+      "path": "artifacts/deskbot-studio-e2c-20261104/report.json",
+      "variant": "public",
+      "archived_sha256": "c2c97b5e0a80752090b7e23277216ff23c03811d7d1e2b30c0074ad9502402e5",
+      "generated_sha256": "f4ec3448987bc952493e621a1b5d07fa0bc24f86c6638bf5f35964af455356d5",
+      "reason": "Current shared playback UI and source records; original stage artifact retained.",
+      "report_delta": {
+        "sources": [
+          {
+            "before": {
+              "path": "protocol/studio_resource_package.py",
+              "sha256": "5420d43fe727fd70eb8069b2d7a2baad72f8d5bc8fa323ee0635299ad40b5999"
+            },
+            "after": {
+              "path": "protocol/studio_resource_package.py",
+              "sha256": "65ff4aa265b68bb5d1e192970e02f8df2f086ea084f71881781d1d239c7fdb43"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "59f61495e023bbfb6713a23199796e66b24b0d010d0baa5b62c1d1fa98f3c902"
+            },
+            "after": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "6f3b3ae07aef409e0d6edd73149b881cfe5e54d8dedd6e9d15d99c527c36afe7"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "f919d787395e713273f4155f20a5d4d8718964e4fdaa7632f8509665e9f1c73f"
+            },
+            "after": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "43af4ee870fb53d32b9cf44291fe6e95373969de475e778d6dbb2a6764562144"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -43,7 +146,7 @@
       "path": "artifacts/deskbot-studio-e2c-20261104/report.json",
       "variant": "local",
       "archived_sha256": "5add888bf6efedad5e3e3e375f6868eda7355679453ccb4da3b9ad2ced81f09e",
-      "generated_sha256": "3db47a8df4f2981f0f911eaa22799a865f79ad4980d5f379762bd846090ab9e5",
+      "generated_sha256": "6fa6d6122275f4eb573115430de7cca30d6611f89fe203cdbc45bfceb8b8c3f8",
       "reason": "Current shared playback UI and source records; original stage artifact retained.",
       "report_delta": {
         "sources": [
@@ -55,6 +158,28 @@
             "after": {
               "path": "protocol/studio_resource_package.py",
               "sha256": "65ff4aa265b68bb5d1e192970e02f8df2f086ea084f71881781d1d239c7fdb43"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "59f61495e023bbfb6713a23199796e66b24b0d010d0baa5b62c1d1fa98f3c902"
+            },
+            "after": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "6f3b3ae07aef409e0d6edd73149b881cfe5e54d8dedd6e9d15d99c527c36afe7"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "f919d787395e713273f4155f20a5d4d8718964e4fdaa7632f8509665e9f1c73f"
+            },
+            "after": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "43af4ee870fb53d32b9cf44291fe6e95373969de475e778d6dbb2a6764562144"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -78,7 +203,7 @@
       "path": "artifacts/deskbot-studio-e3a-20261104/report.json",
       "variant": "public",
       "archived_sha256": "fd024d76607d5d7321dfeab06c74735cfbfa29b6944e1b18bfaded9ffd88655e",
-      "generated_sha256": "6cba95374d16364e658a4f06ef8a129ea065af1da2004e83424c57d6db643f04",
+      "generated_sha256": "10d0558edfb0e60bc51b8f2ba668a043c3eb3d48683aa1cc8b9029af50fcf5c6",
       "reason": "Current shared playback UI and source records; original stage artifact retained.",
       "report_delta": {
         "sources": [
@@ -95,12 +220,45 @@
           },
           {
             "before": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "59f61495e023bbfb6713a23199796e66b24b0d010d0baa5b62c1d1fa98f3c902"
+            },
+            "after": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "6f3b3ae07aef409e0d6edd73149b881cfe5e54d8dedd6e9d15d99c527c36afe7"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "f919d787395e713273f4155f20a5d4d8718964e4fdaa7632f8509665e9f1c73f"
+            },
+            "after": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "43af4ee870fb53d32b9cf44291fe6e95373969de475e778d6dbb2a6764562144"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
               "path": "scripts/build-deskbot-studio-e2c.py",
               "sha256": "f9444640b58b952b3ba323809f75c79db3a545ae5ad023210297168064472231"
             },
             "after": {
               "path": "scripts/build-deskbot-studio-e2c.py",
               "sha256": "e98b97c35a09ca835e933f5a2b7c6565e5b04669c1db72a070bbed31bd063366"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "protocol/studio_body_bridge.py",
+              "sha256": "ee7b3803467c389e6fd3edc67e494d01157b821bb0495ee4d3e4e61ec95d80ea"
+            },
+            "after": {
+              "path": "protocol/studio_body_bridge.py",
+              "sha256": "2590d5fbc1d77b67c22a9a1dd50ef2303be6b140c99682d39b05e28421c972c8"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -124,7 +282,7 @@
       "path": "artifacts/deskbot-studio-e3a-20261104/report.json",
       "variant": "local",
       "archived_sha256": "96c1d61c2362cee622b3f1f51959eb67acd73f8f0ba0e8d25eba6aef06f4a645",
-      "generated_sha256": "903ed92437b37ba9f718dac7434aeda9c6f6956d5b3304d96d223ef4dad85ec7",
+      "generated_sha256": "9eef8d1b1f78b32a8a85644d7ede936553f5a3df557f8348c7ab7fa949b9498e",
       "reason": "Current shared playback UI and source records; original stage artifact retained.",
       "report_delta": {
         "sources": [
@@ -141,12 +299,45 @@
           },
           {
             "before": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "59f61495e023bbfb6713a23199796e66b24b0d010d0baa5b62c1d1fa98f3c902"
+            },
+            "after": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "6f3b3ae07aef409e0d6edd73149b881cfe5e54d8dedd6e9d15d99c527c36afe7"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "f919d787395e713273f4155f20a5d4d8718964e4fdaa7632f8509665e9f1c73f"
+            },
+            "after": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "43af4ee870fb53d32b9cf44291fe6e95373969de475e778d6dbb2a6764562144"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
               "path": "scripts/build-deskbot-studio-e2c.py",
               "sha256": "f9444640b58b952b3ba323809f75c79db3a545ae5ad023210297168064472231"
             },
             "after": {
               "path": "scripts/build-deskbot-studio-e2c.py",
               "sha256": "e98b97c35a09ca835e933f5a2b7c6565e5b04669c1db72a070bbed31bd063366"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "protocol/studio_body_bridge.py",
+              "sha256": "ee7b3803467c389e6fd3edc67e494d01157b821bb0495ee4d3e4e61ec95d80ea"
+            },
+            "after": {
+              "path": "protocol/studio_body_bridge.py",
+              "sha256": "2590d5fbc1d77b67c22a9a1dd50ef2303be6b140c99682d39b05e28421c972c8"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -170,7 +361,7 @@
       "path": "artifacts/deskbot-studio-e3b-20261104/report.json",
       "variant": "public",
       "archived_sha256": "c470d6d85ea021bdc9b2e034f1218ef28c94af70e0d2942386ca8e32ce192023",
-      "generated_sha256": "6aab0f0c66e4199857d4192e53e366992296227654d22858a890474e64afc1d9",
+      "generated_sha256": "fd13e64116e69243212e1251b17daa7fc9847532e9320feb73a5335100edd67b",
       "reason": "Current shared playback UI and source records; original stage artifact retained.",
       "report_delta": {
         "sources": [
@@ -187,12 +378,45 @@
           },
           {
             "before": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "59f61495e023bbfb6713a23199796e66b24b0d010d0baa5b62c1d1fa98f3c902"
+            },
+            "after": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "6f3b3ae07aef409e0d6edd73149b881cfe5e54d8dedd6e9d15d99c527c36afe7"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "f919d787395e713273f4155f20a5d4d8718964e4fdaa7632f8509665e9f1c73f"
+            },
+            "after": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "43af4ee870fb53d32b9cf44291fe6e95373969de475e778d6dbb2a6764562144"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
               "path": "scripts/build-deskbot-studio-e2c.py",
               "sha256": "f9444640b58b952b3ba323809f75c79db3a545ae5ad023210297168064472231"
             },
             "after": {
               "path": "scripts/build-deskbot-studio-e2c.py",
               "sha256": "e98b97c35a09ca835e933f5a2b7c6565e5b04669c1db72a070bbed31bd063366"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "protocol/studio_body_bridge.py",
+              "sha256": "ee7b3803467c389e6fd3edc67e494d01157b821bb0495ee4d3e4e61ec95d80ea"
+            },
+            "after": {
+              "path": "protocol/studio_body_bridge.py",
+              "sha256": "2590d5fbc1d77b67c22a9a1dd50ef2303be6b140c99682d39b05e28421c972c8"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -249,7 +473,7 @@
       "path": "artifacts/deskbot-studio-e3b-20261104/report.json",
       "variant": "local",
       "archived_sha256": "55efda0551b8daee2d2dcf97110ee9a175b9b8f48d4adc2d8ae8575357f6d727",
-      "generated_sha256": "0470e34bb1108bcbe0749423553959b4338f668898568e254ffe69f54d5bf804",
+      "generated_sha256": "394e1475142486d604f3595a896ff6b62fc98224cfb05c6d2c806f5093553dc1",
       "reason": "Current shared playback UI and source records; original stage artifact retained.",
       "report_delta": {
         "sources": [
@@ -266,12 +490,45 @@
           },
           {
             "before": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "59f61495e023bbfb6713a23199796e66b24b0d010d0baa5b62c1d1fa98f3c902"
+            },
+            "after": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "6f3b3ae07aef409e0d6edd73149b881cfe5e54d8dedd6e9d15d99c527c36afe7"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "f919d787395e713273f4155f20a5d4d8718964e4fdaa7632f8509665e9f1c73f"
+            },
+            "after": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "43af4ee870fb53d32b9cf44291fe6e95373969de475e778d6dbb2a6764562144"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
               "path": "scripts/build-deskbot-studio-e2c.py",
               "sha256": "f9444640b58b952b3ba323809f75c79db3a545ae5ad023210297168064472231"
             },
             "after": {
               "path": "scripts/build-deskbot-studio-e2c.py",
               "sha256": "e98b97c35a09ca835e933f5a2b7c6565e5b04669c1db72a070bbed31bd063366"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "protocol/studio_body_bridge.py",
+              "sha256": "ee7b3803467c389e6fd3edc67e494d01157b821bb0495ee4d3e4e61ec95d80ea"
+            },
+            "after": {
+              "path": "protocol/studio_body_bridge.py",
+              "sha256": "2590d5fbc1d77b67c22a9a1dd50ef2303be6b140c99682d39b05e28421c972c8"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -336,7 +593,7 @@
       "path": "artifacts/deskbot-studio-e3c6-20261105/report.json",
       "variant": "public",
       "archived_sha256": "b2dcd75db0c157693bde40db0f823ad4b87bcbb995996337bc25492d16fc12a2",
-      "generated_sha256": "054649c432092b166ead20b439410685b78827cab4f43f96c4a217d4f008d818",
+      "generated_sha256": "a876a51ddbf7bdec65e2ac884c3f06052a0f06fdc122ac20485ef6dbbfb3e12a",
       "reason": "Current shared playback UI and source records; original stage artifact retained.",
       "report_delta": {
         "sources": [
@@ -353,12 +610,45 @@
           },
           {
             "before": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "59f61495e023bbfb6713a23199796e66b24b0d010d0baa5b62c1d1fa98f3c902"
+            },
+            "after": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "6f3b3ae07aef409e0d6edd73149b881cfe5e54d8dedd6e9d15d99c527c36afe7"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "f919d787395e713273f4155f20a5d4d8718964e4fdaa7632f8509665e9f1c73f"
+            },
+            "after": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "43af4ee870fb53d32b9cf44291fe6e95373969de475e778d6dbb2a6764562144"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
               "path": "scripts/build-deskbot-studio-e2c.py",
               "sha256": "f9444640b58b952b3ba323809f75c79db3a545ae5ad023210297168064472231"
             },
             "after": {
               "path": "scripts/build-deskbot-studio-e2c.py",
               "sha256": "e98b97c35a09ca835e933f5a2b7c6565e5b04669c1db72a070bbed31bd063366"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "protocol/studio_body_bridge.py",
+              "sha256": "ee7b3803467c389e6fd3edc67e494d01157b821bb0495ee4d3e4e61ec95d80ea"
+            },
+            "after": {
+              "path": "protocol/studio_body_bridge.py",
+              "sha256": "2590d5fbc1d77b67c22a9a1dd50ef2303be6b140c99682d39b05e28421c972c8"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -486,7 +776,7 @@
       "path": "artifacts/deskbot-studio-e3c6-20261105/report.json",
       "variant": "local",
       "archived_sha256": "e169e0255f279353845666408e06174112c2c21bb5eba59e133075f51fc698c6",
-      "generated_sha256": "58b2186f15c7d9d029f565e78788a3a7163eb59aed69a0ca256a11952217695d",
+      "generated_sha256": "bcfacd0cc94d369321a15680095b863cf3fda5a5f4e08d468a3bbe68b0ad9f3f",
       "reason": "Current shared playback UI and source records; original stage artifact retained.",
       "report_delta": {
         "sources": [
@@ -503,12 +793,45 @@
           },
           {
             "before": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "59f61495e023bbfb6713a23199796e66b24b0d010d0baa5b62c1d1fa98f3c902"
+            },
+            "after": {
+              "path": "scripts/build-deskbot-studio-e2b.py",
+              "sha256": "6f3b3ae07aef409e0d6edd73149b881cfe5e54d8dedd6e9d15d99c527c36afe7"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "f919d787395e713273f4155f20a5d4d8718964e4fdaa7632f8509665e9f1c73f"
+            },
+            "after": {
+              "path": "scripts/preflight-deskbot-toolchain.ps1",
+              "sha256": "43af4ee870fb53d32b9cf44291fe6e95373969de475e778d6dbb2a6764562144"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
               "path": "scripts/build-deskbot-studio-e2c.py",
               "sha256": "f9444640b58b952b3ba323809f75c79db3a545ae5ad023210297168064472231"
             },
             "after": {
               "path": "scripts/build-deskbot-studio-e2c.py",
               "sha256": "e98b97c35a09ca835e933f5a2b7c6565e5b04669c1db72a070bbed31bd063366"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "protocol/studio_body_bridge.py",
+              "sha256": "ee7b3803467c389e6fd3edc67e494d01157b821bb0495ee4d3e4e61ec95d80ea"
+            },
+            "after": {
+              "path": "protocol/studio_body_bridge.py",
+              "sha256": "2590d5fbc1d77b67c22a9a1dd50ef2303be6b140c99682d39b05e28421c972c8"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -766,7 +1089,7 @@
       "path": "artifacts/deskbot-studio-e3d2-20261105/report.json",
       "variant": "public",
       "archived_sha256": "2face9fc23e45842e1fc2c12013a0fdf867c7a31ebcdc0e911049917dbac3ecb",
-      "generated_sha256": "dddc2165bcebcd850a8a6d8fe051a9836d57888a1563a4839ad2a92cff4697e8",
+      "generated_sha256": "53a23809064804bfedaa5ae200f0cdcd9ccdb5942f32162918bb90dd1494beda",
       "reason": "Current shared playback UI and source records; original stage artifact retained.",
       "report_delta": {
         "sources": [
@@ -777,7 +1100,7 @@
             },
             "after": {
               "path": "firmware/body/SOURCE_MANIFEST.sha256",
-              "sha256": "921be27419eff657d58d72999827bb008664abdca6738df92c1e3dd45a1b6cfb"
+              "sha256": "d127f2faa05de4842bb4c10e710b8c0621c9d25aba5ad5698ffb2d28bcbe5bc9"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -794,12 +1117,23 @@
           },
           {
             "before": {
+              "path": "firmware/body/main/application.cc",
+              "sha256": "affc42d84abf7268ac772f1fd8eb8ee47199fe8293c2bc4db53e4fb1c8672810"
+            },
+            "after": {
+              "path": "firmware/body/main/application.cc",
+              "sha256": "ed0e95f2838de152e75d794c1a8b87a1f5206f7a7b72523d9275a5d8f6a070a1"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
               "path": "firmware/body/main/assets.cc",
               "sha256": "f290234ca84cd9a9dea3b338259f600161853ef73aad585daf0aa01a43f3a39f"
             },
             "after": {
               "path": "firmware/body/main/assets.cc",
-              "sha256": "173f1bba8e521343b1944731cc6b4d64b62b63508b9165a304d25001ef13e4a0"
+              "sha256": "7f6cd27c56b3c6f1e8f7c69f4f8df94bb8edf80950d488a78ee1b74fc67e1102"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -843,7 +1177,7 @@
             },
             "after": {
               "path": "firmware/body/main/boards/esp_vocat/studio_usb_diagnostic.cc",
-              "sha256": "fa724527ce003bf00ccc89c0a46dbdd024c938f374c6e0e16070491d302eaabe"
+              "sha256": "6d312b1daae95ede7d6db7f7841011ac4ba3ce5eb92249451af171e093807ec2"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -854,7 +1188,7 @@
             },
             "after": {
               "path": "firmware/body/main/boards/esp_vocat/studio_usb_session.h",
-              "sha256": "5493c9885cb0b484e945ef53a1b23913bb70fc027fe74b352923a42ffa08ac94"
+              "sha256": "dab460d655e06c50318ed897401d140342ccba84bff4369c68b93a86b8b58068"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -865,7 +1199,7 @@
             },
             "after": {
               "path": "firmware/body/main/boards/esp_vocat/ui_bridge.cc",
-              "sha256": "7384a5cacfec9ee9005344639a6b264eb70b9ce7c7d7ff9a0e6bdffa4c3d1f9d"
+              "sha256": "a9867ec0f23c87fa03365376c1582251334d7378114230971acbed93c416b7f0"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -888,6 +1222,17 @@
             "after": {
               "path": "protocol/deskbot-studio-control-link-v1.schema.json",
               "sha256": "fb5d9228534c2f8010192fde79d9ff6911e0c42c2748ebb99c9233a12b33790b"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "protocol/studio_app_deployment.py",
+              "sha256": "9f9ffbb26014bbf96a3640f3d9b7c95c21d04555ccef2e820dc5573ab6bb08c6"
+            },
+            "after": {
+              "path": "protocol/studio_app_deployment.py",
+              "sha256": "dcd96a166efb8fe3984e753bc466d5dcb2799f24c685a9a4d261f31cbec0dbcd"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -975,7 +1320,7 @@
             },
             "after": {
               "path": "scripts/check-publication.py",
-              "sha256": "e7cd27347d8202ba15208cc0615787baca37e3656ba443abbd8be0e10a6ec8da"
+              "sha256": "3db36d0bf0b88f4453b9276660c598358564893de871d5f1250f8f9ddca1748f"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1008,7 +1353,7 @@
             },
             "after": {
               "path": "scripts/publication_evidence.py",
-              "sha256": "e5cbee89a80d69ec4e66cfdddff0c65db0edcb3c5536dcac166f396722a4d7ab"
+              "sha256": "00f956b8ca9f6cefca2e4afef4f36124cebf063d723bd51a248e7de8b1b1ef26"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1074,7 +1419,7 @@
             },
             "after": {
               "path": "tests/test_publication_evidence.py",
-              "sha256": "4274938364cbc411cdad00c69e34ded376570b9dec04f511c320614a3476bba2"
+              "sha256": "9534860f8a0e33399c1c97d59a46e89f2023bab7448cdfd96c2a61cf9736987a"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1107,7 +1452,7 @@
             },
             "after": {
               "path": "tests/test_studio_runtime_query.py",
-              "sha256": "5c9e969e66eeb74368fc14c4fb35b58155329cc0c20e787f02395b4b4e3928bd"
+              "sha256": "609086f430c72260009944d3cd7e3e237ef0b6cccfc2dbbde18d29ec438807a5"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1118,7 +1463,7 @@
             },
             "after": {
               "path": "tests/test_studio_runtime_snapshot.py",
-              "sha256": "9e5da3806209b6a2054d440861e44d6dfc39ca9e971e730c9b189cf8ca2e505d"
+              "sha256": "4ed8d8e0f31fa54ed6ac1f9d02738be9347ce30b709966be2c4af4e47720c6b2"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1154,7 +1499,7 @@
       "path": "artifacts/deskbot-studio-e3d2-20261105/report.json",
       "variant": "local",
       "archived_sha256": "2face9fc23e45842e1fc2c12013a0fdf867c7a31ebcdc0e911049917dbac3ecb",
-      "generated_sha256": "dddc2165bcebcd850a8a6d8fe051a9836d57888a1563a4839ad2a92cff4697e8",
+      "generated_sha256": "53a23809064804bfedaa5ae200f0cdcd9ccdb5942f32162918bb90dd1494beda",
       "reason": "Current shared playback UI and source records; original stage artifact retained.",
       "report_delta": {
         "sources": [
@@ -1165,7 +1510,7 @@
             },
             "after": {
               "path": "firmware/body/SOURCE_MANIFEST.sha256",
-              "sha256": "921be27419eff657d58d72999827bb008664abdca6738df92c1e3dd45a1b6cfb"
+              "sha256": "d127f2faa05de4842bb4c10e710b8c0621c9d25aba5ad5698ffb2d28bcbe5bc9"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1182,12 +1527,23 @@
           },
           {
             "before": {
+              "path": "firmware/body/main/application.cc",
+              "sha256": "affc42d84abf7268ac772f1fd8eb8ee47199fe8293c2bc4db53e4fb1c8672810"
+            },
+            "after": {
+              "path": "firmware/body/main/application.cc",
+              "sha256": "ed0e95f2838de152e75d794c1a8b87a1f5206f7a7b72523d9275a5d8f6a070a1"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
               "path": "firmware/body/main/assets.cc",
               "sha256": "f290234ca84cd9a9dea3b338259f600161853ef73aad585daf0aa01a43f3a39f"
             },
             "after": {
               "path": "firmware/body/main/assets.cc",
-              "sha256": "173f1bba8e521343b1944731cc6b4d64b62b63508b9165a304d25001ef13e4a0"
+              "sha256": "7f6cd27c56b3c6f1e8f7c69f4f8df94bb8edf80950d488a78ee1b74fc67e1102"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1231,7 +1587,7 @@
             },
             "after": {
               "path": "firmware/body/main/boards/esp_vocat/studio_usb_diagnostic.cc",
-              "sha256": "fa724527ce003bf00ccc89c0a46dbdd024c938f374c6e0e16070491d302eaabe"
+              "sha256": "6d312b1daae95ede7d6db7f7841011ac4ba3ce5eb92249451af171e093807ec2"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1242,7 +1598,7 @@
             },
             "after": {
               "path": "firmware/body/main/boards/esp_vocat/studio_usb_session.h",
-              "sha256": "5493c9885cb0b484e945ef53a1b23913bb70fc027fe74b352923a42ffa08ac94"
+              "sha256": "dab460d655e06c50318ed897401d140342ccba84bff4369c68b93a86b8b58068"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1253,7 +1609,7 @@
             },
             "after": {
               "path": "firmware/body/main/boards/esp_vocat/ui_bridge.cc",
-              "sha256": "7384a5cacfec9ee9005344639a6b264eb70b9ce7c7d7ff9a0e6bdffa4c3d1f9d"
+              "sha256": "a9867ec0f23c87fa03365376c1582251334d7378114230971acbed93c416b7f0"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1276,6 +1632,17 @@
             "after": {
               "path": "protocol/deskbot-studio-control-link-v1.schema.json",
               "sha256": "fb5d9228534c2f8010192fde79d9ff6911e0c42c2748ebb99c9233a12b33790b"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "protocol/studio_app_deployment.py",
+              "sha256": "9f9ffbb26014bbf96a3640f3d9b7c95c21d04555ccef2e820dc5573ab6bb08c6"
+            },
+            "after": {
+              "path": "protocol/studio_app_deployment.py",
+              "sha256": "dcd96a166efb8fe3984e753bc466d5dcb2799f24c685a9a4d261f31cbec0dbcd"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1363,7 +1730,7 @@
             },
             "after": {
               "path": "scripts/check-publication.py",
-              "sha256": "e7cd27347d8202ba15208cc0615787baca37e3656ba443abbd8be0e10a6ec8da"
+              "sha256": "3db36d0bf0b88f4453b9276660c598358564893de871d5f1250f8f9ddca1748f"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1396,7 +1763,7 @@
             },
             "after": {
               "path": "scripts/publication_evidence.py",
-              "sha256": "e5cbee89a80d69ec4e66cfdddff0c65db0edcb3c5536dcac166f396722a4d7ab"
+              "sha256": "00f956b8ca9f6cefca2e4afef4f36124cebf063d723bd51a248e7de8b1b1ef26"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1462,7 +1829,7 @@
             },
             "after": {
               "path": "tests/test_publication_evidence.py",
-              "sha256": "4274938364cbc411cdad00c69e34ded376570b9dec04f511c320614a3476bba2"
+              "sha256": "9534860f8a0e33399c1c97d59a46e89f2023bab7448cdfd96c2a61cf9736987a"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1495,7 +1862,7 @@
             },
             "after": {
               "path": "tests/test_studio_runtime_query.py",
-              "sha256": "5c9e969e66eeb74368fc14c4fb35b58155329cc0c20e787f02395b4b4e3928bd"
+              "sha256": "609086f430c72260009944d3cd7e3e237ef0b6cccfc2dbbde18d29ec438807a5"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1506,7 +1873,7 @@
             },
             "after": {
               "path": "tests/test_studio_runtime_snapshot.py",
-              "sha256": "9e5da3806209b6a2054d440861e44d6dfc39ca9e971e730c9b189cf8ca2e505d"
+              "sha256": "4ed8d8e0f31fa54ed6ac1f9d02738be9347ce30b709966be2c4af4e47720c6b2"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1542,7 +1909,7 @@
       "path": "artifacts/deskbot-studio-e3e-20261108/report.json",
       "variant": "public",
       "archived_sha256": "406a3e77948d9f76f4bfbfd73f0c615c334a2a6f89bc7971614ba20682a5cf62",
-      "generated_sha256": "ed4742b4aca33208b26cc86399c082609e21425c0a0b266ffe707c0e86b6c004",
+      "generated_sha256": "a40e1f8c70d763c2fd1fce36de718ff79106b88e26b1a7ad53e7f14153dda6a7",
       "reason": "Current shared playback UI and source records; original stage artifact retained.",
       "report_delta": {
         "sources": [
@@ -1553,7 +1920,7 @@
             },
             "after": {
               "path": ".github/workflows/host-checks.yml",
-              "sha256": "ad50f2dc52cabf605a219a4d88379b7dbc13b15b38caf088a9b3684aa3762062"
+              "sha256": "fcecfb5b78d923073c960ebed0edcded4586d6cd697eaaa17e43d9af399a4f0c"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1564,7 +1931,7 @@
             },
             "after": {
               "path": "firmware/body/SOURCE_MANIFEST.sha256",
-              "sha256": "921be27419eff657d58d72999827bb008664abdca6738df92c1e3dd45a1b6cfb"
+              "sha256": "d127f2faa05de4842bb4c10e710b8c0621c9d25aba5ad5698ffb2d28bcbe5bc9"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1581,12 +1948,23 @@
           },
           {
             "before": {
+              "path": "firmware/body/main/application.cc",
+              "sha256": "affc42d84abf7268ac772f1fd8eb8ee47199fe8293c2bc4db53e4fb1c8672810"
+            },
+            "after": {
+              "path": "firmware/body/main/application.cc",
+              "sha256": "ed0e95f2838de152e75d794c1a8b87a1f5206f7a7b72523d9275a5d8f6a070a1"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
               "path": "firmware/body/main/assets.cc",
               "sha256": "f290234ca84cd9a9dea3b338259f600161853ef73aad585daf0aa01a43f3a39f"
             },
             "after": {
               "path": "firmware/body/main/assets.cc",
-              "sha256": "173f1bba8e521343b1944731cc6b4d64b62b63508b9165a304d25001ef13e4a0"
+              "sha256": "7f6cd27c56b3c6f1e8f7c69f4f8df94bb8edf80950d488a78ee1b74fc67e1102"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1663,7 +2041,7 @@
             },
             "after": {
               "path": "firmware/body/main/boards/esp_vocat/studio_usb_diagnostic.cc",
-              "sha256": "fa724527ce003bf00ccc89c0a46dbdd024c938f374c6e0e16070491d302eaabe"
+              "sha256": "6d312b1daae95ede7d6db7f7841011ac4ba3ce5eb92249451af171e093807ec2"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1674,7 +2052,7 @@
             },
             "after": {
               "path": "firmware/body/main/boards/esp_vocat/studio_usb_session.h",
-              "sha256": "5493c9885cb0b484e945ef53a1b23913bb70fc027fe74b352923a42ffa08ac94"
+              "sha256": "dab460d655e06c50318ed897401d140342ccba84bff4369c68b93a86b8b58068"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1685,7 +2063,7 @@
             },
             "after": {
               "path": "firmware/body/main/boards/esp_vocat/ui_bridge.cc",
-              "sha256": "7384a5cacfec9ee9005344639a6b264eb70b9ce7c7d7ff9a0e6bdffa4c3d1f9d"
+              "sha256": "a9867ec0f23c87fa03365376c1582251334d7378114230971acbed93c416b7f0"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1719,6 +2097,17 @@
             "after": {
               "path": "protocol/deskbot-studio-display-v1.schema.json",
               "sha256": "75352697a79146fdf499c2cc151d9f614667716b5379d6ffe6f2db936a15676e"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "protocol/studio_app_deployment.py",
+              "sha256": "9f9ffbb26014bbf96a3640f3d9b7c95c21d04555ccef2e820dc5573ab6bb08c6"
+            },
+            "after": {
+              "path": "protocol/studio_app_deployment.py",
+              "sha256": "dcd96a166efb8fe3984e753bc466d5dcb2799f24c685a9a4d261f31cbec0dbcd"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1828,7 +2217,7 @@
             },
             "after": {
               "path": "scripts/check-publication.py",
-              "sha256": "e7cd27347d8202ba15208cc0615787baca37e3656ba443abbd8be0e10a6ec8da"
+              "sha256": "3db36d0bf0b88f4453b9276660c598358564893de871d5f1250f8f9ddca1748f"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1861,7 +2250,7 @@
             },
             "after": {
               "path": "scripts/publication_evidence.py",
-              "sha256": "e5cbee89a80d69ec4e66cfdddff0c65db0edcb3c5536dcac166f396722a4d7ab"
+              "sha256": "00f956b8ca9f6cefca2e4afef4f36124cebf063d723bd51a248e7de8b1b1ef26"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1971,7 +2360,7 @@
             },
             "after": {
               "path": "tests/test_publication_evidence.py",
-              "sha256": "4274938364cbc411cdad00c69e34ded376570b9dec04f511c320614a3476bba2"
+              "sha256": "9534860f8a0e33399c1c97d59a46e89f2023bab7448cdfd96c2a61cf9736987a"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -1993,7 +2382,7 @@
             },
             "after": {
               "path": "tests/test_studio_display_query.py",
-              "sha256": "c257dfae6e6307f2d4dc90c4705780bd6055ea6fd69bbed0bd009e23db7b36d4"
+              "sha256": "8cd2fcd7676cd4f98998464c77a681bd3a5a95afd23bb540267ed3a2f3402077"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2004,7 +2393,7 @@
             },
             "after": {
               "path": "tests/test_studio_expression_control.py",
-              "sha256": "3a4c654e77e1dbbd44d9225e72f4f3b6f7158999e089a45b24562d274cc3a25b"
+              "sha256": "d1bba06d1df82cccdf9ffe9140ea2e5d2111f818e60bbde587441e99b85650aa"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2015,7 +2404,7 @@
             },
             "after": {
               "path": "tests/test_studio_runtime_query.py",
-              "sha256": "5c9e969e66eeb74368fc14c4fb35b58155329cc0c20e787f02395b4b4e3928bd"
+              "sha256": "609086f430c72260009944d3cd7e3e237ef0b6cccfc2dbbde18d29ec438807a5"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2026,7 +2415,7 @@
             },
             "after": {
               "path": "tests/test_studio_runtime_snapshot.py",
-              "sha256": "9e5da3806209b6a2054d440861e44d6dfc39ca9e971e730c9b189cf8ca2e505d"
+              "sha256": "4ed8d8e0f31fa54ed6ac1f9d02738be9347ce30b709966be2c4af4e47720c6b2"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2055,7 +2444,7 @@
         ],
         "parent_report": {
           "before": "46606d40086cc76a54cca523e5c2f34985e038e2b96551024bebea407d62894c",
-          "after": "dddc2165bcebcd850a8a6d8fe051a9836d57888a1563a4839ad2a92cff4697e8",
+          "after": "53a23809064804bfedaa5ae200f0cdcd9ccdb5942f32162918bb90dd1494beda",
           "reason": "The parent generator records the current source metadata."
         }
       }
@@ -2073,7 +2462,7 @@
       "path": "artifacts/deskbot-studio-e3e-20261108/report.json",
       "variant": "local",
       "archived_sha256": "406a3e77948d9f76f4bfbfd73f0c615c334a2a6f89bc7971614ba20682a5cf62",
-      "generated_sha256": "ed4742b4aca33208b26cc86399c082609e21425c0a0b266ffe707c0e86b6c004",
+      "generated_sha256": "a40e1f8c70d763c2fd1fce36de718ff79106b88e26b1a7ad53e7f14153dda6a7",
       "reason": "Current shared playback UI and source records; original stage artifact retained.",
       "report_delta": {
         "sources": [
@@ -2084,7 +2473,7 @@
             },
             "after": {
               "path": ".github/workflows/host-checks.yml",
-              "sha256": "ad50f2dc52cabf605a219a4d88379b7dbc13b15b38caf088a9b3684aa3762062"
+              "sha256": "fcecfb5b78d923073c960ebed0edcded4586d6cd697eaaa17e43d9af399a4f0c"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2095,7 +2484,7 @@
             },
             "after": {
               "path": "firmware/body/SOURCE_MANIFEST.sha256",
-              "sha256": "921be27419eff657d58d72999827bb008664abdca6738df92c1e3dd45a1b6cfb"
+              "sha256": "d127f2faa05de4842bb4c10e710b8c0621c9d25aba5ad5698ffb2d28bcbe5bc9"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2112,12 +2501,23 @@
           },
           {
             "before": {
+              "path": "firmware/body/main/application.cc",
+              "sha256": "affc42d84abf7268ac772f1fd8eb8ee47199fe8293c2bc4db53e4fb1c8672810"
+            },
+            "after": {
+              "path": "firmware/body/main/application.cc",
+              "sha256": "ed0e95f2838de152e75d794c1a8b87a1f5206f7a7b72523d9275a5d8f6a070a1"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
               "path": "firmware/body/main/assets.cc",
               "sha256": "f290234ca84cd9a9dea3b338259f600161853ef73aad585daf0aa01a43f3a39f"
             },
             "after": {
               "path": "firmware/body/main/assets.cc",
-              "sha256": "173f1bba8e521343b1944731cc6b4d64b62b63508b9165a304d25001ef13e4a0"
+              "sha256": "7f6cd27c56b3c6f1e8f7c69f4f8df94bb8edf80950d488a78ee1b74fc67e1102"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2194,7 +2594,7 @@
             },
             "after": {
               "path": "firmware/body/main/boards/esp_vocat/studio_usb_diagnostic.cc",
-              "sha256": "fa724527ce003bf00ccc89c0a46dbdd024c938f374c6e0e16070491d302eaabe"
+              "sha256": "6d312b1daae95ede7d6db7f7841011ac4ba3ce5eb92249451af171e093807ec2"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2205,7 +2605,7 @@
             },
             "after": {
               "path": "firmware/body/main/boards/esp_vocat/studio_usb_session.h",
-              "sha256": "5493c9885cb0b484e945ef53a1b23913bb70fc027fe74b352923a42ffa08ac94"
+              "sha256": "dab460d655e06c50318ed897401d140342ccba84bff4369c68b93a86b8b58068"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2216,7 +2616,7 @@
             },
             "after": {
               "path": "firmware/body/main/boards/esp_vocat/ui_bridge.cc",
-              "sha256": "7384a5cacfec9ee9005344639a6b264eb70b9ce7c7d7ff9a0e6bdffa4c3d1f9d"
+              "sha256": "a9867ec0f23c87fa03365376c1582251334d7378114230971acbed93c416b7f0"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2250,6 +2650,17 @@
             "after": {
               "path": "protocol/deskbot-studio-display-v1.schema.json",
               "sha256": "75352697a79146fdf499c2cc151d9f614667716b5379d6ffe6f2db936a15676e"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "protocol/studio_app_deployment.py",
+              "sha256": "9f9ffbb26014bbf96a3640f3d9b7c95c21d04555ccef2e820dc5573ab6bb08c6"
+            },
+            "after": {
+              "path": "protocol/studio_app_deployment.py",
+              "sha256": "dcd96a166efb8fe3984e753bc466d5dcb2799f24c685a9a4d261f31cbec0dbcd"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2359,7 +2770,7 @@
             },
             "after": {
               "path": "scripts/check-publication.py",
-              "sha256": "e7cd27347d8202ba15208cc0615787baca37e3656ba443abbd8be0e10a6ec8da"
+              "sha256": "3db36d0bf0b88f4453b9276660c598358564893de871d5f1250f8f9ddca1748f"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2392,7 +2803,7 @@
             },
             "after": {
               "path": "scripts/publication_evidence.py",
-              "sha256": "e5cbee89a80d69ec4e66cfdddff0c65db0edcb3c5536dcac166f396722a4d7ab"
+              "sha256": "00f956b8ca9f6cefca2e4afef4f36124cebf063d723bd51a248e7de8b1b1ef26"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2502,7 +2913,7 @@
             },
             "after": {
               "path": "tests/test_publication_evidence.py",
-              "sha256": "4274938364cbc411cdad00c69e34ded376570b9dec04f511c320614a3476bba2"
+              "sha256": "9534860f8a0e33399c1c97d59a46e89f2023bab7448cdfd96c2a61cf9736987a"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2524,7 +2935,7 @@
             },
             "after": {
               "path": "tests/test_studio_display_query.py",
-              "sha256": "c257dfae6e6307f2d4dc90c4705780bd6055ea6fd69bbed0bd009e23db7b36d4"
+              "sha256": "8cd2fcd7676cd4f98998464c77a681bd3a5a95afd23bb540267ed3a2f3402077"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2535,7 +2946,7 @@
             },
             "after": {
               "path": "tests/test_studio_expression_control.py",
-              "sha256": "3a4c654e77e1dbbd44d9225e72f4f3b6f7158999e089a45b24562d274cc3a25b"
+              "sha256": "d1bba06d1df82cccdf9ffe9140ea2e5d2111f818e60bbde587441e99b85650aa"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2546,7 +2957,7 @@
             },
             "after": {
               "path": "tests/test_studio_runtime_query.py",
-              "sha256": "5c9e969e66eeb74368fc14c4fb35b58155329cc0c20e787f02395b4b4e3928bd"
+              "sha256": "609086f430c72260009944d3cd7e3e237ef0b6cccfc2dbbde18d29ec438807a5"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2557,7 +2968,7 @@
             },
             "after": {
               "path": "tests/test_studio_runtime_snapshot.py",
-              "sha256": "9e5da3806209b6a2054d440861e44d6dfc39ca9e971e730c9b189cf8ca2e505d"
+              "sha256": "4ed8d8e0f31fa54ed6ac1f9d02738be9347ce30b709966be2c4af4e47720c6b2"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2586,7 +2997,7 @@
         ],
         "parent_report": {
           "before": "46606d40086cc76a54cca523e5c2f34985e038e2b96551024bebea407d62894c",
-          "after": "dddc2165bcebcd850a8a6d8fe051a9836d57888a1563a4839ad2a92cff4697e8",
+          "after": "53a23809064804bfedaa5ae200f0cdcd9ccdb5942f32162918bb90dd1494beda",
           "reason": "The parent generator records the current source metadata."
         }
       }
@@ -2604,7 +3015,7 @@
       "path": "artifacts/deskbot-studio-e3f2-20261109/report.json",
       "variant": "public",
       "archived_sha256": "c874986c3b917542507bc6ea8dccebf7b8f6aa4dbe6d3e021dfedde958b7e706",
-      "generated_sha256": "2ccb5b9e2dece5e5b41f092f2b5f7859cb3e60f86551ed6aad21997b3e921d82",
+      "generated_sha256": "814810a1bc6e8eda372e7d4cfda211226096dc62cccb6be655a83a25fde15175",
       "reason": "Current shared playback UI and source records; original stage artifact retained.",
       "report_delta": {
         "sources": [
@@ -2615,7 +3026,7 @@
             },
             "after": {
               "path": ".github/workflows/host-checks.yml",
-              "sha256": "ad50f2dc52cabf605a219a4d88379b7dbc13b15b38caf088a9b3684aa3762062"
+              "sha256": "fcecfb5b78d923073c960ebed0edcded4586d6cd697eaaa17e43d9af399a4f0c"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2626,7 +3037,7 @@
             },
             "after": {
               "path": "firmware/body/SOURCE_MANIFEST.sha256",
-              "sha256": "921be27419eff657d58d72999827bb008664abdca6738df92c1e3dd45a1b6cfb"
+              "sha256": "d127f2faa05de4842bb4c10e710b8c0621c9d25aba5ad5698ffb2d28bcbe5bc9"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2643,12 +3054,23 @@
           },
           {
             "before": {
+              "path": "firmware/body/main/application.cc",
+              "sha256": "affc42d84abf7268ac772f1fd8eb8ee47199fe8293c2bc4db53e4fb1c8672810"
+            },
+            "after": {
+              "path": "firmware/body/main/application.cc",
+              "sha256": "ed0e95f2838de152e75d794c1a8b87a1f5206f7a7b72523d9275a5d8f6a070a1"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
               "path": "firmware/body/main/assets.cc",
               "sha256": "f290234ca84cd9a9dea3b338259f600161853ef73aad585daf0aa01a43f3a39f"
             },
             "after": {
               "path": "firmware/body/main/assets.cc",
-              "sha256": "173f1bba8e521343b1944731cc6b4d64b62b63508b9165a304d25001ef13e4a0"
+              "sha256": "7f6cd27c56b3c6f1e8f7c69f4f8df94bb8edf80950d488a78ee1b74fc67e1102"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2725,7 +3147,7 @@
             },
             "after": {
               "path": "firmware/body/main/boards/esp_vocat/studio_usb_diagnostic.cc",
-              "sha256": "fa724527ce003bf00ccc89c0a46dbdd024c938f374c6e0e16070491d302eaabe"
+              "sha256": "6d312b1daae95ede7d6db7f7841011ac4ba3ce5eb92249451af171e093807ec2"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2736,7 +3158,7 @@
             },
             "after": {
               "path": "firmware/body/main/boards/esp_vocat/studio_usb_session.h",
-              "sha256": "5493c9885cb0b484e945ef53a1b23913bb70fc027fe74b352923a42ffa08ac94"
+              "sha256": "dab460d655e06c50318ed897401d140342ccba84bff4369c68b93a86b8b58068"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2747,7 +3169,7 @@
             },
             "after": {
               "path": "firmware/body/main/boards/esp_vocat/ui_bridge.cc",
-              "sha256": "7384a5cacfec9ee9005344639a6b264eb70b9ce7c7d7ff9a0e6bdffa4c3d1f9d"
+              "sha256": "a9867ec0f23c87fa03365376c1582251334d7378114230971acbed93c416b7f0"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2781,6 +3203,17 @@
             "after": {
               "path": "protocol/deskbot-studio-display-v1.schema.json",
               "sha256": "75352697a79146fdf499c2cc151d9f614667716b5379d6ffe6f2db936a15676e"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "protocol/studio_app_deployment.py",
+              "sha256": "9f9ffbb26014bbf96a3640f3d9b7c95c21d04555ccef2e820dc5573ab6bb08c6"
+            },
+            "after": {
+              "path": "protocol/studio_app_deployment.py",
+              "sha256": "dcd96a166efb8fe3984e753bc466d5dcb2799f24c685a9a4d261f31cbec0dbcd"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2912,7 +3345,7 @@
             },
             "after": {
               "path": "scripts/check-publication.py",
-              "sha256": "e7cd27347d8202ba15208cc0615787baca37e3656ba443abbd8be0e10a6ec8da"
+              "sha256": "3db36d0bf0b88f4453b9276660c598358564893de871d5f1250f8f9ddca1748f"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -2956,7 +3389,7 @@
             },
             "after": {
               "path": "scripts/publication_evidence.py",
-              "sha256": "e5cbee89a80d69ec4e66cfdddff0c65db0edcb3c5536dcac166f396722a4d7ab"
+              "sha256": "00f956b8ca9f6cefca2e4afef4f36124cebf063d723bd51a248e7de8b1b1ef26"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3099,7 +3532,7 @@
             },
             "after": {
               "path": "tests/test_publication_evidence.py",
-              "sha256": "4274938364cbc411cdad00c69e34ded376570b9dec04f511c320614a3476bba2"
+              "sha256": "9534860f8a0e33399c1c97d59a46e89f2023bab7448cdfd96c2a61cf9736987a"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3121,7 +3554,7 @@
             },
             "after": {
               "path": "tests/test_studio_display_query.py",
-              "sha256": "c257dfae6e6307f2d4dc90c4705780bd6055ea6fd69bbed0bd009e23db7b36d4"
+              "sha256": "8cd2fcd7676cd4f98998464c77a681bd3a5a95afd23bb540267ed3a2f3402077"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3132,7 +3565,7 @@
             },
             "after": {
               "path": "tests/test_studio_expression_control.py",
-              "sha256": "3a4c654e77e1dbbd44d9225e72f4f3b6f7158999e089a45b24562d274cc3a25b"
+              "sha256": "d1bba06d1df82cccdf9ffe9140ea2e5d2111f818e60bbde587441e99b85650aa"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3143,7 +3576,7 @@
             },
             "after": {
               "path": "tests/test_studio_runtime_query.py",
-              "sha256": "5c9e969e66eeb74368fc14c4fb35b58155329cc0c20e787f02395b4b4e3928bd"
+              "sha256": "609086f430c72260009944d3cd7e3e237ef0b6cccfc2dbbde18d29ec438807a5"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3154,7 +3587,7 @@
             },
             "after": {
               "path": "tests/test_studio_runtime_snapshot.py",
-              "sha256": "9e5da3806209b6a2054d440861e44d6dfc39ca9e971e730c9b189cf8ca2e505d"
+              "sha256": "4ed8d8e0f31fa54ed6ac1f9d02738be9347ce30b709966be2c4af4e47720c6b2"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3183,7 +3616,7 @@
         ],
         "parent_report": {
           "before": "406a3e77948d9f76f4bfbfd73f0c615c334a2a6f89bc7971614ba20682a5cf62",
-          "after": "ed4742b4aca33208b26cc86399c082609e21425c0a0b266ffe707c0e86b6c004",
+          "after": "a40e1f8c70d763c2fd1fce36de718ff79106b88e26b1a7ad53e7f14153dda6a7",
           "reason": "The parent generator records the current source metadata."
         }
       }
@@ -3201,7 +3634,7 @@
       "path": "artifacts/deskbot-studio-e3f2-20261109/report.json",
       "variant": "local",
       "archived_sha256": "c874986c3b917542507bc6ea8dccebf7b8f6aa4dbe6d3e021dfedde958b7e706",
-      "generated_sha256": "2ccb5b9e2dece5e5b41f092f2b5f7859cb3e60f86551ed6aad21997b3e921d82",
+      "generated_sha256": "814810a1bc6e8eda372e7d4cfda211226096dc62cccb6be655a83a25fde15175",
       "reason": "Current shared playback UI and source records; original stage artifact retained.",
       "report_delta": {
         "sources": [
@@ -3212,7 +3645,7 @@
             },
             "after": {
               "path": ".github/workflows/host-checks.yml",
-              "sha256": "ad50f2dc52cabf605a219a4d88379b7dbc13b15b38caf088a9b3684aa3762062"
+              "sha256": "fcecfb5b78d923073c960ebed0edcded4586d6cd697eaaa17e43d9af399a4f0c"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3223,7 +3656,7 @@
             },
             "after": {
               "path": "firmware/body/SOURCE_MANIFEST.sha256",
-              "sha256": "921be27419eff657d58d72999827bb008664abdca6738df92c1e3dd45a1b6cfb"
+              "sha256": "d127f2faa05de4842bb4c10e710b8c0621c9d25aba5ad5698ffb2d28bcbe5bc9"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3240,12 +3673,23 @@
           },
           {
             "before": {
+              "path": "firmware/body/main/application.cc",
+              "sha256": "affc42d84abf7268ac772f1fd8eb8ee47199fe8293c2bc4db53e4fb1c8672810"
+            },
+            "after": {
+              "path": "firmware/body/main/application.cc",
+              "sha256": "ed0e95f2838de152e75d794c1a8b87a1f5206f7a7b72523d9275a5d8f6a070a1"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
               "path": "firmware/body/main/assets.cc",
               "sha256": "f290234ca84cd9a9dea3b338259f600161853ef73aad585daf0aa01a43f3a39f"
             },
             "after": {
               "path": "firmware/body/main/assets.cc",
-              "sha256": "173f1bba8e521343b1944731cc6b4d64b62b63508b9165a304d25001ef13e4a0"
+              "sha256": "7f6cd27c56b3c6f1e8f7c69f4f8df94bb8edf80950d488a78ee1b74fc67e1102"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3322,7 +3766,7 @@
             },
             "after": {
               "path": "firmware/body/main/boards/esp_vocat/studio_usb_diagnostic.cc",
-              "sha256": "fa724527ce003bf00ccc89c0a46dbdd024c938f374c6e0e16070491d302eaabe"
+              "sha256": "6d312b1daae95ede7d6db7f7841011ac4ba3ce5eb92249451af171e093807ec2"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3333,7 +3777,7 @@
             },
             "after": {
               "path": "firmware/body/main/boards/esp_vocat/studio_usb_session.h",
-              "sha256": "5493c9885cb0b484e945ef53a1b23913bb70fc027fe74b352923a42ffa08ac94"
+              "sha256": "dab460d655e06c50318ed897401d140342ccba84bff4369c68b93a86b8b58068"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3344,7 +3788,7 @@
             },
             "after": {
               "path": "firmware/body/main/boards/esp_vocat/ui_bridge.cc",
-              "sha256": "7384a5cacfec9ee9005344639a6b264eb70b9ce7c7d7ff9a0e6bdffa4c3d1f9d"
+              "sha256": "a9867ec0f23c87fa03365376c1582251334d7378114230971acbed93c416b7f0"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3378,6 +3822,17 @@
             "after": {
               "path": "protocol/deskbot-studio-display-v1.schema.json",
               "sha256": "75352697a79146fdf499c2cc151d9f614667716b5379d6ffe6f2db936a15676e"
+            },
+            "reason": "Current shared source differs from the retained historical input."
+          },
+          {
+            "before": {
+              "path": "protocol/studio_app_deployment.py",
+              "sha256": "9f9ffbb26014bbf96a3640f3d9b7c95c21d04555ccef2e820dc5573ab6bb08c6"
+            },
+            "after": {
+              "path": "protocol/studio_app_deployment.py",
+              "sha256": "dcd96a166efb8fe3984e753bc466d5dcb2799f24c685a9a4d261f31cbec0dbcd"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3509,7 +3964,7 @@
             },
             "after": {
               "path": "scripts/check-publication.py",
-              "sha256": "e7cd27347d8202ba15208cc0615787baca37e3656ba443abbd8be0e10a6ec8da"
+              "sha256": "3db36d0bf0b88f4453b9276660c598358564893de871d5f1250f8f9ddca1748f"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3553,7 +4008,7 @@
             },
             "after": {
               "path": "scripts/publication_evidence.py",
-              "sha256": "e5cbee89a80d69ec4e66cfdddff0c65db0edcb3c5536dcac166f396722a4d7ab"
+              "sha256": "00f956b8ca9f6cefca2e4afef4f36124cebf063d723bd51a248e7de8b1b1ef26"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3696,7 +4151,7 @@
             },
             "after": {
               "path": "tests/test_publication_evidence.py",
-              "sha256": "4274938364cbc411cdad00c69e34ded376570b9dec04f511c320614a3476bba2"
+              "sha256": "9534860f8a0e33399c1c97d59a46e89f2023bab7448cdfd96c2a61cf9736987a"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3718,7 +4173,7 @@
             },
             "after": {
               "path": "tests/test_studio_display_query.py",
-              "sha256": "c257dfae6e6307f2d4dc90c4705780bd6055ea6fd69bbed0bd009e23db7b36d4"
+              "sha256": "8cd2fcd7676cd4f98998464c77a681bd3a5a95afd23bb540267ed3a2f3402077"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3729,7 +4184,7 @@
             },
             "after": {
               "path": "tests/test_studio_expression_control.py",
-              "sha256": "3a4c654e77e1dbbd44d9225e72f4f3b6f7158999e089a45b24562d274cc3a25b"
+              "sha256": "d1bba06d1df82cccdf9ffe9140ea2e5d2111f818e60bbde587441e99b85650aa"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3740,7 +4195,7 @@
             },
             "after": {
               "path": "tests/test_studio_runtime_query.py",
-              "sha256": "5c9e969e66eeb74368fc14c4fb35b58155329cc0c20e787f02395b4b4e3928bd"
+              "sha256": "609086f430c72260009944d3cd7e3e237ef0b6cccfc2dbbde18d29ec438807a5"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3751,7 +4206,7 @@
             },
             "after": {
               "path": "tests/test_studio_runtime_snapshot.py",
-              "sha256": "9e5da3806209b6a2054d440861e44d6dfc39ca9e971e730c9b189cf8ca2e505d"
+              "sha256": "4ed8d8e0f31fa54ed6ac1f9d02738be9347ce30b709966be2c4af4e47720c6b2"
             },
             "reason": "Current shared source differs from the retained historical input."
           },
@@ -3780,7 +4235,7 @@
         ],
         "parent_report": {
           "before": "406a3e77948d9f76f4bfbfd73f0c615c334a2a6f89bc7971614ba20682a5cf62",
-          "after": "ed4742b4aca33208b26cc86399c082609e21425c0a0b266ffe707c0e86b6c004",
+          "after": "a40e1f8c70d763c2fd1fce36de718ff79106b88e26b1a7ad53e7f14153dda6a7",
           "reason": "The parent generator records the current source metadata."
         }
       }

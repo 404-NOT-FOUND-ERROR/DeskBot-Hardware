@@ -12,7 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts.publication_evidence import SourceReview, source_pairs
+from scripts.publication_evidence import SourceReview, source_pairs, git_text_attributes, source_sha256
 
 CURRENT = "artifacts/publication-20261227/source-snapshot.json"
 REVIEW = "artifacts/publication-20261227/source-review.json"
@@ -53,7 +53,8 @@ def products() -> dict[str, bytes]:
         ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"], cwd=ROOT,
     ).decode("utf-8").split("\0")))
     sources = names - {CURRENT, REVIEW}
-    digests = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in sorted(sources)}
+    text_attributes = git_text_attributes(ROOT, sources | set(ARCHIVES))
+    digests = {name: source_sha256(ROOT, name, text_attributes) for name in sorted(sources)}
     reports = []
     for relative in REPORTS:
         raw = (ROOT / relative).read_bytes()
@@ -69,7 +70,7 @@ def products() -> dict[str, bytes]:
     snapshot = dict(schema="deskbot.publication_source_snapshot/v1", edition="PUB-2026-12-27",
         hardware_accessed=False, device_written=False,
         sources=[dict(path=name, sha256=digest) for name, digest in digests.items()],
-        historical_files=[dict(path=name, sha256=hashlib.sha256((ROOT / name).read_bytes()).hexdigest())
+        historical_files=[dict(path=name, sha256=source_sha256(ROOT, name, text_attributes))
             for name in ARCHIVES])
     review = dict(schema="deskbot.source_review/v1", edition="PUB-2026-12-27",
         historical_reports_rewritten=False, current_report=CURRENT, reports=reports)
