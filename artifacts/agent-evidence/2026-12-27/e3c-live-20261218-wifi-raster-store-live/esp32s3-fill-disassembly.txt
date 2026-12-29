@@ -1,0 +1,31 @@
+
+tmp/agent-development/build-runs/build-fe_rs469/wifi/expression/build/xiaozhi.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .iram0.vectors:
+
+Disassembly of section .iram0.text:
+
+Disassembly of section .flash.text:
+
+421d3f94 <_ZN12deskbot_face12_GLOBAL__N_110FillPixelsEPtjt$part$0>:
+421d3f94:	004136        	entry	a1, 32
+421d3f97:	148020        	extui	a8, a2, 0, 2
+421d3f9a:	688c      	beqz.n	a8, 421d3fa4 <_ZN12deskbot_face12_GLOBAL__N_110FillPixelsEPtjt$part$0+0x10>
+421d3f9c:	005242        	s16i	a4, a2, 0
+421d3f9f:	330b      	addi.n	a3, a3, -1
+421d3fa1:	02c222        	addi	a2, a2, 2
+421d3fa4:	119400        	slli	a9, a4, 16
+421d3fa7:	994a      	add.n	a9, a9, a4
+421d3fa9:	038d      	mov.n	a8, a3
+421d3fab:	02ad      	mov.n	a10, a2
+421d3fad:	0d28f6        	bgeui	a8, 2, 421d3fbe <_ZN12deskbot_face12_GLOBAL__N_110FillPixelsEPtjt$part$0+0x2a>
+421d3fb0:	418130        	srli	a8, a3, 1
+421d3fb3:	056307        	bbci	a3, 0, 421d3fbc <_ZN12deskbot_face12_GLOBAL__N_110FillPixelsEPtjt$part$0+0x28>
+421d3fb6:	a08820        	addx4	a8, a8, a2
+421d3fb9:	005842        	s16i	a4, a8, 0
+421d3fbc:	f01d      	retw.n
+421d3fbe:	0a99      	s32i.n	a9, a10, 0
+421d3fc0:	fec882        	addi	a8, a8, -2
+421d3fc3:	aa4b      	addi.n	a10, a10, 4
+421d3fc5:	fff906        	j	421d3fad <_ZN12deskbot_face12_GLOBAL__N_110FillPixelsEPtjt$part$0+0x19>

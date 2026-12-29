@@ -1,0 +1,36 @@
+{
+  "app_elf_sha256": "79d893d6e0aa3be328417734942371fdb079d3338a2c5e84051114970b543734",
+  "app_verified": true,
+  "bootloader_readback_equal": true,
+  "nvs_ota_phy_equal_before_boot": true,
+  "port": "COM17",
+  "protected": [
+    "nvs",
+    "otadata",
+    "phy_init",
+    "ota_0",
+    "assets_prev",
+    "model"
+  ],
+  "resources_verified": true,
+  "result": "verified",
+  "schema": "deskbot.peer_com17_layout/v1",
+  "table_readback_equal": true,
+  "writes": [
+    {
+      "bytes": 32768,
+      "offset": "0x0",
+      "sha256": "07ceebe0b42f769a761446c3570eb5d2e1606227a2f640c76b54336c32b828aa"
+    },
+    {
+      "bytes": 4096,
+      "offset": "0x8000",
+      "sha256": "407663cb70bc52d7452ee6afea441cc7c0655e616205cefbf21c110ecd8c6689"
+    },
+    {
+      "bytes": 8388608,
+      "offset": "0x1000000",
+      "sha256": "a787e600172c173313110ea191bf57c2af771dc496ef4b7876484ba7760a1638"
+    }
+  ]
+}

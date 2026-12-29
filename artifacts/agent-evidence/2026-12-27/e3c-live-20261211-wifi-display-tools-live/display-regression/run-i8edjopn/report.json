@@ -1,0 +1,156 @@
+{
+  "schema": "deskbot.display_menu_install_check/v1",
+  "plan_id": "191137e0092d6f4e16ffde07bdb93254bdc4eb29b31c85835987ce4064164c41",
+  "suite": "tools",
+  "port": "COM4",
+  "device_id": "device-redacted",
+  "app_elf_sha256": "5cd32851e72e9cc93e9e54f678debf0fb3c88dc72f93088d17c5f6b45a4f3145",
+  "install_boot_id": "boot-899d49e78ae3c0d6cbfe1342a3b97427",
+  "boot_id": "boot-899d49e78ae3c0d6cbfe1342a3b97427",
+  "steps": [
+    {
+      "step": "menu-open",
+      "result": "observed",
+      "boot_id": "boot-899d49e78ae3c0d6cbfe1342a3b97427",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "menu-open/report.json"
+    },
+    {
+      "step": "muyu-tap",
+      "result": "observed",
+      "boot_id": "boot-899d49e78ae3c0d6cbfe1342a3b97427",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "muyu-tap/report.json"
+    },
+    {
+      "step": "memo-open",
+      "result": "observed",
+      "boot_id": "boot-899d49e78ae3c0d6cbfe1342a3b97427",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "memo-open/report.json",
+      "first_open_memory": {
+        "before": {
+          "phase": "memo-widgets-before",
+          "log_ms": 395399,
+          "internal_free": 18971,
+          "internal_min": 14808,
+          "dma_largest": 4864,
+          "psram_free": 12209840
+        },
+        "after": {
+          "phase": "memo-widgets-after",
+          "log_ms": 395429,
+          "internal_free": 18971,
+          "internal_min": 14808,
+          "dma_largest": 4864,
+          "psram_free": 12199840
+        }
+      },
+      "missing_memory_phases": []
+    },
+    {
+      "step": "alarm-open",
+      "result": "observed",
+      "boot_id": "boot-899d49e78ae3c0d6cbfe1342a3b97427",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "alarm-open/report.json",
+      "first_open_memory": {
+        "before": {
+          "phase": "alarm-widgets-before",
+          "log_ms": 405319,
+          "internal_free": 20687,
+          "internal_min": 14808,
+          "dma_largest": 4864,
+          "psram_free": 12203560
+        },
+        "after": {
+          "phase": "alarm-widgets-after",
+          "log_ms": 405339,
+          "internal_free": 20687,
+          "internal_min": 14808,
+          "dma_largest": 4864,
+          "psram_free": 12197140
+        }
+      },
+      "missing_memory_phases": []
+    },
+    {
+      "step": "timer-open",
+      "result": "observed",
+      "boot_id": "boot-899d49e78ae3c0d6cbfe1342a3b97427",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "timer-open/report.json",
+      "first_open_memory": {
+        "before": {
+          "phase": "timer-widgets-before",
+          "log_ms": 415439,
+          "internal_free": 21203,
+          "internal_min": 14808,
+          "dma_largest": 4864,
+          "psram_free": 12197124
+        },
+        "after": {
+          "phase": "timer-widgets-after",
+          "log_ms": 415459,
+          "internal_free": 21203,
+          "internal_min": 14808,
+          "dma_largest": 4864,
+          "psram_free": 12190536
+        }
+      },
+      "missing_memory_phases": []
+    },
+    {
+      "step": "timer-back",
+      "result": "observed",
+      "boot_id": "boot-899d49e78ae3c0d6cbfe1342a3b97427",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "timer-back/report.json"
+    },
+    {
+      "step": "alarm-back",
+      "result": "observed",
+      "boot_id": "boot-899d49e78ae3c0d6cbfe1342a3b97427",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "alarm-back/report.json"
+    },
+    {
+      "step": "memo-back",
+      "result": "observed",
+      "boot_id": "boot-899d49e78ae3c0d6cbfe1342a3b97427",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "memo-back/report.json"
+    },
+    {
+      "step": "menu-back",
+      "result": "home_first_frame_unconfirmed",
+      "boot_id": "boot-899d49e78ae3c0d6cbfe1342a3b97427",
+      "samples": 17,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "menu-back/report.json",
+      "resumed_frame": null
+    }
+  ],
+  "result": "failed",
+  "started_at": "2026-12-11T14:43:34+00:00",
+  "failed_step": "menu-back",
+  "reason": "home_first_frame_unconfirmed",
+  "finished_at": "2026-12-11T14:45:21+00:00"
+}

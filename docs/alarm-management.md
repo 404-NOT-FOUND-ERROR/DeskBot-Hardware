@@ -30,8 +30,8 @@
 
 ## 2026-12-18 单次与每天闹钟候选
 
-`build-hy0nqf7j` 已安装到 COM4。App ELF SHA-256 为 `157efefc9cc8e65b1564c408beee4d4fca2e2733172eed6c04bb1b70672ff137`，无构建警告，安装读回、NVS、App 区外 Flash 和启动身份通过。回退点为上一已验收版本 `build-gc1s636_`。 [构建报告](../tmp/agent-development/build-runs/build-hy0nqf7j/report.json) · [安装回执](../tmp/e3c-live-20261218-wifi-alarm-mode-live/install-result.json) · [回退计划](../tmp/e3c-live-20261218-wifi-alarm-mode-live/preflight.json)
+`build-hy0nqf7j` 已安装到 COM4。App ELF SHA-256 为 `157efefc9cc8e65b1564c408beee4d4fca2e2733172eed6c04bb1b70672ff137`，无构建警告，安装读回、NVS、App 区外 Flash 和启动身份通过。回退点为上一已验收版本 `build-gc1s636_`。 [构建报告](../artifacts/agent-evidence/2026-12-27/agent-development/build-runs/build-hy0nqf7j/report.json) · [安装回执](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-alarm-mode-live/install-result.json) · [回退计划](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-alarm-mode-live/preflight.json)
 
-圆屏 116 项、实时表情 4 项和小智语音 13 项电脑端检查通过。数据线接回后，同一 ELF 完整通过 16 步圆屏工具回归，95 个状态样本中的显示错误和未完成送屏块均为 0。 [圆屏复测](../tmp/e3c-live-20261218-wifi-alarm-mode-live/display-regression/run-zpcreowu/report.json) · [同版汇总](../tmp/e3c-live-20261218-wifi-alarm-mode-live/mainline-evidence.json)
+圆屏 116 项、实时表情 4 项和小智语音 13 项电脑端检查通过。数据线接回后，同一 ELF 完整通过 16 步圆屏工具回归，95 个状态样本中的显示错误和未完成送屏块均为 0。 [圆屏复测](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-alarm-mode-live/display-regression/run-zpcreowu/report.json) · [同版汇总](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-alarm-mode-live/mainline-evidence.json)
 
-主人用小智把已过的 14:00 设为次日单次，在同一条记录上切成每天、切回单次并查询。改到约两分钟后，实机按时响起，点「停止」后回到主页，查询确认这条闹钟已关闭。字幕、声音、续听和响铃画面均通过人工验收。串口记录到 19:05:02 显示闹钟提醒、19:05:16 停止。 [实机观察报告](../tmp/agent-development/device-observations/display-menu-phggcx_0/report.json) · [串口记录](../tmp/agent-development/device-observations/display-menu-phggcx_0/display.log)
+主人用小智把已过的 14:00 设为次日单次，在同一条记录上切成每天、切回单次并查询。改到约两分钟后，实机按时响起，点「停止」后回到主页，查询确认这条闹钟已关闭。字幕、声音、续听和响铃画面均通过人工验收。串口记录到 19:05:02 显示闹钟提醒、19:05:16 停止。 [实机观察报告](../artifacts/agent-evidence/2026-12-27/agent-development/device-observations/display-menu-phggcx_0/report.json) · [串口记录](../artifacts/agent-evidence/2026-12-27/agent-development/device-observations/display-menu-phggcx_0/display.log)

@@ -1,0 +1,6599 @@
+{
+  "schema": "deskbot.display_menu_observation/v1",
+  "result": "observed",
+  "recorded_at": "2026-12-25T15:10:33+00:00",
+  "port": "COM4",
+  "app_elf_sha256": "d36e1b9134d3df47c5522a8701763d9135876388c55d68b64e1ec618f30f8e6e",
+  "device_id": "device-redacted",
+  "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+  "samples": [
+    {
+      "at_ms": 3237781,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:07:43.074+00:00",
+      "memory": {
+        "internal_free": 28519,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3238836,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:07:44.120+00:00",
+      "memory": {
+        "internal_free": 29411,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3239881,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:07:45.175+00:00",
+      "memory": {
+        "internal_free": 29539,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3240961,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:07:46.257+00:00",
+      "memory": {
+        "internal_free": 28391,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3242026,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:07:47.313+00:00",
+      "memory": {
+        "internal_free": 30055,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3243141,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:07:48.547+00:00",
+      "memory": {
+        "internal_free": 30439,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3244101,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:07:49.385+00:00",
+      "memory": {
+        "internal_free": 29539,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3245192,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:07:50.487+00:00",
+      "memory": {
+        "internal_free": 29411,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3246256,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:07:51.539+00:00",
+      "memory": {
+        "internal_free": 27815,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13390808
+      }
+    },
+    {
+      "at_ms": 3247321,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:07:52.712+00:00",
+      "memory": {
+        "internal_free": 27175,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13390808
+      }
+    },
+    {
+      "at_ms": 3248371,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:07:53.654+00:00",
+      "memory": {
+        "internal_free": 27299,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13390808
+      }
+    },
+    {
+      "at_ms": 3249470,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:07:54.765+00:00",
+      "memory": {
+        "internal_free": 30335,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3250431,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:07:55.719+00:00",
+      "memory": {
+        "internal_free": 28003,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3251491,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:07:56.793+00:00",
+      "memory": {
+        "internal_free": 31399,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3252545,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:07:57.833+00:00",
+      "memory": {
+        "internal_free": 32475,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3253591,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:07:58.982+00:00",
+      "memory": {
+        "internal_free": 27875,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3254632,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:07:59.916+00:00",
+      "memory": {
+        "internal_free": 30883,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3255716,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:01.106+00:00",
+      "memory": {
+        "internal_free": 29251,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3256771,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:02.065+00:00",
+      "memory": {
+        "internal_free": 28519,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3257836,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:03.130+00:00",
+      "memory": {
+        "internal_free": 29539,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3258891,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:04.184+00:00",
+      "memory": {
+        "internal_free": 29503,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3259970,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:05.272+00:00",
+      "memory": {
+        "internal_free": 29539,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3261046,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:06.328+00:00",
+      "memory": {
+        "internal_free": 30055,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3262136,
+      "application": {
+        "revision": 53,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:07.522+00:00",
+      "memory": {
+        "internal_free": 29287,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13394596
+      }
+    },
+    {
+      "at_ms": 3263311,
+      "application": {
+        "revision": 55,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:08.600+00:00",
+      "memory": {
+        "internal_free": 27951,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389560
+      }
+    },
+    {
+      "at_ms": 3264251,
+      "application": {
+        "revision": 55,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:09.545+00:00",
+      "memory": {
+        "internal_free": 29835,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13391036
+      }
+    },
+    {
+      "at_ms": 3265301,
+      "application": {
+        "revision": 55,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:10.593+00:00",
+      "memory": {
+        "internal_free": 30667,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13391932
+      }
+    },
+    {
+      "at_ms": 3266356,
+      "application": {
+        "revision": 56,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:11.639+00:00",
+      "memory": {
+        "internal_free": 27259,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13391036
+      }
+    },
+    {
+      "at_ms": 3267443,
+      "application": {
+        "revision": 56,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:12.835+00:00",
+      "memory": {
+        "internal_free": 31175,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3268614,
+      "application": {
+        "revision": 56,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:13.904+00:00",
+      "memory": {
+        "internal_free": 31031,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3269591,
+      "application": {
+        "revision": 56,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:14.984+00:00",
+      "memory": {
+        "internal_free": 30527,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3270651,
+      "application": {
+        "revision": 56,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:15.938+00:00",
+      "memory": {
+        "internal_free": 31115,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3271702,
+      "application": {
+        "revision": 56,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:16.987+00:00",
+      "memory": {
+        "internal_free": 28443,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3272773,
+      "application": {
+        "revision": 57,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:18.050+00:00",
+      "memory": {
+        "internal_free": 30119,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389624
+      }
+    },
+    {
+      "at_ms": 3273811,
+      "application": {
+        "revision": 57,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:19.101+00:00",
+      "memory": {
+        "internal_free": 27939,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389624
+      }
+    },
+    {
+      "at_ms": 3274871,
+      "application": {
+        "revision": 57,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:20.156+00:00",
+      "memory": {
+        "internal_free": 30115,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3275934,
+      "application": {
+        "revision": 57,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:21.225+00:00",
+      "memory": {
+        "internal_free": 30031,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13387188
+      }
+    },
+    {
+      "at_ms": 3277011,
+      "application": {
+        "revision": 58,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:22.301+00:00",
+      "memory": {
+        "internal_free": 27751,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13390008
+      }
+    },
+    {
+      "at_ms": 3278087,
+      "application": {
+        "revision": 58,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:23.378+00:00",
+      "memory": {
+        "internal_free": 30031,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13390008
+      }
+    },
+    {
+      "at_ms": 3279246,
+      "application": {
+        "revision": 58,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:24.643+00:00",
+      "memory": {
+        "internal_free": 28215,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13384488
+      }
+    },
+    {
+      "at_ms": 3280223,
+      "application": {
+        "revision": 58,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:25.508+00:00",
+      "memory": {
+        "internal_free": 26787,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13386220
+      }
+    },
+    {
+      "at_ms": 3281283,
+      "application": {
+        "revision": 58,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:26.579+00:00",
+      "memory": {
+        "internal_free": 29179,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13386220
+      }
+    },
+    {
+      "at_ms": 3282344,
+      "application": {
+        "revision": 58,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:27.639+00:00",
+      "memory": {
+        "internal_free": 29891,
+        "internal_min": 13676,
+        "dma_largest": 12288,
+        "psram_free": 13386220
+      }
+    },
+    {
+      "at_ms": 3283411,
+      "application": {
+        "revision": 59,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:28.695+00:00",
+      "memory": {
+        "internal_free": 30099,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389624
+      }
+    },
+    {
+      "at_ms": 3284486,
+      "application": {
+        "revision": 60,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:29.883+00:00",
+      "memory": {
+        "internal_free": 29031,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13393184
+      }
+    },
+    {
+      "at_ms": 3285566,
+      "application": {
+        "revision": 60,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:30.853+00:00",
+      "memory": {
+        "internal_free": 31167,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13393184
+      }
+    },
+    {
+      "at_ms": 3286631,
+      "application": {
+        "revision": 60,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:31.916+00:00",
+      "memory": {
+        "internal_free": 29027,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13393184
+      }
+    },
+    {
+      "at_ms": 3287726,
+      "application": {
+        "revision": 60,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:33.009+00:00",
+      "memory": {
+        "internal_free": 32027,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13393184
+      }
+    },
+    {
+      "at_ms": 3288774,
+      "application": {
+        "revision": 60,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:34.063+00:00",
+      "memory": {
+        "internal_free": 29015,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13393184
+      }
+    },
+    {
+      "at_ms": 3289866,
+      "application": {
+        "revision": 60,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:35.149+00:00",
+      "memory": {
+        "internal_free": 31707,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13393184
+      }
+    },
+    {
+      "at_ms": 3290936,
+      "application": {
+        "revision": 60,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:36.229+00:00",
+      "memory": {
+        "internal_free": 27731,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13393184
+      }
+    },
+    {
+      "at_ms": 3292033,
+      "application": {
+        "revision": 60,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:37.319+00:00",
+      "memory": {
+        "internal_free": 29663,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13393184
+      }
+    },
+    {
+      "at_ms": 3293094,
+      "application": {
+        "revision": 60,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:38.384+00:00",
+      "memory": {
+        "internal_free": 28255,
+        "internal_min": 13676,
+        "dma_largest": 4352,
+        "psram_free": 13393184
+      }
+    },
+    {
+      "at_ms": 3294161,
+      "application": {
+        "revision": 62,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:39.441+00:00",
+      "memory": {
+        "internal_free": 30099,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3295224,
+      "application": {
+        "revision": 62,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:40.509+00:00",
+      "memory": {
+        "internal_free": 29995,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13387968
+      }
+    },
+    {
+      "at_ms": 3296281,
+      "application": {
+        "revision": 62,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:41.567+00:00",
+      "memory": {
+        "internal_free": 30099,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389624
+      }
+    },
+    {
+      "at_ms": 3297321,
+      "application": {
+        "revision": 62,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:42.615+00:00",
+      "memory": {
+        "internal_free": 30099,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389624
+      }
+    },
+    {
+      "at_ms": 3298483,
+      "application": {
+        "revision": 62,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:43.781+00:00",
+      "memory": {
+        "internal_free": 29267,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3299441,
+      "application": {
+        "revision": 63,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:44.724+00:00",
+      "memory": {
+        "internal_free": 27739,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3300545,
+      "application": {
+        "revision": 63,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:45.832+00:00",
+      "memory": {
+        "internal_free": 27023,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3301522,
+      "application": {
+        "revision": 63,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:46.819+00:00",
+      "memory": {
+        "internal_free": 28939,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3302552,
+      "application": {
+        "revision": 63,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:47.953+00:00",
+      "memory": {
+        "internal_free": 27511,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3303605,
+      "application": {
+        "revision": 63,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:49.012+00:00",
+      "memory": {
+        "internal_free": 31059,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3304551,
+      "application": {
+        "revision": 63,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:49.842+00:00",
+      "memory": {
+        "internal_free": 30555,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3305602,
+      "application": {
+        "revision": 63,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:50.893+00:00",
+      "memory": {
+        "internal_free": 30559,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3306661,
+      "application": {
+        "revision": 63,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:51.944+00:00",
+      "memory": {
+        "internal_free": 30527,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3307751,
+      "application": {
+        "revision": 63,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:53.047+00:00",
+      "memory": {
+        "internal_free": 28195,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3308826,
+      "application": {
+        "revision": 63,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:54.115+00:00",
+      "memory": {
+        "internal_free": 27671,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3309991,
+      "application": {
+        "revision": 63,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:55.390+00:00",
+      "memory": {
+        "internal_free": 28415,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3310941,
+      "application": {
+        "revision": 63,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:56.239+00:00",
+      "memory": {
+        "internal_free": 31111,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3312006,
+      "application": {
+        "revision": 63,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:57.292+00:00",
+      "memory": {
+        "internal_free": 28435,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3313051,
+      "application": {
+        "revision": 63,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:58.342+00:00",
+      "memory": {
+        "internal_free": 28823,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13385324
+      }
+    },
+    {
+      "at_ms": 3314116,
+      "application": {
+        "revision": 63,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:08:59.522+00:00",
+      "memory": {
+        "internal_free": 25395,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13385324
+      }
+    },
+    {
+      "at_ms": 3315196,
+      "application": {
+        "revision": 63,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:00.467+00:00",
+      "memory": {
+        "internal_free": 28315,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13385324
+      }
+    },
+    {
+      "at_ms": 3316236,
+      "application": {
+        "revision": 63,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:01.661+00:00",
+      "memory": {
+        "internal_free": 28663,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3317316,
+      "application": {
+        "revision": 63,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:02.602+00:00",
+      "memory": {
+        "internal_free": 31403,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3318352,
+      "application": {
+        "revision": 63,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:03.641+00:00",
+      "memory": {
+        "internal_free": 28967,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3319428,
+      "application": {
+        "revision": 64,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:04.723+00:00",
+      "memory": {
+        "internal_free": 30631,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3320486,
+      "application": {
+        "revision": 64,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:05.774+00:00",
+      "memory": {
+        "internal_free": 29711,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13387188
+      }
+    },
+    {
+      "at_ms": 3321556,
+      "application": {
+        "revision": 64,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:06.856+00:00",
+      "memory": {
+        "internal_free": 29967,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13387188
+      }
+    },
+    {
+      "at_ms": 3322633,
+      "application": {
+        "revision": 64,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:07.937+00:00",
+      "memory": {
+        "internal_free": 29135,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13387700
+      }
+    },
+    {
+      "at_ms": 3323711,
+      "application": {
+        "revision": 64,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:09.007+00:00",
+      "memory": {
+        "internal_free": 30631,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389624
+      }
+    },
+    {
+      "at_ms": 3324783,
+      "application": {
+        "revision": 64,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:10.075+00:00",
+      "memory": {
+        "internal_free": 30631,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3325831,
+      "application": {
+        "revision": 64,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:11.122+00:00",
+      "memory": {
+        "internal_free": 30631,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3326881,
+      "application": {
+        "revision": 64,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:12.187+00:00",
+      "memory": {
+        "internal_free": 30631,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13390008
+      }
+    },
+    {
+      "at_ms": 3327951,
+      "application": {
+        "revision": 64,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:13.249+00:00",
+      "memory": {
+        "internal_free": 30631,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389624
+      }
+    },
+    {
+      "at_ms": 3328991,
+      "application": {
+        "revision": 64,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:14.281+00:00",
+      "memory": {
+        "internal_free": 30631,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389624
+      }
+    },
+    {
+      "at_ms": 3330061,
+      "application": {
+        "revision": 64,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:15.359+00:00",
+      "memory": {
+        "internal_free": 30631,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3331124,
+      "application": {
+        "revision": 64,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:16.416+00:00",
+      "memory": {
+        "internal_free": 30543,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13387188
+      }
+    },
+    {
+      "at_ms": 3332194,
+      "application": {
+        "revision": 64,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:17.483+00:00",
+      "memory": {
+        "internal_free": 29095,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13389880
+      }
+    },
+    {
+      "at_ms": 3333241,
+      "application": {
+        "revision": 64,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:18.532+00:00",
+      "memory": {
+        "internal_free": 30631,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389624
+      }
+    },
+    {
+      "at_ms": 3334301,
+      "application": {
+        "revision": 64,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:19.588+00:00",
+      "memory": {
+        "internal_free": 29479,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3335361,
+      "application": {
+        "revision": 64,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:20.644+00:00",
+      "memory": {
+        "internal_free": 30631,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3336415,
+      "application": {
+        "revision": 64,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:21.713+00:00",
+      "memory": {
+        "internal_free": 29479,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3337474,
+      "application": {
+        "revision": 64,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:22.768+00:00",
+      "memory": {
+        "internal_free": 29223,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13389880
+      }
+    },
+    {
+      "at_ms": 3338616,
+      "application": {
+        "revision": 65,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:23.905+00:00",
+      "memory": {
+        "internal_free": 27491,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13390008
+      }
+    },
+    {
+      "at_ms": 3339792,
+      "application": {
+        "revision": 65,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:25.126+00:00",
+      "memory": {
+        "internal_free": 30851,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13390008
+      }
+    },
+    {
+      "at_ms": 3340561,
+      "application": {
+        "revision": 65,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:25.853+00:00",
+      "memory": {
+        "internal_free": 31363,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13390008
+      }
+    },
+    {
+      "at_ms": 3341601,
+      "application": {
+        "revision": 65,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:27.010+00:00",
+      "memory": {
+        "internal_free": 28827,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13390008
+      }
+    },
+    {
+      "at_ms": 3342688,
+      "application": {
+        "revision": 65,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:28.091+00:00",
+      "memory": {
+        "internal_free": 30275,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13390008
+      }
+    },
+    {
+      "at_ms": 3343829,
+      "application": {
+        "revision": 65,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:29.238+00:00",
+      "memory": {
+        "internal_free": 28831,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13388276
+      }
+    },
+    {
+      "at_ms": 3344829,
+      "application": {
+        "revision": 65,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:30.225+00:00",
+      "memory": {
+        "internal_free": 27827,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13388276
+      }
+    },
+    {
+      "at_ms": 3345817,
+      "application": {
+        "revision": 66,
+        "phase": "transitioning",
+        "value": null
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:31.109+00:00",
+      "memory": {
+        "internal_free": 27939,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13391036
+      }
+    },
+    {
+      "at_ms": 3346881,
+      "application": {
+        "revision": 66,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:32.177+00:00",
+      "memory": {
+        "internal_free": 28283,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13383400
+      }
+    },
+    {
+      "at_ms": 3347948,
+      "application": {
+        "revision": 66,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:33.247+00:00",
+      "memory": {
+        "internal_free": 28047,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13386092
+      }
+    },
+    {
+      "at_ms": 3349021,
+      "application": {
+        "revision": 66,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:34.316+00:00",
+      "memory": {
+        "internal_free": 27799,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13385836
+      }
+    },
+    {
+      "at_ms": 3350094,
+      "application": {
+        "revision": 66,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:35.392+00:00",
+      "memory": {
+        "internal_free": 27551,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13389112
+      }
+    },
+    {
+      "at_ms": 3351167,
+      "application": {
+        "revision": 66,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:36.460+00:00",
+      "memory": {
+        "internal_free": 30519,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13387188
+      }
+    },
+    {
+      "at_ms": 3352233,
+      "application": {
+        "revision": 66,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:37.533+00:00",
+      "memory": {
+        "internal_free": 30623,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13390008
+      }
+    },
+    {
+      "at_ms": 3353296,
+      "application": {
+        "revision": 67,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:38.703+00:00",
+      "memory": {
+        "internal_free": 27227,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389624
+      }
+    },
+    {
+      "at_ms": 3354385,
+      "application": {
+        "revision": 67,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:39.678+00:00",
+      "memory": {
+        "internal_free": 29795,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13389624
+      }
+    },
+    {
+      "at_ms": 3355489,
+      "application": {
+        "revision": 67,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:40.907+00:00",
+      "memory": {
+        "internal_free": 32175,
+        "internal_min": 13676,
+        "dma_largest": 8704,
+        "psram_free": 13389624
+      }
+    },
+    {
+      "at_ms": 3356471,
+      "application": {
+        "revision": 67,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:41.867+00:00",
+      "memory": {
+        "internal_free": 32167,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13389624
+      }
+    },
+    {
+      "at_ms": 3357561,
+      "application": {
+        "revision": 67,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:42.962+00:00",
+      "memory": {
+        "internal_free": 29531,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13389624
+      }
+    },
+    {
+      "at_ms": 3358615,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:43.911+00:00",
+      "memory": {
+        "internal_free": 32495,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3359683,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:44.970+00:00",
+      "memory": {
+        "internal_free": 29819,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3360736,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:46.036+00:00",
+      "memory": {
+        "internal_free": 30899,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3361813,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:47.111+00:00",
+      "memory": {
+        "internal_free": 29427,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3362871,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:48.162+00:00",
+      "memory": {
+        "internal_free": 28019,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3363961,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:49.248+00:00",
+      "memory": {
+        "internal_free": 30647,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3365001,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:50.294+00:00",
+      "memory": {
+        "internal_free": 32491,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3366097,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:51.386+00:00",
+      "memory": {
+        "internal_free": 31991,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3367151,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:52.438+00:00",
+      "memory": {
+        "internal_free": 29555,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3368202,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:53.498+00:00",
+      "memory": {
+        "internal_free": 28787,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3369251,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:54.541+00:00",
+      "memory": {
+        "internal_free": 30071,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3370348,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:55.712+00:00",
+      "memory": {
+        "internal_free": 30647,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3371356,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:56.642+00:00",
+      "memory": {
+        "internal_free": 31975,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3372391,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:57.685+00:00",
+      "memory": {
+        "internal_free": 29299,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3373421,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:58.715+00:00",
+      "memory": {
+        "internal_free": 29555,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3374509,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:09:59.798+00:00",
+      "memory": {
+        "internal_free": 36607,
+        "internal_min": 13676,
+        "dma_largest": 12288,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3375551,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:00.838+00:00",
+      "memory": {
+        "internal_free": 28535,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3376636,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:02.046+00:00",
+      "memory": {
+        "internal_free": 29811,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3377701,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:02.988+00:00",
+      "memory": {
+        "internal_free": 31975,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3378741,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:04.029+00:00",
+      "memory": {
+        "internal_free": 29815,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3379786,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:05.081+00:00",
+      "memory": {
+        "internal_free": 29195,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13393244
+      }
+    },
+    {
+      "at_ms": 3380861,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:06.147+00:00",
+      "memory": {
+        "internal_free": 26311,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13393244
+      }
+    },
+    {
+      "at_ms": 3381916,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:07.202+00:00",
+      "memory": {
+        "internal_free": 25799,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13393244
+      }
+    },
+    {
+      "at_ms": 3382971,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:08.374+00:00",
+      "memory": {
+        "internal_free": 25671,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13393244
+      }
+    },
+    {
+      "at_ms": 3384045,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:09.323+00:00",
+      "memory": {
+        "internal_free": 30071,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3385081,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:10.381+00:00",
+      "memory": {
+        "internal_free": 30071,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3386136,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:11.426+00:00",
+      "memory": {
+        "internal_free": 29555,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3387201,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:12.523+00:00",
+      "memory": {
+        "internal_free": 28275,
+        "internal_min": 13676,
+        "dma_largest": 4608,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3388271,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:13.570+00:00",
+      "memory": {
+        "internal_free": 28019,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3389376,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:14.684+00:00",
+      "memory": {
+        "internal_free": 28407,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3390346,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:15.640+00:00",
+      "memory": {
+        "internal_free": 32491,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3391401,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:16.691+00:00",
+      "memory": {
+        "internal_free": 29299,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3392441,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:17.735+00:00",
+      "memory": {
+        "internal_free": 30899,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3393573,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:18.870+00:00",
+      "memory": {
+        "internal_free": 31491,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3394521,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:19.813+00:00",
+      "memory": {
+        "internal_free": 28535,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3395571,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:20.864+00:00",
+      "memory": {
+        "internal_free": 29555,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3396656,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:21.947+00:00",
+      "memory": {
+        "internal_free": 31715,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3397751,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:23.049+00:00",
+      "memory": {
+        "internal_free": 29299,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3398811,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:24.104+00:00",
+      "memory": {
+        "internal_free": 31415,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3399908,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:25.308+00:00",
+      "memory": {
+        "internal_free": 28791,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3400961,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:26.253+00:00",
+      "memory": {
+        "internal_free": 28019,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3402043,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:27.340+00:00",
+      "memory": {
+        "internal_free": 29555,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3403121,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:28.410+00:00",
+      "memory": {
+        "internal_free": 31975,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3404176,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:29.473+00:00",
+      "memory": {
+        "internal_free": 29815,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3405231,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:30.528+00:00",
+      "memory": {
+        "internal_free": 30071,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3406296,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:31.693+00:00",
+      "memory": {
+        "internal_free": 31283,
+        "internal_min": 13676,
+        "dma_largest": 8192,
+        "psram_free": 13397032
+      }
+    },
+    {
+      "at_ms": 3407341,
+      "application": {
+        "revision": 68,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 21,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-25T15:10:32.633+00:00",
+      "memory": {
+        "internal_free": 28019,
+        "internal_min": 13676,
+        "dma_largest": 4096,
+        "psram_free": 13397032
+      }
+    }
+  ],
+  "internal_memory": {
+    "free_internal_bytes": 30387,
+    "minimum_internal_bytes": 13676,
+    "received_at": "2026-12-25T15:10:32.371+00:00",
+    "age_ms": 671
+  },
+  "heap_phases": [
+    {
+      "phase": "listening-ready",
+      "log_ms": 3263440,
+      "internal_free": 27103,
+      "internal_min": 13676,
+      "dma_largest": 4096,
+      "psram_free": 13390588
+    },
+    {
+      "phase": "listening-ready",
+      "log_ms": 3272050,
+      "internal_free": 27035,
+      "internal_min": 13676,
+      "dma_largest": 12288,
+      "psram_free": 13388664
+    },
+    {
+      "phase": "listening-ready",
+      "log_ms": 3283320,
+      "internal_free": 30067,
+      "internal_min": 13676,
+      "dma_largest": 4096,
+      "psram_free": 13388532
+    },
+    {
+      "phase": "listening-ready",
+      "log_ms": 3293970,
+      "internal_free": 26675,
+      "internal_min": 13676,
+      "dma_largest": 4096,
+      "psram_free": 13389176
+    },
+    {
+      "phase": "listening-ready",
+      "log_ms": 3318690,
+      "internal_free": 27555,
+      "internal_min": 13676,
+      "dma_largest": 4096,
+      "psram_free": 13388664
+    },
+    {
+      "phase": "listening-ready",
+      "log_ms": 3346100,
+      "internal_free": 30603,
+      "internal_min": 13676,
+      "dma_largest": 4096,
+      "psram_free": 13388532
+    }
+  ],
+  "display_errors": 0,
+  "completed_tiles": 11820,
+  "home_refresh_tiles": 0,
+  "resumed_frame": null,
+  "uncompleted_tiles": 0,
+  "skipped_tiles": 0,
+  "incomplete_timing_windows": 0,
+  "face_pipeline": [
+    {
+      "mode": "idle",
+      "log_ms": 3238270,
+      "metrics": {
+        "raster": {
+          "count": 125,
+          "mean_us": 9372,
+          "p50_us": 500,
+          "p95_us": 25000,
+          "max_us": 27316
+        },
+        "ready_queue": {
+          "count": 125,
+          "mean_us": 11975,
+          "p50_us": 15000,
+          "p95_us": 25000,
+          "max_us": 33253
+        },
+        "active_lcd_interval": {
+          "count": 51,
+          "mean_us": 42370,
+          "p50_us": 45000,
+          "p95_us": 63456,
+          "max_us": 63456
+        }
+      },
+      "quiet_frames": 71,
+      "first_frame_id": 56412,
+      "last_frame_id": 56536,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "idle",
+      "log_ms": 3243290,
+      "metrics": {
+        "raster": {
+          "count": 121,
+          "mean_us": 11513,
+          "p50_us": 10000,
+          "p95_us": 26331,
+          "max_us": 26331
+        },
+        "ready_queue": {
+          "count": 121,
+          "mean_us": 11986,
+          "p50_us": 15000,
+          "p95_us": 30000,
+          "max_us": 34028
+        },
+        "active_lcd_interval": {
+          "count": 64,
+          "mean_us": 41325,
+          "p50_us": 45000,
+          "p95_us": 65000,
+          "max_us": 65010
+        }
+      },
+      "quiet_frames": 54,
+      "first_frame_id": 56537,
+      "last_frame_id": 56657,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "idle",
+      "log_ms": 3248290,
+      "metrics": {
+        "raster": {
+          "count": 123,
+          "mean_us": 11047,
+          "p50_us": 10000,
+          "p95_us": 26709,
+          "max_us": 26709
+        },
+        "ready_queue": {
+          "count": 123,
+          "mean_us": 12217,
+          "p50_us": 10000,
+          "p95_us": 30000,
+          "max_us": 34868
+        },
+        "active_lcd_interval": {
+          "count": 60,
+          "mean_us": 41121,
+          "p50_us": 45000,
+          "p95_us": 65000,
+          "max_us": 70169
+        }
+      },
+      "quiet_frames": 62,
+      "first_frame_id": 56658,
+      "last_frame_id": 56780,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "idle",
+      "log_ms": 3253310,
+      "metrics": {
+        "raster": {
+          "count": 120,
+          "mean_us": 11605,
+          "p50_us": 10000,
+          "p95_us": 26664,
+          "max_us": 26664
+        },
+        "ready_queue": {
+          "count": 120,
+          "mean_us": 11173,
+          "p50_us": 10000,
+          "p95_us": 35000,
+          "max_us": 37581
+        },
+        "active_lcd_interval": {
+          "count": 60,
+          "mean_us": 43550,
+          "p50_us": 50000,
+          "p95_us": 70000,
+          "max_us": 83527
+        }
+      },
+      "quiet_frames": 57,
+      "first_frame_id": 56781,
+      "last_frame_id": 56900,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "idle",
+      "log_ms": 3258310,
+      "metrics": {
+        "raster": {
+          "count": 122,
+          "mean_us": 10838,
+          "p50_us": 10000,
+          "p95_us": 26391,
+          "max_us": 26391
+        },
+        "ready_queue": {
+          "count": 122,
+          "mean_us": 13877,
+          "p50_us": 15000,
+          "p95_us": 30000,
+          "max_us": 34475
+        },
+        "active_lcd_interval": {
+          "count": 61,
+          "mean_us": 40391,
+          "p50_us": 45000,
+          "p95_us": 65000,
+          "max_us": 70168
+        }
+      },
+      "quiet_frames": 61,
+      "first_frame_id": 56901,
+      "last_frame_id": 57022,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "other",
+      "log_ms": 3263310,
+      "metrics": {
+        "raster": {
+          "count": 15,
+          "mean_us": 11397,
+          "p50_us": 500,
+          "p95_us": 25964,
+          "max_us": 25964
+        },
+        "ready_queue": {
+          "count": 15,
+          "mean_us": 10638,
+          "p50_us": 10000,
+          "p95_us": 25295,
+          "max_us": 25295
+        },
+        "active_lcd_interval": {
+          "count": 5,
+          "mean_us": 40047,
+          "p50_us": 45000,
+          "p95_us": 63729,
+          "max_us": 63729
+        }
+      },
+      "quiet_frames": 9,
+      "first_frame_id": 57129,
+      "last_frame_id": 57143,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "idle",
+      "log_ms": 3263370,
+      "metrics": {
+        "raster": {
+          "count": 106,
+          "mean_us": 12237,
+          "p50_us": 15000,
+          "p95_us": 26405,
+          "max_us": 26405
+        },
+        "ready_queue": {
+          "count": 106,
+          "mean_us": 13408,
+          "p50_us": 15000,
+          "p95_us": 34207,
+          "max_us": 34207
+        },
+        "active_lcd_interval": {
+          "count": 57,
+          "mean_us": 42622,
+          "p50_us": 45000,
+          "p95_us": 70000,
+          "max_us": 80662
+        }
+      },
+      "quiet_frames": 46,
+      "first_frame_id": 57023,
+      "last_frame_id": 57128,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "other",
+      "log_ms": 3268360,
+      "metrics": {
+        "raster": {
+          "count": 3,
+          "mean_us": 8236,
+          "p50_us": 500,
+          "p95_us": 24640,
+          "max_us": 24640
+        },
+        "ready_queue": {
+          "count": 3,
+          "mean_us": 7691,
+          "p50_us": 9635,
+          "p95_us": 9635,
+          "max_us": 9635
+        }
+      },
+      "quiet_frames": 2,
+      "first_frame_id": 57144,
+      "last_frame_id": 57146,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "listening",
+      "log_ms": 3268430,
+      "metrics": {
+        "raster": {
+          "count": 48,
+          "mean_us": 18069,
+          "p50_us": 25000,
+          "p95_us": 35000,
+          "max_us": 37520
+        },
+        "ready_queue": {
+          "count": 48,
+          "mean_us": 13599,
+          "p50_us": 20000,
+          "p95_us": 20000,
+          "max_us": 23685
+        },
+        "active_lcd_interval": {
+          "count": 40,
+          "mean_us": 33924,
+          "p50_us": 40000,
+          "p95_us": 50000,
+          "max_us": 60005
+        }
+      },
+      "quiet_frames": 15,
+      "first_frame_id": 57147,
+      "last_frame_id": 57203,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "speaking",
+      "log_ms": 3268490,
+      "metrics": {
+        "raster": {
+          "count": 40,
+          "mean_us": 19767,
+          "p50_us": 25000,
+          "p95_us": 35000,
+          "max_us": 39597
+        },
+        "ready_queue": {
+          "count": 40,
+          "mean_us": 12992,
+          "p50_us": 15000,
+          "p95_us": 30000,
+          "max_us": 35430
+        },
+        "active_lcd_interval": {
+          "count": 33,
+          "mean_us": 38271,
+          "p50_us": 45000,
+          "p95_us": 65000,
+          "max_us": 68818
+        }
+      },
+      "quiet_frames": 10,
+      "first_frame_id": 57204,
+      "last_frame_id": 57259,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "transition",
+      "log_ms": 3268560,
+      "metrics": {
+        "raster": {
+          "count": 25,
+          "mean_us": 26191,
+          "p50_us": 25000,
+          "p95_us": 35000,
+          "max_us": 48422
+        },
+        "ready_queue": {
+          "count": 25,
+          "mean_us": 13871,
+          "p50_us": 15000,
+          "p95_us": 35000,
+          "max_us": 44553
+        },
+        "active_lcd_interval": {
+          "count": 23,
+          "mean_us": 42217,
+          "p50_us": 40000,
+          "p95_us": 70000,
+          "max_us": 90065
+        }
+      },
+      "quiet_frames": 3,
+      "first_frame_id": 57148,
+      "last_frame_id": 57232,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "listening",
+      "log_ms": 3273360,
+      "metrics": {
+        "raster": {
+          "count": 22,
+          "mean_us": 18467,
+          "p50_us": 25000,
+          "p95_us": 30000,
+          "max_us": 37491
+        },
+        "ready_queue": {
+          "count": 22,
+          "mean_us": 10304,
+          "p50_us": 15000,
+          "p95_us": 20000,
+          "max_us": 20122
+        },
+        "active_lcd_interval": {
+          "count": 19,
+          "mean_us": 32444,
+          "p50_us": 35000,
+          "p95_us": 43640,
+          "max_us": 43640
+        }
+      },
+      "quiet_frames": 7,
+      "first_frame_id": 57355,
+      "last_frame_id": 57376,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "speaking",
+      "log_ms": 3273410,
+      "metrics": {
+        "raster": {
+          "count": 79,
+          "mean_us": 16198,
+          "p50_us": 25000,
+          "p95_us": 40000,
+          "max_us": 41926
+        },
+        "ready_queue": {
+          "count": 79,
+          "mean_us": 11235,
+          "p50_us": 15000,
+          "p95_us": 25000,
+          "max_us": 33340
+        },
+        "active_lcd_interval": {
+          "count": 58,
+          "mean_us": 36386,
+          "p50_us": 35000,
+          "p95_us": 70000,
+          "max_us": 83505
+        }
+      },
+      "quiet_frames": 30,
+      "first_frame_id": 57260,
+      "last_frame_id": 57345,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "transition",
+      "log_ms": 3273460,
+      "metrics": {
+        "raster": {
+          "count": 16,
+          "mean_us": 24126,
+          "p50_us": 25000,
+          "p95_us": 30972,
+          "max_us": 30972
+        },
+        "ready_queue": {
+          "count": 16,
+          "mean_us": 18062,
+          "p50_us": 20000,
+          "p95_us": 39932,
+          "max_us": 39932
+        },
+        "active_lcd_interval": {
+          "count": 18,
+          "mean_us": 42995,
+          "p50_us": 45000,
+          "p95_us": 75001,
+          "max_us": 75001
+        }
+      },
+      "quiet_frames": 1,
+      "first_frame_id": 57273,
+      "last_frame_id": 57354,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "listening",
+      "log_ms": 3278470,
+      "metrics": {
+        "raster": {
+          "count": 74,
+          "mean_us": 21407,
+          "p50_us": 25000,
+          "p95_us": 38492,
+          "max_us": 38492
+        },
+        "ready_queue": {
+          "count": 74,
+          "mean_us": 10593,
+          "p50_us": 15000,
+          "p95_us": 19774,
+          "max_us": 19774
+        },
+        "active_lcd_interval": {
+          "count": 87,
+          "mean_us": 32715,
+          "p50_us": 35000,
+          "p95_us": 50000,
+          "max_us": 80016
+        }
+      },
+      "quiet_frames": 11,
+      "first_frame_id": 57377,
+      "last_frame_id": 57450,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "speaking",
+      "log_ms": 3278580,
+      "metrics": {
+        "raster": {
+          "count": 32,
+          "mean_us": 16140,
+          "p50_us": 25000,
+          "p95_us": 29600,
+          "max_us": 29600
+        },
+        "ready_queue": {
+          "count": 32,
+          "mean_us": 14989,
+          "p50_us": 15000,
+          "p95_us": 34907,
+          "max_us": 34907
+        },
+        "active_lcd_interval": {
+          "count": 30,
+          "mean_us": 33130,
+          "p50_us": 40000,
+          "p95_us": 64977,
+          "max_us": 64977
+        }
+      },
+      "quiet_frames": 9,
+      "first_frame_id": 57451,
+      "last_frame_id": 57491,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "transition",
+      "log_ms": 3278690,
+      "metrics": {
+        "raster": {
+          "count": 9,
+          "mean_us": 23204,
+          "p50_us": 24609,
+          "p95_us": 24609,
+          "max_us": 24609
+        },
+        "ready_queue": {
+          "count": 9,
+          "mean_us": 16030,
+          "p50_us": 15000,
+          "p95_us": 34971,
+          "max_us": 34971
+        },
+        "active_lcd_interval": {
+          "count": 7,
+          "mean_us": 45495,
+          "p50_us": 55000,
+          "p95_us": 64995,
+          "max_us": 64995
+        }
+      },
+      "quiet_frames": 1,
+      "first_frame_id": 57453,
+      "last_frame_id": 57461,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "speaking",
+      "log_ms": 3283410,
+      "metrics": {
+        "raster": {
+          "count": 93,
+          "mean_us": 17212,
+          "p50_us": 25000,
+          "p95_us": 35000,
+          "max_us": 35288
+        },
+        "ready_queue": {
+          "count": 93,
+          "mean_us": 14751,
+          "p50_us": 15000,
+          "p95_us": 35000,
+          "max_us": 39328
+        },
+        "active_lcd_interval": {
+          "count": 72,
+          "mean_us": 40265,
+          "p50_us": 45000,
+          "p95_us": 65000,
+          "max_us": 68487
+        }
+      },
+      "quiet_frames": 27,
+      "first_frame_id": 57492,
+      "last_frame_id": 57598,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "transition",
+      "log_ms": 3283460,
+      "metrics": {
+        "raster": {
+          "count": 16,
+          "mean_us": 26897,
+          "p50_us": 30000,
+          "p95_us": 46064,
+          "max_us": 46064
+        },
+        "ready_queue": {
+          "count": 16,
+          "mean_us": 22186,
+          "p50_us": 30000,
+          "p95_us": 38106,
+          "max_us": 38106
+        },
+        "active_lcd_interval": {
+          "count": 15,
+          "mean_us": 52552,
+          "p50_us": 60000,
+          "p95_us": 68220,
+          "max_us": 68220
+        }
+      },
+      "quiet_frames": 2,
+      "first_frame_id": 57494,
+      "last_frame_id": 57600,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "idle",
+      "log_ms": 3288420,
+      "metrics": {
+        "raster": {
+          "count": 80,
+          "mean_us": 21883,
+          "p50_us": 25000,
+          "p95_us": 26064,
+          "max_us": 26064
+        },
+        "ready_queue": {
+          "count": 80,
+          "mean_us": 13150,
+          "p50_us": 8000,
+          "p95_us": 35000,
+          "max_us": 36514
+        },
+        "active_lcd_interval": {
+          "count": 78,
+          "mean_us": 43057,
+          "p50_us": 50000,
+          "p95_us": 65000,
+          "max_us": 68468
+        }
+      },
+      "quiet_frames": 2,
+      "first_frame_id": 57634,
+      "last_frame_id": 57713,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "listening",
+      "log_ms": 3288480,
+      "metrics": {
+        "raster": {
+          "count": 18,
+          "mean_us": 28326,
+          "p50_us": 25000,
+          "p95_us": 41778,
+          "max_us": 41778
+        },
+        "ready_queue": {
+          "count": 18,
+          "mean_us": 13391,
+          "p50_us": 15000,
+          "p95_us": 24614,
+          "max_us": 24614
+        },
+        "active_lcd_interval": {
+          "count": 26,
+          "mean_us": 32308,
+          "p50_us": 40000,
+          "p95_us": 46446,
+          "max_us": 46446
+        }
+      },
+      "quiet_frames": 0,
+      "first_frame_id": 57607,
+      "last_frame_id": 57624,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "transition",
+      "log_ms": 3288540,
+      "metrics": {
+        "raster": {
+          "count": 15,
+          "mean_us": 23366,
+          "p50_us": 24658,
+          "p95_us": 24658,
+          "max_us": 24658
+        },
+        "ready_queue": {
+          "count": 15,
+          "mean_us": 15551,
+          "p50_us": 20000,
+          "p95_us": 34986,
+          "max_us": 34986
+        },
+        "active_lcd_interval": {
+          "count": 16,
+          "mean_us": 34944,
+          "p50_us": 35000,
+          "p95_us": 63507,
+          "max_us": 63507
+        }
+      },
+      "quiet_frames": 1,
+      "first_frame_id": 57601,
+      "last_frame_id": 57633,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "idle",
+      "log_ms": 3293420,
+      "metrics": {
+        "raster": {
+          "count": 99,
+          "mean_us": 21573,
+          "p50_us": 25000,
+          "p95_us": 29995,
+          "max_us": 29995
+        },
+        "ready_queue": {
+          "count": 99,
+          "mean_us": 13871,
+          "p50_us": 15000,
+          "p95_us": 39228,
+          "max_us": 39228
+        },
+        "active_lcd_interval": {
+          "count": 99,
+          "mean_us": 41804,
+          "p50_us": 50000,
+          "p95_us": 65000,
+          "max_us": 76589
+        }
+      },
+      "quiet_frames": 2,
+      "first_frame_id": 57714,
+      "last_frame_id": 57826,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "transition",
+      "log_ms": 3293470,
+      "metrics": {
+        "raster": {
+          "count": 14,
+          "mean_us": 25165,
+          "p50_us": 30000,
+          "p95_us": 30399,
+          "max_us": 30399
+        },
+        "ready_queue": {
+          "count": 14,
+          "mean_us": 26199,
+          "p50_us": 30000,
+          "p95_us": 33765,
+          "max_us": 33765
+        },
+        "active_lcd_interval": {
+          "count": 10,
+          "mean_us": 54800,
+          "p50_us": 55000,
+          "p95_us": 64895,
+          "max_us": 64895
+        }
+      },
+      "quiet_frames": 2,
+      "first_frame_id": 57755,
+      "last_frame_id": 57812,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "other",
+      "log_ms": 3298430,
+      "metrics": {
+        "raster": {
+          "count": 2,
+          "mean_us": 20922,
+          "p50_us": 20000,
+          "p95_us": 25015,
+          "max_us": 25015
+        },
+        "ready_queue": {
+          "count": 2,
+          "mean_us": 10615,
+          "p50_us": 8000,
+          "p95_us": 13299,
+          "max_us": 13299
+        },
+        "active_lcd_interval": {
+          "count": 1,
+          "mean_us": 51443,
+          "p50_us": 51443,
+          "p95_us": 51443,
+          "max_us": 51443
+        }
+      },
+      "quiet_frames": 0,
+      "first_frame_id": 57829,
+      "last_frame_id": 57839,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "idle",
+      "log_ms": 3298480,
+      "metrics": {
+        "raster": {
+          "count": 2,
+          "mean_us": 15380,
+          "p50_us": 15000,
+          "p95_us": 16350,
+          "max_us": 16350
+        },
+        "ready_queue": {
+          "count": 2,
+          "mean_us": 20668,
+          "p50_us": 20000,
+          "p95_us": 22900,
+          "max_us": 22900
+        },
+        "active_lcd_interval": {
+          "count": 2,
+          "mean_us": 52503,
+          "p50_us": 50000,
+          "p95_us": 58060,
+          "max_us": 58060
+        }
+      },
+      "quiet_frames": 0,
+      "first_frame_id": 57827,
+      "last_frame_id": 57828,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "listening",
+      "log_ms": 3298530,
+      "metrics": {
+        "raster": {
+          "count": 93,
+          "mean_us": 25140,
+          "p50_us": 25000,
+          "p95_us": 42882,
+          "max_us": 42882
+        },
+        "ready_queue": {
+          "count": 93,
+          "mean_us": 10252,
+          "p50_us": 15000,
+          "p95_us": 20000,
+          "max_us": 33907
+        },
+        "active_lcd_interval": {
+          "count": 110,
+          "mean_us": 33984,
+          "p50_us": 40000,
+          "p95_us": 55000,
+          "max_us": 64071
+        }
+      },
+      "quiet_frames": 7,
+      "first_frame_id": 57840,
+      "last_frame_id": 57941,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "transition",
+      "log_ms": 3298590,
+      "metrics": {
+        "raster": {
+          "count": 18,
+          "mean_us": 22967,
+          "p50_us": 25000,
+          "p95_us": 39429,
+          "max_us": 39429
+        },
+        "ready_queue": {
+          "count": 18,
+          "mean_us": 10526,
+          "p50_us": 15000,
+          "p95_us": 19357,
+          "max_us": 19357
+        },
+        "active_lcd_interval": {
+          "count": 19,
+          "mean_us": 36786,
+          "p50_us": 40000,
+          "p95_us": 53555,
+          "max_us": 53555
+        }
+      },
+      "quiet_frames": 2,
+      "first_frame_id": 57830,
+      "last_frame_id": 57850,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "listening",
+      "log_ms": 3303450,
+      "metrics": {
+        "raster": {
+          "count": 15,
+          "mean_us": 16781,
+          "p50_us": 25000,
+          "p95_us": 38817,
+          "max_us": 38817
+        },
+        "ready_queue": {
+          "count": 15,
+          "mean_us": 10887,
+          "p50_us": 15000,
+          "p95_us": 21972,
+          "max_us": 21972
+        },
+        "active_lcd_interval": {
+          "count": 14,
+          "mean_us": 32738,
+          "p50_us": 35000,
+          "p95_us": 45001,
+          "max_us": 45001
+        }
+      },
+      "quiet_frames": 7,
+      "first_frame_id": 57942,
+      "last_frame_id": 57956,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "speaking",
+      "log_ms": 3303510,
+      "metrics": {
+        "raster": {
+          "count": 72,
+          "mean_us": 16017,
+          "p50_us": 20000,
+          "p95_us": 35000,
+          "max_us": 83192
+        },
+        "ready_queue": {
+          "count": 72,
+          "mean_us": 13593,
+          "p50_us": 15000,
+          "p95_us": 30000,
+          "max_us": 38005
+        },
+        "active_lcd_interval": {
+          "count": 44,
+          "mean_us": 43693,
+          "p50_us": 50000,
+          "p95_us": 70000,
+          "max_us": 108510
+        }
+      },
+      "quiet_frames": 27,
+      "first_frame_id": 57957,
+      "last_frame_id": 58051,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "transition",
+      "log_ms": 3303580,
+      "metrics": {
+        "raster": {
+          "count": 23,
+          "mean_us": 25430,
+          "p50_us": 30000,
+          "p95_us": 32993,
+          "max_us": 32993
+        },
+        "ready_queue": {
+          "count": 23,
+          "mean_us": 19862,
+          "p50_us": 25000,
+          "p95_us": 35000,
+          "max_us": 42662
+        },
+        "active_lcd_interval": {
+          "count": 18,
+          "mean_us": 53024,
+          "p50_us": 60000,
+          "p95_us": 66478,
+          "max_us": 66478
+        }
+      },
+      "quiet_frames": 2,
+      "first_frame_id": 57958,
+      "last_frame_id": 58042,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "speaking",
+      "log_ms": 3308470,
+      "metrics": {
+        "raster": {
+          "count": 117,
+          "mean_us": 13615,
+          "p50_us": 15000,
+          "p95_us": 34975,
+          "max_us": 34975
+        },
+        "ready_queue": {
+          "count": 117,
+          "mean_us": 13520,
+          "p50_us": 15000,
+          "p95_us": 30000,
+          "max_us": 32020
+        },
+        "active_lcd_interval": {
+          "count": 87,
+          "mean_us": 37320,
+          "p50_us": 40000,
+          "p95_us": 70000,
+          "max_us": 70187
+        }
+      },
+      "quiet_frames": 48,
+      "first_frame_id": 58052,
+      "last_frame_id": 58168,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "speaking",
+      "log_ms": 3313470,
+      "metrics": {
+        "raster": {
+          "count": 121,
+          "mean_us": 11373,
+          "p50_us": 8000,
+          "p95_us": 35000,
+          "max_us": 35601
+        },
+        "ready_queue": {
+          "count": 121,
+          "mean_us": 11689,
+          "p50_us": 15000,
+          "p95_us": 30000,
+          "max_us": 33304
+        },
+        "active_lcd_interval": {
+          "count": 62,
+          "mean_us": 39057,
+          "p50_us": 45000,
+          "p95_us": 70000,
+          "max_us": 85051
+        }
+      },
+      "quiet_frames": 64,
+      "first_frame_id": 58169,
+      "last_frame_id": 58289,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "speaking",
+      "log_ms": 3318470,
+      "metrics": {
+        "raster": {
+          "count": 119,
+          "mean_us": 13872,
+          "p50_us": 15000,
+          "p95_us": 35000,
+          "max_us": 62074
+        },
+        "ready_queue": {
+          "count": 119,
+          "mean_us": 14098,
+          "p50_us": 15000,
+          "p95_us": 30000,
+          "max_us": 32105
+        },
+        "active_lcd_interval": {
+          "count": 92,
+          "mean_us": 34537,
+          "p50_us": 35000,
+          "p95_us": 65000,
+          "max_us": 66503
+        }
+      },
+      "quiet_frames": 55,
+      "first_frame_id": 58290,
+      "last_frame_id": 58408,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "listening",
+      "log_ms": 3323500,
+      "metrics": {
+        "raster": {
+          "count": 101,
+          "mean_us": 24941,
+          "p50_us": 25000,
+          "p95_us": 39741,
+          "max_us": 39741
+        },
+        "ready_queue": {
+          "count": 101,
+          "mean_us": 10658,
+          "p50_us": 15000,
+          "p95_us": 20000,
+          "max_us": 23310
+        },
+        "active_lcd_interval": {
+          "count": 136,
+          "mean_us": 32557,
+          "p50_us": 35000,
+          "p95_us": 50000,
+          "max_us": 54819
+        }
+      },
+      "quiet_frames": 0,
+      "first_frame_id": 58414,
+      "last_frame_id": 58522,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "speaking",
+      "log_ms": 3323530,
+      "metrics": {
+        "raster": {
+          "count": 5,
+          "mean_us": 38,
+          "p50_us": 52,
+          "p95_us": 52,
+          "max_us": 52
+        },
+        "ready_queue": {
+          "count": 5,
+          "mean_us": 8114,
+          "p50_us": 8000,
+          "p95_us": 14167,
+          "max_us": 14167
+        }
+      },
+      "quiet_frames": 5,
+      "first_frame_id": 58409,
+      "last_frame_id": 58413,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "transition",
+      "log_ms": 3323580,
+      "metrics": {
+        "raster": {
+          "count": 8,
+          "mean_us": 22843,
+          "p50_us": 24377,
+          "p95_us": 24377,
+          "max_us": 24377
+        },
+        "ready_queue": {
+          "count": 8,
+          "mean_us": 11149,
+          "p50_us": 15000,
+          "p95_us": 23379,
+          "max_us": 23379
+        },
+        "active_lcd_interval": {
+          "count": 10,
+          "mean_us": 31500,
+          "p50_us": 35000,
+          "p95_us": 43441,
+          "max_us": 43441
+        }
+      },
+      "quiet_frames": 1,
+      "first_frame_id": 58415,
+      "last_frame_id": 58422,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "listening",
+      "log_ms": 3328520,
+      "metrics": {
+        "raster": {
+          "count": 116,
+          "mean_us": 21944,
+          "p50_us": 25000,
+          "p95_us": 40000,
+          "max_us": 41428
+        },
+        "ready_queue": {
+          "count": 116,
+          "mean_us": 9123,
+          "p50_us": 8000,
+          "p95_us": 20000,
+          "max_us": 24386
+        },
+        "active_lcd_interval": {
+          "count": 127,
+          "mean_us": 32928,
+          "p50_us": 40000,
+          "p95_us": 50000,
+          "max_us": 65025
+        }
+      },
+      "quiet_frames": 20,
+      "first_frame_id": 58523,
+      "last_frame_id": 58638,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "listening",
+      "log_ms": 3333550,
+      "metrics": {
+        "raster": {
+          "count": 114,
+          "mean_us": 20629,
+          "p50_us": 25000,
+          "p95_us": 40000,
+          "max_us": 41314
+        },
+        "ready_queue": {
+          "count": 114,
+          "mean_us": 11148,
+          "p50_us": 15000,
+          "p95_us": 20000,
+          "max_us": 20510
+        },
+        "active_lcd_interval": {
+          "count": 120,
+          "mean_us": 33528,
+          "p50_us": 35000,
+          "p95_us": 50000,
+          "max_us": 73246
+        }
+      },
+      "quiet_frames": 28,
+      "first_frame_id": 58639,
+      "last_frame_id": 58752,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "listening",
+      "log_ms": 3338570,
+      "metrics": {
+        "raster": {
+          "count": 106,
+          "mean_us": 21030,
+          "p50_us": 25000,
+          "p95_us": 40000,
+          "max_us": 44029
+        },
+        "ready_queue": {
+          "count": 106,
+          "mean_us": 11405,
+          "p50_us": 15000,
+          "p95_us": 23315,
+          "max_us": 23315
+        },
+        "active_lcd_interval": {
+          "count": 115,
+          "mean_us": 32794,
+          "p50_us": 40000,
+          "p95_us": 50000,
+          "max_us": 62631
+        }
+      },
+      "quiet_frames": 21,
+      "first_frame_id": 58753,
+      "last_frame_id": 58858,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "speaking",
+      "log_ms": 3338640,
+      "metrics": {
+        "raster": {
+          "count": 1,
+          "mean_us": 24556,
+          "p50_us": 24556,
+          "p95_us": 24556,
+          "max_us": 24556
+        },
+        "ready_queue": {
+          "count": 1,
+          "mean_us": 2548,
+          "p50_us": 2548,
+          "p95_us": 2548,
+          "max_us": 2548
+        },
+        "active_lcd_interval": {
+          "count": 1,
+          "mean_us": 24997,
+          "p50_us": 24997,
+          "p95_us": 24997,
+          "max_us": 24997
+        }
+      },
+      "quiet_frames": 0,
+      "first_frame_id": 58868,
+      "last_frame_id": 58868,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "transition",
+      "log_ms": 3338700,
+      "metrics": {
+        "raster": {
+          "count": 9,
+          "mean_us": 22593,
+          "p50_us": 24840,
+          "p95_us": 24840,
+          "max_us": 24840
+        },
+        "ready_queue": {
+          "count": 9,
+          "mean_us": 11121,
+          "p50_us": 8000,
+          "p95_us": 29131,
+          "max_us": 29131
+        },
+        "active_lcd_interval": {
+          "count": 7,
+          "mean_us": 45000,
+          "p50_us": 60000,
+          "p95_us": 61520,
+          "max_us": 61520
+        }
+      },
+      "quiet_frames": 1,
+      "first_frame_id": 58859,
+      "last_frame_id": 58867,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "speaking",
+      "log_ms": 3343580,
+      "metrics": {
+        "raster": {
+          "count": 98,
+          "mean_us": 18268,
+          "p50_us": 25000,
+          "p95_us": 40000,
+          "max_us": 43439
+        },
+        "ready_queue": {
+          "count": 98,
+          "mean_us": 11063,
+          "p50_us": 10000,
+          "p95_us": 34649,
+          "max_us": 34649
+        },
+        "active_lcd_interval": {
+          "count": 70,
+          "mean_us": 39674,
+          "p50_us": 45000,
+          "p95_us": 70000,
+          "max_us": 72338
+        }
+      },
+      "quiet_frames": 34,
+      "first_frame_id": 58869,
+      "last_frame_id": 58979,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "transition",
+      "log_ms": 3343630,
+      "metrics": {
+        "raster": {
+          "count": 13,
+          "mean_us": 36022,
+          "p50_us": 40000,
+          "p95_us": 43010,
+          "max_us": 43010
+        },
+        "ready_queue": {
+          "count": 13,
+          "mean_us": 20400,
+          "p50_us": 20000,
+          "p95_us": 46360,
+          "max_us": 46360
+        },
+        "active_lcd_interval": {
+          "count": 10,
+          "mean_us": 61762,
+          "p50_us": 60000,
+          "p95_us": 74486,
+          "max_us": 74486
+        }
+      },
+      "quiet_frames": 1,
+      "first_frame_id": 58880,
+      "last_frame_id": 58929,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "listening",
+      "log_ms": 3348600,
+      "metrics": {
+        "raster": {
+          "count": 50,
+          "mean_us": 21494,
+          "p50_us": 25000,
+          "p95_us": 37585,
+          "max_us": 37585
+        },
+        "ready_queue": {
+          "count": 50,
+          "mean_us": 12396,
+          "p50_us": 15000,
+          "p95_us": 25000,
+          "max_us": 37030
+        },
+        "active_lcd_interval": {
+          "count": 56,
+          "mean_us": 33207,
+          "p50_us": 40000,
+          "p95_us": 50000,
+          "max_us": 62359
+        }
+      },
+      "quiet_frames": 8,
+      "first_frame_id": 59035,
+      "last_frame_id": 59093,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "speaking",
+      "log_ms": 3348650,
+      "metrics": {
+        "raster": {
+          "count": 55,
+          "mean_us": 24365,
+          "p50_us": 25000,
+          "p95_us": 34397,
+          "max_us": 34397
+        },
+        "ready_queue": {
+          "count": 55,
+          "mean_us": 12234,
+          "p50_us": 15000,
+          "p95_us": 35000,
+          "max_us": 36013
+        },
+        "active_lcd_interval": {
+          "count": 69,
+          "mean_us": 34948,
+          "p50_us": 45000,
+          "p95_us": 60000,
+          "max_us": 66465
+        }
+      },
+      "quiet_frames": 1,
+      "first_frame_id": 58980,
+      "last_frame_id": 59034,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "transition",
+      "log_ms": 3348700,
+      "metrics": {
+        "raster": {
+          "count": 9,
+          "mean_us": 22985,
+          "p50_us": 24916,
+          "p95_us": 24916,
+          "max_us": 24916
+        },
+        "ready_queue": {
+          "count": 9,
+          "mean_us": 13105,
+          "p50_us": 15000,
+          "p95_us": 19763,
+          "max_us": 19763
+        },
+        "active_lcd_interval": {
+          "count": 9,
+          "mean_us": 28888,
+          "p50_us": 35000,
+          "p95_us": 39989,
+          "max_us": 39989
+        }
+      },
+      "quiet_frames": 1,
+      "first_frame_id": 59036,
+      "last_frame_id": 59044,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "listening",
+      "log_ms": 3353650,
+      "metrics": {
+        "raster": {
+          "count": 105,
+          "mean_us": 23594,
+          "p50_us": 25000,
+          "p95_us": 40000,
+          "max_us": 40473
+        },
+        "ready_queue": {
+          "count": 105,
+          "mean_us": 9455,
+          "p50_us": 10000,
+          "p95_us": 22526,
+          "max_us": 22526
+        },
+        "active_lcd_interval": {
+          "count": 130,
+          "mean_us": 32724,
+          "p50_us": 35000,
+          "p95_us": 50000,
+          "max_us": 68896
+        }
+      },
+      "quiet_frames": 6,
+      "first_frame_id": 59094,
+      "last_frame_id": 59198,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "speaking",
+      "log_ms": 3353720,
+      "metrics": {
+        "raster": {
+          "count": 4,
+          "mean_us": 22585,
+          "p50_us": 24811,
+          "p95_us": 24811,
+          "max_us": 24811
+        },
+        "ready_queue": {
+          "count": 4,
+          "mean_us": 17881,
+          "p50_us": 10000,
+          "p95_us": 33827,
+          "max_us": 33827
+        },
+        "active_lcd_interval": {
+          "count": 4,
+          "mean_us": 42654,
+          "p50_us": 30000,
+          "p95_us": 64979,
+          "max_us": 64979
+        }
+      },
+      "quiet_frames": 0,
+      "first_frame_id": 59199,
+      "last_frame_id": 59211,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "transition",
+      "log_ms": 3353780,
+      "metrics": {
+        "raster": {
+          "count": 9,
+          "mean_us": 20359,
+          "p50_us": 24873,
+          "p95_us": 24873,
+          "max_us": 24873
+        },
+        "ready_queue": {
+          "count": 9,
+          "mean_us": 13370,
+          "p50_us": 15000,
+          "p95_us": 23344,
+          "max_us": 23344
+        },
+        "active_lcd_interval": {
+          "count": 7,
+          "mean_us": 37861,
+          "p50_us": 45000,
+          "p95_us": 59990,
+          "max_us": 59990
+        }
+      },
+      "quiet_frames": 1,
+      "first_frame_id": 59200,
+      "last_frame_id": 59208,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "idle",
+      "log_ms": 3358630,
+      "metrics": {
+        "raster": {
+          "count": 10,
+          "mean_us": 20521,
+          "p50_us": 25000,
+          "p95_us": 33202,
+          "max_us": 33202
+        },
+        "ready_queue": {
+          "count": 10,
+          "mean_us": 16764,
+          "p50_us": 20000,
+          "p95_us": 34460,
+          "max_us": 34460
+        },
+        "active_lcd_interval": {
+          "count": 4,
+          "mean_us": 48764,
+          "p50_us": 60000,
+          "p95_us": 65000,
+          "max_us": 65000
+        }
+      },
+      "quiet_frames": 4,
+      "first_frame_id": 59320,
+      "last_frame_id": 59329,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "speaking",
+      "log_ms": 3358680,
+      "metrics": {
+        "raster": {
+          "count": 90,
+          "mean_us": 18508,
+          "p50_us": 20000,
+          "p95_us": 35000,
+          "max_us": 45496
+        },
+        "ready_queue": {
+          "count": 90,
+          "mean_us": 12222,
+          "p50_us": 10000,
+          "p95_us": 30000,
+          "max_us": 34851
+        },
+        "active_lcd_interval": {
+          "count": 81,
+          "mean_us": 42783,
+          "p50_us": 45000,
+          "p95_us": 65000,
+          "max_us": 85053
+        }
+      },
+      "quiet_frames": 9,
+      "first_frame_id": 59212,
+      "last_frame_id": 59319,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "transition",
+      "log_ms": 3358730,
+      "metrics": {
+        "raster": {
+          "count": 18,
+          "mean_us": 23852,
+          "p50_us": 25000,
+          "p95_us": 36393,
+          "max_us": 36393
+        },
+        "ready_queue": {
+          "count": 18,
+          "mean_us": 12157,
+          "p50_us": 15000,
+          "p95_us": 29422,
+          "max_us": 29422
+        },
+        "active_lcd_interval": {
+          "count": 17,
+          "mean_us": 42292,
+          "p50_us": 50000,
+          "p95_us": 83005,
+          "max_us": 83005
+        }
+      },
+      "quiet_frames": 1,
+      "first_frame_id": 59218,
+      "last_frame_id": 59290,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "idle",
+      "log_ms": 3363630,
+      "metrics": {
+        "raster": {
+          "count": 124,
+          "mean_us": 9290,
+          "p50_us": 500,
+          "p95_us": 25000,
+          "max_us": 25854
+        },
+        "ready_queue": {
+          "count": 124,
+          "mean_us": 9920,
+          "p50_us": 10000,
+          "p95_us": 25000,
+          "max_us": 25997
+        },
+        "active_lcd_interval": {
+          "count": 55,
+          "mean_us": 39300,
+          "p50_us": 45000,
+          "p95_us": 65000,
+          "max_us": 65004
+        }
+      },
+      "quiet_frames": 69,
+      "first_frame_id": 59330,
+      "last_frame_id": 59453,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "idle",
+      "log_ms": 3368640,
+      "metrics": {
+        "raster": {
+          "count": 123,
+          "mean_us": 11950,
+          "p50_us": 10000,
+          "p95_us": 26132,
+          "max_us": 26132
+        },
+        "ready_queue": {
+          "count": 123,
+          "mean_us": 11788,
+          "p50_us": 10000,
+          "p95_us": 30000,
+          "max_us": 33921
+        },
+        "active_lcd_interval": {
+          "count": 67,
+          "mean_us": 41545,
+          "p50_us": 45000,
+          "p95_us": 70000,
+          "max_us": 91535
+        }
+      },
+      "quiet_frames": 53,
+      "first_frame_id": 59454,
+      "last_frame_id": 59576,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "idle",
+      "log_ms": 3373730,
+      "metrics": {
+        "raster": {
+          "count": 124,
+          "mean_us": 11008,
+          "p50_us": 10000,
+          "p95_us": 26467,
+          "max_us": 26467
+        },
+        "ready_queue": {
+          "count": 124,
+          "mean_us": 11067,
+          "p50_us": 10000,
+          "p95_us": 25000,
+          "max_us": 27222
+        },
+        "active_lcd_interval": {
+          "count": 59,
+          "mean_us": 41205,
+          "p50_us": 45000,
+          "p95_us": 70000,
+          "max_us": 80553
+        }
+      },
+      "quiet_frames": 62,
+      "first_frame_id": 59577,
+      "last_frame_id": 59700,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "idle",
+      "log_ms": 3378690,
+      "metrics": {
+        "raster": {
+          "count": 123,
+          "mean_us": 11571,
+          "p50_us": 10000,
+          "p95_us": 26575,
+          "max_us": 26575
+        },
+        "ready_queue": {
+          "count": 123,
+          "mean_us": 12829,
+          "p50_us": 15000,
+          "p95_us": 30000,
+          "max_us": 32588
+        },
+        "active_lcd_interval": {
+          "count": 63,
+          "mean_us": 41777,
+          "p50_us": 45000,
+          "p95_us": 68479,
+          "max_us": 68479
+        }
+      },
+      "quiet_frames": 58,
+      "first_frame_id": 59701,
+      "last_frame_id": 59823,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "idle",
+      "log_ms": 3383680,
+      "metrics": {
+        "raster": {
+          "count": 124,
+          "mean_us": 10709,
+          "p50_us": 10000,
+          "p95_us": 26182,
+          "max_us": 26182
+        },
+        "ready_queue": {
+          "count": 124,
+          "mean_us": 10118,
+          "p50_us": 10000,
+          "p95_us": 25000,
+          "max_us": 33710
+        },
+        "active_lcd_interval": {
+          "count": 60,
+          "mean_us": 39872,
+          "p50_us": 45000,
+          "p95_us": 65000,
+          "max_us": 67588
+        }
+      },
+      "quiet_frames": 62,
+      "first_frame_id": 59824,
+      "last_frame_id": 59947,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "idle",
+      "log_ms": 3388680,
+      "metrics": {
+        "raster": {
+          "count": 123,
+          "mean_us": 11362,
+          "p50_us": 10000,
+          "p95_us": 26714,
+          "max_us": 26714
+        },
+        "ready_queue": {
+          "count": 123,
+          "mean_us": 12508,
+          "p50_us": 15000,
+          "p95_us": 30000,
+          "max_us": 34886
+        },
+        "active_lcd_interval": {
+          "count": 60,
+          "mean_us": 42047,
+          "p50_us": 45000,
+          "p95_us": 65000,
+          "max_us": 71591
+        }
+      },
+      "quiet_frames": 60,
+      "first_frame_id": 59948,
+      "last_frame_id": 60070,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "idle",
+      "log_ms": 3393710,
+      "metrics": {
+        "raster": {
+          "count": 124,
+          "mean_us": 9452,
+          "p50_us": 500,
+          "p95_us": 26492,
+          "max_us": 26492
+        },
+        "ready_queue": {
+          "count": 124,
+          "mean_us": 12098,
+          "p50_us": 15000,
+          "p95_us": 30000,
+          "max_us": 32759
+        },
+        "active_lcd_interval": {
+          "count": 55,
+          "mean_us": 40727,
+          "p50_us": 50000,
+          "p95_us": 65000,
+          "max_us": 65010
+        }
+      },
+      "quiet_frames": 66,
+      "first_frame_id": 60071,
+      "last_frame_id": 60194,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "idle",
+      "log_ms": 3398730,
+      "metrics": {
+        "raster": {
+          "count": 124,
+          "mean_us": 12919,
+          "p50_us": 15000,
+          "p95_us": 26671,
+          "max_us": 26671
+        },
+        "ready_queue": {
+          "count": 124,
+          "mean_us": 11641,
+          "p50_us": 15000,
+          "p95_us": 25000,
+          "max_us": 31188
+        },
+        "active_lcd_interval": {
+          "count": 71,
+          "mean_us": 41506,
+          "p50_us": 45000,
+          "p95_us": 65000,
+          "max_us": 92642
+        }
+      },
+      "quiet_frames": 52,
+      "first_frame_id": 60195,
+      "last_frame_id": 60318,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    },
+    {
+      "mode": "idle",
+      "log_ms": 3403730,
+      "metrics": {
+        "raster": {
+          "count": 122,
+          "mean_us": 10711,
+          "p50_us": 500,
+          "p95_us": 26694,
+          "max_us": 26694
+        },
+        "ready_queue": {
+          "count": 122,
+          "mean_us": 11136,
+          "p50_us": 10000,
+          "p95_us": 30000,
+          "max_us": 34110
+        },
+        "active_lcd_interval": {
+          "count": 56,
+          "mean_us": 41841,
+          "p50_us": 50000,
+          "p95_us": 63885,
+          "max_us": 63885
+        }
+      },
+      "quiet_frames": 64,
+      "first_frame_id": 60319,
+      "last_frame_id": 60440,
+      "worker_stack_free_bytes": 3244,
+      "gfx_stack_free_bytes": 4472
+    }
+  ],
+  "face_frames": [
+    {
+      "log_ms": 3251390,
+      "frame_id": 56853,
+      "mode": "idle",
+      "cadence_us": 83527,
+      "raster_us": 25455,
+      "queue_us": 18689,
+      "promote_us": 2,
+      "damage_us": 140,
+      "compose_us": 4147,
+      "gfx_us": 34699,
+      "submit_us": 23489,
+      "wait_us": 6326,
+      "completed_tiles": 4,
+      "requested_tiles": 4,
+      "stack_free_bytes": 3244,
+      "ready_after_previous_us": 29849,
+      "ready_to_promote_us": 18689,
+      "promoted_to_damage_us": 140,
+      "ready_to_draw_us": 20007,
+      "draw_to_finished_us": 33671,
+      "draw_queue_us": 1178,
+      "gfx_ready_to_loop_us": 18644,
+      "gfx_lock_wait_us": 5,
+      "gfx_lock_to_timer_us": 3,
+      "gfx_timer_to_tick_us": 27,
+      "gfx_tick_to_promote_us": 10,
+      "promote_pass": 303612,
+      "draw_pass": 303612,
+      "promote_should_render": "yes",
+      "promote_to_render_us": 332,
+      "render_to_draw_us": 986,
+      "worker_start_after_previous_us": 4161,
+      "worker_wake_late_us": 47,
+      "worker_prepare_us": 209
+    },
+    {
+      "log_ms": 3259770,
+      "frame_id": 57056,
+      "mode": "idle",
+      "cadence_us": 80662,
+      "raster_us": 23292,
+      "queue_us": 21654,
+      "promote_us": 2,
+      "damage_us": 177,
+      "compose_us": 5152,
+      "gfx_us": 35283,
+      "submit_us": 6082,
+      "wait_us": 23996,
+      "completed_tiles": 4,
+      "requested_tiles": 4,
+      "stack_free_bytes": 3244,
+      "ready_after_previous_us": 23526,
+      "ready_to_promote_us": 21654,
+      "promoted_to_damage_us": 177,
+      "ready_to_draw_us": 22884,
+      "draw_to_finished_us": 34252,
+      "draw_queue_us": 1053,
+      "gfx_ready_to_loop_us": 21605,
+      "gfx_lock_wait_us": 5,
+      "gfx_lock_to_timer_us": 4,
+      "gfx_timer_to_tick_us": 31,
+      "gfx_tick_to_promote_us": 9,
+      "promote_pass": 304307,
+      "draw_pass": 304307,
+      "promote_should_render": "yes",
+      "promote_to_render_us": 362,
+      "render_to_draw_us": 868,
+      "worker_start_after_previous_us": 3,
+      "worker_wake_late_us": 53,
+      "worker_prepare_us": 203
+    },
+    {
+      "log_ms": 3267070,
+      "frame_id": 57230,
+      "mode": "transition",
+      "cadence_us": 90065,
+      "raster_us": 48422,
+      "queue_us": 18168,
+      "promote_us": 5,
+      "damage_us": 51,
+      "compose_us": 14876,
+      "gfx_us": 37668,
+      "submit_us": 20284,
+      "wait_us": 6849,
+      "completed_tiles": 6,
+      "requested_tiles": 6,
+      "stack_free_bytes": 3244,
+      "ready_after_previous_us": 34044,
+      "ready_to_promote_us": 18168,
+      "promoted_to_damage_us": 51,
+      "ready_to_draw_us": 20219,
+      "draw_to_finished_us": 35802,
+      "draw_queue_us": 2000,
+      "gfx_ready_to_loop_us": 18092,
+      "gfx_lock_wait_us": 12,
+      "gfx_lock_to_timer_us": 7,
+      "gfx_timer_to_tick_us": 41,
+      "gfx_tick_to_promote_us": 16,
+      "promote_pass": 304943,
+      "draw_pass": 304943,
+      "promote_should_render": "yes",
+      "promote_to_render_us": 266,
+      "render_to_draw_us": 1785,
+      "worker_start_after_previous_us": -14625,
+      "worker_wake_late_us": 40313,
+      "worker_prepare_us": 226
+    },
+    {
+      "log_ms": 3270710,
+      "frame_id": 57311,
+      "mode": "speaking",
+      "cadence_us": 83505,
+      "raster_us": 25779,
+      "queue_us": 15519,
+      "promote_us": 4,
+      "damage_us": 163,
+      "compose_us": 4300,
+      "gfx_us": 34676,
+      "submit_us": 5455,
+      "wait_us": 24466,
+      "completed_tiles": 4,
+      "requested_tiles": 4,
+      "stack_free_bytes": 3244,
+      "ready_after_previous_us": 33003,
+      "ready_to_promote_us": 15519,
+      "promoted_to_damage_us": 163,
+      "ready_to_draw_us": 16695,
+      "draw_to_finished_us": 33807,
+      "draw_queue_us": 1013,
+      "gfx_ready_to_loop_us": 15451,
+      "gfx_lock_wait_us": 10,
+      "gfx_lock_to_timer_us": 6,
+      "gfx_timer_to_tick_us": 40,
+      "gfx_tick_to_promote_us": 12,
+      "promote_pass": 305163,
+      "draw_pass": 305163,
+      "promote_should_render": "yes",
+      "promote_to_render_us": 353,
+      "render_to_draw_us": 823,
+      "worker_start_after_previous_us": 6910,
+      "worker_wake_late_us": 7270,
+      "worker_prepare_us": 282
+    },
+    {
+      "log_ms": 3275210,
+      "frame_id": 57417,
+      "mode": "listening",
+      "cadence_us": 80016,
+      "raster_us": 23308,
+      "queue_us": 6100,
+      "promote_us": 5,
+      "damage_us": 113,
+      "compose_us": 3831,
+      "gfx_us": 25962,
+      "submit_us": 5674,
+      "wait_us": 8997,
+      "completed_tiles": 5,
+      "requested_tiles": 5,
+      "stack_free_bytes": 3244,
+      "ready_after_previous_us": 47518,
+      "ready_to_promote_us": 6100,
+      "promoted_to_damage_us": 113,
+      "ready_to_draw_us": 7417,
+      "draw_to_finished_us": 25081,
+      "draw_queue_us": 1204,
+      "gfx_ready_to_loop_us": 6022,
+      "gfx_lock_wait_us": 12,
+      "gfx_lock_to_timer_us": 8,
+      "gfx_timer_to_tick_us": 43,
+      "gfx_tick_to_promote_us": 15,
+      "promote_pass": 305587,
+      "draw_pass": 305587,
+      "promote_should_render": "yes",
+      "promote_to_render_us": 485,
+      "render_to_draw_us": 832,
+      "worker_start_after_previous_us": -45548,
+      "worker_wake_late_us": 46,
+      "worker_prepare_us": 69734
+    },
+    {
+      "log_ms": 3300900,
+      "frame_id": 57994,
+      "mode": "speaking",
+      "cadence_us": 108510,
+      "raster_us": 83192,
+      "queue_us": 6842,
+      "promote_us": 4,
+      "damage_us": 105,
+      "compose_us": 29336,
+      "gfx_us": 44440,
+      "submit_us": 30843,
+      "wait_us": 7155,
+      "completed_tiles": 6,
+      "requested_tiles": 6,
+      "stack_free_bytes": 3244,
+      "ready_after_previous_us": 57034,
+      "ready_to_promote_us": 6842,
+      "promoted_to_damage_us": 105,
+      "ready_to_draw_us": 7743,
+      "draw_to_finished_us": 43733,
+      "draw_queue_us": 796,
+      "gfx_ready_to_loop_us": 6762,
+      "gfx_lock_wait_us": 10,
+      "gfx_lock_to_timer_us": 10,
+      "gfx_timer_to_tick_us": 48,
+      "gfx_tick_to_promote_us": 12,
+      "promote_pass": 307475,
+      "draw_pass": 307475,
+      "promote_should_render": "yes",
+      "promote_to_render_us": 241,
+      "render_to_draw_us": 660,
+      "worker_start_after_previous_us": -26393,
+      "worker_wake_late_us": 37,
+      "worker_prepare_us": 210
+    },
+    {
+      "log_ms": 3311750,
+      "frame_id": 58247,
+      "mode": "speaking",
+      "cadence_us": 85051,
+      "raster_us": 25024,
+      "queue_us": 15824,
+      "promote_us": 4,
+      "damage_us": 174,
+      "compose_us": 26225,
+      "gfx_us": 34638,
+      "submit_us": 26756,
+      "wait_us": 3152,
+      "completed_tiles": 4,
+      "requested_tiles": 4,
+      "stack_free_bytes": 3244,
+      "ready_after_previous_us": 34280,
+      "ready_to_promote_us": 15824,
+      "promoted_to_damage_us": 174,
+      "ready_to_draw_us": 17022,
+      "draw_to_finished_us": 33749,
+      "draw_queue_us": 1024,
+      "gfx_ready_to_loop_us": 15764,
+      "gfx_lock_wait_us": 8,
+      "gfx_lock_to_timer_us": 5,
+      "gfx_timer_to_tick_us": 36,
+      "gfx_tick_to_promote_us": 11,
+      "promote_pass": 308292,
+      "draw_pass": 308292,
+      "promote_should_render": "yes",
+      "promote_to_render_us": 364,
+      "render_to_draw_us": 834,
+      "worker_start_after_previous_us": 8990,
+      "worker_wake_late_us": 53,
+      "worker_prepare_us": 230
+    },
+    {
+      "log_ms": 3354730,
+      "frame_id": 59236,
+      "mode": "speaking",
+      "cadence_us": 85053,
+      "raster_us": 14194,
+      "queue_us": 5951,
+      "promote_us": 1,
+      "damage_us": 41,
+      "compose_us": 1566,
+      "gfx_us": 34875,
+      "submit_us": 25159,
+      "wait_us": 4560,
+      "completed_tiles": 4,
+      "requested_tiles": 4,
+      "stack_free_bytes": 3244,
+      "ready_after_previous_us": -15671,
+      "ready_to_promote_us": 5951,
+      "promoted_to_damage_us": 41,
+      "ready_to_draw_us": 66351,
+      "draw_to_finished_us": 34373,
+      "draw_queue_us": 60359,
+      "gfx_ready_to_loop_us": 5914,
+      "gfx_lock_wait_us": 5,
+      "gfx_lock_to_timer_us": 5,
+      "gfx_timer_to_tick_us": 19,
+      "gfx_tick_to_promote_us": 8,
+      "promote_pass": 312102,
+      "draw_pass": 312107,
+      "promote_should_render": "yes",
+      "promote_to_render_us": 59947,
+      "render_to_draw_us": 453,
+      "worker_start_after_previous_us": -30173,
+      "worker_wake_late_us": 1566,
+      "worker_prepare_us": 286
+    },
+    {
+      "log_ms": 3356770,
+      "frame_id": 59285,
+      "mode": "transition",
+      "cadence_us": 83005,
+      "raster_us": 19074,
+      "queue_us": 19642,
+      "promote_us": 5,
+      "damage_us": 107,
+      "compose_us": 1914,
+      "gfx_us": 34414,
+      "submit_us": 4107,
+      "wait_us": 27373,
+      "completed_tiles": 4,
+      "requested_tiles": 4,
+      "stack_free_bytes": 3244,
+      "ready_after_previous_us": 28890,
+      "ready_to_promote_us": 19642,
+      "promoted_to_damage_us": 107,
+      "ready_to_draw_us": 20215,
+      "draw_to_finished_us": 33900,
+      "draw_queue_us": 466,
+      "gfx_ready_to_loop_us": 19590,
+      "gfx_lock_wait_us": 7,
+      "gfx_lock_to_timer_us": 3,
+      "gfx_timer_to_tick_us": 30,
+      "gfx_tick_to_promote_us": 12,
+      "promote_pass": 312263,
+      "draw_pass": 312263,
+      "promote_should_render": "yes",
+      "promote_to_render_us": 233,
+      "render_to_draw_us": 340,
+      "worker_start_after_previous_us": 9576,
+      "worker_wake_late_us": 52,
+      "worker_prepare_us": 225
+    },
+    {
+      "log_ms": 3366390,
+      "frame_id": 59518,
+      "mode": "idle",
+      "cadence_us": 91535,
+      "raster_us": 24861,
+      "queue_us": 12011,
+      "promote_us": 1,
+      "damage_us": 76,
+      "compose_us": 2806,
+      "gfx_us": 36370,
+      "submit_us": 25119,
+      "wait_us": 7557,
+      "completed_tiles": 4,
+      "requested_tiles": 4,
+      "stack_free_bytes": 3244,
+      "ready_after_previous_us": 42991,
+      "ready_to_promote_us": 12011,
+      "promoted_to_damage_us": 76,
+      "ready_to_draw_us": 12599,
+      "draw_to_finished_us": 35945,
+      "draw_queue_us": 512,
+      "gfx_ready_to_loop_us": 11970,
+      "gfx_lock_wait_us": 5,
+      "gfx_lock_to_timer_us": 4,
+      "gfx_timer_to_tick_us": 27,
+      "gfx_tick_to_promote_us": 5,
+      "promote_pass": 313054,
+      "draw_pass": 313054,
+      "promote_should_render": "yes",
+      "promote_to_render_us": 200,
+      "render_to_draw_us": 388,
+      "worker_start_after_previous_us": 17887,
+      "worker_wake_late_us": 49,
+      "worker_prepare_us": 222
+    },
+    {
+      "log_ms": 3372830,
+      "frame_id": 59679,
+      "mode": "idle",
+      "cadence_us": 80553,
+      "raster_us": 23601,
+      "queue_us": 21882,
+      "promote_us": 3,
+      "damage_us": 171,
+      "compose_us": 4401,
+      "gfx_us": 34754,
+      "submit_us": 5405,
+      "wait_us": 24507,
+      "completed_tiles": 4,
+      "requested_tiles": 4,
+      "stack_free_bytes": 3244,
+      "ready_after_previous_us": 23827,
+      "ready_to_promote_us": 21882,
+      "promoted_to_damage_us": 171,
+      "ready_to_draw_us": 23052,
+      "draw_to_finished_us": 33674,
+      "draw_queue_us": 999,
+      "gfx_ready_to_loop_us": 21831,
+      "gfx_lock_wait_us": 5,
+      "gfx_lock_to_timer_us": 4,
+      "gfx_timer_to_tick_us": 30,
+      "gfx_tick_to_promote_us": 12,
+      "promote_pass": 313588,
+      "draw_pass": 313588,
+      "promote_should_render": "yes",
+      "promote_to_render_us": 351,
+      "render_to_draw_us": 819,
+      "worker_start_after_previous_us": 4,
+      "worker_wake_late_us": 53,
+      "worker_prepare_us": 207
+    },
+    {
+      "log_ms": 3398300,
+      "frame_id": 60307,
+      "mode": "idle",
+      "cadence_us": 92642,
+      "raster_us": 23207,
+      "queue_us": 7277,
+      "promote_us": 3,
+      "damage_us": 77,
+      "compose_us": 3169,
+      "gfx_us": 37315,
+      "submit_us": 6024,
+      "wait_us": 28337,
+      "completed_tiles": 4,
+      "requested_tiles": 4,
+      "stack_free_bytes": 3244,
+      "ready_after_previous_us": 47843,
+      "ready_to_promote_us": 7277,
+      "promoted_to_damage_us": 77,
+      "ready_to_draw_us": 8004,
+      "draw_to_finished_us": 36795,
+      "draw_queue_us": 650,
+      "gfx_ready_to_loop_us": 7233,
+      "gfx_lock_wait_us": 5,
+      "gfx_lock_to_timer_us": 4,
+      "gfx_timer_to_tick_us": 27,
+      "gfx_tick_to_promote_us": 8,
+      "promote_pass": 315696,
+      "draw_pass": 315696,
+      "promote_should_render": "yes",
+      "promote_to_render_us": 237,
+      "render_to_draw_us": 490,
+      "worker_start_after_previous_us": 24387,
+      "worker_wake_late_us": 51,
+      "worker_prepare_us": 226
+    }
+  ],
+  "reply_audio": [
+    {
+      "log_ms": 3271910,
+      "received": 84,
+      "rejected": 0,
+      "decoded": 84,
+      "decode_errors": 0,
+      "written": 84,
+      "first_write_ms": 1138,
+      "max_receive_gap_ms": 149,
+      "max_decode_wait_ms": 13,
+      "max_decode_ms": 23,
+      "max_pcm_wait_ms": 288,
+      "max_write_gap_ms": 2,
+      "max_write_ms": 68,
+      "empty_pcm_with_input": 0,
+      "empty_pcm_without_input": 0,
+      "first_receive_ms": 970,
+      "prebuffer_ms": 94,
+      "start_frames": 5,
+      "missing_frames": 0,
+      "concealed_frames": 0
+    },
+    {
+      "log_ms": 3283250,
+      "received": 79,
+      "rejected": 0,
+      "decoded": 79,
+      "decode_errors": 0,
+      "written": 79,
+      "first_write_ms": 1923,
+      "max_receive_gap_ms": 93,
+      "max_decode_wait_ms": 33,
+      "max_decode_ms": 36,
+      "max_pcm_wait_ms": 167,
+      "max_write_gap_ms": 0,
+      "max_write_ms": 62,
+      "empty_pcm_with_input": 0,
+      "empty_pcm_without_input": 0,
+      "first_receive_ms": 1797,
+      "prebuffer_ms": 107,
+      "start_frames": 5,
+      "missing_frames": 0,
+      "concealed_frames": 0
+    },
+    {
+      "log_ms": 3318570,
+      "received": 304,
+      "rejected": 0,
+      "decoded": 304,
+      "decode_errors": 0,
+      "written": 304,
+      "first_write_ms": 1098,
+      "max_receive_gap_ms": 277,
+      "max_decode_wait_ms": 25,
+      "max_decode_ms": 13,
+      "max_pcm_wait_ms": 307,
+      "max_write_gap_ms": 0,
+      "max_write_ms": 107,
+      "empty_pcm_with_input": 0,
+      "empty_pcm_without_input": 0,
+      "first_receive_ms": 945,
+      "prebuffer_ms": 128,
+      "start_frames": 4,
+      "missing_frames": 2,
+      "concealed_frames": 2
+    },
+    {
+      "log_ms": 3345960,
+      "received": 112,
+      "rejected": 0,
+      "decoded": 112,
+      "decode_errors": 0,
+      "written": 112,
+      "first_write_ms": 1039,
+      "max_receive_gap_ms": 199,
+      "max_decode_wait_ms": 16,
+      "max_decode_ms": 19,
+      "max_pcm_wait_ms": 265,
+      "max_write_gap_ms": 0,
+      "max_write_ms": 70,
+      "empty_pcm_with_input": 0,
+      "empty_pcm_without_input": 0,
+      "first_receive_ms": 865,
+      "prebuffer_ms": 134,
+      "start_frames": 4,
+      "missing_frames": 2,
+      "concealed_frames": 2
+    }
+  ],
+  "touch": null,
+  "connection_error": null,
+  "notes": [],
+  "log": "<local-path-redacted>"
+}

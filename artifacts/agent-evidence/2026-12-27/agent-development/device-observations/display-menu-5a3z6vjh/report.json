@@ -1,0 +1,297 @@
+{
+  "schema": "deskbot.display_menu_observation/v1",
+  "result": "observed",
+  "recorded_at": "2026-12-21T08:34:34+00:00",
+  "port": "COM4",
+  "app_elf_sha256": "79d893d6e0aa3be328417734942371fdb079d3338a2c5e84051114970b543734",
+  "device_id": "device-redacted",
+  "boot_id": "boot-10dc1035c99c9062db3b130a08aaba4a",
+  "samples": [
+    {
+      "at_ms": 143546,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-21T08:34:24.032+00:00",
+      "memory": null
+    },
+    {
+      "at_ms": 144611,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-21T08:34:25.101+00:00",
+      "memory": null
+    },
+    {
+      "at_ms": 145666,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-21T08:34:26.165+00:00",
+      "memory": null
+    },
+    {
+      "at_ms": 146731,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-21T08:34:27.227+00:00",
+      "memory": null
+    },
+    {
+      "at_ms": 147766,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-21T08:34:28.259+00:00",
+      "memory": null
+    },
+    {
+      "at_ms": 148821,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-21T08:34:29.308+00:00",
+      "memory": null
+    },
+    {
+      "at_ms": 149861,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-21T08:34:30.355+00:00",
+      "memory": null
+    },
+    {
+      "at_ms": 150931,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-21T08:34:31.422+00:00",
+      "memory": null
+    },
+    {
+      "at_ms": 151981,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-21T08:34:32.469+00:00",
+      "memory": null
+    },
+    {
+      "at_ms": 153041,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-21T08:34:33.533+00:00",
+      "memory": null
+    }
+  ],
+  "internal_memory": {
+    "free_internal_bytes": 35775,
+    "minimum_internal_bytes": 18292,
+    "received_at": "2026-12-21T08:34:29.524+00:00",
+    "age_ms": 5078
+  },
+  "heap_phases": [],
+  "display_errors": 0,
+  "completed_tiles": 615,
+  "home_refresh_tiles": 0,
+  "resumed_frame": null,
+  "uncompleted_tiles": 0,
+  "skipped_tiles": 0,
+  "incomplete_timing_windows": 0,
+  "face_pipeline": [
+    {
+      "mode": "idle",
+      "log_ms": 145979,
+      "metrics": {
+        "raster": {
+          "count": 113,
+          "mean_us": 11012,
+          "p50_us": 8000,
+          "p95_us": 30000,
+          "max_us": 35078
+        },
+        "ready_queue": {
+          "count": 113,
+          "mean_us": 12322,
+          "p50_us": 15000,
+          "p95_us": 29657,
+          "max_us": 29657
+        },
+        "active_lcd_interval": {
+          "count": 53,
+          "mean_us": 48612,
+          "p50_us": 60000,
+          "p95_us": 75000,
+          "max_us": 79998
+        }
+      },
+      "quiet_frames": 57,
+      "first_frame_id": 2992,
+      "last_frame_id": 3104,
+      "worker_stack_free_bytes": 3356,
+      "gfx_stack_free_bytes": 4680
+    },
+    {
+      "mode": "idle",
+      "log_ms": 150999,
+      "metrics": {
+        "raster": {
+          "count": 116,
+          "mean_us": 11189,
+          "p50_us": 10000,
+          "p95_us": 30000,
+          "max_us": 35182
+        },
+        "ready_queue": {
+          "count": 116,
+          "mean_us": 12830,
+          "p50_us": 15000,
+          "p95_us": 30000,
+          "max_us": 30337
+        },
+        "active_lcd_interval": {
+          "count": 54,
+          "mean_us": 45881,
+          "p50_us": 55000,
+          "p95_us": 70000,
+          "max_us": 76621
+        }
+      },
+      "quiet_frames": 59,
+      "first_frame_id": 3105,
+      "last_frame_id": 3220,
+      "worker_stack_free_bytes": 3356,
+      "gfx_stack_free_bytes": 4680
+    }
+  ],
+  "face_frames": [],
+  "reply_audio": [],
+  "touch": null,
+  "connection_error": null,
+  "notes": [],
+  "log": "<local-path-redacted>"
+}

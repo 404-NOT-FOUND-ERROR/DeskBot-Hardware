@@ -1,0 +1,60 @@
+{
+  "app_elf_sha256": "1bd44a2d9688ec6c2c8e1b60ed0ce473420fd51d8b7be190a9cd989529e92dcc",
+  "boot_id": "boot-686cb8e73a7b2cd92ca2484319dbedaa",
+  "phase": "done",
+  "cue_s": [
+    6,
+    11
+  ],
+  "attempts": [
+    {
+      "round": 1,
+      "condition": "near_hand",
+      "status": "completed",
+      "confirmed": false,
+      "report": "tmp/agent-development/sensor-observations/csi-near_hand-ohseg4ju/report.json"
+    },
+    {
+      "round": 1,
+      "condition": "near_hand",
+      "status": "completed",
+      "confirmed": true,
+      "report": "tmp/agent-development/sensor-observations/csi-near_hand-yge7vwka/report.json"
+    },
+    {
+      "round": 2,
+      "condition": "near_hand",
+      "status": "completed",
+      "confirmed": true,
+      "report": "tmp/agent-development/sensor-observations/csi-near_hand-kmk_vy98/report.json"
+    },
+    {
+      "round": 3,
+      "condition": "near_hand",
+      "status": "completed",
+      "confirmed": true,
+      "report": "tmp/agent-development/sensor-observations/csi-near_hand-ca8u8rl_/report.json"
+    },
+    {
+      "round": 4,
+      "condition": "pass",
+      "status": "completed",
+      "confirmed": true,
+      "report": "tmp/agent-development/sensor-observations/csi-pass-42qk18c4/report.json"
+    },
+    {
+      "round": 5,
+      "condition": "pass",
+      "status": "completed",
+      "confirmed": true,
+      "report": "tmp/agent-development/sensor-observations/csi-pass-k55oh3ug/report.json"
+    },
+    {
+      "round": 6,
+      "condition": "pass",
+      "status": "completed",
+      "confirmed": true,
+      "report": "tmp/agent-development/sensor-observations/csi-pass-pvs4nyl4/report.json"
+    }
+  ]
+}

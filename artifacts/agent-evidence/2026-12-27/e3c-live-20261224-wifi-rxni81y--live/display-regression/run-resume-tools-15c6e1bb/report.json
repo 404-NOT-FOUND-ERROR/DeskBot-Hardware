@@ -1,0 +1,281 @@
+{
+  "schema": "deskbot.display_menu_install_check/v1",
+  "plan_id": "be013c97ce45271f0adb7508901ae2928c426c5831cfcb4c67e77c7ab8e780d8",
+  "suite": "tools",
+  "port": "COM4",
+  "device_id": "device-redacted",
+  "app_elf_sha256": "d36e1b9134d3df47c5522a8701763d9135876388c55d68b64e1ec618f30f8e6e",
+  "install_boot_id": "boot-f394668edf396ecc2b610749ce351687",
+  "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+  "steps": [
+    {
+      "step": "menu-open",
+      "result": "observed",
+      "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "menu-open/report.json"
+    },
+    {
+      "step": "muyu-tap",
+      "result": "observed",
+      "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "muyu-tap/report.json"
+    },
+    {
+      "step": "memo-open",
+      "result": "observed",
+      "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "memo-open/report.json",
+      "first_open_memory": {
+        "before": {
+          "phase": "memo-widgets-before",
+          "log_ms": 315760,
+          "internal_free": 30323,
+          "internal_min": 13676,
+          "dma_largest": 4096,
+          "psram_free": 13451792
+        },
+        "after": {
+          "phase": "memo-widgets-after",
+          "log_ms": 315790,
+          "internal_free": 30323,
+          "internal_min": 13676,
+          "dma_largest": 4096,
+          "psram_free": 13441872
+        }
+      },
+      "missing_memory_phases": []
+    },
+    {
+      "step": "alarm-open",
+      "result": "observed",
+      "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "alarm-open/report.json",
+      "first_open_memory": {
+        "before": {
+          "phase": "alarm-widgets-before",
+          "log_ms": 325830,
+          "internal_free": 33339,
+          "internal_min": 13676,
+          "dma_largest": 12288,
+          "psram_free": 13441828
+        },
+        "after": {
+          "phase": "alarm-widgets-after",
+          "log_ms": 325870,
+          "internal_free": 33303,
+          "internal_min": 13676,
+          "dma_largest": 12288,
+          "psram_free": 13435396
+        }
+      },
+      "missing_memory_phases": []
+    },
+    {
+      "step": "timer-open",
+      "result": "observed",
+      "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "timer-open/report.json",
+      "first_open_memory": {
+        "before": {
+          "phase": "timer-widgets-before",
+          "log_ms": 335760,
+          "internal_free": 29735,
+          "internal_min": 13676,
+          "dma_largest": 4096,
+          "psram_free": 13435356
+        },
+        "after": {
+          "phase": "timer-widgets-after",
+          "log_ms": 335800,
+          "internal_free": 29735,
+          "internal_min": 13676,
+          "dma_largest": 4096,
+          "psram_free": 13428832
+        }
+      },
+      "missing_memory_phases": []
+    },
+    {
+      "step": "timer-back",
+      "result": "observed",
+      "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "timer-back/report.json"
+    },
+    {
+      "step": "alarm-back",
+      "result": "observed",
+      "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "alarm-back/report.json"
+    },
+    {
+      "step": "memo-back",
+      "result": "observed",
+      "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "memo-back/report.json"
+    },
+    {
+      "step": "menu-back",
+      "result": "observed",
+      "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "menu-back/report.json",
+      "resumed_frame": {
+        "completed_px": 129600,
+        "requested_px": 129600,
+        "completed_tiles": 6,
+        "requested_tiles": 6,
+        "skipped_tiles": 0
+      }
+    },
+    {
+      "step": "start-listening",
+      "result": "observed",
+      "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+      "samples": 3,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "start-listening/report.json"
+    },
+    {
+      "step": "listening-menu-open",
+      "result": "observed",
+      "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+      "samples": 6,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "listening-menu-open/report.json"
+    },
+    {
+      "step": "listening-menu-back",
+      "result": "observed",
+      "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "listening-menu-back/report.json"
+    },
+    {
+      "step": "return-idle",
+      "result": "observed",
+      "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "return-idle/report.json"
+    },
+    {
+      "step": "timer-test",
+      "result": "observed",
+      "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+      "samples": 59,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "timer-test/report.json",
+      "first_open_memory": {
+        "before": {
+          "phase": "reminder-widgets-before",
+          "log_ms": 486230,
+          "internal_free": 30679,
+          "internal_min": 13676,
+          "dma_largest": 8192,
+          "psram_free": 13425464
+        },
+        "after": {
+          "phase": "reminder-widgets-after",
+          "log_ms": 486240,
+          "internal_free": 30679,
+          "internal_min": 13676,
+          "dma_largest": 8192,
+          "psram_free": 13421872
+        }
+      },
+      "missing_memory_phases": []
+    },
+    {
+      "step": "reminder-stop",
+      "result": "observed",
+      "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "reminder-stop/report.json",
+      "resumed_frame": {
+        "completed_px": 129600,
+        "requested_px": 129600,
+        "completed_tiles": 6,
+        "requested_tiles": 6,
+        "skipped_tiles": 0
+      }
+    },
+    {
+      "step": "reminder-return-idle",
+      "result": "already_idle",
+      "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+      "samples": 1,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "reminder-return-idle/report.json"
+    }
+  ],
+  "result": "passed",
+  "started_at": "2026-12-25T14:18:31+00:00",
+  "finished_at": "2026-12-25T15:00:00+00:00",
+  "provenance": {
+    "method": "same-boot report assembly from preserved successful step captures",
+    "sources": [
+      {
+        "report": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-na7ga6jf/report.json",
+        "sha256": "eb6a8df26d9dadd07c41b1c6d489ebd1b8812e9777a4392e509bba1369c98cf4",
+        "steps_reused": [
+          "menu-open",
+          "muyu-tap",
+          "memo-open",
+          "alarm-open",
+          "timer-open",
+          "timer-back",
+          "alarm-back",
+          "memo-back",
+          "menu-back",
+          "start-listening",
+          "listening-menu-open",
+          "listening-menu-back",
+          "return-idle",
+          "timer-test",
+          "reminder-stop"
+        ]
+      },
+      {
+        "report": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-0rzrqmzf/report.json",
+        "sha256": "43b5eecb0fbebe0ed38025ef3f829ff55c6a64361ab6cb998af711a517727390",
+        "step_reused": "reminder-return-idle",
+        "result": "already_idle"
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "deskbot.sensor_lab/v1",
+  "status": "imu_init_failed",
+  "mode": "imu",
+  "label": "rest",
+  "port": "COM4",
+  "device_id": "device-redacted",
+  "boot_id": "boot-3f8d8535e412cd465456fb94f3799662",
+  "app_elf_sha256": "0d642486eae9a0a6736397d877b8aff34e3da66b5270d698260fed65342f086e",
+  "expected_app_elf_sha256": "0d642486eae9a0a6736397d877b8aff34e3da66b5270d698260fed65342f086e",
+  "receipt": {
+    "schema": "deskbot.studio_session/v1",
+    "message_type": "session",
+    "request_id": "sensor-a1b285623fe646bfb74a5cf9b65f19e4",
+    "target_id": "device-redacted",
+    "boot_id": "boot-3f8d8535e412cd465456fb94f3799662",
+    "sequence": 79,
+    "session_id": "session-3f8d8535e412cd465456fb94f3799662-6",
+    "state": "ready",
+    "reason": "sensor_started",
+    "at_ms": 164761,
+    "lease_ms": 30000,
+    "controls_available": false
+  },
+  "begin": {
+    "duration_ms": 18000,
+    "internal_free": 24379,
+    "dma_largest": 4096,
+    "log_ms": 164950
+  },
+  "probe": [
+    {
+      "address": 104,
+      "chip": 36
+    }
+  ],
+  "end": {
+    "samples": 0,
+    "errors": 0,
+    "dropped": 0,
+    "internal_free": 26047,
+    "dma_largest": 4096,
+    "log_ms": 165320,
+    "reason": "imu_init_failed"
+  },
+  "samples": [],
+  "summary": {
+    "count": 0
+  },
+  "invalid_sensor_lines": 0,
+  "display": {
+    "samples": [
+      {
+        "at_ms": 163723,
+        "application": {
+          "revision": 6,
+          "phase": "settled",
+          "value": "idle"
+        },
+        "page": {
+          "revision": 3,
+          "phase": "settled",
+          "value": "home"
+        },
+        "player": {
+          "revision": 1,
+          "state": "initialized"
+        },
+        "sleep": "unknown",
+        "received_at": "2026-12-19T08:28:19.265+00:00",
+        "memory": {
+          "internal_free": 25019,
+          "internal_min": 18292,
+          "dma_largest": 4096,
+          "psram_free": 13448528
+        }
+      },
+      {
+        "at_ms": 165831,
+        "application": {
+          "revision": 6,
+          "phase": "settled",
+          "value": "idle"
+        },
+        "page": {
+          "revision": 3,
+          "phase": "settled",
+          "value": "home"
+        },
+        "player": {
+          "revision": 1,
+          "state": "initialized"
+        },
+        "sleep": "unknown",
+        "received_at": "2026-12-19T08:28:21.367+00:00",
+        "memory": {
+          "internal_free": 28619,
+          "internal_min": 14192,
+          "dma_largest": 4096,
+          "psram_free": 13452316
+        }
+      }
+    ],
+    "errors": 0,
+    "uncompleted_tiles": 0,
+    "face_frames": [],
+    "reply_audio": []
+  },
+  "connection_error": null,
+  "notes": []
+}

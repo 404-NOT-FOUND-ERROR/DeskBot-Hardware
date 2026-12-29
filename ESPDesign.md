@@ -107,6 +107,20 @@ python scripts/idf-build.py verify --run <构建编号>
 
 `doctor` 核对工具链、芯片和依赖，`build` 记录本次编译的输入和产物，`inspect` 从首个可定位的错误及前后文开始。上下文不足时按本轮编号和关键词检索，原始日志留在运行目录。并行构建和交付时使用本轮编号。
 
+干净检出与本机沿用同一份构建依赖。`tests/requirements-agent-toolchain.txt` 固定 C++ 与 WebAssembly 检查使用的 Zig 版本。GitHub 的 Windows 作业把 ESP-IDF 与工具放在独立运行目录，通过 `offline-ci` 回环配对执行预检、构建和产物核对；不会连接或写入桌宠。构建日志、任务阶段、App、ELF 与分区表一起归档，便于 Agent 从本轮输入继续排查。
+
+```mermaid
+flowchart LR
+    A[干净检出] --> B[固定构建依赖]
+    B --> C[Linux 模块与浏览器检查]
+    B --> D[Windows N32R16 预检]
+    D --> E[offline-ci 回环构建]
+    C --> F[测试与契约报告]
+    E --> G[App、ELF 与分区核对]
+    F --> H[CI 归档]
+    G --> H
+```
+
 交互指南用 `scripts/build_log.py` 对样例构建日志执行同一诊断器。示例用于说明摘要选择第一条错误，再检索相关上下文的工作方式。每轮交付依据真实构建报告和日志判断。
 
 记录现有报告中的 `profile`、`idf_revision`、`app_elf_sha256`、`artifacts` 与 `app_headroom_bytes`，按改动补读实际组件和生成记录。App 镜像用于回读比对，App ELF 用于和设备 HELLO 对齐。 [构建器](scripts/idf-build.py)
@@ -119,9 +133,28 @@ python scripts/idf-build.py verify --run <构建编号>
 
 ## 自动化检查与设备回执
 
-GitHub Actions 运行模块专项、原生核对、浏览器预览、规范和汇总工具检查。Windows 作业安装固定 ESP-IDF 与工具，通过同一任务入口构建 `offline-ci`，并上传产物和记录。装机后用 USB 查询页面、会话、内存或送屏状态，诊断构建可走触控入口执行固定动作。按设备、开机和请求编号核对回执，现场查看画面、听回复及观察动作。 [CI 定义](.github/workflows/host-checks.yml) · [设备观察](docs/display-menu-device.md)
+GitHub Actions 运行模块专项、原生核对、浏览器预览、规范和汇总工具检查。Linux 与 Windows 共用固定的 Agent 构建依赖；Windows 作业安装固定 ESP-IDF 与工具，通过同一任务入口构建 `offline-ci`，并在成功或失败后上传报告和产物。装机后用 USB 查询页面、会话、内存或送屏状态，诊断构建可走触控入口执行固定动作。按设备、开机和请求编号核对回执，现场查看画面、听回复及观察动作。 [CI 定义](.github/workflows/host-checks.yml) · [设备观察](docs/display-menu-device.md)
 
 指南与当前登记的浏览器任务共用[运行时入口](scripts/browser-runtime.cjs)，优先显式配置，复用现有 Playwright 和浏览器。依赖缺失时返回设置线索，检查过程保持已有安装不变。 [环境用法](DEVELOPMENT.md#从规范生成预览)
+
+历史页面与装机记录按当时输入和回执保留。源码继续演进时，用新的来源审查记录串起旧报告与当前版本；历史验收内容保持原样，当前构建从新一轮报告判断。12 月 27 日来源记录覆盖 11 月 29 日发布以来的主线变更，旧报告没有重写。
+
+```mermaid
+flowchart LR
+    A[历史报告与来源摘要] --> B[对照当前源码]
+    B --> C{来源是否变化}
+    C -->|没有| D[保留原摘要]
+    C -->|有| E[登记前后摘要与变更说明]
+    D --> F[当前来源快照]
+    E --> F
+    F --> G[当前模块回归]
+    A --> H[按原输入重放历史记录]
+    H --> J[归档脱敏回执与摘要]
+    G --> I[CI 汇总当前结果与历史复现]
+    J --> I
+```
+
+更新来源记录使用 `python scripts/build-publication-20261227.py`。历史文档引用的本机运行回执由 `python scripts/publish-local-evidence.py --check` 核对，副本在发布前清除设备唯一标识、本机路径和网络地址，同时保留来源摘要与副本摘要。完整发布检查使用 `python scripts/check-publication.py`，复核报告来源、历史证据、链接、文件和隐私边界。历史现场记录保持原样，当前模块结果与早期回执分开查看。
 
 追踪单触、三连触开聊或侧向转头时，可用 `daily-interaction trace --scenario <场景>` 查看事件、状态所有者与实际实现。用 `--log`、`--app` 回放同一次触发，按 `--step` 只读取需要的一环。报告保留装机身份、原始日志摘要、行号和首个待查步骤。关联依据采用单次触发窗口，C61 按角度与日志顺序核对，使用独立时钟。现场画面、声音和实际转动在对应步骤补录。 [事件回放](artifacts/esp-design/index.html#interaction-trace) · [采集方法](docs/voice-gaze-turn.md#跨模块事件回放)
 

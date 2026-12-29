@@ -1,0 +1,274 @@
+{
+  "schema": "deskbot.display_menu_observation/v1",
+  "result": "observed",
+  "recorded_at": "2026-12-20T11:50:23+00:00",
+  "port": "COM4",
+  "app_elf_sha256": "79d41ce1c50879db76dda6ea722085ba56730545e6ff9190bbc509150c2c3e3e",
+  "device_id": "device-redacted",
+  "boot_id": "boot-06cf126fc4a2b86f12ce92ce575cf33d",
+  "samples": [
+    {
+      "at_ms": 474901,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-20T11:50:16.662+00:00",
+      "memory": null
+    },
+    {
+      "at_ms": 475991,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-20T11:50:17.752+00:00",
+      "memory": null
+    },
+    {
+      "at_ms": 477091,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-20T11:50:18.852+00:00",
+      "memory": null
+    },
+    {
+      "at_ms": 478101,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-20T11:50:19.862+00:00",
+      "memory": null
+    },
+    {
+      "at_ms": 479091,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-20T11:50:20.851+00:00",
+      "memory": null
+    },
+    {
+      "at_ms": 480091,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-20T11:50:21.852+00:00",
+      "memory": null
+    },
+    {
+      "at_ms": 481191,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-20T11:50:22.952+00:00",
+      "memory": null
+    }
+  ],
+  "internal_memory": {
+    "free_internal_bytes": 39175,
+    "minimum_internal_bytes": 22216,
+    "received_at": "2026-12-20T11:50:21.705+00:00",
+    "age_ms": 2077
+  },
+  "heap_phases": [],
+  "display_errors": 0,
+  "completed_tiles": 816,
+  "home_refresh_tiles": 0,
+  "resumed_frame": null,
+  "uncompleted_tiles": 0,
+  "skipped_tiles": 0,
+  "incomplete_timing_windows": 0,
+  "face_pipeline": [
+    {
+      "mode": "idle",
+      "log_ms": 476729,
+      "metrics": {
+        "raster": {
+          "count": 115,
+          "mean_us": 10380,
+          "p50_us": 10000,
+          "p95_us": 30000,
+          "max_us": 32719
+        },
+        "ready_queue": {
+          "count": 115,
+          "mean_us": 11211,
+          "p50_us": 15000,
+          "p95_us": 30000,
+          "max_us": 35306
+        },
+        "active_lcd_interval": {
+          "count": 53,
+          "mean_us": 47009,
+          "p50_us": 55000,
+          "p95_us": 72566,
+          "max_us": 72566
+        }
+      },
+      "quiet_frames": 59,
+      "first_frame_id": 10520,
+      "last_frame_id": 10634,
+      "worker_stack_free_bytes": 3324,
+      "gfx_stack_free_bytes": 4616
+    },
+    {
+      "mode": "idle",
+      "log_ms": 481749,
+      "metrics": {
+        "raster": {
+          "count": 116,
+          "mean_us": 11552,
+          "p50_us": 10000,
+          "p95_us": 30000,
+          "max_us": 37963
+        },
+        "ready_queue": {
+          "count": 116,
+          "mean_us": 11008,
+          "p50_us": 15000,
+          "p95_us": 30000,
+          "max_us": 34840
+        },
+        "active_lcd_interval": {
+          "count": 61,
+          "mean_us": 46900,
+          "p50_us": 55000,
+          "p95_us": 75000,
+          "max_us": 83950
+        }
+      },
+      "quiet_frames": 52,
+      "first_frame_id": 10635,
+      "last_frame_id": 10750,
+      "worker_stack_free_bytes": 3324,
+      "gfx_stack_free_bytes": 4616
+    }
+  ],
+  "face_frames": [
+    {
+      "log_ms": 481289,
+      "frame_id": 10739,
+      "mode": "idle",
+      "cadence_us": 83950,
+      "raster_us": 34790,
+      "queue_us": 14185,
+      "promote_us": 3,
+      "damage_us": 128,
+      "compose_us": 4514,
+      "gfx_us": 35211,
+      "submit_us": 5568,
+      "wait_us": 24777,
+      "completed_tiles": 4,
+      "requested_tiles": 4,
+      "stack_free_bytes": 3324,
+      "ready_after_previous_us": 34287,
+      "ready_to_promote_us": 14185,
+      "promoted_to_damage_us": 128,
+      "ready_to_draw_us": 15337,
+      "draw_to_finished_us": 34326,
+      "draw_queue_us": 1024,
+      "gfx_ready_to_loop_us": 14140,
+      "gfx_lock_wait_us": 6,
+      "gfx_lock_to_timer_us": 6,
+      "gfx_timer_to_tick_us": 24,
+      "gfx_tick_to_promote_us": 9,
+      "promote_pass": 38850,
+      "draw_pass": 38850,
+      "promote_should_render": "yes",
+      "promote_to_render_us": 301,
+      "render_to_draw_us": 851,
+      "worker_start_after_previous_us": -653,
+      "worker_wake_late_us": 50,
+      "worker_prepare_us": 131
+    }
+  ],
+  "reply_audio": [],
+  "touch": null,
+  "connection_error": null,
+  "notes": [],
+  "log": "<local-path-redacted>"
+}

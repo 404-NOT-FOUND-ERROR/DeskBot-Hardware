@@ -1,0 +1,24 @@
+{
+  "schema": "deskbot.csi_layout_repeat/v1",
+  "distance_to_desk_m": 2,
+  "distance_basis": "owner_estimate",
+  "owner_initial_position": "between the phone hotspot and the deskbot",
+  "hotspot_side": null,
+  "body_port": "COM4",
+  "rounds": [
+    "quiet",
+    "pass",
+    "seated",
+    "quiet",
+    "pass",
+    "seated",
+    "quiet",
+    "pass",
+    "seated"
+  ],
+  "action_window_ms": [
+    6000,
+    11000
+  ],
+  "capture_duration_ms": 18000
+}

@@ -90,6 +90,6 @@ python scripts/dev-module.py daily-interaction trace --scenario voice-turn --log
 | 记录 | 结果 |
 | --- | --- |
 | 主人此前的实机观察 | 从桌宠侧边说话时，看到眼睛转向说话的一侧。对应的固件与开机身份待补录，眼睛与底座动作的先后留给同轮实测。 |
-| 电脑左右声道回放 | 两轮小智均完成播放并回到聆听，串口无方向事件。 [回放报告](../tmp/agent-development/device-observations/voice-gaze-replay-sc28w6t7/report.json) · [原对话记录](../tmp/agent-development/device-observations/voice-turn-directional-pi7u_t4w/directional-retest.json) |
-| 另一轮对话回放 | 记录到 90° 正前方输出和对应角度调用。 [回放报告](../tmp/agent-development/device-observations/voice-gaze-replay-cte62n2a/report.json) |
-| COM4 装机只读采集 | HELLO 确认为 `build-io2g5g46`，跟踪器输出 97.5°，落在正前方区间。左右实体声源与实际动作顺序待验收。 [现场报告](../tmp/agent-development/device-observations/voice-gaze-capture-4uha1fdm/report.json) · [构建记录](baseline-status.md) |
+| 电脑左右声道回放 | 两轮小智均完成播放并回到聆听，串口无方向事件。 [回放报告](../artifacts/agent-evidence/2026-12-27/agent-development/device-observations/voice-gaze-replay-sc28w6t7/report.json) · [原对话记录](../artifacts/agent-evidence/2026-12-27/agent-development/device-observations/voice-turn-directional-pi7u_t4w/directional-retest.json) |
+| 另一轮对话回放 | 记录到 90° 正前方输出和对应角度调用。 [回放报告](../artifacts/agent-evidence/2026-12-27/agent-development/device-observations/voice-gaze-replay-cte62n2a/report.json) |
+| COM4 装机只读采集 | HELLO 确认为 `build-io2g5g46`，跟踪器输出 97.5°，落在正前方区间。左右实体声源与实际动作顺序待验收。 [现场报告](../artifacts/agent-evidence/2026-12-27/agent-development/device-observations/voice-gaze-capture-4uha1fdm/report.json) · [构建记录](baseline-status.md) |

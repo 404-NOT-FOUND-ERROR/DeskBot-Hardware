@@ -1,0 +1,251 @@
+{
+  "schema": "deskbot.sensor_lab/v1",
+  "status": "completed",
+  "mode": "peer",
+  "label": "alone",
+  "port": "COM17",
+  "device_id": "device-redacted",
+  "boot_id": "boot-b20c7b21ea0a49b3b1b50bd847317aee",
+  "app_elf_sha256": "79d893d6e0aa3be328417734942371fdb079d3338a2c5e84051114970b543734",
+  "expected_app_elf_sha256": "79d893d6e0aa3be328417734942371fdb079d3338a2c5e84051114970b543734",
+  "receipt": {
+    "schema": "deskbot.studio_session/v1",
+    "message_type": "session",
+    "request_id": "sensor-76b8ee20bc6f4dd7a9fb892dc1299512",
+    "target_id": "device-redacted",
+    "boot_id": "boot-b20c7b21ea0a49b3b1b50bd847317aee",
+    "sequence": 3,
+    "session_id": "session-b20c7b21ea0a49b3b1b50bd847317aee-1",
+    "state": "ready",
+    "reason": "sensor_started",
+    "at_ms": 194733,
+    "lease_ms": 30000,
+    "controls_available": false
+  },
+  "begin": {
+    "duration_ms": 7000,
+    "internal_free": 33859,
+    "dma_largest": 6912,
+    "log_ms": 194920
+  },
+  "probe": [],
+  "end": {
+    "samples": 0,
+    "errors": 0,
+    "dropped": 0,
+    "internal_free": 35787,
+    "dma_largest": 6912,
+    "log_ms": 202020,
+    "reason": "completed"
+  },
+  "samples": [],
+  "stages": [
+    {
+      "stage": "channel",
+      "status": 11,
+      "log_ms": 194960
+    },
+    {
+      "stage": "local",
+      "status": 737546267,
+      "log_ms": 194970
+    },
+    {
+      "stage": "init",
+      "status": 0,
+      "log_ms": 194980
+    },
+    {
+      "stage": "radio",
+      "status": 0,
+      "log_ms": 194990
+    },
+    {
+      "stage": "stop",
+      "status": 0,
+      "log_ms": 202020
+    }
+  ],
+  "transfer": {
+    "numbered": false,
+    "live_rows": 0,
+    "replay_rows": 0,
+    "recovered_rows": 0,
+    "missing_sequences": [],
+    "dropped_console_lines": 0
+  },
+  "summary": {
+    "count": 0
+  },
+  "invalid_sensor_lines": 0,
+  "display": {
+    "samples": [
+      {
+        "at_ms": 193683,
+        "application": {
+          "revision": 3,
+          "phase": "settled",
+          "value": "idle"
+        },
+        "page": {
+          "revision": 1,
+          "phase": "settled",
+          "value": "home"
+        },
+        "player": {
+          "revision": 1,
+          "state": "initialized"
+        },
+        "sleep": "unknown",
+        "received_at": "2026-12-20T09:30:27.266+00:00",
+        "memory": null
+      },
+      {
+        "at_ms": 195774,
+        "application": {
+          "revision": 3,
+          "phase": "settled",
+          "value": "idle"
+        },
+        "page": {
+          "revision": 1,
+          "phase": "settled",
+          "value": "home"
+        },
+        "player": {
+          "revision": 1,
+          "state": "initialized"
+        },
+        "sleep": "unknown",
+        "received_at": "2026-12-20T09:30:29.355+00:00",
+        "memory": null
+      },
+      {
+        "at_ms": 196813,
+        "application": {
+          "revision": 3,
+          "phase": "settled",
+          "value": "idle"
+        },
+        "page": {
+          "revision": 1,
+          "phase": "settled",
+          "value": "home"
+        },
+        "player": {
+          "revision": 1,
+          "state": "initialized"
+        },
+        "sleep": "unknown",
+        "received_at": "2026-12-20T09:30:30.396+00:00",
+        "memory": null
+      },
+      {
+        "at_ms": 197868,
+        "application": {
+          "revision": 3,
+          "phase": "settled",
+          "value": "idle"
+        },
+        "page": {
+          "revision": 1,
+          "phase": "settled",
+          "value": "home"
+        },
+        "player": {
+          "revision": 1,
+          "state": "initialized"
+        },
+        "sleep": "unknown",
+        "received_at": "2026-12-20T09:30:31.452+00:00",
+        "memory": null
+      },
+      {
+        "at_ms": 198913,
+        "application": {
+          "revision": 3,
+          "phase": "settled",
+          "value": "idle"
+        },
+        "page": {
+          "revision": 1,
+          "phase": "settled",
+          "value": "home"
+        },
+        "player": {
+          "revision": 1,
+          "state": "initialized"
+        },
+        "sleep": "unknown",
+        "received_at": "2026-12-20T09:30:32.494+00:00",
+        "memory": null
+      },
+      {
+        "at_ms": 199953,
+        "application": {
+          "revision": 3,
+          "phase": "settled",
+          "value": "idle"
+        },
+        "page": {
+          "revision": 1,
+          "phase": "settled",
+          "value": "home"
+        },
+        "player": {
+          "revision": 1,
+          "state": "initialized"
+        },
+        "sleep": "unknown",
+        "received_at": "2026-12-20T09:30:33.537+00:00",
+        "memory": null
+      },
+      {
+        "at_ms": 201014,
+        "application": {
+          "revision": 3,
+          "phase": "settled",
+          "value": "idle"
+        },
+        "page": {
+          "revision": 1,
+          "phase": "settled",
+          "value": "home"
+        },
+        "player": {
+          "revision": 1,
+          "state": "initialized"
+        },
+        "sleep": "unknown",
+        "received_at": "2026-12-20T09:30:34.596+00:00",
+        "memory": null
+      },
+      {
+        "at_ms": 202063,
+        "application": {
+          "revision": 3,
+          "phase": "settled",
+          "value": "idle"
+        },
+        "page": {
+          "revision": 1,
+          "phase": "settled",
+          "value": "home"
+        },
+        "player": {
+          "revision": 1,
+          "state": "initialized"
+        },
+        "sleep": "unknown",
+        "received_at": "2026-12-20T09:30:35.647+00:00",
+        "memory": null
+      }
+    ],
+    "errors": 0,
+    "uncompleted_tiles": 0,
+    "face_frames": [],
+    "reply_audio": []
+  },
+  "connection_error": null,
+  "notes": []
+}

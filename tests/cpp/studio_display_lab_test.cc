@@ -28,7 +28,7 @@ using lv_indev_read_cb_t = void (*)(lv_indev_t*, lv_indev_data_t*);
 struct lv_indev_t { lv_indev_read_cb_t read; State state = LV_INDEV_STATE_RELEASED; };
 
 static int64_t now_us = 0;
-static char log_line[384];
+static char log_line[768];
 static lv_indev_data_t physical;
 static unsigned reset_count = 0;
 static void ReadHardware(lv_indev_t*, lv_indev_data_t* data) { *data = physical; }

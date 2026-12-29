@@ -1,0 +1,3452 @@
+{
+  "schema": "deskbot.csi_manual_session/v1",
+  "build_report": "tmp/agent-development/build-runs/build-8i2ghyjz/report.json",
+  "build_app_elf_sha256": "377c69214bd64c931074cc4ac26985c7282dcee887ed7fe3c54baf359ba8c24d",
+  "device": "COM4",
+  "layout": "hotspot_1.5_to_2m_two_routes",
+  "capture_reports": [
+    {
+      "label": "quiet",
+      "status": "completed",
+      "boot_id": "boot-9cece2dad5258f03cc868c8dbd6816fe",
+      "app_elf_sha256": "377c69214bd64c931074cc4ac26985c7282dcee887ed7fe3c54baf359ba8c24d",
+      "begin": {
+        "duration_ms": 18000,
+        "internal_free": 36047,
+        "dma_largest": 16384,
+        "log_ms": 74540
+      },
+      "end": {
+        "samples": 179,
+        "errors": 0,
+        "dropped": 0,
+        "internal_free": 35787,
+        "dma_largest": 16384,
+        "log_ms": 96320,
+        "reason": "completed"
+      },
+      "summary": {
+        "count": 179,
+        "effective_hz": 10.03,
+        "largest_gap_ms": 124,
+        "by_format": {
+          "1": {
+            "count": 179,
+            "mean_rssi_dbm": -63.8,
+            "relative_amplitude_stddev": 0.075,
+            "gain_states": [
+              {
+                "agc": 47,
+                "fft": -2,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 53,
+                "fft": -32,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 53,
+                "fft": -31,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 54,
+                "fft": -42,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 54,
+                "fft": -36,
+                "count": 4,
+                "relative_amplitude_stddev": 0.022
+              },
+              {
+                "agc": 54,
+                "fft": -35,
+                "count": 7,
+                "relative_amplitude_stddev": 0.046
+              },
+              {
+                "agc": 54,
+                "fft": -34,
+                "count": 7,
+                "relative_amplitude_stddev": 0.027
+              },
+              {
+                "agc": 54,
+                "fft": -33,
+                "count": 3,
+                "relative_amplitude_stddev": 0.059
+              },
+              {
+                "agc": 54,
+                "fft": -32,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -38,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -36,
+                "count": 9,
+                "relative_amplitude_stddev": 0.05
+              },
+              {
+                "agc": 55,
+                "fft": -35,
+                "count": 8,
+                "relative_amplitude_stddev": 0.039
+              },
+              {
+                "agc": 55,
+                "fft": -34,
+                "count": 6,
+                "relative_amplitude_stddev": 0.05
+              },
+              {
+                "agc": 55,
+                "fft": -33,
+                "count": 2,
+                "relative_amplitude_stddev": 0.017
+              },
+              {
+                "agc": 55,
+                "fft": -32,
+                "count": 2,
+                "relative_amplitude_stddev": 0.016
+              },
+              {
+                "agc": 55,
+                "fft": -31,
+                "count": 2,
+                "relative_amplitude_stddev": 0.04
+              },
+              {
+                "agc": 55,
+                "fft": -30,
+                "count": 2,
+                "relative_amplitude_stddev": 0.007
+              },
+              {
+                "agc": 55,
+                "fft": -29,
+                "count": 3,
+                "relative_amplitude_stddev": 0.031
+              },
+              {
+                "agc": 55,
+                "fft": -28,
+                "count": 2,
+                "relative_amplitude_stddev": 0.009
+              },
+              {
+                "agc": 55,
+                "fft": -27,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -22,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -21,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -48,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -41,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -40,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -39,
+                "count": 3,
+                "relative_amplitude_stddev": 0.011
+              },
+              {
+                "agc": 56,
+                "fft": -38,
+                "count": 4,
+                "relative_amplitude_stddev": 0.039
+              },
+              {
+                "agc": 56,
+                "fft": -36,
+                "count": 3,
+                "relative_amplitude_stddev": 0.056
+              },
+              {
+                "agc": 56,
+                "fft": -35,
+                "count": 2,
+                "relative_amplitude_stddev": 0.064
+              },
+              {
+                "agc": 56,
+                "fft": -34,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -33,
+                "count": 3,
+                "relative_amplitude_stddev": 0.022
+              },
+              {
+                "agc": 56,
+                "fft": -32,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -31,
+                "count": 3,
+                "relative_amplitude_stddev": 0.059
+              },
+              {
+                "agc": 56,
+                "fft": -30,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -26,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -48,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -47,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -44,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -39,
+                "count": 2,
+                "relative_amplitude_stddev": 0.025
+              },
+              {
+                "agc": 57,
+                "fft": -38,
+                "count": 4,
+                "relative_amplitude_stddev": 0.039
+              },
+              {
+                "agc": 57,
+                "fft": -37,
+                "count": 3,
+                "relative_amplitude_stddev": 0.016
+              },
+              {
+                "agc": 57,
+                "fft": -36,
+                "count": 2,
+                "relative_amplitude_stddev": 0.009
+              },
+              {
+                "agc": 57,
+                "fft": -35,
+                "count": 3,
+                "relative_amplitude_stddev": 0.039
+              },
+              {
+                "agc": 57,
+                "fft": -33,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -32,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -43,
+                "count": 2,
+                "relative_amplitude_stddev": 0.036
+              },
+              {
+                "agc": 58,
+                "fft": -41,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -40,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -38,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -37,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -36,
+                "count": 6,
+                "relative_amplitude_stddev": 0.04
+              },
+              {
+                "agc": 58,
+                "fft": -35,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -33,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -32,
+                "count": 2,
+                "relative_amplitude_stddev": 0.004
+              },
+              {
+                "agc": 58,
+                "fft": -31,
+                "count": 3,
+                "relative_amplitude_stddev": 0.038
+              },
+              {
+                "agc": 58,
+                "fft": -29,
+                "count": 2,
+                "relative_amplitude_stddev": 0.057
+              },
+              {
+                "agc": 58,
+                "fft": -28,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -41,
+                "count": 2,
+                "relative_amplitude_stddev": 0.158
+              },
+              {
+                "agc": 59,
+                "fft": -40,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -39,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -37,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -32,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -30,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -26,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -24,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -21,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -43,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -42,
+                "count": 2,
+                "relative_amplitude_stddev": 0.02
+              },
+              {
+                "agc": 60,
+                "fft": -41,
+                "count": 5,
+                "relative_amplitude_stddev": 0.077
+              },
+              {
+                "agc": 60,
+                "fft": -40,
+                "count": 5,
+                "relative_amplitude_stddev": 0.059
+              },
+              {
+                "agc": 60,
+                "fft": -39,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -38,
+                "count": 2,
+                "relative_amplitude_stddev": 0.073
+              },
+              {
+                "agc": 60,
+                "fft": -37,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -26,
+                "count": 3,
+                "relative_amplitude_stddev": 0.054
+              },
+              {
+                "agc": 61,
+                "fft": -41,
+                "count": 2,
+                "relative_amplitude_stddev": 0.002
+              },
+              {
+                "agc": 61,
+                "fft": -39,
+                "count": 4,
+                "relative_amplitude_stddev": 0.069
+              },
+              {
+                "agc": 61,
+                "fft": -38,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 61,
+                "fft": -37,
+                "count": 2,
+                "relative_amplitude_stddev": 0.021
+              },
+              {
+                "agc": 62,
+                "fft": -42,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 62,
+                "fft": -39,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 62,
+                "fft": -38,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 63,
+                "fft": -39,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 66,
+                "fft": -51,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 66,
+                "fft": -47,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 66,
+                "fft": -44,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 66,
+                "fft": -43,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              }
+            ],
+            "gain_transitions": 168
+          }
+        }
+      },
+      "transfer": {
+        "numbered": true,
+        "live_rows": 179,
+        "replay_rows": 179,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "action_marks": null
+    },
+    {
+      "label": "seated",
+      "status": "completed",
+      "boot_id": "boot-9cece2dad5258f03cc868c8dbd6816fe",
+      "app_elf_sha256": "377c69214bd64c931074cc4ac26985c7282dcee887ed7fe3c54baf359ba8c24d",
+      "begin": {
+        "duration_ms": 18000,
+        "internal_free": 33927,
+        "dma_largest": 16384,
+        "log_ms": 456140
+      },
+      "end": {
+        "samples": 177,
+        "errors": 0,
+        "dropped": 0,
+        "internal_free": 35807,
+        "dma_largest": 16384,
+        "log_ms": 478000,
+        "reason": "completed"
+      },
+      "summary": {
+        "count": 177,
+        "effective_hz": 9.89,
+        "largest_gap_ms": 259,
+        "by_format": {
+          "1": {
+            "count": 177,
+            "mean_rssi_dbm": -62.5,
+            "relative_amplitude_stddev": 0.056,
+            "gain_states": [
+              {
+                "agc": 46,
+                "fft": 1,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 48,
+                "fft": -21,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 49,
+                "fft": -28,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 49,
+                "fft": -26,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 51,
+                "fft": -27,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 51,
+                "fft": -26,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 51,
+                "fft": -24,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 52,
+                "fft": -30,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 52,
+                "fft": -29,
+                "count": 2,
+                "relative_amplitude_stddev": 0.032
+              },
+              {
+                "agc": 53,
+                "fft": -9,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 54,
+                "fft": -38,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 54,
+                "fft": -35,
+                "count": 5,
+                "relative_amplitude_stddev": 0.021
+              },
+              {
+                "agc": 54,
+                "fft": -34,
+                "count": 8,
+                "relative_amplitude_stddev": 0.036
+              },
+              {
+                "agc": 54,
+                "fft": -33,
+                "count": 7,
+                "relative_amplitude_stddev": 0.039
+              },
+              {
+                "agc": 54,
+                "fft": -32,
+                "count": 3,
+                "relative_amplitude_stddev": 0.029
+              },
+              {
+                "agc": 54,
+                "fft": -31,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -37,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -36,
+                "count": 3,
+                "relative_amplitude_stddev": 0.085
+              },
+              {
+                "agc": 55,
+                "fft": -35,
+                "count": 3,
+                "relative_amplitude_stddev": 0.034
+              },
+              {
+                "agc": 55,
+                "fft": -34,
+                "count": 6,
+                "relative_amplitude_stddev": 0.046
+              },
+              {
+                "agc": 55,
+                "fft": -33,
+                "count": 10,
+                "relative_amplitude_stddev": 0.062
+              },
+              {
+                "agc": 55,
+                "fft": -32,
+                "count": 9,
+                "relative_amplitude_stddev": 0.027
+              },
+              {
+                "agc": 55,
+                "fft": -31,
+                "count": 6,
+                "relative_amplitude_stddev": 0.054
+              },
+              {
+                "agc": 55,
+                "fft": -30,
+                "count": 5,
+                "relative_amplitude_stddev": 0.057
+              },
+              {
+                "agc": 55,
+                "fft": -29,
+                "count": 3,
+                "relative_amplitude_stddev": 0.056
+              },
+              {
+                "agc": 56,
+                "fft": -40,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -39,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -38,
+                "count": 3,
+                "relative_amplitude_stddev": 0.104
+              },
+              {
+                "agc": 56,
+                "fft": -37,
+                "count": 6,
+                "relative_amplitude_stddev": 0.038
+              },
+              {
+                "agc": 56,
+                "fft": -36,
+                "count": 6,
+                "relative_amplitude_stddev": 0.08
+              },
+              {
+                "agc": 56,
+                "fft": -35,
+                "count": 11,
+                "relative_amplitude_stddev": 0.037
+              },
+              {
+                "agc": 56,
+                "fft": -34,
+                "count": 10,
+                "relative_amplitude_stddev": 0.059
+              },
+              {
+                "agc": 56,
+                "fft": -33,
+                "count": 6,
+                "relative_amplitude_stddev": 0.037
+              },
+              {
+                "agc": 56,
+                "fft": -32,
+                "count": 5,
+                "relative_amplitude_stddev": 0.026
+              },
+              {
+                "agc": 56,
+                "fft": -30,
+                "count": 3,
+                "relative_amplitude_stddev": 0.028
+              },
+              {
+                "agc": 56,
+                "fft": -29,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -43,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -42,
+                "count": 2,
+                "relative_amplitude_stddev": 0.044
+              },
+              {
+                "agc": 57,
+                "fft": -40,
+                "count": 2,
+                "relative_amplitude_stddev": 0.008
+              },
+              {
+                "agc": 57,
+                "fft": -39,
+                "count": 2,
+                "relative_amplitude_stddev": 0.001
+              },
+              {
+                "agc": 57,
+                "fft": -38,
+                "count": 2,
+                "relative_amplitude_stddev": 0.012
+              },
+              {
+                "agc": 57,
+                "fft": -37,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -36,
+                "count": 2,
+                "relative_amplitude_stddev": 0.028
+              },
+              {
+                "agc": 57,
+                "fft": -35,
+                "count": 8,
+                "relative_amplitude_stddev": 0.05
+              },
+              {
+                "agc": 57,
+                "fft": -34,
+                "count": 2,
+                "relative_amplitude_stddev": 0.064
+              },
+              {
+                "agc": 57,
+                "fft": -32,
+                "count": 2,
+                "relative_amplitude_stddev": 0.036
+              },
+              {
+                "agc": 57,
+                "fft": -31,
+                "count": 2,
+                "relative_amplitude_stddev": 0.057
+              },
+              {
+                "agc": 58,
+                "fft": -44,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -39,
+                "count": 2,
+                "relative_amplitude_stddev": 0.002
+              },
+              {
+                "agc": 58,
+                "fft": -38,
+                "count": 3,
+                "relative_amplitude_stddev": 0.004
+              },
+              {
+                "agc": 58,
+                "fft": -37,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -36,
+                "count": 2,
+                "relative_amplitude_stddev": 0.006
+              },
+              {
+                "agc": 58,
+                "fft": -35,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -43,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -38,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 61,
+                "fft": -37,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 61,
+                "fft": -36,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 62,
+                "fft": -41,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 64,
+                "fft": -48,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              }
+            ],
+            "gain_transitions": 152
+          }
+        }
+      },
+      "transfer": {
+        "numbered": true,
+        "live_rows": 177,
+        "replay_rows": 177,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "action_marks": null
+    },
+    {
+      "label": "near_hand",
+      "status": "completed",
+      "boot_id": "boot-9cece2dad5258f03cc868c8dbd6816fe",
+      "app_elf_sha256": "377c69214bd64c931074cc4ac26985c7282dcee887ed7fe3c54baf359ba8c24d",
+      "begin": {
+        "duration_ms": 18000,
+        "internal_free": 36071,
+        "dma_largest": 16384,
+        "log_ms": 526430
+      },
+      "end": {
+        "samples": 178,
+        "errors": 0,
+        "dropped": 0,
+        "internal_free": 36323,
+        "dma_largest": 16384,
+        "log_ms": 548260,
+        "reason": "completed"
+      },
+      "summary": {
+        "count": 178,
+        "effective_hz": 9.94,
+        "largest_gap_ms": 217,
+        "by_format": {
+          "1": {
+            "count": 178,
+            "mean_rssi_dbm": -62.3,
+            "relative_amplitude_stddev": 0.054,
+            "gain_states": [
+              {
+                "agc": 46,
+                "fft": -1,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 51,
+                "fft": -28,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 51,
+                "fft": -27,
+                "count": 2,
+                "relative_amplitude_stddev": 0.005
+              },
+              {
+                "agc": 52,
+                "fft": -35,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 52,
+                "fft": -33,
+                "count": 3,
+                "relative_amplitude_stddev": 0.024
+              },
+              {
+                "agc": 52,
+                "fft": -32,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 52,
+                "fft": -13,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 52,
+                "fft": -6,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 53,
+                "fft": -36,
+                "count": 5,
+                "relative_amplitude_stddev": 0.036
+              },
+              {
+                "agc": 53,
+                "fft": -35,
+                "count": 2,
+                "relative_amplitude_stddev": 0.014
+              },
+              {
+                "agc": 53,
+                "fft": -34,
+                "count": 4,
+                "relative_amplitude_stddev": 0.024
+              },
+              {
+                "agc": 53,
+                "fft": -33,
+                "count": 2,
+                "relative_amplitude_stddev": 0.017
+              },
+              {
+                "agc": 53,
+                "fft": -32,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 53,
+                "fft": -26,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 54,
+                "fft": -42,
+                "count": 6,
+                "relative_amplitude_stddev": 0.036
+              },
+              {
+                "agc": 54,
+                "fft": -41,
+                "count": 3,
+                "relative_amplitude_stddev": 0.014
+              },
+              {
+                "agc": 54,
+                "fft": -40,
+                "count": 4,
+                "relative_amplitude_stddev": 0.028
+              },
+              {
+                "agc": 54,
+                "fft": -39,
+                "count": 4,
+                "relative_amplitude_stddev": 0.024
+              },
+              {
+                "agc": 54,
+                "fft": -38,
+                "count": 2,
+                "relative_amplitude_stddev": 0.005
+              },
+              {
+                "agc": 54,
+                "fft": -37,
+                "count": 4,
+                "relative_amplitude_stddev": 0.028
+              },
+              {
+                "agc": 54,
+                "fft": -36,
+                "count": 2,
+                "relative_amplitude_stddev": 0.057
+              },
+              {
+                "agc": 54,
+                "fft": -33,
+                "count": 3,
+                "relative_amplitude_stddev": 0.025
+              },
+              {
+                "agc": 54,
+                "fft": -32,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -42,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -40,
+                "count": 3,
+                "relative_amplitude_stddev": 0.035
+              },
+              {
+                "agc": 55,
+                "fft": -39,
+                "count": 6,
+                "relative_amplitude_stddev": 0.041
+              },
+              {
+                "agc": 55,
+                "fft": -38,
+                "count": 3,
+                "relative_amplitude_stddev": 0.037
+              },
+              {
+                "agc": 55,
+                "fft": -37,
+                "count": 2,
+                "relative_amplitude_stddev": 0.005
+              },
+              {
+                "agc": 55,
+                "fft": -36,
+                "count": 3,
+                "relative_amplitude_stddev": 0.027
+              },
+              {
+                "agc": 55,
+                "fft": -35,
+                "count": 3,
+                "relative_amplitude_stddev": 0.021
+              },
+              {
+                "agc": 55,
+                "fft": -34,
+                "count": 2,
+                "relative_amplitude_stddev": 0.003
+              },
+              {
+                "agc": 55,
+                "fft": -33,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -32,
+                "count": 7,
+                "relative_amplitude_stddev": 0.028
+              },
+              {
+                "agc": 55,
+                "fft": -31,
+                "count": 3,
+                "relative_amplitude_stddev": 0.018
+              },
+              {
+                "agc": 55,
+                "fft": -30,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -43,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -40,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -38,
+                "count": 2,
+                "relative_amplitude_stddev": 0.017
+              },
+              {
+                "agc": 56,
+                "fft": -37,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -36,
+                "count": 5,
+                "relative_amplitude_stddev": 0.023
+              },
+              {
+                "agc": 56,
+                "fft": -35,
+                "count": 8,
+                "relative_amplitude_stddev": 0.047
+              },
+              {
+                "agc": 56,
+                "fft": -34,
+                "count": 3,
+                "relative_amplitude_stddev": 0.053
+              },
+              {
+                "agc": 56,
+                "fft": -33,
+                "count": 2,
+                "relative_amplitude_stddev": 0.025
+              },
+              {
+                "agc": 56,
+                "fft": -32,
+                "count": 4,
+                "relative_amplitude_stddev": 0.038
+              },
+              {
+                "agc": 56,
+                "fft": -31,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -24,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -45,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -41,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -40,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -39,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -38,
+                "count": 5,
+                "relative_amplitude_stddev": 0.067
+              },
+              {
+                "agc": 57,
+                "fft": -36,
+                "count": 4,
+                "relative_amplitude_stddev": 0.015
+              },
+              {
+                "agc": 57,
+                "fft": -35,
+                "count": 2,
+                "relative_amplitude_stddev": 0.122
+              },
+              {
+                "agc": 57,
+                "fft": -34,
+                "count": 2,
+                "relative_amplitude_stddev": 0.014
+              },
+              {
+                "agc": 57,
+                "fft": -33,
+                "count": 3,
+                "relative_amplitude_stddev": 0.044
+              },
+              {
+                "agc": 57,
+                "fft": -31,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -43,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -40,
+                "count": 4,
+                "relative_amplitude_stddev": 0.046
+              },
+              {
+                "agc": 58,
+                "fft": -39,
+                "count": 4,
+                "relative_amplitude_stddev": 0.031
+              },
+              {
+                "agc": 58,
+                "fft": -38,
+                "count": 2,
+                "relative_amplitude_stddev": 0.049
+              },
+              {
+                "agc": 58,
+                "fft": -37,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -36,
+                "count": 3,
+                "relative_amplitude_stddev": 0.07
+              },
+              {
+                "agc": 58,
+                "fft": -35,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -29,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -44,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -42,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -41,
+                "count": 2,
+                "relative_amplitude_stddev": 0.016
+              },
+              {
+                "agc": 59,
+                "fft": -40,
+                "count": 2,
+                "relative_amplitude_stddev": 0.007
+              },
+              {
+                "agc": 59,
+                "fft": -39,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -31,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -40,
+                "count": 6,
+                "relative_amplitude_stddev": 0.029
+              },
+              {
+                "agc": 60,
+                "fft": -39,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -38,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -37,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -36,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 61,
+                "fft": -40,
+                "count": 2,
+                "relative_amplitude_stddev": 0.031
+              },
+              {
+                "agc": 62,
+                "fft": -41,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              }
+            ],
+            "gain_transitions": 154
+          }
+        }
+      },
+      "transfer": {
+        "numbered": true,
+        "live_rows": 178,
+        "replay_rows": 178,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "action_marks": null
+    },
+    {
+      "label": "pass",
+      "status": "completed",
+      "boot_id": "boot-9cece2dad5258f03cc868c8dbd6816fe",
+      "app_elf_sha256": "377c69214bd64c931074cc4ac26985c7282dcee887ed7fe3c54baf359ba8c24d",
+      "begin": {
+        "duration_ms": 18000,
+        "internal_free": 36071,
+        "dma_largest": 16384,
+        "log_ms": 626940
+      },
+      "end": {
+        "samples": 177,
+        "errors": 0,
+        "dropped": 0,
+        "internal_free": 35807,
+        "dma_largest": 16384,
+        "log_ms": 648640,
+        "reason": "completed"
+      },
+      "summary": {
+        "count": 177,
+        "effective_hz": 9.84,
+        "largest_gap_ms": 221,
+        "by_format": {
+          "1": {
+            "count": 177,
+            "mean_rssi_dbm": -65.6,
+            "relative_amplitude_stddev": 0.078,
+            "gain_states": [
+              {
+                "agc": 46,
+                "fft": 9,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 46,
+                "fft": 13,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 50,
+                "fft": -19,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 50,
+                "fft": -17,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 51,
+                "fft": -32,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 51,
+                "fft": -27,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 51,
+                "fft": -26,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 51,
+                "fft": -21,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 52,
+                "fft": -29,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 52,
+                "fft": -25,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 52,
+                "fft": -17,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 53,
+                "fft": -37,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 53,
+                "fft": -35,
+                "count": 2,
+                "relative_amplitude_stddev": 0.018
+              },
+              {
+                "agc": 53,
+                "fft": -26,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 53,
+                "fft": -25,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 53,
+                "fft": -18,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 54,
+                "fft": -43,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 54,
+                "fft": -40,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 54,
+                "fft": -39,
+                "count": 3,
+                "relative_amplitude_stddev": 0.047
+              },
+              {
+                "agc": 54,
+                "fft": -38,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 54,
+                "fft": -37,
+                "count": 2,
+                "relative_amplitude_stddev": 0.003
+              },
+              {
+                "agc": 54,
+                "fft": -26,
+                "count": 2,
+                "relative_amplitude_stddev": 0.009
+              },
+              {
+                "agc": 54,
+                "fft": -25,
+                "count": 3,
+                "relative_amplitude_stddev": 0.056
+              },
+              {
+                "agc": 54,
+                "fft": -24,
+                "count": 2,
+                "relative_amplitude_stddev": 0.049
+              },
+              {
+                "agc": 54,
+                "fft": -19,
+                "count": 2,
+                "relative_amplitude_stddev": 0.059
+              },
+              {
+                "agc": 54,
+                "fft": -13,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -39,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -35,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -34,
+                "count": 2,
+                "relative_amplitude_stddev": 0.004
+              },
+              {
+                "agc": 55,
+                "fft": -33,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -32,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -31,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -30,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -29,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -24,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -23,
+                "count": 2,
+                "relative_amplitude_stddev": 0.013
+              },
+              {
+                "agc": 55,
+                "fft": -22,
+                "count": 4,
+                "relative_amplitude_stddev": 0.056
+              },
+              {
+                "agc": 55,
+                "fft": -21,
+                "count": 3,
+                "relative_amplitude_stddev": 0.055
+              },
+              {
+                "agc": 55,
+                "fft": -18,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -4,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -37,
+                "count": 2,
+                "relative_amplitude_stddev": 0.005
+              },
+              {
+                "agc": 56,
+                "fft": -36,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -35,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -32,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -30,
+                "count": 3,
+                "relative_amplitude_stddev": 0.026
+              },
+              {
+                "agc": 56,
+                "fft": -29,
+                "count": 6,
+                "relative_amplitude_stddev": 0.033
+              },
+              {
+                "agc": 56,
+                "fft": -28,
+                "count": 2,
+                "relative_amplitude_stddev": 0.02
+              },
+              {
+                "agc": 56,
+                "fft": -24,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -23,
+                "count": 2,
+                "relative_amplitude_stddev": 0.043
+              },
+              {
+                "agc": 56,
+                "fft": -21,
+                "count": 2,
+                "relative_amplitude_stddev": 0.02
+              },
+              {
+                "agc": 56,
+                "fft": -20,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -18,
+                "count": 2,
+                "relative_amplitude_stddev": 0.009
+              },
+              {
+                "agc": 56,
+                "fft": -17,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -7,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -40,
+                "count": 3,
+                "relative_amplitude_stddev": 0.104
+              },
+              {
+                "agc": 57,
+                "fft": -39,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -33,
+                "count": 2,
+                "relative_amplitude_stddev": 0.061
+              },
+              {
+                "agc": 57,
+                "fft": -32,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -31,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -30,
+                "count": 4,
+                "relative_amplitude_stddev": 0.026
+              },
+              {
+                "agc": 57,
+                "fft": -29,
+                "count": 2,
+                "relative_amplitude_stddev": 0.067
+              },
+              {
+                "agc": 57,
+                "fft": -28,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -25,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -24,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -23,
+                "count": 3,
+                "relative_amplitude_stddev": 0.011
+              },
+              {
+                "agc": 57,
+                "fft": -22,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -12,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -5,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -42,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -41,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -39,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -37,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -34,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -33,
+                "count": 2,
+                "relative_amplitude_stddev": 0.038
+              },
+              {
+                "agc": 58,
+                "fft": -31,
+                "count": 4,
+                "relative_amplitude_stddev": 0.036
+              },
+              {
+                "agc": 58,
+                "fft": -30,
+                "count": 3,
+                "relative_amplitude_stddev": 0.102
+              },
+              {
+                "agc": 58,
+                "fft": -29,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -28,
+                "count": 2,
+                "relative_amplitude_stddev": 0.164
+              },
+              {
+                "agc": 58,
+                "fft": -27,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -25,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -23,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -22,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -21,
+                "count": 3,
+                "relative_amplitude_stddev": 0.046
+              },
+              {
+                "agc": 58,
+                "fft": -20,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -18,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -16,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -44,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -32,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -31,
+                "count": 2,
+                "relative_amplitude_stddev": 0.034
+              },
+              {
+                "agc": 59,
+                "fft": -30,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -29,
+                "count": 2,
+                "relative_amplitude_stddev": 0.035
+              },
+              {
+                "agc": 59,
+                "fft": -25,
+                "count": 2,
+                "relative_amplitude_stddev": 0.028
+              },
+              {
+                "agc": 59,
+                "fft": -24,
+                "count": 2,
+                "relative_amplitude_stddev": 0.023
+              },
+              {
+                "agc": 59,
+                "fft": -23,
+                "count": 2,
+                "relative_amplitude_stddev": 0.011
+              },
+              {
+                "agc": 59,
+                "fft": -21,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -20,
+                "count": 2,
+                "relative_amplitude_stddev": 0.007
+              },
+              {
+                "agc": 60,
+                "fft": -41,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -39,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -38,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -37,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -28,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -26,
+                "count": 2,
+                "relative_amplitude_stddev": 0.02
+              },
+              {
+                "agc": 60,
+                "fft": -24,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -22,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -20,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -18,
+                "count": 2,
+                "relative_amplitude_stddev": 0.165
+              },
+              {
+                "agc": 60,
+                "fft": -17,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 61,
+                "fft": -42,
+                "count": 2,
+                "relative_amplitude_stddev": 0.006
+              },
+              {
+                "agc": 61,
+                "fft": -40,
+                "count": 2,
+                "relative_amplitude_stddev": 0.048
+              },
+              {
+                "agc": 61,
+                "fft": -39,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 61,
+                "fft": -23,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 61,
+                "fft": -22,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 61,
+                "fft": -20,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 62,
+                "fft": -40,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 62,
+                "fft": -19,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 64,
+                "fft": -40,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 65,
+                "fft": -53,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 67,
+                "fft": -51,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 67,
+                "fft": -45,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 68,
+                "fft": -47,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 69,
+                "fft": -43,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              }
+            ],
+            "gain_transitions": 167
+          }
+        }
+      },
+      "transfer": {
+        "numbered": true,
+        "live_rows": 177,
+        "replay_rows": 177,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "action_marks": null
+    },
+    {
+      "label": "pass",
+      "status": "completed",
+      "boot_id": "boot-9cece2dad5258f03cc868c8dbd6816fe",
+      "app_elf_sha256": "377c69214bd64c931074cc4ac26985c7282dcee887ed7fe3c54baf359ba8c24d",
+      "begin": {
+        "duration_ms": 18000,
+        "internal_free": 36071,
+        "dma_largest": 16384,
+        "log_ms": 727400
+      },
+      "end": {
+        "samples": 179,
+        "errors": 0,
+        "dropped": 0,
+        "internal_free": 35807,
+        "dma_largest": 16384,
+        "log_ms": 749140,
+        "reason": "completed"
+      },
+      "summary": {
+        "count": 179,
+        "effective_hz": 9.96,
+        "largest_gap_ms": 196,
+        "by_format": {
+          "1": {
+            "count": 179,
+            "mean_rssi_dbm": -66.3,
+            "relative_amplitude_stddev": 0.109,
+            "gain_states": [
+              {
+                "agc": 53,
+                "fft": -36,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 53,
+                "fft": -28,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 54,
+                "fft": -36,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 54,
+                "fft": -34,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 54,
+                "fft": -28,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 54,
+                "fft": -25,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 54,
+                "fft": -24,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 54,
+                "fft": -19,
+                "count": 2,
+                "relative_amplitude_stddev": 0.025
+              },
+              {
+                "agc": 54,
+                "fft": -17,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 54,
+                "fft": -15,
+                "count": 2,
+                "relative_amplitude_stddev": 0.004
+              },
+              {
+                "agc": 54,
+                "fft": -14,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -35,
+                "count": 2,
+                "relative_amplitude_stddev": 0.04
+              },
+              {
+                "agc": 55,
+                "fft": -34,
+                "count": 2,
+                "relative_amplitude_stddev": 0.018
+              },
+              {
+                "agc": 55,
+                "fft": -33,
+                "count": 4,
+                "relative_amplitude_stddev": 0.064
+              },
+              {
+                "agc": 55,
+                "fft": -32,
+                "count": 3,
+                "relative_amplitude_stddev": 0.03
+              },
+              {
+                "agc": 55,
+                "fft": -31,
+                "count": 3,
+                "relative_amplitude_stddev": 0.041
+              },
+              {
+                "agc": 55,
+                "fft": -28,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -16,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -12,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -7,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -36,
+                "count": 3,
+                "relative_amplitude_stddev": 0.035
+              },
+              {
+                "agc": 56,
+                "fft": -35,
+                "count": 6,
+                "relative_amplitude_stddev": 0.025
+              },
+              {
+                "agc": 56,
+                "fft": -34,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -33,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -32,
+                "count": 5,
+                "relative_amplitude_stddev": 0.032
+              },
+              {
+                "agc": 56,
+                "fft": -31,
+                "count": 4,
+                "relative_amplitude_stddev": 0.024
+              },
+              {
+                "agc": 56,
+                "fft": -30,
+                "count": 3,
+                "relative_amplitude_stddev": 0.016
+              },
+              {
+                "agc": 56,
+                "fft": -29,
+                "count": 3,
+                "relative_amplitude_stddev": 0.022
+              },
+              {
+                "agc": 56,
+                "fft": -28,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -27,
+                "count": 2,
+                "relative_amplitude_stddev": 0.015
+              },
+              {
+                "agc": 56,
+                "fft": -24,
+                "count": 2,
+                "relative_amplitude_stddev": 0.003
+              },
+              {
+                "agc": 56,
+                "fft": -17,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -15,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -46,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -45,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -40,
+                "count": 2,
+                "relative_amplitude_stddev": 0.011
+              },
+              {
+                "agc": 57,
+                "fft": -39,
+                "count": 2,
+                "relative_amplitude_stddev": 0.001
+              },
+              {
+                "agc": 57,
+                "fft": -38,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -37,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -36,
+                "count": 7,
+                "relative_amplitude_stddev": 0.032
+              },
+              {
+                "agc": 57,
+                "fft": -35,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -34,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -33,
+                "count": 2,
+                "relative_amplitude_stddev": 0.045
+              },
+              {
+                "agc": 57,
+                "fft": -30,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -23,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -17,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -12,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -51,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -46,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -45,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -41,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -40,
+                "count": 3,
+                "relative_amplitude_stddev": 0.047
+              },
+              {
+                "agc": 58,
+                "fft": -39,
+                "count": 3,
+                "relative_amplitude_stddev": 0.055
+              },
+              {
+                "agc": 58,
+                "fft": -38,
+                "count": 2,
+                "relative_amplitude_stddev": 0.016
+              },
+              {
+                "agc": 58,
+                "fft": -37,
+                "count": 5,
+                "relative_amplitude_stddev": 0.03
+              },
+              {
+                "agc": 58,
+                "fft": -36,
+                "count": 3,
+                "relative_amplitude_stddev": 0.027
+              },
+              {
+                "agc": 58,
+                "fft": -32,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -31,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -24,
+                "count": 2,
+                "relative_amplitude_stddev": 0.055
+              },
+              {
+                "agc": 58,
+                "fft": -23,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -22,
+                "count": 3,
+                "relative_amplitude_stddev": 0.058
+              },
+              {
+                "agc": 58,
+                "fft": -21,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -20,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -15,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -14,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -13,
+                "count": 2,
+                "relative_amplitude_stddev": 0.122
+              },
+              {
+                "agc": 58,
+                "fft": -9,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -42,
+                "count": 2,
+                "relative_amplitude_stddev": 0.009
+              },
+              {
+                "agc": 59,
+                "fft": -40,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -33,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -30,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -26,
+                "count": 2,
+                "relative_amplitude_stddev": 0.134
+              },
+              {
+                "agc": 59,
+                "fft": -24,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -23,
+                "count": 3,
+                "relative_amplitude_stddev": 0.059
+              },
+              {
+                "agc": 59,
+                "fft": -22,
+                "count": 3,
+                "relative_amplitude_stddev": 0.041
+              },
+              {
+                "agc": 59,
+                "fft": -21,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -18,
+                "count": 2,
+                "relative_amplitude_stddev": 0.113
+              },
+              {
+                "agc": 59,
+                "fft": -17,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -16,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -14,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -12,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -8,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 59,
+                "fft": -3,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -43,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -42,
+                "count": 2,
+                "relative_amplitude_stddev": 0.047
+              },
+              {
+                "agc": 60,
+                "fft": -34,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -29,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -27,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -25,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -22,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -20,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -18,
+                "count": 2,
+                "relative_amplitude_stddev": 0.107
+              },
+              {
+                "agc": 60,
+                "fft": -16,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -15,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -14,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -10,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -9,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 61,
+                "fft": -26,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 61,
+                "fft": -23,
+                "count": 2,
+                "relative_amplitude_stddev": 0.011
+              },
+              {
+                "agc": 61,
+                "fft": -22,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 61,
+                "fft": -14,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 61,
+                "fft": -13,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 62,
+                "fft": -41,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 62,
+                "fft": -34,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 62,
+                "fft": -32,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 62,
+                "fft": -27,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 62,
+                "fft": -20,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 63,
+                "fft": -14,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 65,
+                "fft": -47,
+                "count": 2,
+                "relative_amplitude_stddev": 0.027
+              },
+              {
+                "agc": 66,
+                "fft": -49,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 66,
+                "fft": -47,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 66,
+                "fft": -46,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 67,
+                "fft": -51,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              }
+            ],
+            "gain_transitions": 165
+          }
+        }
+      },
+      "transfer": {
+        "numbered": true,
+        "live_rows": 179,
+        "replay_rows": 179,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "action_marks": null
+    },
+    {
+      "label": "quiet",
+      "status": "completed",
+      "boot_id": "boot-9cece2dad5258f03cc868c8dbd6816fe",
+      "app_elf_sha256": "377c69214bd64c931074cc4ac26985c7282dcee887ed7fe3c54baf359ba8c24d",
+      "begin": {
+        "duration_ms": 18000,
+        "internal_free": 36071,
+        "dma_largest": 16384,
+        "log_ms": 837890
+      },
+      "end": {
+        "samples": 180,
+        "errors": 0,
+        "dropped": 0,
+        "internal_free": 33655,
+        "dma_largest": 16384,
+        "log_ms": 859710,
+        "reason": "completed"
+      },
+      "summary": {
+        "count": 180,
+        "effective_hz": 10.02,
+        "largest_gap_ms": 130,
+        "by_format": {
+          "1": {
+            "count": 180,
+            "mean_rssi_dbm": -60.7,
+            "relative_amplitude_stddev": 0.05,
+            "gain_states": [
+              {
+                "agc": 46,
+                "fft": -22,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 46,
+                "fft": -8,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 49,
+                "fft": -37,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 49,
+                "fft": -36,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 49,
+                "fft": -35,
+                "count": 2,
+                "relative_amplitude_stddev": 0.016
+              },
+              {
+                "agc": 50,
+                "fft": -39,
+                "count": 5,
+                "relative_amplitude_stddev": 0.04
+              },
+              {
+                "agc": 50,
+                "fft": -38,
+                "count": 4,
+                "relative_amplitude_stddev": 0.02
+              },
+              {
+                "agc": 50,
+                "fft": -37,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 51,
+                "fft": -43,
+                "count": 6,
+                "relative_amplitude_stddev": 0.012
+              },
+              {
+                "agc": 51,
+                "fft": -42,
+                "count": 8,
+                "relative_amplitude_stddev": 0.028
+              },
+              {
+                "agc": 51,
+                "fft": -41,
+                "count": 5,
+                "relative_amplitude_stddev": 0.017
+              },
+              {
+                "agc": 51,
+                "fft": -40,
+                "count": 2,
+                "relative_amplitude_stddev": 0.011
+              },
+              {
+                "agc": 51,
+                "fft": -39,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 52,
+                "fft": -46,
+                "count": 3,
+                "relative_amplitude_stddev": 0.008
+              },
+              {
+                "agc": 52,
+                "fft": -45,
+                "count": 5,
+                "relative_amplitude_stddev": 0.021
+              },
+              {
+                "agc": 52,
+                "fft": -39,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 53,
+                "fft": -45,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 54,
+                "fft": -46,
+                "count": 2,
+                "relative_amplitude_stddev": 0.024
+              },
+              {
+                "agc": 54,
+                "fft": -41,
+                "count": 2,
+                "relative_amplitude_stddev": 0.015
+              },
+              {
+                "agc": 54,
+                "fft": -40,
+                "count": 4,
+                "relative_amplitude_stddev": 0.018
+              },
+              {
+                "agc": 54,
+                "fft": -38,
+                "count": 3,
+                "relative_amplitude_stddev": 0.015
+              },
+              {
+                "agc": 54,
+                "fft": -36,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -40,
+                "count": 3,
+                "relative_amplitude_stddev": 0.03
+              },
+              {
+                "agc": 55,
+                "fft": -39,
+                "count": 11,
+                "relative_amplitude_stddev": 0.032
+              },
+              {
+                "agc": 55,
+                "fft": -38,
+                "count": 13,
+                "relative_amplitude_stddev": 0.027
+              },
+              {
+                "agc": 55,
+                "fft": -37,
+                "count": 5,
+                "relative_amplitude_stddev": 0.036
+              },
+              {
+                "agc": 55,
+                "fft": -36,
+                "count": 5,
+                "relative_amplitude_stddev": 0.039
+              },
+              {
+                "agc": 55,
+                "fft": -35,
+                "count": 3,
+                "relative_amplitude_stddev": 0.033
+              },
+              {
+                "agc": 55,
+                "fft": -34,
+                "count": 2,
+                "relative_amplitude_stddev": 0.016
+              },
+              {
+                "agc": 55,
+                "fft": -33,
+                "count": 2,
+                "relative_amplitude_stddev": 0.004
+              },
+              {
+                "agc": 55,
+                "fft": -29,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -27,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -26,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -25,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 55,
+                "fft": -5,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -41,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -40,
+                "count": 2,
+                "relative_amplitude_stddev": 0.024
+              },
+              {
+                "agc": 56,
+                "fft": -39,
+                "count": 5,
+                "relative_amplitude_stddev": 0.028
+              },
+              {
+                "agc": 56,
+                "fft": -38,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -37,
+                "count": 2,
+                "relative_amplitude_stddev": 0.046
+              },
+              {
+                "agc": 56,
+                "fft": -35,
+                "count": 3,
+                "relative_amplitude_stddev": 0.045
+              },
+              {
+                "agc": 56,
+                "fft": -34,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -33,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -30,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 56,
+                "fft": -29,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -49,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -48,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -42,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -41,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -40,
+                "count": 5,
+                "relative_amplitude_stddev": 0.054
+              },
+              {
+                "agc": 57,
+                "fft": -39,
+                "count": 8,
+                "relative_amplitude_stddev": 0.031
+              },
+              {
+                "agc": 57,
+                "fft": -38,
+                "count": 2,
+                "relative_amplitude_stddev": 0.025
+              },
+              {
+                "agc": 57,
+                "fft": -36,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -35,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -34,
+                "count": 2,
+                "relative_amplitude_stddev": 0.015
+              },
+              {
+                "agc": 57,
+                "fft": -33,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -32,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 57,
+                "fft": -30,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -45,
+                "count": 3,
+                "relative_amplitude_stddev": 0.054
+              },
+              {
+                "agc": 58,
+                "fft": -44,
+                "count": 2,
+                "relative_amplitude_stddev": 0.033
+              },
+              {
+                "agc": 58,
+                "fft": -43,
+                "count": 2,
+                "relative_amplitude_stddev": 0.003
+              },
+              {
+                "agc": 58,
+                "fft": -42,
+                "count": 2,
+                "relative_amplitude_stddev": 0.101
+              },
+              {
+                "agc": 58,
+                "fft": -40,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -39,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -38,
+                "count": 3,
+                "relative_amplitude_stddev": 0.071
+              },
+              {
+                "agc": 58,
+                "fft": -37,
+                "count": 4,
+                "relative_amplitude_stddev": 0.007
+              },
+              {
+                "agc": 58,
+                "fft": -35,
+                "count": 2,
+                "relative_amplitude_stddev": 0.05
+              },
+              {
+                "agc": 58,
+                "fft": -32,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 58,
+                "fft": -29,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 60,
+                "fft": -39,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              },
+              {
+                "agc": 61,
+                "fft": -41,
+                "count": 3,
+                "relative_amplitude_stddev": 0.062
+              },
+              {
+                "agc": 61,
+                "fft": -39,
+                "count": 1,
+                "relative_amplitude_stddev": 0.0
+              }
+            ],
+            "gain_transitions": 150
+          }
+        }
+      },
+      "transfer": {
+        "numbered": true,
+        "live_rows": 180,
+        "replay_rows": 180,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "action_marks": null
+    }
+  ],
+  "valid_for_action_classification": false,
+  "classification_reason": "主人确认三项动作均未执行，near_hand/pass 报告不含有效动作标记",
+  "restored_daily_app_elf_sha256": "d36e1b9134d3df47c5522a8701763d9135876388c55d68b64e1ec618f30f8e6e",
+  "recovery_receipt": "tmp/e3c-live-20261226-wifi-csi-path-live/recover-result-001.json",
+  "recovery_observation": "tmp/agent-development/csi-path-20261226/recovery-observation/identity.json"
+}

@@ -1,0 +1,178 @@
+{
+  "schema": "deskbot.display_menu_observation/v1",
+  "result": "touch_outcome_unconfirmed",
+  "recorded_at": "2026-12-11T15:21:08+00:00",
+  "port": "COM4",
+  "app_elf_sha256": "d60e97505e061281def09661681daaeec74d982a4b6ccb2f022fbc447d52ddfe",
+  "device_id": "device-redacted",
+  "boot_id": "boot-612ff115e92bf05f8e49f56b8c9b3e71",
+  "samples": [
+    {
+      "at_ms": 283541,
+      "application": {
+        "revision": 14,
+        "phase": "settled",
+        "value": "listening"
+      },
+      "page": {
+        "revision": 13,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-11T15:20:56.102+00:00",
+      "memory": {
+        "internal_free": 20919,
+        "internal_min": 14436,
+        "dma_largest": 5120,
+        "psram_free": 12189924
+      }
+    },
+    {
+      "at_ms": 285267,
+      "application": {
+        "revision": 15,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 13,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-11T15:20:57.873+00:00",
+      "memory": {
+        "internal_free": 20591,
+        "internal_min": 14436,
+        "dma_largest": 5120,
+        "psram_free": 12180248
+      }
+    },
+    {
+      "at_ms": 286261,
+      "application": {
+        "revision": 15,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 13,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-11T15:20:58.709+00:00",
+      "memory": {
+        "internal_free": 20311,
+        "internal_min": 14436,
+        "dma_largest": 5120,
+        "psram_free": 12181208
+      }
+    },
+    {
+      "at_ms": 287309,
+      "application": {
+        "revision": 15,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 13,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-11T15:20:59.769+00:00",
+      "memory": {
+        "internal_free": 20075,
+        "internal_min": 14436,
+        "dma_largest": 5120,
+        "psram_free": 12181200
+      }
+    },
+    {
+      "at_ms": 288371,
+      "application": {
+        "revision": 15,
+        "phase": "settled",
+        "value": "speaking"
+      },
+      "page": {
+        "revision": 13,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-11T15:21:00.822+00:00",
+      "memory": {
+        "internal_free": 20227,
+        "internal_min": 14436,
+        "dma_largest": 5120,
+        "psram_free": 12181200
+      }
+    }
+  ],
+  "internal_memory": {
+    "free_internal_bytes": 20859,
+    "minimum_internal_bytes": 14436,
+    "received_at": "2026-12-11T15:20:48.131+00:00",
+    "age_ms": 20311
+  },
+  "heap_phases": [
+    {
+      "phase": "listening-ready",
+      "log_ms": 289930,
+      "internal_free": 19763,
+      "internal_min": 14436,
+      "dma_largest": 5120,
+      "psram_free": 12184600
+    }
+  ],
+  "display_errors": 0,
+  "completed_tiles": 1786,
+  "home_refresh_tiles": 0,
+  "resumed_frame": null,
+  "uncompleted_tiles": 0,
+  "skipped_tiles": 30,
+  "incomplete_timing_windows": 1,
+  "touch": {
+    "action": "home-tap",
+    "receipt": {
+      "state": "ready",
+      "reason": "touch_queued",
+      "at_ms": 284581
+    },
+    "completion": {
+      "state": "cancelled",
+      "at_ms": 284611,
+      "log_ms": 284800
+    },
+    "events": []
+  },
+  "connection_error": null,
+  "notes": [
+    "ignored_uncorrelated_reply"
+  ],
+  "log": "<local-path-redacted>"
+}

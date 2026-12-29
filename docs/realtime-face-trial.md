@@ -19,7 +19,7 @@
 | 内存对照 | 最低内部空闲 44,007 B，内部低水位合计 33,468 B，最大连续内部 DMA 块最小值 25,600 B，PSRAM 最低空闲 11,205,152 B。 |
 | 人工状态 | 当前 App 的实屏、闹钟拖动及三轮有声问答待集中验收。 |
 
-工作台的 `tmp/expression-projects/active.json` 仍引用 12 月 5 日安装。实验配套应从上述最新构建和安装回执核对，再更新需要的引用。 [构建报告](../tmp/agent-development/build-runs/build-85znzbpb/report.json) · [安装回执](../tmp/e3c-live-20261212-wifi-scenes3-live/install-result.json) · [34 步回归](../tmp/e3c-live-20261212-wifi-scenes3-live/display-regression/run-7z2d24pm/report.json)
+工作台的 `tmp/expression-projects/active.json` 仍引用 12 月 5 日安装。实验配套应从上述最新构建和安装回执核对，再更新需要的引用。 [构建报告](../artifacts/agent-evidence/2026-12-27/agent-development/build-runs/build-85znzbpb/report.json) · [安装回执](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-scenes3-live/install-result.json) · [34 步回归](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-scenes3-live/display-regression/run-7z2d24pm/report.json)
 
 ## 算法与接入
 

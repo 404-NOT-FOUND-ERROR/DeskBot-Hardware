@@ -1,0 +1,53 @@
+{
+  "app_elf_sha256": "1bd44a2d9688ec6c2c8e1b60ed0ce473420fd51d8b7be190a9cd989529e92dcc",
+  "boot_id": "boot-994e2fb1f0645f670d8a84829854f864",
+  "phase": "failed",
+  "cue_s": [
+    6,
+    11
+  ],
+  "attempts": [
+    {
+      "round": 1,
+      "condition": "quiet",
+      "status": "completed",
+      "confirmed": true,
+      "report": "tmp/agent-development/sensor-observations/csi-quiet-47hdevut/report.json"
+    },
+    {
+      "round": 2,
+      "condition": "pass",
+      "status": "completed",
+      "confirmed": true,
+      "report": "tmp/agent-development/sensor-observations/csi-pass-61s4cfvl/report.json"
+    },
+    {
+      "round": 3,
+      "condition": "seated",
+      "status": "completed",
+      "confirmed": true,
+      "report": "tmp/agent-development/sensor-observations/csi-seated-k_bdnara/report.json"
+    },
+    {
+      "round": 4,
+      "condition": "quiet",
+      "status": "completed",
+      "confirmed": true,
+      "report": "tmp/agent-development/sensor-observations/csi-quiet-ep__253s/report.json"
+    },
+    {
+      "round": 5,
+      "condition": "pass",
+      "status": "completed",
+      "confirmed": true,
+      "report": "tmp/agent-development/sensor-observations/csi-pass-kzmhq_4t/report.json"
+    },
+    {
+      "round": 6,
+      "condition": "seated",
+      "status": "display_regression",
+      "confirmed": false,
+      "report": "tmp/agent-development/sensor-observations/csi-seated-3dsr7_g9/report.json"
+    }
+  ]
+}

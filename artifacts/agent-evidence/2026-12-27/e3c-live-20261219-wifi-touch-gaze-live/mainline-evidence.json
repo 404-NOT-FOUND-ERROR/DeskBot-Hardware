@@ -1,0 +1,175 @@
+{
+  "schema": "deskbot.mainline_evidence/v1",
+  "created_at": "2026-12-18T18:25:31.597591+00:00",
+  "result": "passed",
+  "acceptance": "pending",
+  "candidate": {
+    "build_run": "build-jle16e8u",
+    "build_report": "tmp/agent-development/build-runs/build-jle16e8u/report.json",
+    "profile": "body-n32r16",
+    "board": "esp_vocat",
+    "app_sha256": "1e60ca7fefc64d1756b9ecc8d3e8c2253a48dcc7b684a4ec738ef1e65c91ce04",
+    "app_bytes": 3689584,
+    "app_elf_sha256": "528e034621f5b69b010dc0a8dc58f68cf25a5f2b0b5f94979ff5db47ff45c760",
+    "archived_build_report_sha256": "d2e6a81e4e8f4f131eeb8f7092429a043ceeab83e4ddcea98810fa69098c329a",
+    "source_sha256": "f92a9b15a5a704e6fc110337bf14e80b88c9aa87467c859379e680063955a7a8",
+    "options": {
+      "procedural_face": true,
+      "display_lab": true,
+      "frame_deadline": true
+    },
+    "effective_config": {
+      "config/sdkconfig.json": "8e5b25f336b22f7eca2c71dc176ab0fe911f638cca8687e49098c13b47f95491",
+      "bootloader/config/sdkconfig.json": "982fe217577032645300cf300634d82dd500af515f80670b5b872ead5195ce60"
+    },
+    "lock_sha256": "83ae931f2698e2fab52b3dc0297bbcbe1a6b90d7caeb119d8d0b494f1855fb87",
+    "compiled_replacements": {
+      "esp_udp.cc": {
+        "path": "deskbot-display/esp_udp.cc",
+        "sha256": "b53f86000390bedd9aefb2a548d7986f24cab611274d5df835eaba6b51237d33"
+      },
+      "lv_mem_core_clib.c": {
+        "path": "deskbot-display/lv_mem_core_clib.c",
+        "sha256": "9cf81048483f7394fde4281ed459022193a609918c25029bdc2175cf1f45ea7b"
+      },
+      "lvgl_bridge_v9.c": {
+        "path": "deskbot-display/lvgl_bridge_v9.c",
+        "sha256": "149ceda09d7d90780d35f9a6860b08557efcdb488a7084854fdbafa155fa52bb"
+      }
+    },
+    "layout": {
+      "scene_sha256": "5fc3d89a6c83f1e86ceccae7a3976a370c588ecf08aa932c151790b3ade67320",
+      "header_sha256": "260dd0ca18d91ef804e5ff05923e635620d67c732941dbd06f21ad89c4caf6fc"
+    },
+    "resources": {
+      "path": "artifacts/layered-face-20261124-r8/assets-8m.bin",
+      "image_sha256": "a787e600172c173313110ea191bf57c2af771dc496ef4b7876484ba7760a1638",
+      "graph_sha256": "d0be9242911015557b1269b6b362b7e66a38e0a09f8550ef68511f36e4d0225e",
+      "bytes": 8388608
+    },
+    "procedural_face_generation": {
+      "schema": "deskbot.procedural_face_generation/v1",
+      "performances": 19,
+      "sparse_poses": 148,
+      "aliases": 10,
+      "input": {
+        "path": "assets/procedural-face/motion.json",
+        "bytes": 53576,
+        "sha256": "d60f04f3a917177f6ecd531f6a2931b4f749a03aeb61cd85a6ed72d356cfb419"
+      },
+      "generator": {
+        "path": "scripts/build-procedural-face.py",
+        "sha256": "8ac2916dd10e2e6c5cb1476ccd246680309211f9779e67ba15aa230f8967fe28"
+      },
+      "output": {
+        "path": "tmp/agent-development/build-runs/build-jle16e8u/studio_procedural_motion.h",
+        "bytes": 32285,
+        "sha256": "f01c4d288408042b1a813128ed624c827957d56e41c15318bf421760e2ff1050"
+      },
+      "summary_path": "tmp/agent-development/build-runs/build-jle16e8u/procedural-face-generation.json"
+    },
+    "compiled_procedural_face_motion_sha256": "f01c4d288408042b1a813128ed624c827957d56e41c15318bf421760e2ff1050"
+  },
+  "installation": {
+    "run": "tmp/e3c-live-20261219-wifi-touch-gaze-live",
+    "edition": "E3f-9d.7-network-settings",
+    "plan_id": "22a4517c4f7808fc58733547a793a932f850c63dcd59b33f40f50466d295ee6c",
+    "pinned_build_report_sha256": "d2e6a81e4e8f4f131eeb8f7092429a043ceeab83e4ddcea98810fa69098c329a",
+    "device_id": "device-redacted",
+    "boot_id": "boot-c964a7e1148067d03ba7929328f7a404",
+    "readback": {
+      "app_byte_equal": true,
+      "app_bytes": 3690496,
+      "app_sha256": "65f21a005b2d0feb91b375606b89a373e3caccdf6418c6bd671a182fc1f7e50e",
+      "method": "app_byte_readback_and_outside_app_device_md5",
+      "nvs_equal": true,
+      "static_outside_app_equal": true,
+      "verified_ranges": [
+        {
+          "bytes": 65536,
+          "offset": 0,
+          "reference_sha256": "03b70bcc2a13979ab4105a2b23f401a4a5c46552d457ea80077172df42645a22"
+        },
+        {
+          "bytes": 29798400,
+          "offset": 3756032,
+          "reference_sha256": "8c238d2119f43981f39fdaeca1836438997c41677bddf2402cae4e7724c27085"
+        }
+      ]
+    },
+    "rollback": {
+      "edition": "build-fe_rs469",
+      "app_sha256": "b4f57bb53de4e646dc15c251c12d871d8f647b6f58412b675f4856e6715dcda5",
+      "app_elf_sha256": "cd01388fa6f805c44003b832b08143469ca7928890c61028559c0cc5b115127d",
+      "backup_file": "tmp/e3c-live-20261219-wifi-touch-gaze-live/rollback-app-union.bin",
+      "backup_sha256": "f467d261336b76466014a80de69da7b5e64a1fedf2c83a7d92a8d306938f019b",
+      "same_app_as_candidate": false
+    }
+  },
+  "automatic_checks": {
+    "result": "passed",
+    "boot_id": "boot-c964a7e1148067d03ba7929328f7a404",
+    "checks": [
+      {
+        "name": "build_completed",
+        "result": "passed",
+        "detail": "build-jle16e8u · exit 0 · verification"
+      },
+      {
+        "name": "build_artifacts_match_report",
+        "result": "passed",
+        "detail": "App and ELF files match the archived build report"
+      },
+      {
+        "name": "procedural_face_generation_binding",
+        "result": "passed",
+        "detail": "Generation summary and retained header match the archived build"
+      },
+      {
+        "name": "installation_pins_match_build_artifacts",
+        "result": "passed",
+        "detail": "Installation App and ELF fingerprints match the candidate"
+      },
+      {
+        "name": "build_report_binding",
+        "result": "passed",
+        "detail": "Installation transaction pins this exact archived build report"
+      },
+      {
+        "name": "installation_readback_and_boot",
+        "result": "passed",
+        "detail": "App, protected Flash, NVS, board, and boot identity passed readback"
+      },
+      {
+        "name": "installation_transaction_matches",
+        "result": "passed",
+        "detail": "Plan 22a4517c4f7808fc58733547a793a932f850c63dcd59b33f40f50466d295ee6c · boot boot-c964a7e1148067d03ba7929328f7a404"
+      },
+      {
+        "name": "display_regression_matches",
+        "result": "passed",
+        "detail": "tools · 16 steps · same device, installation and observed boot"
+      },
+      {
+        "name": "face_sequence_matches",
+        "result": "passed",
+        "detail": "12/12 requests · same device and observed boot"
+      },
+      {
+        "name": "rollback_reference_retained",
+        "result": "passed",
+        "detail": "build-fe_rs469 · backup f467d261336b76466014a80de69da7b5e64a1fedf2c83a7d92a8d306938f019b"
+      }
+    ]
+  },
+  "manual_acceptance": {
+    "screen": "pending",
+    "three_round_voice": "pending"
+  },
+  "evidence": {
+    "install_result": "tmp/e3c-live-20261219-wifi-touch-gaze-live/install-result.json",
+    "display_regression": "tmp/e3c-live-20261219-wifi-touch-gaze-live/display-regression/run-l18o448o/report.json",
+    "face_sequence": "tmp/e3c-live-20261219-wifi-touch-gaze-live/face-sequence-20261219-021819/result.json",
+    "face_dispatches": "tmp/e3c-live-20261219-wifi-touch-gaze-live/face-sequence-20261219-021819/events.jsonl"
+  }
+}

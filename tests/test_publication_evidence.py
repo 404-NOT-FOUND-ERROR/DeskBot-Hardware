@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from scripts.publication_evidence import SourceReview
 
@@ -123,6 +124,21 @@ class SourceEvidenceTests(unittest.TestCase):
         self.assertEqual(builder.products(), (root / builder.REVIEW).read_bytes())
         builder.SourceReview(review=builder.REVIEW, verify_sources=False)
 
+    def test_current_publication_review_reproduces_without_rewriting_history(self):
+        import importlib.util
+        root = Path(__file__).resolve().parents[1]
+        spec = importlib.util.spec_from_file_location("current_publication_review_test",
+            root / "scripts/build-publication-20261227.py")
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        for relative, expected in builder.products().items():
+            self.assertEqual((root / relative).read_bytes(), expected)
+        current = SourceReview(root, builder.REVIEW)
+        self.assertEqual(current.current_report, builder.CURRENT)
+        self.assertIn("artifacts/publication-20261129/source-snapshot.json", current.report_paths)
+        historical_review = json.loads((root / "artifacts/publication-20261129/source-review.json").read_bytes())
+        self.assertFalse(historical_review.get("historical_reports_rewritten", True))
+
     def test_reviewed_source_digest_map_reproduces_without_rewriting_archive(self):
         old = {"result": "passed", "source_sha256": {"source.py": sha(b"old")}}
         new = {"result": "passed", "source_sha256": {"source.py": sha(b"current")}}
@@ -144,6 +160,79 @@ class SourceEvidenceTests(unittest.TestCase):
         self.assertFalse(review.product_matches(encoded(old), encoded(changed), "old.json"))
         changed = {"result": "passed", "source_sha256": {"source.py": sha(b"different")}}
         self.assertFalse(review.product_matches(encoded(old), encoded(changed), "old.json"))
+
+    def test_local_evidence_redacts_device_paths_and_network_identifiers(self):
+        import importlib.util
+        root = Path(__file__).resolve().parents[1]
+        spec = importlib.util.spec_from_file_location("local_evidence_redaction_test",
+            root / "scripts/publish-local-evidence.py")
+        publisher = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(publisher)
+        local_path = "D:" + chr(92) + "502 Bad Gateway" + chr(92) + "Codex Project" + chr(92) + \
+            "DeskBot" + chr(92) + "tmp" + chr(92) + "private.json"
+        payload = {"device_id": "device-0123456789abcdef", "network": {
+            "bssid": "a2:95:c2:1a:60:31", "ssid": "Galaxy S24+"},
+            "path": local_path}
+        raw, redactions = publisher.sanitize(encoded(payload), ".json")
+        clean = json.loads(raw)
+        self.assertEqual(clean["device_id"], "device-redacted")
+        self.assertEqual(clean["network"]["bssid"], "<private-mac>")
+        self.assertEqual(clean["network"]["ssid"], "<private-network>")
+        self.assertEqual(clean["path"], "<local-path-redacted>")
+        self.assertEqual(redactions["device_id"], 1)
+
+    def test_local_evidence_redacts_network_addresses_from_logs(self):
+        import importlib.util
+        root = Path(__file__).resolve().parents[1]
+        spec = importlib.util.spec_from_file_location("local_evidence_log_redaction_test",
+            root / "scripts/publish-local-evidence.py")
+        publisher = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(publisher)
+        raw = ("Found AP: Galaxy S24+, BSSID: a2:95:c2:1a:60:31, RSSI: -27   \n"
+               "wifi:connected with Galaxy S24+, aid = 7\t\rGot IP: 172.16.16.132\n").encode()
+        clean, redactions = publisher.sanitize(raw, ".log")
+        text = clean.decode()
+        self.assertNotIn("Galaxy S24+", text)
+        self.assertNotIn("a2:95:c2:1a:60:31", text)
+        self.assertNotIn("172.16.16.132", text)
+        self.assertIn("<private-network>", text)
+        self.assertEqual(redactions["network_address"], 2)
+        self.assertEqual(redactions["trailing_whitespace"], 2)
+
+    def test_local_evidence_bundle_check_rejects_changed_or_outside_files(self):
+        import importlib.util
+        root = Path(__file__).resolve().parents[1]
+        spec = importlib.util.spec_from_file_location("local_evidence_bundle_check_test",
+            root / "scripts/publish-local-evidence.py")
+        publisher = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(publisher)
+        parent = root / "tmp"
+        parent.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="evidence-bundle-", dir=parent) as folder:
+            temporary = Path(folder)
+            public_dir = "artifacts/agent-evidence/2026-12-27"
+            payload_path = temporary / public_dir / "sample.json"
+            payload_path.parent.mkdir(parents=True)
+            payload_path.write_bytes(b'{"result":"passed"}\n')
+            manifest_path = temporary / public_dir / "manifest.json"
+            (temporary / public_dir / "README.md").write_text(publisher.readme_text(), encoding="utf-8")
+            item = {"path": public_dir + "/sample.json", "published_sha256": sha(payload_path.read_bytes()),
+                    "bytes": payload_path.stat().st_size}
+            manifest_path.write_bytes(encoded({"schema": "deskbot.local_evidence_bundle/v1",
+                "edition": "2026-12-27", "source_privacy": "device and local network identifiers redacted",
+                "item_count": 1, "items": [item]}))
+            with patch.object(publisher, "ROOT", temporary), patch.object(publisher, "PUBLIC_DIR", public_dir), \
+                    patch.object(publisher, "MANIFEST", public_dir + "/manifest.json"):
+                self.assertEqual(publisher.check_bundle(), (1, payload_path.stat().st_size))
+                payload_path.write_bytes(b'{"result":"changed"}\n')
+                with self.assertRaisesRegex(ValueError, "digest differs"):
+                    publisher.check_bundle()
+                item["path"] = "artifacts/elsewhere.json"
+                manifest_path.write_bytes(encoded({"schema": "deskbot.local_evidence_bundle/v1",
+                    "edition": "2026-12-27", "source_privacy": "device and local network identifiers redacted",
+                    "item_count": 1, "items": [item]}))
+                with self.assertRaisesRegex(ValueError, "out-of-range"):
+                    publisher.check_bundle()
 
 
 if __name__ == "__main__":

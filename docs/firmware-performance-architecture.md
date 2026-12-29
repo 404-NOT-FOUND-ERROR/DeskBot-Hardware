@@ -17,14 +17,14 @@
 | **12 月 18 日表情背景写入版 `build-fe_rs469`** | 本次性能对照使用的已验收基线。App 为 3,685,920 B，构建 0 条警告。回读、16 步工具回归、圆屏快切和三轮有声问答复测通过。 [同版状态](baseline-status.md#12-月-18-日表情背景写入版) |
 | **12 月 18 日单次／每天闹钟版 `build-hy0nqf7j`** | 已验收的上一实机基线。回读、16 步工具回归和 12 次表情派发通过。主人确认表情快切、语音操作闹钟、单次响铃与自动关闭均正常。App 为 3,685,808 B，App 分区余 2,458,192 B。 [同版状态](baseline-status.md#12-月-18-日单次与每天闹钟候选) |
 | **12 月 18 日圆屏工具版 `build-gc1s636_`** | 上一已验收实机基线，保留实时表情与帧期限调度。App 为 3,680,352 B，App 分区余 2,463,648 B。16 步自动回归和同版两轮工具往返通过，主人确认圆屏工具及三轮小智问答正常。 [同版验收与回退](baseline-status.md#12-月-18-日圆屏工具版) |
-| **12 月 17 日主线候选 `build-ewxjund0`** | N32R16，启用实时表情、显示诊断和帧期限调度。构建 0 条警告，App 为 3,680,192 B，App 分区余 2,463,808 B。安装回读、设备身份、NVS 与 App 区外 Flash 均通过，启动 ELF 与构建、五步圆屏回归和 12 次表情请求一致。实屏观感与三轮有声问答待确认。 [构建报告](../tmp/agent-development/build-runs/build-ewxjund0/report.json) · [安装回执](../tmp/e3c-live-20261217-wifi-mainline-live/install-result.json) · [五步回归](../tmp/e3c-live-20261217-wifi-mainline-live/display-regression/run-dfrha2gi/report.json) · [表情序列](../tmp/e3c-live-20261217-wifi-mainline-live/face-sequence-20261217-193234/result.json) |
-| **生成记录复核 `build-jbafai0h`** | 0 条警告，App 与 ELF 和已安装候选逐字节一致。补齐动作 JSON、生成器、编译头文件的摘要及同版证据后复核，未重刷。COM4 只读观察与同版自动证据通过。 [构建报告](../tmp/agent-development/build-runs/build-jbafai0h/report.json) · [同版汇总](../tmp/e3c-live-20261217-wifi-mainline-live/mainline-evidence.json) · [设备观察](../tmp/agent-development/device-observations/display-menu-tdasuqj0/report.json) |
+| **12 月 17 日主线候选 `build-ewxjund0`** | N32R16，启用实时表情、显示诊断和帧期限调度。构建 0 条警告，App 为 3,680,192 B，App 分区余 2,463,808 B。安装回读、设备身份、NVS 与 App 区外 Flash 均通过，启动 ELF 与构建、五步圆屏回归和 12 次表情请求一致。实屏观感与三轮有声问答待确认。 [构建报告](../artifacts/agent-evidence/2026-12-27/agent-development/build-runs/build-ewxjund0/report.json) · [安装回执](../artifacts/agent-evidence/2026-12-27/e3c-live-20261217-wifi-mainline-live/install-result.json) · [五步回归](../artifacts/agent-evidence/2026-12-27/e3c-live-20261217-wifi-mainline-live/display-regression/run-dfrha2gi/report.json) · [表情序列](../artifacts/agent-evidence/2026-12-27/e3c-live-20261217-wifi-mainline-live/face-sequence-20261217-193234/result.json) |
+| **生成记录复核 `build-jbafai0h`** | 0 条警告，App 与 ELF 和已安装候选逐字节一致。补齐动作 JSON、生成器、编译头文件的摘要及同版证据后复核，未重刷。COM4 只读观察与同版自动证据通过。 [构建报告](../artifacts/agent-evidence/2026-12-27/agent-development/build-runs/build-jbafai0h/report.json) · [同版汇总](../artifacts/agent-evidence/2026-12-27/e3c-live-20261217-wifi-mainline-live/mainline-evidence.json) · [设备观察](../artifacts/agent-evidence/2026-12-27/agent-development/device-observations/display-menu-tdasuqj0/report.json) |
 | **N32R16 隔离构建 `build-xvgmrh1f`** | 回环配对，App 为 3,680,288 B，分区余 2,463,712 B，ELF 为 `948eaa06cc9b…`。共 9 条构建警告，ESP-IDF `v5.5.5-dirty`（`b774170f…`）。用于核对当前源码、动作生成和全量编译。 [独立构建记录](agent-development.md#n32r16-独立构建记录) |
 | **工具性能对照 `build-85znzbpb` + r8** | 60 行双缓冲、场景 JSON 与 PSRAM 背景预生成。同机 34 步已通过，保留作工具首开、重复进页和聆听中切页的时延与内存对照。 [工具实测](#2026-12-12--工具场景与背景预生成实测) |
 | **历史性能对照 `build-3ys6cchx`、`build-yba7n2wy`、`build-zlsjwt5z`** | 分别为按需缓存、全屏绘图缓冲和 60 行条带方案。12 月 12 日预生成版先回到 `build-k7zut_e9`，再按该轮安装计划恢复至 `build-3ys6cchx`。 [历史回退](voice-handoff.md#工具场景与背景预生成) |
 | **人工体验对照 `build-xn1rssdl`** | 圆屏工具、计时和三轮小智有声问答已有人工验收，可复用操作方法比较新版。 [人工验收记录](voice-handoff.md#圆屏-21-同版语音验收) |
 
-12 月 17 日候选 ELF 为 `b3cbb82919532d4440f00ce890e1f4d86d5b72cbcc2fc7f156c90479ac190e98`，设备上报 `E3b / 2.0.5`。构建 App 为 3,680,192 B，安装回读包含擦除区尾部，共 3,682,304 B。该轮现场备份为同一 App。后续 `build-jbafai0h` 的 App 与 ELF 哈希一致，并补齐实时动作生成记录。需要再跨一版时，可沿五帧启播安装事务回到 `build-42257ljj`（ELF `0619268a1d83…`）。[同版证据](../tmp/e3c-live-20261217-wifi-mainline-live/mainline-evidence.json) · [跨版本回退计划](../tmp/e3c-live-20261217-wifi-audio-buffer5-live/plan.json)
+12 月 17 日候选 ELF 为 `b3cbb82919532d4440f00ce890e1f4d86d5b72cbcc2fc7f156c90479ac190e98`，设备上报 `E3b / 2.0.5`。构建 App 为 3,680,192 B，安装回读包含擦除区尾部，共 3,682,304 B。该轮现场备份为同一 App。后续 `build-jbafai0h` 的 App 与 ELF 哈希一致，并补齐实时动作生成记录。需要再跨一版时，可沿五帧启播安装事务回到 `build-42257ljj`（ELF `0619268a1d83…`）。[同版证据](../artifacts/agent-evidence/2026-12-27/e3c-live-20261217-wifi-mainline-live/mainline-evidence.json) · [跨版本回退计划](../artifacts/agent-evidence/2026-12-27/e3c-live-20261217-wifi-audio-buffer5-live/plan.json)
 
 ## 模块与状态归属
 
@@ -89,9 +89,9 @@ flowchart LR
 | **形象工作台子页复用** | 形象、外壳识别和登记档案各在首次打开时创建，后续只切换可见性并更新数据。三个控件树最多各保留一份，走现有 PSRAM 优先的 LVGL 堆。离开识别页后暂停采样刷新。 |
 | **闹钟差量更新** | 拖动未改变读数时跳过刷新。时间、选中项、开关和模式变化时只更新对应控件，保持外圈标记及触区的现有算法。 |
 
-`build-x70rq1c3` 的 App 为 3,659,312 B，比布局候选增加 896 B，分区余 2,484,688 B。360 px 场景、r8 资源与派生 UDP／LVGL 源码沿用同一摘要。显示专项 92 项、日常交互 15 项、浏览器 102 项及语音看门狗单测通过。构建记录 3 条第三方 `esp_video` ioctl 宏重定义警告。 [构建报告](../tmp/agent-development/build-runs/build-x70rq1c3/report.json) · [语音与安装记录](voice-handoff.md#音频与工具页优化版)
+`build-x70rq1c3` 的 App 为 3,659,312 B，比布局候选增加 896 B，分区余 2,484,688 B。360 px 场景、r8 资源与派生 UDP／LVGL 源码沿用同一摘要。显示专项 92 项、日常交互 15 项、浏览器 102 项及语音看门狗单测通过。构建记录 3 条第三方 `esp_video` ioctl 宏重定义警告。 [构建报告](../artifacts/agent-evidence/2026-12-27/agent-development/build-runs/build-x70rq1c3/report.json) · [语音与安装记录](voice-handoff.md#音频与工具页优化版)
 
-同一台本体的开机日志确认，Opus 任务使用了 PSRAM 栈。与上一诊断版两次开机的采样对照如下。内部空闲和连续 DMA 块受并发分配影响，记录的是同一阶段的现场余量。 [上一版开机 1](../tmp/e3c-live-20261211-wifi-display-tools2-live/logs/048-eat-boot-capture.log) · [上一版开机 2](../tmp/e3c-live-20261211-wifi-display-tools2-live/logs/052-eat-boot-capture.log) · [本版开机](../tmp/e3c-live-20261212-wifi-perf-live/logs/048-eat-boot-capture.log)
+同一台本体的开机日志确认，Opus 任务使用了 PSRAM 栈。与上一诊断版两次开机的采样对照如下。内部空闲和连续 DMA 块受并发分配影响，记录的是同一阶段的现场余量。 [上一版开机 1](../artifacts/agent-evidence/2026-12-27/e3c-live-20261211-wifi-display-tools2-live/logs/048-eat-boot-capture.log) · [上一版开机 2](../artifacts/agent-evidence/2026-12-27/e3c-live-20261211-wifi-display-tools2-live/logs/052-eat-boot-capture.log) · [本版开机](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-perf-live/logs/048-eat-boot-capture.log)
 
 | 阶段 | 内部空闲 B · 上一版 → 本版 | 最大连续内部 DMA 块 B · 上一版 → 本版 |
 | --- | ---: | ---: |
@@ -99,7 +99,7 @@ flowchart LR
 | MQTT 连通 | 40,367–42,983 → 69,415 | 26,624 → 31,744 |
 | WakeNet 初始化后 | 17,535–20,539 → 44,923 | 6,912–9,216 → 25,600 |
 
-同版 16 步圆屏自动回归通过，90 份状态样本记录 0 个显示错误和 0 个未完成 LCD 块。两次返主页首帧各完成 129,600 像素、6 个 LCD 块。首次开闹钟、番茄钟到时与进入聆听时，最大连续内部 DMA 块均采到 25,600 B。触摸到首帧的延迟分布、形象工作台子页观感和三轮真人问答留待同版实机验证。 [16 步回归](../tmp/e3c-live-20261212-wifi-perf-live/display-regression/run-owvtu5dq/report.json)
+同版 16 步圆屏自动回归通过，90 份状态样本记录 0 个显示错误和 0 个未完成 LCD 块。两次返主页首帧各完成 129,600 像素、6 个 LCD 块。首次开闹钟、番茄钟到时与进入聆听时，最大连续内部 DMA 块均采到 25,600 B。触摸到首帧的延迟分布、形象工作台子页观感和三轮真人问答留待同版实机验证。 [16 步回归](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-perf-live/display-regression/run-owvtu5dq/report.json)
 
 ## 从 Mosaico 继续借什么
 
@@ -175,7 +175,7 @@ flowchart LR
 
 固定步骤每步都要有内存采样。问答期间按设备报告的说话状态单列内存最低采样，内部低水位从本次开机累计。附加问答取最差一段，覆盖每段确实写出、解码、拒收、缺帧、补帧与有输入时播放队列见底。自动提醒独立于问答。首写包含网络等待，收包、首写超时及缺帧、补帧列为关注。显示错误、未完成送屏块、播放断流和解码错误等逐项检查。两版同场景耗时上升超过 25% 且超过 20 ms（音频 100 ms），或内存余量下降超过 25%，提示复测。绝对超限优先，随后是关注和待采集。仅有一次采样的动作显示 n=1。三轮字幕、声音首尾和续听另记现场反馈。
 
-[闹钟模式](../tmp/e3c-live-20261218-wifi-alarm-mode-live/display-regression/run-zpcreowu/report.json) · [备忘录](../tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/report.json) · [背景优化](../tmp/e3c-live-20261218-wifi-raster-opt-live/display-regression/run-8xejucpe/report.json) · [背景写入](../tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/report.json) · [同次开机三轮](../tmp/agent-development/device-observations/display-menu-vxzc1zqt/report.json) · [眼动版](../tmp/e3c-live-20261219-wifi-touch-gaze-live/display-regression/run-l18o448o/report.json)
+[闹钟模式](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-alarm-mode-live/display-regression/run-zpcreowu/report.json) · [备忘录](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/report.json) · [背景优化](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-raster-opt-live/display-regression/run-8xejucpe/report.json) · [背景写入](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/report.json) · [同次开机三轮](../artifacts/agent-evidence/2026-12-27/agent-development/device-observations/display-menu-vxzc1zqt/report.json) · [眼动版](../artifacts/agent-evidence/2026-12-27/e3c-live-20261219-wifi-touch-gaze-live/display-regression/run-l18o448o/report.json)
 
 ### 按动作复测
 
@@ -204,11 +204,11 @@ flowchart LR
 
 ### 12 月 25 日同版复测
 
-设备重启后未刷写固件，沿同一任务和 App ELF 接续采样。COM4 的新开机号为 `boot-d2f72752016ebc87e6abd62808d46e9f`。基础 5 步通过。工具报告的 16 项来自同次开机的两份记录，前 15 项来自一轮在最后一步中断的工具路线，最后一项由后续观察确认设备已回到待机。组合报告列出两份来源和摘要，16 项均无显示错误和未完成送屏块，记录口径为同开机分段覆盖。[组合报告](../tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/report.json) · [12 次表情回执](../tmp/e3c-live-20261224-wifi-rxni81y--live/face-sequence-20261225-150014/result.json)
+设备重启后未刷写固件，沿同一任务和 App ELF 接续采样。COM4 的新开机号为 `boot-d2f72752016ebc87e6abd62808d46e9f`。基础 5 步通过。工具报告的 16 项来自同次开机的两份记录，前 15 项来自一轮在最后一步中断的工具路线，最后一项由后续观察确认设备已回到待机。组合报告列出两份来源和摘要，16 项均无显示错误和未完成送屏块，记录口径为同开机分段覆盖。[组合报告](../artifacts/agent-evidence/2026-12-27/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/report.json) · [12 次表情回执](../artifacts/agent-evidence/2026-12-27/e3c-live-20261224-wifi-rxni81y--live/face-sequence-20261225-150014/result.json)
 
-第二轮 180 秒观察采到 4 段回复音频。首段写入 1,039–1,923 ms，最大收包间隔 277 ms、播放写入间隔 2 ms，解码错误、拒收帧和空播放队列均为 0。两段各记录 2 次缺帧，并由补帧覆盖。说话状态 SRAM 空闲最低 25,395 B，内部低水位 13,676 B，最大连续 DMA 4,096 B，PSRAM 空闲最低 13,364,708 B。聆听与说话的送屏间隔窗口 P95 上限分别为 55 ms 与 70 ms，均在 100 ms 预算内。[语音观察](../tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json) · [当前同版对照](esp-design/performance-20261224.json)
+第二轮 180 秒观察采到 4 段回复音频。首段写入 1,039–1,923 ms，最大收包间隔 277 ms、播放写入间隔 2 ms，解码错误、拒收帧和空播放队列均为 0。两段各记录 2 次缺帧，并由补帧覆盖。说话状态 SRAM 空闲最低 25,395 B，内部低水位 13,676 B，最大连续 DMA 4,096 B，PSRAM 空闲最低 13,364,708 B。聆听与说话的送屏间隔窗口 P95 上限分别为 55 ms 与 70 ms，均在 100 ms 预算内。[语音观察](../artifacts/agent-evidence/2026-12-27/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json) · [当前同版对照](esp-design/performance-20261224.json)
 
-用户确认三轮字幕、声音与续听正常，表情完整流畅。48 项预算现为 45 项通过、3 项提示复查、无待采项。提示为木鱼整屏 110.356 ms（基线 86.788 ms），以及缺帧和补帧各 2 次。原始工具路线中的提醒停止在聆听状态，与基线说话状态不匹配。随后接入同次开机已通过的说话态焦点报告，首块 33.506 ms、整屏 67.722 ms，停止提醒两项现均通过。[说话态焦点报告](../tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-0rzrqmzf/report.json) · [安装与现场状态](baseline-status.md#12-月-25-日同版性能复测) · [ESPDesign 性能面板](../artifacts/esp-design/index.html#performance)
+用户确认三轮字幕、声音与续听正常，表情完整流畅。48 项预算现为 45 项通过、3 项提示复查、无待采项。提示为木鱼整屏 110.356 ms（基线 86.788 ms），以及缺帧和补帧各 2 次。原始工具路线中的提醒停止在聆听状态，与基线说话状态不匹配。随后接入同次开机已通过的说话态焦点报告，首块 33.506 ms、整屏 67.722 ms，停止提醒两项现均通过。[说话态焦点报告](../artifacts/agent-evidence/2026-12-27/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-0rzrqmzf/report.json) · [安装与现场状态](baseline-status.md#12-月-25-日同版性能复测) · [ESPDesign 性能面板](../artifacts/esp-design/index.html#performance)
 
 ### 同版重复测量入口
 
@@ -244,7 +244,7 @@ flowchart LR
 - 说话时内存 4 项、聆听和说话时表情送屏 2 项、问答音频 9 项。待同次开机采集三轮问答，再核对各项样本数。
 - 对话中回主页、停止提醒各有首块与整屏 2 项。两次触发在基线发生于说话时，在本版发生于聆听时。复测时对齐状态、触发方式和控件创建情况。
 
-[本版 16 步](../tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json) · [性能汇总](../tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/performance-summary.json) · [原始对照](../tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/performance-comparison.json) · [随指南提供的实测数据](esp-design/performance-20261222.json)
+[本版 16 步](../artifacts/agent-evidence/2026-12-27/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json) · [性能汇总](../artifacts/agent-evidence/2026-12-27/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/performance-summary.json) · [原始对照](../artifacts/agent-evidence/2026-12-27/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/performance-comparison.json) · [随指南提供的实测数据](esp-design/performance-20261222.json)
 
 ## 后续开发管线
 
@@ -314,13 +314,13 @@ flowchart LR
 
 ### 12 月 18 日圆屏性能基线
 
-`build-gc1s636_` 的 16 步工具回归中，备忘录、闹钟和番茄钟首次进入后的整页送屏分别用时 116.2、160.3 和 169.6 ms，均从触摸释放算起。内部 SRAM 低水位为 18,292 B，观测到的最大连续内部 DMA 块最小值为 8,704 B。两段设备回复记录均为 0 次解码错误、0 次播放队列见底。 [性能汇总](../tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/performance-summary.json) · [复现命令](agent-development.md#圆屏性能汇总)
+`build-gc1s636_` 的 16 步工具回归中，备忘录、闹钟和番茄钟首次进入后的整页送屏分别用时 116.2、160.3 和 169.6 ms，均从触摸释放算起。内部 SRAM 低水位为 18,292 B，观测到的最大连续内部 DMA 块最小值为 8,704 B。两段设备回复记录均为 0 次解码错误、0 次播放队列见底。 [性能汇总](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/performance-summary.json) · [复现命令](agent-development.md#圆屏性能汇总)
 
-番茄钟在后台计时时，主页待机表情记录到 4 次至少 80 ms 的动态送屏间隔，最大 85.0 ms。4 个逐帧样本中，姿态就绪到开始绘制为 7.8–45.3 ms，绘制开始到末块完成为 18.7–39.2 ms。该轮采样中，聆听与说话的最大动态送屏间隔分别为 79.1 和 72.2 ms。[计时采样](../tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/timer-test/report.json)
+番茄钟在后台计时时，主页待机表情记录到 4 次至少 80 ms 的动态送屏间隔，最大 85.0 ms。4 个逐帧样本中，姿态就绪到开始绘制为 7.8–45.3 ms，绘制开始到末块完成为 18.7–39.2 ms。该轮采样中，聆听与说话的最大动态送屏间隔分别为 79.1 和 72.2 ms。[计时采样](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/timer-test/report.json)
 
 ### 同版性能复测
 
-`build-gc1s636_` 在 COM4 本体的开机 `boot-cbb8d806a03ed02dc3d653c713c6f406` 完成待机、两轮工具往返、12 次表情请求和真人对话采样。固件 ELF 与安装回读对应，复测在另一次开机取得。两轮工具共完成 16 次整屏送屏并回到主页，待机、工具、表情和语音采样的显示错误及未完成块均为 0。[同版证据汇总](../tmp/e3c-live-20261218-wifi-memo-layout-live/same-firmware-performance-retest.json)
+`build-gc1s636_` 在 COM4 本体的开机 `boot-cbb8d806a03ed02dc3d653c713c6f406` 完成待机、两轮工具往返、12 次表情请求和真人对话采样。固件 ELF 与安装回读对应，复测在另一次开机取得。两轮工具共完成 16 次整屏送屏并回到主页，待机、工具、表情和语音采样的显示错误及未完成块均为 0。[同版证据汇总](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-memo-layout-live/same-firmware-performance-retest.json)
 
 | 动作 | 第 1 轮首块／整页 | 第 2 轮首块／整页 |
 | --- | ---: | ---: |
@@ -330,7 +330,7 @@ flowchart LR
 | 进入番茄钟 | 33.6／114.1 ms | 34.3／114.2 ms |
 | 返回主页 | 35.3／58.7 ms | 19.5／55.3 ms |
 
-复测从已运行的设备开始。备忘录首次创建在约 30 ms 的日志区间内，增加 9,764 B PSRAM 用量，创建前后内部 SRAM 与最大连续 DMA 块读数一致。备忘录触摸释放到页面就绪由 62.2 ms 降至 5.2 ms。闹钟和番茄钟两轮均未记录新建控件。两轮工具和语音合计观测到的内部低水位为 18,292 B，连续 DMA 块最小为 10,752 B，最低 PSRAM 空闲为 13,415,644 B。[两轮工具](../tmp/agent-development/device-observations/tool-revisit-y6wxddug/report.json) · [语音并发](../tmp/e3c-live-20261218-wifi-memo-layout-live/voice-performance-20261218/report.json)
+复测从已运行的设备开始。备忘录首次创建在约 30 ms 的日志区间内，增加 9,764 B PSRAM 用量，创建前后内部 SRAM 与最大连续 DMA 块读数一致。备忘录触摸释放到页面就绪由 62.2 ms 降至 5.2 ms。闹钟和番茄钟两轮均未记录新建控件。两轮工具和语音合计观测到的内部低水位为 18,292 B，连续 DMA 块最小为 10,752 B，最低 PSRAM 空闲为 13,415,644 B。[两轮工具](../artifacts/agent-evidence/2026-12-27/agent-development/device-observations/tool-revisit-y6wxddug/report.json) · [语音并发](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-memo-layout-live/voice-performance-20261218/report.json)
 
 | 长帧 | 动态送屏间隔 | 上帧完成到姿态可用 | 姿态可用到开始绘制 | 开始绘制到末块完成 |
 | --- | ---: | ---: | ---: | ---: |
@@ -339,11 +339,11 @@ flowchart LR
 | 开聊复测 · 聆听 `77542` | 80.3 ms | 42.0 ms | 13.8 ms | 24.5 ms |
 | 开聊复测 · 说话 `77734` | 96.7 ms | 13.3 ms | 28.6 ms | 54.8 ms |
 
-最长说话帧完成 10 块，其中 GFX 开始渲染到首次绘制表情用了 21.5 ms。下一版先沿这帧核对转场和说话的失效区域、条带数量与首次表情绘制前的工作，用固定序列 A/B 验证缩小刷新区域后的收益。待机长帧另查上帧完成到光栅任务开始的空档与光栅耗时。P95 沿用各固件窗口的统计，按场景保留窗口样本数和最大值。[逐帧数据](../tmp/e3c-live-20261218-wifi-memo-layout-live/same-firmware-performance-retest.json) · [语音验收](voice-handoff.md#12-月-18-日圆屏工具版)
+最长说话帧完成 10 块，其中 GFX 开始渲染到首次绘制表情用了 21.5 ms。下一版先沿这帧核对转场和说话的失效区域、条带数量与首次表情绘制前的工作，用固定序列 A/B 验证缩小刷新区域后的收益。待机长帧另查上帧完成到光栅任务开始的空档与光栅耗时。P95 沿用各固件窗口的统计，按场景保留窗口样本数和最大值。[逐帧数据](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-memo-layout-live/same-firmware-performance-retest.json) · [语音验收](voice-handoff.md#12-月-18-日圆屏工具版)
 
 ### 12 月 18 日闹钟版表情复测
 
-`build-hy0nqf7j` 按 RGB565 判断底色是否需要整屏更新。底色量化后相同时，重绘范围保留双眼及混色边缘，局部重绘与全帧绘制的像素比对通过。两版在同一台本体、各自开机上执行相同的 12 次动作并核对设备回执。每版各有 8 个转场统计窗口，显示块全部送达。 [逐帧与窗口对照](../tmp/e3c-live-20261218-wifi-alarm-mode-live/face-performance-comparison.json)
+`build-hy0nqf7j` 按 RGB565 判断底色是否需要整屏更新。底色量化后相同时，重绘范围保留双眼及混色边缘，局部重绘与全帧绘制的像素比对通过。两版在同一台本体、各自开机上执行相同的 12 次动作并核对设备回执。每版各有 8 个转场统计窗口，显示块全部送达。 [逐帧与窗口对照](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-alarm-mode-live/face-performance-comparison.json)
 
 | 转场指标 | `build-gc1s636_` | `build-hy0nqf7j` |
 | --- | ---: | ---: |
@@ -352,11 +352,11 @@ flowchart LR
 | 活动送屏间隔均值 | 52.8 ms（73 个间隔） | 58.8 ms（66 个间隔） |
 | 单窗口最高 P95 | 91.6 ms | 88.5 ms |
 
-主人确认开心、惊讶、思考及快速切换的实屏画面完整、切换流畅。这两次采样的送屏量下降，平均间隔增加。新版最长转场间隔为 88.5 ms，后台栅格耗时 52.4 ms，从开始绘制到末块完成耗时 58.4 ms，两段工作可以重叠。接续对照完整换色时的六块送屏与后台绘制，再用同组动作和实际对话复测。 [候选版帧日志](../tmp/e3c-live-20261218-wifi-alarm-mode-live/face-sequence-20261218-185742/console.log) · [同版内存与语音采样](../tmp/e3c-live-20261218-wifi-alarm-mode-live/display-regression/run-zpcreowu/performance-summary.json)
+主人确认开心、惊讶、思考及快速切换的实屏画面完整、切换流畅。这两次采样的送屏量下降，平均间隔增加。新版最长转场间隔为 88.5 ms，后台栅格耗时 52.4 ms，从开始绘制到末块完成耗时 58.4 ms，两段工作可以重叠。接续对照完整换色时的六块送屏与后台绘制，再用同组动作和实际对话复测。 [候选版帧日志](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-alarm-mode-live/face-sequence-20261218-185742/console.log) · [同版内存与语音采样](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-alarm-mode-live/display-regression/run-zpcreowu/performance-summary.json)
 
 ### 12 月 18 日整屏换色填充试验
 
-`build-c5bg3xiu` 将连续的纯色背景区域按两个 RGB565 像素一组填充。29 种表情的像素回归通过。三轮电脑对照中，每轮有 2,508 个整屏换色样本，平均绘制耗时由 409–421 μs 降到 301–314 μs。ESP32-S3 的 `-Os` 构建在循环里仍为每组像素调用一次 4 B 的 `memcpy`，目标端的执行成本需要看实机数据。 [主机对照](../tmp/e3c-live-20261218-wifi-alarm-mode-live/raster-optimization/host-comparison.json) · [目标端反汇编](../tmp/e3c-live-20261218-wifi-alarm-mode-live/raster-optimization/esp32s3-fill-disassembly.txt)
+`build-c5bg3xiu` 将连续的纯色背景区域按两个 RGB565 像素一组填充。29 种表情的像素回归通过。三轮电脑对照中，每轮有 2,508 个整屏换色样本，平均绘制耗时由 409–421 μs 降到 301–314 μs。ESP32-S3 的 `-Os` 构建在循环里仍为每组像素调用一次 4 B 的 `memcpy`，目标端的执行成本需要看实机数据。 [主机对照](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-alarm-mode-live/raster-optimization/host-comparison.json) · [目标端反汇编](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-alarm-mode-live/raster-optimization/esp32s3-fill-disassembly.txt)
 
 | 同一 12 次表情序列 | 转场后台栅格均值 | 活动送屏间隔均值 | 最长活动送屏间隔 |
 | --- | ---: | ---: | ---: |
@@ -365,11 +365,11 @@ flowchart LR
 | 填充试验第 2 轮 | 34.2 ms | 58.4 ms（68 个间隔） | 100.0 ms |
 | 恢复闹钟版 | 28.4 ms | 58.6 ms（71 个间隔） | 153.3 ms |
 
-试验版构建 0 条警告，App 为 3,685,920 B。安装回读、16 步工具回归和两轮表情自动派发均通过。真机帧间隔未见稳定收益，实验补丁已移出当前源码，设备恢复已验收的闹钟版。恢复后第 13921 帧的后台栅格为 25.5 ms，六块画面的累计提交为 135.3 ms，提交后的完成通知等待为 4.6 ms。下一轮细分面板提交路径，并用固定序列测量长帧是否复现。 [构建报告](../tmp/agent-development/build-runs/build-c5bg3xiu/report.json) · [同版自动证据](../tmp/e3c-live-20261218-wifi-raster-opt-live/mainline-evidence.json) · [四轮对照](../tmp/e3c-live-20261218-wifi-raster-opt-live/face-performance-comparison.json) · [设备恢复](baseline-status.md#12-月-18-日单次与每天闹钟候选)
+试验版构建 0 条警告，App 为 3,685,920 B。安装回读、16 步工具回归和两轮表情自动派发均通过。真机帧间隔未见稳定收益，实验补丁已移出当前源码，设备恢复已验收的闹钟版。恢复后第 13921 帧的后台栅格为 25.5 ms，六块画面的累计提交为 135.3 ms，提交后的完成通知等待为 4.6 ms。下一轮细分面板提交路径，并用固定序列测量长帧是否复现。 [构建报告](../artifacts/agent-evidence/2026-12-27/agent-development/build-runs/build-c5bg3xiu/report.json) · [同版自动证据](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-raster-opt-live/mainline-evidence.json) · [四轮对照](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-raster-opt-live/face-performance-comparison.json) · [设备恢复](baseline-status.md#12-月-18-日单次与每天闹钟候选)
 
 ### 12 月 18 日表情背景写入实测
 
-第一次试验的目标汇编在每两个像素之间调用一次 `memcpy`。`build-fe_rs469` 在对齐时直接写入一对 RGB565 像素，两端的单像素用 16 位写入。目标 ELF 中的循环为 `s32i.n` 存储。覆盖 29 种语义的像素回归通过，包括不对齐的奇数宽度、行间填充和两种字节序。 [目标汇编](../tmp/e3c-live-20261218-wifi-raster-store-live/esp32s3-fill-disassembly.txt) · [渲染回归](../tmp/agent-development/module-checks/realtime-face-emt96zug/report.json)
+第一次试验的目标汇编在每两个像素之间调用一次 `memcpy`。`build-fe_rs469` 在对齐时直接写入一对 RGB565 像素，两端的单像素用 16 位写入。目标 ELF 中的循环为 `s32i.n` 存储。覆盖 29 种语义的像素回归通过，包括不对齐的奇数宽度、行间填充和两种字节序。 [目标汇编](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-raster-store-live/esp32s3-fill-disassembly.txt) · [渲染回归](../artifacts/agent-evidence/2026-12-27/agent-development/module-checks/realtime-face-emt96zug/report.json)
 
 | 同一 12 次表情序列 | 转场栅格均值 | 活动送屏间隔均值 | 单窗口最高 P95 |
 | --- | ---: | ---: | ---: |
@@ -378,7 +378,7 @@ flowchart LR
 | 32 位写入第 1 轮 | 28.4 ms | 55.8 ms（66） | 94.5 ms |
 | 32 位写入第 2 轮 | 28.3 ms | 57.5 ms（68） | 88.6 ms |
 
-两轮均值略有下降，长帧波动仍在，待机平均间隔约 47 ms。16 步工具回归中内部 SRAM 低水位为 16,116 B，最大连续 DMA 块的最小采样值为 4,352 B。本轮样本均完整送屏，主人确认快切与回待机画面正常。后续随摸头和开聊的实际动作一起观察长帧。 [四轮性能对照](../tmp/e3c-live-20261218-wifi-raster-store-live/face-performance-comparison.json) · [工具回归与内存](../tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/performance-summary.json) · [回退计划](../tmp/e3c-live-20261218-wifi-raster-store-live/preflight.json)
+两轮均值略有下降，长帧波动仍在，待机平均间隔约 47 ms。16 步工具回归中内部 SRAM 低水位为 16,116 B，最大连续 DMA 块的最小采样值为 4,352 B。本轮样本均完整送屏，主人确认快切与回待机画面正常。后续随摸头和开聊的实际动作一起观察长帧。 [四轮性能对照](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-raster-store-live/face-performance-comparison.json) · [工具回归与内存](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/performance-summary.json) · [回退计划](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-raster-store-live/preflight.json)
 
 ### 交互时延与同版验收
 
@@ -390,7 +390,7 @@ flowchart LR
 
 ### 2026-12-12 · 圆屏交互时延实测
 
-`build-yba7n2wy` 同一次开机通过 34 步，获得 31 条关联送屏回执和 125 份状态样本，显示错误及未完成 LCD 块均为 0。最低采样内部空闲 44,403 B，内部低水位合计 33,468 B，最大连续内部 DMA 块最小值 25,600 B，PSRAM 空闲最小值 12,090,620 B。 [实机报告](../tmp/e3c-live-20261212-wifi-latency4-live/display-regression/run-hmekydpb/report.json)
+`build-yba7n2wy` 同一次开机通过 34 步，获得 31 条关联送屏回执和 125 份状态样本，显示错误及未完成 LCD 块均为 0。最低采样内部空闲 44,403 B，内部低水位合计 33,468 B，最大连续内部 DMA 块最小值 25,600 B，PSRAM 空闲最小值 12,090,620 B。 [实机报告](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-latency4-live/display-regression/run-hmekydpb/report.json)
 
 | 动作 | 页面就绪 | 首块完成 | 完整刷新 |
 | --- | ---: | ---: | ---: |
@@ -406,7 +406,7 @@ flowchart LR
 
 ### 2026-12-12 · 条带与背景缓存实测
 
-三个版本在同一台 COM4 本体上各完成 34 步。仅调整缓冲高度时，木鱼首块从 262.9 ms 提前至 37.9 ms，完整刷新为 266.8 ms。分段回执将主要开销定位到重复缩放与绘制，随后接入背景缓存。本组缓存对照 App 为 `build-3ys6cchx`，构建 0 条警告，App 3,664,304 B，分区余 2,479,696 B。 [构建报告](../tmp/agent-development/build-runs/build-3ys6cchx/report.json) · [全屏对照](../tmp/e3c-live-20261212-wifi-latency4-live/display-regression/run-hmekydpb/report.json) · [仅条带对照](../tmp/e3c-live-20261212-wifi-buffer60-live/display-regression/run-u6g3ci5x/report.json) · [缓存回归](../tmp/e3c-live-20261212-wifi-bgcache2-live/display-regression/run-ra9c_rdf/report.json)
+三个版本在同一台 COM4 本体上各完成 34 步。仅调整缓冲高度时，木鱼首块从 262.9 ms 提前至 37.9 ms，完整刷新为 266.8 ms。分段回执将主要开销定位到重复缩放与绘制，随后接入背景缓存。本组缓存对照 App 为 `build-3ys6cchx`，构建 0 条警告，App 3,664,304 B，分区余 2,479,696 B。 [构建报告](../artifacts/agent-evidence/2026-12-27/agent-development/build-runs/build-3ys6cchx/report.json) · [全屏对照](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-latency4-live/display-regression/run-hmekydpb/report.json) · [仅条带对照](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-buffer60-live/display-regression/run-u6g3ci5x/report.json) · [缓存回归](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-bgcache2-live/display-regression/run-ra9c_rdf/report.json)
 
 | 动作 | 原全屏缓冲 · 整页 | 仅 60 行条带 · 整页 | 条带＋缓存 · 首块／整页 |
 | --- | ---: | ---: | ---: |
@@ -424,11 +424,11 @@ flowchart LR
 
 缓存减少了重复进页的绘制成本。按需生成的备忘录、两个表盘和形象主页首开整页为 320.9–365.9 ms。后续以启动预生成同机数据比较启动、触摸和语音并发成本；两版各一轮，仍需重复采样评估稳定时延。实屏观感与三轮真人语音待当前同版验收。
 
-同次开机随后完成 18 步缓存复用检查，包含回到主页及两轮工具页往返。两轮整页范围分别为 66.6–123.5 ms、67.2–124.2 ms，PSRAM 最低空闲均为 11,230,556 B，内部低水位合计仍为 33,468 B，最大连续 DMA 块最小值仍为 25,600 B。最后确认主页待机。首开套件要求创建前后采样，复用检查通过现有单动作观察入口单独记录。 [复用报告](../tmp/e3c-live-20261212-wifi-bgcache2-live/display-regression/warm-620fkfx3/report.json) · [三版与源码对照](../tmp/e3c-live-20261212-wifi-bgcache2-live/performance-comparison.json)
+同次开机随后完成 18 步缓存复用检查，包含回到主页及两轮工具页往返。两轮整页范围分别为 66.6–123.5 ms、67.2–124.2 ms，PSRAM 最低空闲均为 11,230,556 B，内部低水位合计仍为 33,468 B，最大连续 DMA 块最小值仍为 25,600 B。最后确认主页待机。首开套件要求创建前后采样，复用检查通过现有单动作观察入口单独记录。 [复用报告](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-bgcache2-live/display-regression/warm-620fkfx3/report.json) · [三版与源码对照](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-bgcache2-live/performance-comparison.json)
 
 ### 2026-12-12 · 工具场景与背景预生成实测
 
-`build-85znzbpb` 已安装到 COM4，沿用 r8 资源。八组工具场景登记对象 ID、位置、状态和事件，背景登记声明预生成策略与预算。97 项圆屏专项、103 项浏览器检查、15 项日常交互及语音进度看门狗单测通过。App 为 3,665,824 B，分区余 2,478,176 B。构建有 3 条 `alarm_manager` 已有未使用变量或函数警告。 [构建报告](../tmp/agent-development/build-runs/build-85znzbpb/report.json) · [场景规范](display-menu-layout.md#工具场景与背景资源)
+`build-85znzbpb` 已安装到 COM4，沿用 r8 资源。八组工具场景登记对象 ID、位置、状态和事件，背景登记声明预生成策略与预算。97 项圆屏专项、103 项浏览器检查、15 项日常交互及语音进度看门狗单测通过。App 为 3,665,824 B，分区余 2,478,176 B。构建有 3 条 `alarm_manager` 已有未使用变量或函数警告。 [构建报告](../artifacts/agent-evidence/2026-12-27/agent-development/build-runs/build-85znzbpb/report.json) · [场景规范](display-menu-layout.md#工具场景与背景资源)
 
 两版在同一台本体上各跑一轮 34 步。下表记录从有效触摸释放至该次刷新全部送完的时间，番茄钟到时从提醒队列选中起算。
 
@@ -446,9 +446,9 @@ flowchart LR
 | 聆听中返主页 | 71.6 ms | 60.9 ms |
 | 番茄钟到时 | 106.6 ms | 125.5 ms |
 
-预生成五张 360 × 360 RGB565 背景使用 1,296,000 B PSRAM，启动日志耗时 682,716 μs。菜单初始化从对照的约 159 ms 增至 700 ms，增加约 0.54 s。四种工具首开完整刷新由 320.9–365.9 ms 降至 101.6–165.2 ms。其他动作存在波动，待机返主页本轮增加 29.3 ms，各动作仍需通过后续多轮采样评估稳定时延。 [启动日志](../tmp/e3c-live-20261212-wifi-scenes3-live/logs/048-eat-boot-capture.log) · [逐动作对照](../tmp/e3c-live-20261212-wifi-scenes3-live/performance-comparison.json)
+预生成五张 360 × 360 RGB565 背景使用 1,296,000 B PSRAM，启动日志耗时 682,716 μs。菜单初始化从对照的约 159 ms 增至 700 ms，增加约 0.54 s。四种工具首开完整刷新由 320.9–365.9 ms 降至 101.6–165.2 ms。其他动作存在波动，待机返主页本轮增加 29.3 ms，各动作仍需通过后续多轮采样评估稳定时延。 [启动日志](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-scenes3-live/logs/048-eat-boot-capture.log) · [逐动作对照](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-scenes3-live/performance-comparison.json)
 
-同一开机的 34 步全部通过，包含三轮形象子页往返、聆听中切页、计时到时、停止和返回待机。126 份状态样本、31 条完整送屏回执中，显示错误及未完成 LCD 块均为 0。形象子页重复进入为 85.8–127.4 ms。最低内部空闲 44,007 B，内部低水位合计 33,468 B，最大连续内部 DMA 块最小值 25,600 B，PSRAM 最低空闲 11,205,152 B。最后状态为主页待机。实屏观感、闹钟拖动和三轮有声问答待人工集中确认。 [34 步报告](../tmp/e3c-live-20261212-wifi-scenes3-live/display-regression/run-7z2d24pm/report.json) · [同版交付与回退](voice-handoff.md#工具场景与背景预生成)
+同一开机的 34 步全部通过，包含三轮形象子页往返、聆听中切页、计时到时、停止和返回待机。126 份状态样本、31 条完整送屏回执中，显示错误及未完成 LCD 块均为 0。形象子页重复进入为 85.8–127.4 ms。最低内部空闲 44,007 B，内部低水位合计 33,468 B，最大连续内部 DMA 块最小值 25,600 B，PSRAM 最低空闲 11,205,152 B。最后状态为主页待机。实屏观感、闹钟拖动和三轮有声问答待人工集中确认。 [34 步报告](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-scenes3-live/display-regression/run-7z2d24pm/report.json) · [同版交付与回退](voice-handoff.md#工具场景与背景预生成)
 
 ### 每批交付
 

@@ -68,7 +68,7 @@ flowchart LR
 
 列表、空态、删除说明与两个按钮共用同一份场景描述。读取旧 v7 布局时补齐缺失的场景与间距参数，按原列表宽度计算按钮。用宽 181 px 的旧布局副本验证迁移，点击旧按钮位置、两按钮间的间隔和边界外像素均保留确认页，新触点可取消或删除。C++ 主机测试使用迁移后生成的头文件及固件的定位和触摸检查函数。[备忘录数据规则](device-memo.md#列表版需求) · [备忘录专项](../tests/test_device_memo.py)
 
-N32R16 候选 `build-gc1s636_` 已构建并安装。App 为 3,680,352 B，分区余 2,463,648 B。备忘录通过 9 项主机测试与 38 项浏览器检查，圆屏专项通过 110 项主机测试与 105 项浏览器检查。同版 16 步自动回归与主人报告的实屏操作均通过。[构建报告](../tmp/agent-development/build-runs/build-gc1s636_/report.json) · [备忘录回归](../tmp/agent-development/module-checks/device-memo-hgmjttv3/report.json) · [同版实机记录](baseline-status.md#12-月-18-日圆屏工具版)
+N32R16 候选 `build-gc1s636_` 已构建并安装。App 为 3,680,352 B，分区余 2,463,648 B。备忘录通过 9 项主机测试与 38 项浏览器检查，圆屏专项通过 110 项主机测试与 105 项浏览器检查。同版 16 步自动回归与主人报告的实屏操作均通过。[构建报告](../artifacts/agent-evidence/2026-12-27/agent-development/build-runs/build-gc1s636_/report.json) · [备忘录回归](../artifacts/agent-evidence/2026-12-27/agent-development/module-checks/device-memo-hgmjttv3/report.json) · [同版实机记录](baseline-status.md#12-月-18-日圆屏工具版)
 
 ## 木鱼和形象工作台
 
@@ -78,7 +78,7 @@ N32R16 候选 `build-gc1s636_` 已构建并安装。App 为 3,680,352 B，分区
 
 鱼身、槌子、通用外壳轮廓和图标从原稿一次性栅格化，固件与预览共用同一组 RGB565A8 像素。修改原稿图形或配色后运行 `node scripts/render-round-tool-art.cjs` 更新资源。常规固件构建直接从生成的资源打包，浏览器只用于更新图形和运行预览。[资源生成](../scripts/render-round-tool-art.cjs)
 
-2026-12-12，当前实机 `build-x70rq1c3` 已通过包含木鱼的 16 步圆屏回归。形象、外壳识别和登记档案首次进入时各创建一套控件，之后复用。切换时保留同一背景，识别页仅在可见时刷新。子页实屏观感和底座实际读数在同版集中验收。 [固件预览](../tmp/agent-development/display-menu-preview/firmware.html) · [架构与回归](firmware-performance-architecture.md#2026-12-12--音频与工具页优化)
+2026-12-12，当前实机 `build-x70rq1c3` 已通过包含木鱼的 16 步圆屏回归。形象、外壳识别和登记档案首次进入时各创建一套控件，之后复用。切换时保留同一背景，识别页仅在可见时刷新。子页实屏观感和底座实际读数在同版集中验收。 [固件预览](../artifacts/agent-evidence/2026-12-27/agent-development/display-menu-preview/firmware.html) · [架构与回归](firmware-performance-architecture.md#2026-12-12--音频与工具页优化)
 
 ## 主页叠层
 
@@ -124,9 +124,9 @@ N32R16 候选 `build-csml6j_f` 构建通过。App 为 3,628,064 B，分区余 2,
 
 ### 圆屏 2.1 PSRAM 修复候选
 
-`build-xn1rssdl` 使用 N32R16 本机配对与 r8 资源。App 为 3,674,624 B，应用分区余 2,469,376 B，ELF 为 `2142d92667cd…`。上一候选在聆听中首次打开闹钟后只剩 23 B 内部空闲、连续 DMA 块为 0 B，已恢复原 App。修复版将 LVGL 控件的通用分配优先放入 PSRAM，按 SDK 默认能力回退。显示适配器独立管理 DMA 缓冲。[内存记录](display-menu-device.md#内存阶段对照) · [构建报告](../tmp/agent-development/build-runs/build-xn1rssdl/report.json)
+`build-xn1rssdl` 使用 N32R16 本机配对与 r8 资源。App 为 3,674,624 B，应用分区余 2,469,376 B，ELF 为 `2142d92667cd…`。上一候选在聆听中首次打开闹钟后只剩 23 B 内部空闲、连续 DMA 块为 0 B，已恢复原 App。修复版将 LVGL 控件的通用分配优先放入 PSRAM，按 SDK 默认能力回退。显示适配器独立管理 DMA 缓冲。[内存记录](display-menu-device.md#内存阶段对照) · [构建报告](../artifacts/agent-evidence/2026-12-27/agent-development/build-runs/build-xn1rssdl/report.json)
 
-部署、圆屏观察、布局、闹钟及语音看门狗的 44 项主机测试通过。COM4 装机回读及五步圆屏回归通过，62 份样本记录 0 次显示错误、0 个未完成送屏块。实机确认文字和按钮完整、切页与触控正常。番茄钟可调时、暂停和继续，离页持续计时，到时有提示音并可停止。闹钟调时可保存，同版三轮小智问答正常。番茄钟在对话期间到时播放提示音，回主页待机后再次计时，确认到时有提示音和小智播报。首次创建表盘的内存前后值待补采。可用 `deploy-wifi-trial.py recover --run e3c-live-20261211-wifi-clock-psram-live` 回到 `5d9076acfcc5…`。[安装回执](../tmp/e3c-live-20261211-wifi-clock-psram-live/install-result.json) · [自动回归](../tmp/e3c-live-20261211-wifi-clock-psram-live/display-regression/run-g2ba0df7/report.json) · [回退点](../tmp/e3c-live-20261211-wifi-grok-transition-live/install-result.json)
+部署、圆屏观察、布局、闹钟及语音看门狗的 44 项主机测试通过。COM4 装机回读及五步圆屏回归通过，62 份样本记录 0 次显示错误、0 个未完成送屏块。实机确认文字和按钮完整、切页与触控正常。番茄钟可调时、暂停和继续，离页持续计时，到时有提示音并可停止。闹钟调时可保存，同版三轮小智问答正常。番茄钟在对话期间到时播放提示音，回主页待机后再次计时，确认到时有提示音和小智播报。首次创建表盘的内存前后值待补采。可用 `deploy-wifi-trial.py recover --run e3c-live-20261211-wifi-clock-psram-live` 回到 `5d9076acfcc5…`。[安装回执](../artifacts/agent-evidence/2026-12-27/e3c-live-20261211-wifi-clock-psram-live/install-result.json) · [自动回归](../artifacts/agent-evidence/2026-12-27/e3c-live-20261211-wifi-clock-psram-live/display-regression/run-g2ba0df7/report.json) · [回退点](../artifacts/agent-evidence/2026-12-27/e3c-live-20261211-wifi-grok-transition-live/install-result.json)
 
 ## 圆屏 v3 验证记录
 

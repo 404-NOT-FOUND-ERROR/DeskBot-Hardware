@@ -1,0 +1,636 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40041a79
+SPIWP:0xee
+Octal Flash Mode Enabled
+For OPI Flash, Use Default Flash Boot Mode
+mode:SLOW_RD, clock div:1
+load:0x3fce2820,len:0x498
+load:0x403c8700,len:0xc14
+load:0x403cb700,len:0x2b8c
+entry 0x403c8918
+I (60) octal_psram: vendor id    : 0x0d (AP)
+I (60) octal_psram: dev id       : 0x03 (generation 4)
+I (60) octal_psram: density      : 0x05 (128 Mbit)
+I (62) octal_psram: good-die     : 0x01 (Pass)
+I (66) octal_psram: Latency      : 0x01 (Fixed)
+I (70) octal_psram: VCC          : 0x00 (1.8V)
+I (74) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (79) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (84) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (88) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (94) octal_psram: DriveStrength: 0x00 (1/1)
+I (98) MSPI Timing: Enter psram timing tuning
+I (102) esp_psram: Found 16MB PSRAM device
+I (106) esp_psram: Speed: 80MHz
+I (109) cpu_start: Multicore app
+I (123) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (123) cpu_start: Pro cpu start user code
+I (123) cpu_start: cpu freq: 240000000 Hz
+I (125) app_init: Application information:
+I (129) app_init: Project name:     xiaozhi
+I (133) app_init: App version:      2.0.5
+I (137) app_init: ELF file SHA256:  d60e97505...
+I (141) app_init: ESP-IDF:          v5.5.5-dirty
+I (145) efuse_init: Min chip rev:     v0.0
+I (149) efuse_init: Max chip rev:     v0.99
+I (153) efuse_init: Chip rev:         v0.2
+I (157) heap_init: Initializing. RAM available for dynamic allocation:
+I (163) heap_init: At 3FCB69F0 len 00032D20 (203 KiB): RAM
+I (168) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (173) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (179) heap_init: At 600FE000 len 00001FD8 (7 KiB): RTCRAM
+I (184) esp_psram: Adding pool of 16366K of PSRAM memory to heap allocator
+I (191) spi_flash: detected chip: mxic (opi)
+I (195) spi_flash: flash io: opi_str
+W (198) legacy_touch_driver: legacy touch driver is deprecated, please migrate to use driver/touch_sens.h
+I (207) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (213) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (220) main_task: Started on CPU0
+I (220) esp_psram: Reserving pool of 64K of internal memory for DMA/internal allocations
+I (230) main_task: Calling app_main()
+I (260) Board: UUID=dc1ea60f-922f-48bb-9daf-da2262b9dcb4 SKU=esp_vocat
+I (260) button: IoT Button Version: 4.1.7
+I (260) esp_vocat: EchoEar PCB Version: 2
+I (370) temperature_sensor: Range [-10°C ~ 80°C], error < 1°C
+I (370) lcd_panel.io.spi: Internal DMA buffer ready for LCD short writes
+I (370) st77916: LCD panel create success, version: 1.0.1
+I (620) gfx_timer: Timer manager initialized with FPS: 30 (period: 33 ms)
+I (620) gfx_render: DeskBot LCD pipeline ready
+I (620) Expression_init: Create default objects: label: [0x3fcee808]
+I (620) esp_vocat: Use 2MB of PSRAM for image cache
+I (630) esp_vocat: Initializing LVGL adapter, width:360, height:360
+I (630) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (640) esp_vocat: Starting LVGL adapter
+I (650) esp_lvgl:adapter: LVGL task started successfully
+I (650) ui_bridge: Cached emote display pointer: 0x3fcee0a4
+I (650) DisplayLab: memory phase=menu-before internal_free=213195 internal_min=148464 dma_largest=106496 psram_free=16133112
+I (680) DisplayLab: memory phase=menu-after internal_free=213051 internal_min=148320 dma_largest=106496 psram_free=16118880
+I (680) ui_bridge: LVGL display bridge initialized for 360x360
+I (690) Backlight: Set brightness to 80
+I (690) Cst816s: Initializing CST816S touch controller
+I (800) CST816S: Read ID disabled
+I (800) Cst816s: CST816S touch controller initialized successfully
+I (800) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: enabled)
+I (800) ui_bridge: Attaching gesture handler to input device: 0x3c410d64
+I (810) esp_vocat: Touch registered successfully
+I (810) Touch: touch channel num: 2
+
+I (810) touch_lowlevel: Touch sensor lowlevel (v0.9.1) configured with 2 channels
+I (820) touch_lowlevel: Using default sample period: 11 ms (channels <= 8: 11ms, channels > 8: 17ms)
+I (830) Touch: Touch button 1 channel: 7
+I (830) button_touch: Touch Button Version: 0.1.0
+touch_fsm: Creating FSM with configuration:
+touch_fsm:   Mode: 1
+touch_fsm:   Channel num: 1
+touch_fsm:   User data: 0x3fccf208
+touch_fsm:   Channels:
+touch_fsm:     Channel 0: 7
+touch_fsm:       Threshold P: 0.010
+touch_fsm:       Noise P: 0.002
+touch_fsm:       Noise N: 0.002
+touch_fsm:   Smooth coef: 0.400
+touch_fsm:   Baseline coef: 0.100
+touch_fsm:   Gold baseline coef: 0.010000
+touch_fsm:   Max P: 0.020
+touch_fsm:   Min N: 0.020
+touch_fsm:   Hysteresis active: 0.100
+touch_fsm:   Hysteresis inactive: 0.100
+touch_fsm:   Debounce active: 1
+touch_fsm:   Debounce inactive: 2
+touch_fsm:   Reset cover: 1000
+touch_fsm:   Reset calibration: 3
+touch_fsm:   Raw buf size: 10
+touch_fsm:   Scale factor: 100
+touch_fsm:   Active low: 0
+touch_fsm:   Calibration times: 20
+touch_fsm:   Reset cover: 1000
+touch_fsm:   Reset calibration: 3
+touch_fsm:   Scale factor: 100
+touch_fsm:   Mode: 1
+touch_fsm:   Polling callback: 0
+touch_fsm:   State callback: 0x420d3bdc
+touch_fsm:   User data: 0x3fccf208
+touch_fsm: Control command 0
+I (930) Touch: Touch button 2 channel: 6
+I (930) button_touch: Touch Button Version: 0.1.0
+touch_fsm: Creating FSM with configuration:
+touch_fsm:   Mode: 1
+touch_fsm:   Channel num: 1
+touch_fsm:   User data: 0x3fccf708
+touch_fsm:   Channels:
+touch_fsm:     Channel 0: 6
+touch_fsm:       Threshold P: 0.010
+touch_fsm:       Noise P: 0.002
+touch_fsm:       Noise N: 0.002
+touch_fsm:   Smooth coef: 0.400
+touch_fsm:   Baseline coef: 0.100
+touch_fsm:   Gold baseline coef: 0.010000
+touch_fsm:   Max P: 0.020
+touch_fsm:   Min N: 0.020
+touch_fsm:   Hysteresis active: 0.100
+touch_fsm:   Hysteresis inactive: 0.100
+touch_fsm:   Debounce active: 1
+touch_fsm:   Debounce inactive: 2
+touch_fsm:   Reset cover: 1000
+touch_fsm:   Reset calibration: 3
+touch_fsm:   Raw buf size: 10
+touch_fsm:   Scale factor: 100
+touch_fsm:   Active low: 0
+touch_fsm:   Calibration times: 20
+touch_fsm:   Reset cover: 1000
+touch_fsm:   Reset calibration: 3
+touch_fsm:   Scale factor: 100
+touch_fsm:   Mode: 1
+touch_fsm:   Polling callback: 0
+touch_fsm:   State callback: 0x420d3bdc
+touch_fsm:   User data: 0x3fccf708
+touch_fsm: Control command 0
+I (1030) touch_lowlevel: Touch sensor lowlevel started
+I (1040) Touch: Registering button event callbacks for handle: 0x3fccf684
+I (1040) TouchProbe: ready period_ms=500 threshold_percent=1 gesture=original
+touch_fsm: Creating FSM with configuration:
+touch_fsm:   Mode: 1
+touch_fsm:   Channel num: 2
+touch_fsm:   User data: 0x3fcd0968
+touch_fsm:   Channels:
+touch_fsm:     Channel 0: 7
+touch_fsm:       Threshold P: 0.015
+touch_fsm:       Noise P: 0.004
+touch_fsm:       Noise N: 0.004
+touch_fsm:     Channel 1: 6
+touch_fsm:       Threshold P: 0.015
+touch_fsm:       Noise P: 0.004
+touch_fsm:       Noise N: 0.004
+touch_fsm:   Smooth coef: 0.200
+touch_fsm:   Baseline coef: 0.100
+touch_fsm:   Gold baseline coef: 0.010000
+touch_fsm:   Max P: 0.022
+touch_fsm:   Min N: 0.022
+touch_fsm:   Hysteresis active: 0.100
+touch_fsm:   Hysteresis inactive: 0.100
+touch_fsm:   Debounce active: 1
+touch_fsm:   Debounce inactive: 3
+touch_fsm:   Reset cover: 300
+touch_fsm:   Reset calibration: 3
+touch_fsm:   Raw buf size: 20
+touch_fsm:   Scale factor: 100
+touch_fsm:   Active low: 0
+touch_fsm:   Calibration times: 20
+touch_fsm:   Reset cover: 300
+touch_fsm:   Reset calibration: 3
+touch_fsm:   Scale factor: 100
+touch_fsm:   Mode: 1
+touch_fsm:   Polling callback: 0
+touch_fsm:   State callback: 0x421de198
+touch_fsm:   User data: 0x3fcd0968
+touch_fsm: Control command 0
+I (1150) Touch: Touch slider control task started
+I (1160) Touch: Touch slider control initialized successfully
+I (1160) esp_vocat: Touch sensor initialized successfully
+I (1170) uart: ESP_INTR_FLAG_IRAM flag not set while CONFIG_UART_ISR_IN_IRAM is enabled, flag updated
+I (1180) uart: queue free spaces: 20
+I (1180) EchoBase: Echo base control initialized: UART1, TX=5, RX=4, Baud=115200
+I (1190) BEAT_DETECTION: Bass frequency range: 200-300 Hz, bins: 6-10
+I (1190) AudioAnalysis: Beat detection initialized successfully (channels: 2)
+I (1240) DOA_TRACKER: DOA tracker initialized
+I (1240) DOA_TRACKER: DOA tracker enabled
+I (1240) audio_doa_app: audio_doa_app_create success
+I (1240) AudioAnalysis: Audio DOA app created successfully
+I (1250) MCP: Add tool: self.memo.add
+touch_fsm: Channel 6: Baseline found: 13688
+I (1250) DeskBotSession: USB input ready: /dev/secondary
+touch_fsm: Channel 7: Baseline found: 13714
+I (1250) DeskBotBodyWifi: ready
+I (1260) MCP: Add tool: self.memo.list
+I (1270) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-4ebe2a67ce1776ca8d16f6933ca1df86","sequence":0,"uptime_ms":1083,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"d60e97505e061281def09661681daaeec74d982a4b6ccb2f022fbc447d52ddfe"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+I (1270) MCP: Add tool: self.get_flash_capacity
+I (1330) MCP: Add tool: self.probe_flash_addressing
+I (1330) MCP: Add tool: self.echo_base.set_action
+I (1340) MCP: Add tool: self.echo_base.events
+I (1340) MCP: Add tool: self.shell.identify
+I (1340) MCP: Add tool: self.shell.list
+I (1350) MCP: Add tool: self.expression.observation
+I (1350) MCP: Add tool: self.expression.observation.clear
+I (1360) MCP: Add tool: self.echo_base.set_audio_mode
+I (1360) MCP: Add tool: self.pomodoro.start
+I (1370) MCP: Add tool: self.pomodoro.control
+I (1370) MCP: Add tool: self.alarm.list
+I (1370) MCP: Add tool: self.alarm.cancel
+I (1380) MCP: Add tool: self.sleep.start
+I (1380) Application: STATE: starting
+I (1380) EmoteDisplay: SetChatMessage: system, esp_vocat/2.0.5
+E (1390) Expression_op: emote_set_icon_image(164): Not found:"icon_speaker"
+touch_fsm: Channel 7: Baseline found: 13712
+touch_fsm: Channel 6: Baseline found: 13690
+I (1400) BoxAudioCodec: input_reference: 0, input_channels: 2
+I (1410) BoxAudioCodec: input_sample_rate: 16000, output_sample_rate: 16000
+I (1420) BoxAudioCodec: Duplex channels created
+I (1430) ES8311: Work in Slave mode
+I (1430) ES7210: Work in Slave mode
+I (1440) ES7210: Enable ES7210_INPUT_MIC1
+I (1440) ES7210: Enable ES7210_INPUT_MIC2
+I (1440) ES7210: Enable ES7210_INPUT_MIC3
+I (1450) ES7210: Enable ES7210_INPUT_MIC4
+I (1450) ES7210: Enable TDM mode
+I (1450) BoxAudioCodec: BoxAudioDevice initialized
+I (1460) I2S_IF: channel mode 2 bits:16/16 channel:2 mask:3
+I (1460) I2S_IF: TDM Mode 0 bits:16/16 channel:2 sample_rate:16000 mask:3
+I (1460) I2S_IF: channel mode 0 bits:16/16 channel:2 mask:3
+I (1470) I2S_IF: STD Mode 1 bits:16/16 channel:2 sample_rate:16000 mask:3
+I (1480) ES7210: Bits 16
+I (1480) ES7210: Enable ES7210_INPUT_MIC1
+I (1490) ES7210: Enable ES7210_INPUT_MIC2
+I (1490) ES7210: Enable ES7210_INPUT_MIC3
+I (1490) ES7210: Enable ES7210_INPUT_MIC4
+I (1500) ES7210: Enable TDM mode
+I (1500) ES7210: Unmuted
+I (1500) Adev_Codec: Open codec device OK
+I (1500) AudioCodec: Set input enable to true
+I (1500) I2S_IF: channel mode 0 bits:16/16 channel:2 mask:1
+I (1510) I2S_IF: STD Mode 1 bits:16/16 channel:2 sample_rate:16000 mask:1
+I (1530) Adev_Codec: Open codec device OK
+I (1530) AudioCodec: Set output enable to true
+I (1530) AudioCodec: Audio codec started
+I (1530) DisplayLab: memory phase=wifi-before internal_free=84575 internal_min=45920 dma_largest=36864 psram_free=15922540
+I (1540) pp: pp rom version: e7ae62f
+I (1550) net80211: net80211 rom version: e7ae62f
+I (1560) wifi:wifi driver task: 3fcc5afc, prio:23, stack:6144, core=0
+I (1560) wifi:wifi firmware version: b9f67df
+I (1560) wifi:wifi certification version: v7.0
+I (1560) wifi:config NVS flash: disabled
+I (1570) wifi:config nano formatting: enabled
+I (1570) wifi:Init data frame dynamic rx buffer num: 6
+I (1580) wifi:Init dynamic rx mgmt buffer num: 5
+I (1580) wifi:Init management short buffer num: 32
+I (1590) wifi:Init dynamic tx buffer num: 32
+I (1590) wifi:Init static tx FG buffer num: 2
+I (1590) wifi:Init static rx buffer size: 1600
+I (1600) wifi:Init static rx buffer num: 3
+I (1600) wifi:Init dynamic rx buffer num: 6
+I (1610) wifi_init: rx ba win: 3
+I (1610) wifi_init: accept mbox: 6
+I (1610) wifi_init: tcpip mbox: 16
+I (1610) wifi_init: udp mbox: 6
+I (1620) wifi_init: tcp mbox: 6
+I (1620) wifi_init: tcp tx win: 5760
+I (1620) wifi_init: tcp rx win: 5760
+I (1630) wifi_init: tcp mss: 1440
+I (1630) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+I (1680) wifi:mode : sta (<private-mac>)
+I (1680) wifi:enable tsf
+I (1680) EmoteDisplay: ShowNotification: 扫描 Wi-Fi...
+E (1680) Expression_op: emote_set_icon_image(164): Not found:"icon_tips"
+touch_fsm: Channel 6: Baseline found: 13647
+touch_fsm: Channel 7: Baseline found: 13673
+I (4080) WifiStation: Found AP: <private-network>, BSSID: <private-mac>, RSSI: -28, Channel: 6, Authmode: 3
+I (4090) EmoteDisplay: ShowNotification: 连接 <private-network>...
+E (4090) Expression_op: emote_set_icon_image(164): Not found:"icon_tips"
+W (4100) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
+I (4760) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0
+I (4760) wifi:state: init -> auth (0xb0)
+I (5630) FaceTiming: mode=other n/mean/p50/p95/max_us gfx=4/12362/8000/31659/31659 submit=4/7690/4000/24732/24732 wait=4/2738/4000/5599/5599 lcd_interval=3/1141665/2421695/2421695/2421695 lcd_px=162000/162000 lcd_tiles=9/9 skipped_tiles=0 incomplete=0
+I (5760) wifi:state: auth -> init (0x200)
+I (5760) WifiStation: Reconnecting <private-network> (attempt 1 / 5)
+I (6040) TouchProbe: pad=7 raw=13704 down=0 up=0 held=0 err=0
+I (6040) TouchProbe: pad=6 raw=13673 down=0 up=0 held=0 err=0
+I (6540) TouchProbe: pad=7 raw=13694 down=0 up=0 held=0 err=0
+I (6540) TouchProbe: pad=6 raw=13666 down=0 up=0 held=0 err=0
+I (7040) TouchProbe: pad=7 raw=13698 down=0 up=0 held=0 err=0
+I (7040) TouchProbe: pad=6 raw=13660 down=0 up=0 held=0 err=0
+I (7540) TouchProbe: pad=7 raw=13685 down=0 up=0 held=0 err=0
+I (7540) TouchProbe: pad=6 raw=13663 down=0 up=0 held=0 err=0
+I (8040) TouchProbe: pad=7 raw=13705 down=0 up=0 held=0 err=0
+I (8040) TouchProbe: pad=6 raw=13663 down=0 up=0 held=0 err=0
+I (8060) wifi:state: init -> auth (0xb0)
+I (8070) wifi:state: auth -> assoc (0x0)
+I (8180) wifi:state: assoc -> run (0x10)
+I (8220) wifi:connected with <private-network>, aid = 6, channel 6, BW20, bssid = <private-mac>
+I (8220) wifi:security: WPA2-PSK, phy: bgn, rssi: -28, cipher(pairwise:0x3, group:0x3), pmf:0
+I (8220) wifi:pm start, type: 1
+
+I (8230) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+I (8230) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+I (8260) wifi:<ba-add>idx:0 (ifx:0, <private-mac>), tid:0, ssn:0, winSize:64
+I (8400) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us
+I (8400) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (8540) TouchProbe: pad=7 raw=13728 down=0 up=0 held=0 err=0
+I (8540) TouchProbe: pad=6 raw=13674 down=0 up=0 held=0 err=0
+I (9040) TouchProbe: pad=7 raw=13725 down=0 up=0 held=0 err=0
+I (9040) TouchProbe: pad=6 raw=13680 down=0 up=0 held=0 err=0
+I (9280) esp_netif_handlers: sta ip: <private-ip>, mask: <private-ip>, gw: <private-ip>
+I (9280) WifiStation: Got IP: <private-ip>
+I (9280) EmoteDisplay: ShowNotification: 已连接 <private-network>
+E (9280) Expression_op: emote_set_icon_image(164): Not found:"icon_tips"
+I (9290) DisplayLab: memory phase=wifi-after internal_free=60283 internal_min=39812 dma_largest=31744 psram_free=15916496
+I (9300) Expression_load: Loading assets from partition: label=assets
+I (9510) mmap_assets: Partition 'assets' successfully created, version: 1.4.0
+I (9510) Expression_load: Found file: 0, base_off.bin
+I (9510) Expression_load: Found file: 1, battery_bg.bin
+I (9520) Expression_load: Found file: 2, battery_charge.bin
+I (9520) Expression_load: Found file: 3, font_puhui_common_20_4.bin
+I (9530) Expression_load: Found file: 4, icon_WiFi_fail.bin
+I (9540) TouchProbe: pad=7 raw=13679 down=0 up=0 held=0 err=0
+I (9540) TouchProbe: pad=6 raw=13635 down=0 up=0 held=0 err=0
+I (9540) Expression_load: Found file: 5, icon_mic.bin
+I (9550) Expression_load: Found file: 6, icon_speaker.bin
+I (9560) Expression_load: Found file: 7, icon_tips.bin
+I (9560) Expression_load: Found file: 8, icon_wifi_ok.bin
+I (9570) Expression_load: Found file: 9, srmodels.bin
+I (9570) Expression_load: Found file: 10, face-motion.dfm
+I (9580) Expression_load: Found file: 11, face_idle.eaf
+I (9580) Expression_load: Found file: 12, listen.eaf
+I (9590) Expression_load: Found file: 13, deskbot-layout.json
+I (9590) Expression_load: Found file: 14, deskbot-roles.json
+I (9600) Expression_load: Found file: 15, index.json
+create static modelsI (9610) MODEL_LOADER: Successfully load srmodels
+I (9610) AudioService: AFE data processed callback registered in AfeWakeWord
+I (9610) AudioService: VAD state change callback registered in AfeAudioProcessor
+I (9620) AudioService: VAD state change callback registered in AfeWakeWord
+I (9630) AudioService: Audio data processed callback registered
+I (9640) Expression_load: Found index.json, size: 6751
+I (9640) Expression_load: Found 28 emoji items
+I (9650) Expression_load: Found 9 icon items
+I (9650) Expression_load: Found 10 layout items
+I (9650) Expression_load: Foundfont: font_puhui_common_20_4.bin
+I (9660) Expression_setup: Created custom object 'img_base' of type 'image'
+I (9660) EmoteDisplay: img_base overlay created
+E (9680) Expression_load: Asset file not found: eat.eaf
+I (9680) AssetLayout: Layout manifest applied: 1 resources
+I (10050) TouchProbe: pad=7 raw=13708 down=0 up=0 held=0 err=0
+I (10050) TouchProbe: pad=6 raw=13669 down=0 up=0 held=0 err=0
+I (10440) DeskBotCatalog: directory ready; build_ms=758; snapshot_bytes=68296
+I (10550) TouchProbe: pad=7 raw=13658 down=0 up=0 held=0 err=0
+I (10550) TouchProbe: pad=6 raw=13629 down=0 up=0 held=0 err=0
+I (10670) LayeredFace: background raster ready pixels=259200
+I (10670) LayeredFace: 360x360 25fps pack=2218897 workspace=2133536
+I (10670) LayeredFace: surface attached owners=0 visible=0
+I (10670) FaceTiming: mode=other n/mean/p50/p95/max_us gfx=2/10000/8000/13366/13366 submit=2/4024/2000/6054/6054 wait=2/3239/4000/4191/4191 lcd_interval=2/2790401/5183284/5183284/5183284 lcd_px=44900/44900 lcd_tiles=6/6 skipped_tiles=0 incomplete=0
+I (10700) EmoteDisplay: SetChatMessage: system,
+I (10700) EmoteDisplay: SetEmotion: microchip_ai
+I (10740) FaceTiming: resumed lcd_px=129600/129600 lcd_tiles=6/6 skipped_tiles=0
+I (10740) Application: STATE: activating
+I (10740) EmoteDisplay: SetStatus: 检查新版本...
+I (10750) Ota: Current version: 2.0.5
+I (10770) LayeredFace: frames=2 draw_avg_us=6744 draw_max_frame_us=13489 tick_avg_us=44000 internal_free=48123 psram_free=13144420
+I (10990) esp-x509-crt-bundle: Certificate validated
+touch_fsm: Channel 6: Baseline found: 13649
+I (11050) TouchProbe: pad=7 raw=13679 down=0 up=0 held=0 err=0
+I (11050) TouchProbe: pad=6 raw=13636 down=0 up=0 held=0 err=0
+I (11320) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-4ebe2a67ce1776ca8d16f6933ca1df86","sequence":1,"uptime_ms":11134,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"d60e97505e061281def09661681daaeec74d982a4b6ccb2f022fbc447d52ddfe"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+I (11550) TouchProbe: pad=7 raw=13666 down=0 up=0 held=0 err=0
+I (11550) TouchProbe: pad=6 raw=13669 down=0 up=0 held=0 err=0
+I (11580) HttpClient: Established new connection to api.tenclass.net:443
+E (12000) esp-tls-mbedtls: read error :-0x004C
+E (12000) EspSsl: SSL receive failed: -76
+I (12000) HttpClient: HTTP connection closed
+I (12010) Ota: Current is the latest version
+I (12010) Ota: Running partition: ota_0
+I (12010) EmoteDisplay: SetStatus: 登录服务器...
+I (12010) MCP: Add tool: self.get_device_status
+I (12010) MCP: Add tool: self.audio_speaker.set_volume
+I (12020) MCP: Add tool: self.screen.set_brightness
+I (12020) MCP: Add tool: self.get_system_info [user]
+I (12030) MCP: Add tool: self.reboot [user]
+I (12030) MCP: Add tool: self.upgrade_firmware [user]
+I (12040) MCP: Add tool: self.assets.set_download_url [user]
+I (12040) DisplayLab: memory phase=mqtt-start internal_free=47655 internal_min=32792 dma_largest=26624 psram_free=13148108
+I (12050) TouchProbe: pad=7 raw=13662 down=0 up=0 held=0 err=0
+I (12050) MQTT: Connecting to endpoint api.tenclass.net
+I (12060) TouchProbe: pad=6 raw=13630 down=0 up=0 held=0 err=0
+I (12460) esp-x509-crt-bundle: Certificate validated
+I (12570) TouchProbe: pad=7 raw=13672 down=0 up=0 held=0 err=0
+I (12570) TouchProbe: pad=6 raw=13639 down=0 up=0 held=0 err=0
+I (13070) TouchProbe: pad=7 raw=13660 down=0 up=0 held=0 err=0
+I (13070) TouchProbe: pad=6 raw=13625 down=0 up=0 held=0 err=0
+I (13170) LayeredFace: frames=50 draw_avg_us=3015 draw_max_frame_us=13489 tick_avg_us=49280 internal_free=40667 psram_free=13140872
+I (13170) LayeredFace: raster_avg_us=22439
+I (13220) DisplayLab: memory phase=mqtt-connected internal_free=40367 internal_min=32792 dma_largest=26624 psram_free=13141684
+I (13220) MQTT: Connected to endpoint
+I (13230) SystemInfo: free sram: 40951 minimal sram: 32792
+I (13230) Application: STATE: idle
+I (13230) EmoteDisplay: SetStatus: 待命
+I (13240) EmoteDisplay: SetEmotion: neutral
+I (13240) DisplayLab: memory phase=wake-word-before internal_free=40943 internal_min=32792 dma_largest=26624 psram_free=13140872
+I (13250) AfeWakeWord: Model 0: wn9_nihaomiaoban_tts2
+I (13260) AfeWakeWord: input_format: MM
+I (13260) AFE_CONFIG: Set WakeNet Model: wn9_nihaomiaoban_tts2
+MC Quantized wakenet9: wakenet9_tts2h12_你好喵伴_3_0.632_0.637, tigger:v4, mode:4, p:0, (Nov 11 2025 10:37:06)
+I (13380) AFE: AFE Version: (2MIC_V250113)
+I (13380) AFE: Input PCM Config: total 2 channels(2 microphone, 0 playback), sample rate:16000
+I (13390) AFE: AFE Pipeline: [input] -> |SE(BSS)| -> |VAD(WebRTC)| -> |WakeNet(wn9_nihaomiaoban_tts2,)|SE(BSS)| -> [output]
+
+/********** General AFE (Audio Front End) Parameter **********/
+pcm_config.total_ch_num: 2
+pcm_config.mic_num: 2: [ ch0, ch1 ]
+pcm_config.ref_num: 0: [  ]
+pcm_config.sample_rate: 16000
+afe_type: SR
+afe_mode: HIGH PERF
+afe_perferred_core: 1
+afe_perferred_priority: 1
+afe_ringbuf_size: 50
+memory_alloc_mode: 3
+afe_linear_gain: 1.0
+debug_init: false
+fixed_first_channel: false
+
+/********** AEC (Acoustic Echo Cancellation) **********/
+aec_init: false
+aec mode: SR_HIGH_PERF
+aec_filter_length: 4
+
+/********** SE (Speech Enhancement, Microphone Array Processing) **********/
+se_init: true, model: BSS
+
+/********** NS (Noise Suppression) **********/
+ns_init: false
+ns model name: WEBRTC
+
+/********** VAD (Voice Activity Detection) **********/
+vad_init: true
+vad_mode: 3
+vad_model_name: NULL
+vad_min_speech_ms: 128
+vad_min_noise_ms: 64
+vad_delay_ms: 128
+vad_mute_playback: false
+vad_enable_channel_trigger: false
+
+/********** WakeNet (Wake Word Engine) **********/
+wakenet_init: true
+wakenet_model_name: wn9_nihaomiaoban_tts2
+wakenet_model_name_2: NULL
+wakenet_mode: 0
+
+/********** AGC (Automatic Gain Control) **********/
+agc_init: false
+agc_mode: WAKENET
+agc_compression_gain_db: 9
+agc_target_level_dbfs: 9
+
+/**************************************************/
+I (13520) AfeWakeWord: Audio detection task started, feed size: 1024 fetch size: 512
+I (13530) DisplayLab: memory phase=wake-word-after internal_free=17535 internal_min=14676 dma_largest=6912 psram_free=12333592
+I (13540) EmoteDisplay: ShowNotification: 版本 2.0.5
+I (13540) EmoteDisplay: SetChatMessage: system,
+I (13550) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+I (13560) main_task: Returned from app_main()
+I (13570) TouchProbe: pad=7 raw=13707 down=0 up=0 held=0 err=0
+I (13570) TouchProbe: pad=6 raw=13665 down=0 up=0 held=0 err=0
+touch_fsm: Channel 7: Baseline found: 13705
+E (13770) esp-tls: [sock=54] select() timeout
+E (13770) esp-tls: Failed to open new connection
+E (13770) transport_base: Failed to open a new connection
+E (13770) HTTP_CLIENT: Connection failed, sock < 0
+I (13990) AudioAnalysis: Estimated direction: 43.33
+I (13990) EchoBase: Set echo base angle: 43
+Output: AA 55 00 03 01 00 2B 2C
+I (14070) TouchProbe: pad=7 raw=13723 down=0 up=0 held=0 err=0
+I (14070) TouchProbe: pad=6 raw=13671 down=0 up=0 held=0 err=0
+I (14570) TouchProbe: pad=7 raw=13719 down=0 up=0 held=0 err=0
+I (14570) TouchProbe: pad=6 raw=13682 down=0 up=0 held=0 err=0
+I (15070) TouchProbe: pad=7 raw=13723 down=0 up=0 held=0 err=0
+I (15070) TouchProbe: pad=6 raw=13681 down=0 up=0 held=0 err=0
+I (15570) TouchProbe: pad=7 raw=13698 down=0 up=0 held=0 err=0
+I (15570) TouchProbe: pad=6 raw=13671 down=0 up=0 held=0 err=0
+I (15700) LayeredFace: frames=100 draw_avg_us=3773 draw_max_frame_us=27985 tick_avg_us=49700 internal_free=28775 psram_free=12284972
+I (15740) FaceTiming: mode=other n/mean/p50/p95/max_us tick=50/50000/45000/80000/171649 advance=51/174/321/321/321 compose=51/3093/4000/4000/13489 gfx=51/19665/20000/25000/36347 submit=51/6084/8000/8000/24831 wait=51/6587/8000/9627/9627 lcd_interval=50/49654/45000/90000/199985 lcd_px=1800340/1800340 lcd_tiles=198/198 skipped_tiles=0 incomplete=0
+I (15760) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=49/50816/55000/75000/85272 advance=49/216/313/313/313 compose=48/5146/4000/25000/27985 gfx=48/18563/15000/40000/49758 submit=48/5649/8000/8000/10887 wait=48/5654/6000/10000/12560 lcd_interval=47/52765/55000/80000/105027 lcd_px=1590297/1590297 lcd_tiles=184/184 skipped_tiles=0 incomplete=0
+I (15970) AudioAnalysis: Estimated direction: 82.50
+I (15970) EchoBase: Set echo base angle: 82
+Output: AA 55 00 03 01 00 52 53
+I (16070) TouchProbe: pad=7 raw=13691 down=0 up=0 held=0 err=0
+I (16070) TouchProbe: pad=6 raw=13678 down=0 up=0 held=0 err=0
+I (16570) TouchProbe: pad=7 raw=13718 down=0 up=0 held=0 err=0
+I (16570) TouchProbe: pad=6 raw=13665 down=0 up=0 held=0 err=0
+I (17070) TouchProbe: pad=7 raw=13718 down=0 up=0 held=0 err=0
+I (17070) TouchProbe: pad=6 raw=13682 down=0 up=0 held=0 err=0
+I (17590) TouchProbe: pad=7 raw=13696 down=0 up=0 held=0 err=0
+I (17590) TouchProbe: pad=6 raw=13645 down=0 up=0 held=0 err=0
+I (18100) TouchProbe: pad=7 raw=13696 down=0 up=0 held=0 err=0
+I (18100) TouchProbe: pad=6 raw=13662 down=0 up=0 held=0 err=0
+I (18280) LayeredFace: frames=150 draw_avg_us=4175 draw_max_frame_us=28750 tick_avg_us=50186 internal_free=28259 psram_free=12284972
+I (18610) TouchProbe: pad=7 raw=13691 down=0 up=0 held=0 err=0
+I (18610) TouchProbe: pad=6 raw=13657 down=0 up=0 held=0 err=0
+I (19110) TouchProbe: pad=7 raw=13689 down=0 up=0 held=0 err=0
+I (19110) TouchProbe: pad=6 raw=13642 down=0 up=0 held=0 err=0
+I (19610) TouchProbe: pad=7 raw=13723 down=0 up=0 held=0 err=0
+I (19610) TouchProbe: pad=6 raw=13683 down=0 up=0 held=0 err=0
+I (20110) TouchProbe: pad=7 raw=13714 down=0 up=0 held=0 err=0
+I (20110) TouchProbe: pad=6 raw=13674 down=0 up=0 held=0 err=0
+I (20610) TouchProbe: pad=7 raw=13717 down=0 up=0 held=0 err=0
+I (20610) TouchProbe: pad=6 raw=13674 down=0 up=0 held=0 err=0
+I (20780) LayeredFace: frames=200 draw_avg_us=3952 draw_max_frame_us=28750 tick_avg_us=50040 internal_free=28259 psram_free=12284972
+I (20810) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=100/50854/55000/75000/110065 advance=100/205/302/302/302 compose=91/4281/4000/8000/28750 gfx=91/19923/20000/40000/44327 submit=91/5947/6652/6652/6652 wait=91/7081/6000/25000/29213 lcd_interval=91/55568/60000/80000/106735 lcd_px=3164370/3164370 lcd_tiles=358/358 skipped_tiles=0 incomplete=0
+I (21110) TouchProbe: pad=7 raw=13725 down=0 up=0 held=0 err=0
+I (21110) TouchProbe: pad=6 raw=13654 down=0 up=0 held=0 err=0
+I (21360) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-4ebe2a67ce1776ca8d16f6933ca1df86","sequence":2,"uptime_ms":21171,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"d60e97505e061281def09661681daaeec74d982a4b6ccb2f022fbc447d52ddfe"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+I (21610) TouchProbe: pad=7 raw=13711 down=0 up=0 held=0 err=0
+I (21610) TouchProbe: pad=6 raw=13645 down=0 up=0 held=0 err=0
+I (22120) TouchProbe: pad=7 raw=13717 down=0 up=0 held=0 err=0
+I (22120) TouchProbe: pad=6 raw=13645 down=0 up=0 held=0 err=0
+I (22530) SystemInfo: free sram: 28775 minimal sram: 14676
+I (22620) TouchProbe: pad=7 raw=13693 down=0 up=0 held=0 err=0
+I (22620) TouchProbe: pad=6 raw=13684 down=0 up=0 held=0 err=0
+I (23120) TouchProbe: pad=7 raw=13718 down=0 up=0 held=0 err=0
+I (23120) TouchProbe: pad=6 raw=13670 down=0 up=0 held=0 err=0
+I (23330) LayeredFace: frames=250 draw_avg_us=3800 draw_max_frame_us=28750 tick_avg_us=50124 internal_free=28259 psram_free=12284972
+I (23340) LayeredFace: raster_avg_us=23248
+I (23620) TouchProbe: pad=7 raw=13703 down=0 up=0 held=0 err=0
+I (23620) TouchProbe: pad=6 raw=13655 down=0 up=0 held=0 err=0
+I (24120) TouchProbe: pad=7 raw=13702 down=0 up=0 held=0 err=0
+I (24120) TouchProbe: pad=6 raw=13660 down=0 up=0 held=0 err=0
+I (24620) TouchProbe: pad=7 raw=13709 down=0 up=0 held=0 err=0
+I (24620) TouchProbe: pad=6 raw=13665 down=0 up=0 held=0 err=0
+I (25130) TouchProbe: pad=7 raw=13705 down=0 up=0 held=0 err=0
+I (25130) TouchProbe: pad=6 raw=13678 down=0 up=0 held=0 err=0
+I (25630) TouchProbe: pad=7 raw=13725 down=0 up=0 held=0 err=0
+I (25630) TouchProbe: pad=6 raw=13669 down=0 up=0 held=0 err=0
+I (25860) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=98/51271/55000/70000/70001 advance=98/206/319/319/319 compose=92/3290/4000/6000/20955 gfx=92/20362/20000/40000/41526 submit=92/6381/8000/8000/26545 wait=92/7177/6000/29908/29908 lcd_interval=92/54981/60000/90000/116706 lcd_px=3088988/3088988 lcd_tiles=356/356 skipped_tiles=0 incomplete=0
+touch_fsm: Channel 7: Baseline found: 13702
+I (26130) TouchProbe: pad=7 raw=13719 down=0 up=0 held=0 err=0
+I (26130) TouchProbe: pad=6 raw=13634 down=0 up=0 held=0 err=0
+I (26630) TouchProbe: pad=7 raw=13707 down=0 up=0 held=0 err=0
+I (26630) TouchProbe: pad=6 raw=13685 down=0 up=0 held=0 err=0
+I (27130) TouchProbe: pad=7 raw=13711 down=0 up=0 held=0 err=0
+I (27130) TouchProbe: pad=6 raw=13674 down=0 up=0 held=0 err=0
+touch_fsm: Channel 6: Baseline found: 13665
+I (27630) TouchProbe: pad=7 raw=13692 down=0 up=0 held=0 err=0
+I (27630) TouchProbe: pad=6 raw=13690 down=0 up=0 held=0 err=0
+I (28140) TouchProbe: pad=7 raw=13705 down=0 up=0 held=0 err=0
+I (28140) TouchProbe: pad=6 raw=13646 down=0 up=0 held=0 err=0
+I (28640) TouchProbe: pad=7 raw=13732 down=0 up=0 held=0 err=0
+I (28640) TouchProbe: pad=6 raw=13705 down=0 up=0 held=0 err=0
+I (29140) TouchProbe: pad=7 raw=13704 down=0 up=0 held=0 err=0
+I (29140) TouchProbe: pad=6 raw=13674 down=0 up=0 held=0 err=0
+E (29300) esp-tls: [sock=54] select() timeout
+E (29300) esp-tls: Failed to open new connection
+E (29300) transport_base: Failed to open a new connection
+E (29300) HTTP_CLIENT: Connection failed, sock < 0
+I (29640) TouchProbe: pad=7 raw=13718 down=0 up=0 held=0 err=0
+I (29640) TouchProbe: pad=6 raw=13665 down=0 up=0 held=0 err=0
+I (30140) TouchProbe: pad=7 raw=13719 down=0 up=0 held=0 err=0
+I (30140) TouchProbe: pad=6 raw=13664 down=0 up=0 held=0 err=0
+I (30540) I2S_IF: Pending out channel for in channel running
+I (30540) AudioCodec: Set output enable to false
+I (30640) TouchProbe: pad=7 raw=13707 down=0 up=0 held=0 err=0
+I (30640) TouchProbe: pad=6 raw=13691 down=0 up=0 held=0 err=0
+I (30910) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=101/50363/55000/70000/85746 advance=101/210/309/309/309 compose=92/4320/4000/8000/29555 gfx=92/20415/20000/40000/41599 submit=92/6326/8000/8000/28419 wait=92/7088/6000/26806/26806 lcd_interval=92/54909/60000/79997/79997 lcd_px=3143988/3143988 lcd_tiles=360/360 skipped_tiles=0 incomplete=0
+I (31140) TouchProbe: pad=7 raw=13706 down=0 up=0 held=0 err=0
+I (31140) TouchProbe: pad=6 raw=13684 down=0 up=0 held=0 err=0
+I (31400) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-4ebe2a67ce1776ca8d16f6933ca1df86","sequence":3,"uptime_ms":31216,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"d60e97505e061281def09661681daaeec74d982a4b6ccb2f022fbc447d52ddfe"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+I (31640) TouchProbe: pad=7 raw=13716 down=0 up=0 held=0 err=0
+I (31640) TouchProbe: pad=6 raw=13685 down=0 up=0 held=0 err=0
+I (32140) TouchProbe: pad=7 raw=13707 down=0 up=0 held=0 err=0
+I (32140) TouchProbe: pad=6 raw=13687 down=0 up=0 held=0 err=0
+I (32530) SystemInfo: free sram: 28259 minimal sram: 14676
+I (32640) TouchProbe: pad=7 raw=13711 down=0 up=0 held=0 err=0
+I (32640) TouchProbe: pad=6 raw=13691 down=0 up=0 held=0 err=0
+I (33140) TouchProbe: pad=7 raw=13709 down=0 up=0 held=0 err=0
+I (33140) TouchProbe: pad=6 raw=13688 down=0 up=0 held=0 err=0
+I (33640) TouchProbe: pad=7 raw=13706 down=0 up=0 held=0 err=0
+I (33640) TouchProbe: pad=6 raw=13694 down=0 up=0 held=0 err=0
+I (34140) TouchProbe: pad=7 raw=13724 down=0 up=0 held=0 err=0
+I (34140) TouchProbe: pad=6 raw=13698 down=0 up=0 held=0 err=0
+I (34640) TouchProbe: pad=7 raw=13715 down=0 up=0 held=0 err=0
+I (34640) TouchProbe: pad=6 raw=13680 down=0 up=0 held=0 err=0
+I (35140) TouchProbe: pad=7 raw=13706 down=0 up=0 held=0 err=0
+I (35140) TouchProbe: pad=6 raw=13685 down=0 up=0 held=0 err=0
+I (35640) TouchProbe: pad=7 raw=13721 down=0 up=0 held=0 err=0
+I (35640) TouchProbe: pad=6 raw=13685 down=0 up=0 held=0 err=0
+I (35960) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=100/50333/55000/70000/95235 advance=100/209/317/317/317 compose=93/3808/4000/6000/28417 gfx=93/19213/20000/40000/41618 submit=93/5659/6702/6702/6702 wait=93/6577/6000/15000/26754 lcd_interval=93/54300/55000/90000/105008 lcd_px=3095174/3095174 lcd_tiles=354/354 skipped_tiles=0 incomplete=0
+I (35990) LayeredFace: frames=500 draw_avg_us=3697 draw_max_frame_us=29555 tick_avg_us=50142 internal_free=28775 psram_free=12284972
+I (36010) LayeredFace: raster_avg_us=23432
+I (36140) TouchProbe: pad=7 raw=13718 down=0 up=0 held=0 err=0
+I (36140) TouchProbe: pad=6 raw=13690 down=0 up=0 held=0 err=0
+I (36640) TouchProbe: pad=7 raw=13712 down=0 up=0 held=0 err=0
+I (36640) TouchProbe: pad=6 raw=13688 down=0 up=0 held=0 err=0
+I (37140) TouchProbe: pad=7 raw=13709 down=0 up=0 held=0 err=0
+I (37140) TouchProbe: pad=6 raw=13688 down=0 up=0 held=0 err=0
+I (37640) TouchProbe: pad=7 raw=13709 down=0 up=0 held=0 err=0
+I (37640) TouchProbe: pad=6 raw=13686 down=0 up=0 held=0 err=0
+I (38140) TouchProbe: pad=7 raw=13715 down=0 up=0 held=0 err=0
+I (38140) TouchProbe: pad=6 raw=13680 down=0 up=0 held=0 err=0
+I (38360) DOA_TRACKER: Front-facing speech detected (continuous 90 degrees for 1000 ms)
+I (38640) TouchProbe: pad=7 raw=13691 down=0 up=0 held=0 err=0
+I (38640) TouchProbe: pad=6 raw=13667 down=0 up=0 held=0 err=0
+I (39140) TouchProbe: pad=7 raw=13699 down=0 up=0 held=0 err=0
+I (39140) TouchProbe: pad=6 raw=13690 down=0 up=0 held=0 err=0
+I (39640) TouchProbe: pad=7 raw=13713 down=0 up=0 held=0 err=0
+I (39640) TouchProbe: pad=6 raw=13682 down=0 up=0 held=0 err=0
+I (40140) TouchProbe: pad=7 raw=13716 down=0 up=0 held=0 err=0
+I (40140) TouchProbe: pad=6 raw=13694 down=0 up=0 held=0 err=0
+I (40640) TouchProbe: pad=7 raw=13714 down=0 up=0 held=0 err=0
+I (40640) TouchProbe: pad=6 raw=13677 down=0 up=0 held=0 err=0
+I (41010) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=100/50399/55000/70000/85340 advance=100/207/310/310/310 compose=95/3314/4000/6000/28243 gfx=95/20341/20000/40000/44723 submit=95/6218/8000/8000/30740 wait=95/7151/6000/29840/29840 lcd_interval=95/53192/55000/80000/109995 lcd_px=3199670/3199670 lcd_tiles=366/366 skipped_tiles=0 incomplete=0
+I (41140) TouchProbe: pad=7 raw=13705 down=0 up=0 held=0 err=0
+I (41140) TouchProbe: pad=6 raw=13693 down=0 up=0 held=0 err=0
+I (41450) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-4ebe2a67ce1776ca8d16f6933ca1df86","sequence":4,"uptime_ms":41266,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"d60e97505e061281def09661681daaeec74d982a4b6ccb2f022fbc447d52ddfe"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+I (41640) TouchProbe: pad=7 raw=13704 down=0 up=0 held=0 err=0
+I (41640) TouchProbe: pad=6 raw=13684 down=0 up=0 held=0 err=0
+I (42140) TouchProbe: pad=7 raw=13710 down=0 up=0 held=0 err=0
+I (42140) TouchProbe: pad=6 raw=13679 down=0 up=0 held=0 err=0
+I (42550) SystemInfo: free sram: 28775 minimal sram: 14676
+<local-path-log-line-redacted>

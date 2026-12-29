@@ -1,0 +1,46 @@
+{
+  "captures": {
+    "preflight": {
+      "file": "tmp/e3c-live-20261218-wifi-raster-opt-live/snapshot-32m.bin",
+      "bytes": 16384,
+      "sha256": "2f29cc74b656c5e2c0bed4dfd0710513551cfaafb6cebd6ff34096ae5cbbca51",
+      "logical_keys": 79,
+      "page_and_written_entry_crc_passed": true
+    },
+    "installed": {
+      "file": "tmp/e3c-live-20261218-wifi-raster-opt-live/captures/045-prefix-readback-00000000-00010000.bin",
+      "bytes": 16384,
+      "sha256": "2f29cc74b656c5e2c0bed4dfd0710513551cfaafb6cebd6ff34096ae5cbbca51",
+      "logical_keys": 79,
+      "page_and_written_entry_crc_passed": true
+    },
+    "restored": {
+      "file": "tmp/e3c-live-20261218-wifi-raster-opt-live/captures/105-prefix-readback-00000000-00010000.bin",
+      "bytes": 16384,
+      "sha256": "3e4b8cf04992267b733d960fb8798abf7e2d022014d71d0aa8f022d7edcd1629",
+      "logical_keys": 79,
+      "page_and_written_entry_crc_passed": true
+    }
+  },
+  "nvs_offset": 36864,
+  "nvs_bytes": 16384,
+  "install_bytes_match_preflight": true,
+  "restored_bytes_match_preflight": false,
+  "added_keys": [],
+  "removed_keys": [],
+  "changed_keys": [
+    "deskbot_muyu:strikes",
+    "phy:cal_data",
+    "websocket:token"
+  ],
+  "values_exported": false,
+  "after_restore_prefix_sha256": "d0fa3b9a70405d2e781e4f11eb00d3816edc7c2069887e46174400bee857587f",
+  "restored_nvs_matches_preflight": false,
+  "changed_logical_keys": [
+    "deskbot_muyu:strikes",
+    "phy:cal_data",
+    "websocket:token"
+  ],
+  "alarm_keys_unchanged": true,
+  "memo_keys_unchanged": true
+}

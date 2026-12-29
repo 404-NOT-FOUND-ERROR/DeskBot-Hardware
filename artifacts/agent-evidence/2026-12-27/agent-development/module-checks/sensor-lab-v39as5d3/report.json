@@ -1,0 +1,13 @@
+{
+  "schema": "deskbot.dev_module_check/v1",
+  "module": "sensor-lab",
+  "exit_code": 0,
+  "tests": [
+    "tests/test_sensor_lab.py",
+    "tests/test_csi_replay.py",
+    "tests/test_display_psram_e3f9d2.py::PsramDisplayTests.test_reserved_lcd_color_slots_keep_pixels_intact_when_runtime_dma_allocations_fail"
+  ],
+  "log": "<local-path-redacted>",
+  "diagnostic": null,
+  "browser_report": "<local-path-redacted>"
+}

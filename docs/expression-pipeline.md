@@ -1,6 +1,6 @@
 # 表情制作与替换
 
-**2026-12-08 DeskBot EFC 试验。** r8「开心」主体使用乐鑫 EFC 1.1.1，进入和回绿沿用 DFM1。启用时使用 32 KiB 后台任务 PSRAM 栈，S3 连续三轮均完整解码，最小剩余栈 19,872 B。单段试验较日常 App 增加 139,280 B。真实问答中，语音前端缓冲持续满，设备停留在聆听。恢复备忘录语音版后，主人确认问答正常。下次试装同时验收语音识别、播报和回待机。 [装机与实机对照](../../../../ESP%20AirBoat/research/experience/20261208-deskbot-efc-happy/README.md)
+**2026-12-08 DeskBot EFC 试验。** r8「开心」主体使用乐鑫 EFC 1.1.1，进入和回绿沿用 DFM1。启用时使用 32 KiB 后台任务 PSRAM 栈，S3 连续三轮均完整解码，最小剩余栈 19,872 B。单段试验较日常 App 增加 139,280 B。真实问答中，语音前端缓冲持续满，设备停留在聆听。恢复备忘录语音版后，主人确认问答正常。下次试装同时验收语音识别、播报和回待机。试验记录保存在 AirBoat 项目的 `research/experience/20261208-deskbot-efc-happy/README.md`。
 
 **2026-12-08 DeskBot 实时动作实验。** 已用 r8 配套生成独立圆屏预览，验证触点追视、松手回弹和模拟聆听交接。生产 C++ 适配与 S3 实屏计时列为候选。 [预览与接入研究](../research/experience/20261208-grok-live-face-integration/README.md)
 

@@ -1,0 +1,565 @@
+I (1724025) TouchProbe: pad=7 raw=14076 down=0 up=0 held=0 err=0I (1888155) TouchProbe: pad=7 raw=14041 down=0 up=0 held=0 err=0
+I (1888155) TouchProbe: pad=6 raw=15172 down=0 up=0 held=0 err=0
+I (1888655) TouchProbe: pad=7 raw=14060 down=0 up=0 held=0 err=0
+I (1888655) TouchProbe: pad=6 raw=15180 down=0 up=0 held=0 err=0
+I (1889155) TouchProbe: pad=7 raw=14065 down=0 up=0 held=0 err=0
+I (1889155) TouchProbe: pad=6 raw=15192 down=0 up=0 held=0 err=0
+I (1889655) TouchProbe: pad=7 raw=14065 down=0 up=0 held=0 err=0
+I (1889665) TouchProbe: pad=6 raw=15190 down=0 up=0 held=0 err=0
+I (1889825) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=109/45828/45000/64917/64917 advance=109/166/287/287/287 compose=62/4865/4000/25000/25143 gfx=62/17569/15000/36484/36484 submit=62/5733/6000/8000/25535 wait=62/6861/6000/25000/27905 lcd_interval=62/80508/60000/80000/1143595 lcd_px=1976255/1976255 lcd_tiles=224/224 skipped_tiles=0 incomplete=0
+I (1889845) FacePipeline: mode=idle n/mean/p50/p95/max_us raster=109/12119/15000/30000/34107 ready_queue=109/11952/15000/30000/32316 active_lcd_interval=59/49754/60000/75000/78071 quiet=47 frame_ids=42462/42570 stack_free_bytes=3244/4680
+I (1890145) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":188,"uptime_ms":1889951,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"528e034621f5b69b010dc0a8dc58f68cf25a5f2b0b5f94979ff5db47ff45c760"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+I (1890165) TouchProbe: pad=7 raw=14042 down=0 up=0 held=0 err=0
+I (1890185) TouchProbe: pad=6 raw=15189 down=0 up=0 held=0 err=0
+I (1890315) DeskBotSession: {"schema":"deskbot.studio_session/v1","message_type":"session","request_id":"rq-2e9be9e818de44af83a2db3b-1","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":285,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","state":"ready","reason":"session_opened","at_ms":1890121,"lease_ms":30000,"controls_available":false}
+I (1890695) TouchProbe: pad=7 raw=14072 down=0 up=0 held=0 err=0
+I (1890695) TouchProbe: pad=6 raw=15194 down=0 up=0 held=0 err=0
+I (1891195) TouchProbe: pad=7 raw=14067 down=0 up=0 held=0 err=0
+I (1891195) TouchProbe: pad=6 raw=15196 down=0 up=0 held=0 err=0
+I (1891245) SystemInfo: free sram: 39643 minimal sram: 17260
+I (1891375) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-2 internal_free=36119 internal_min=17260 dma_largest=16384 psram_free=13520928
+I (1891375) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-2","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":286,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1891181,"lease_ms":30000,"application":{"revision":3,"phase":"settled","value":"idle"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1891695) TouchProbe: pad=7 raw=14062 down=0 up=0 held=0 err=0
+I (1891695) TouchProbe: pad=6 raw=15196 down=0 up=0 held=0 err=0
+I (1892195) TouchProbe: pad=7 raw=14060 down=0 up=0 held=0 err=0
+I (1892195) TouchProbe: pad=6 raw=15187 down=0 up=0 held=0 err=0
+I (1892445) DeskBotSession: {"schema":"deskbot.studio_session/v1","message_type":"session","request_id":"touch-030a2cb328d84d3fbb83dd0729743386","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":287,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","state":"ready","reason":"touch_queued","at_ms":1892251,"lease_ms":30000,"controls_available":false}
+I (1892565) DisplayLab: touch home-tap released req=touch-030a2cb328d84d3fbb83dd0729743386 at_ms=1892371
+I (1892565) Application: STATE: connecting
+I (1892565) EmoteDisplay: SetStatus: 连接中...
+I (1892565) EmoteDisplay: SetEmotion: neutral
+I (1892575) EmoteDisplay: SetChatMessage: system,
+I (1892695) TouchProbe: pad=7 raw=14065 down=0 up=0 held=0 err=0
+I (1892695) TouchProbe: pad=6 raw=15192 down=0 up=0 held=0 err=0
+I (1892855) wifi:Set ps type: 0, coexist: 0
+
+W (1892855) Application: Server sample rate 24000 does not match device output sample rate 16000, resampling may cause distortion
+I (1892865) Application: STATE: listening
+I (1892865) EmoteDisplay: SetStatus: 聆听中...
+I (1892875) EmoteDisplay: SetEmotion: neutral
+I (1892875) DisplayLab: memory phase=voice-processor-before internal_free=36143 internal_min=17260 dma_largest=16384 psram_free=13515892
+W (1892885) AFE_CONFIG: AFE_TYPE_VC only support single microphone channel. If input is multi-channels, the first channel will be selected
+W (1892895) AFE_CONFIG: For single microphone channel, SE is deactivated.
+I (1892905) AFE: AFE Version: (1MIC_V250121)
+I (1892905) AFE: Input PCM Config: total 2 channels(1 microphone, 0 playback), sample rate:16000
+I (1892915) AFE: AFE Pipeline: [input] -> |VAD(WebRTC)| -> [output]
+I (1892925) AfeAudioProcessor: Audio communication task started, feed size: 512 fetch size: 512
+I (1892935) DisplayLab: memory phase=voice-processor-after internal_free=30055 internal_min=17260 dma_largest=12288 psram_free=13445444
+I (1892945) DisplayLab: memory phase=listening-ready internal_free=30055 internal_min=17260 dma_largest=12288 psram_free=13445444
+I (1893035) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-3 internal_free=28991 internal_min=17260 dma_largest=9728 psram_free=13446920
+I (1893035) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-3","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":288,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1892841,"lease_ms":30000,"application":{"revision":5,"phase":"settled","value":"listening"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1893195) TouchProbe: pad=7 raw=14038 down=0 up=0 held=0 err=0
+I (1893195) TouchProbe: pad=6 raw=15158 down=0 up=0 held=0 err=0
+I (1893695) TouchProbe: pad=7 raw=14055 down=0 up=0 held=0 err=0
+I (1893695) TouchProbe: pad=6 raw=15185 down=0 up=0 held=0 err=0
+I (1893815) FaceTrace: mode=2 gfx=timers/0ms lcd=done/11ms raster=done/3ms status=done/938ms subtitle=done/1891694ms
+I (1894125) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-4 internal_free=30571 internal_min=17260 dma_largest=8192 psram_free=13444612
+I (1894135) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-4","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":289,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1893936,"lease_ms":30000,"application":{"revision":5,"phase":"settled","value":"listening"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1894195) TouchProbe: pad=7 raw=14033 down=0 up=0 held=0 err=0
+I (1894215) TouchProbe: pad=6 raw=15182 down=0 up=0 held=0 err=0
+I (1894725) TouchProbe: pad=7 raw=14047 down=0 up=0 held=0 err=0
+I (1894725) TouchProbe: pad=6 raw=15171 down=0 up=0 held=0 err=0
+I (1894815) FaceTrace: mode=2 gfx=done/0ms lcd=done/0ms raster=draw/27ms status=done/1943ms subtitle=done/1892699ms
+I (1894835) FaceTiming: mode=other n/mean/p50/p95/max_us tick=8/38122/40000/51025/51025 advance=8/237/363/363/363 compose=6/567/500/814/814 gfx=6/5485/6000/6359/6359 submit=6/1273/1469/1469/1469 wait=6/2923/4000/4171/4171 lcd_interval=5/40000/40000/51969/51969 lcd_px=55440/55440 lcd_tiles=12/12 skipped_tiles=0 incomplete=0
+I (1894845) FacePipeline: mode=other n/mean/p50/p95/max_us raster=8/7651/9171/9171/9171 ready_queue=8/5424/2000/12486/12486 active_lcd_interval=5/40000/40000/51969/51969 quiet=2 frame_ids=42633/42640 stack_free_bytes=3244/4680
+I (1894865) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=62/44267/45000/60388/60388 advance=62/172/290/290/290 compose=28/3944/4000/6000/22359 gfx=28/15598/15000/35000/36212 submit=28/4791/6000/6776/6776 wait=28/6066/4000/23184/23184 lcd_interval=28/97856/60000/1060023/1060023 lcd_px=904184/904184 lcd_tiles=102/102 skipped_tiles=0 incomplete=0
+I (1894895) FacePipeline: mode=idle n/mean/p50/p95/max_us raster=62/9733/500/25000/31353 ready_queue=62/11272/10000/25000/34982 active_lcd_interval=26/49014/60000/70000/71152 quiet=34 frame_ids=42571/42632 stack_free_bytes=3244/4680
+I (1894915) FaceTiming: mode=listening n/mean/p50/p95/max_us tick=37/42691/45000/65000/67682 advance=37/197/393/393/393 compose=43/2132/4000/4600/4600 gfx=43/11927/15000/25000/25796 submit=43/3595/6000/6433/6433 wait=43/3587/4000/8000/10450 lcd_interval=43/35643/40000/70000/71181 lcd_px=1045770/1045770 lcd_tiles=132/132 skipped_tiles=0 incomplete=0
+I (1894955) FacePipeline: mode=listening n/mean/p50/p95/max_us raster=37/23209/25000/40000/47227 ready_queue=37/11557/15000/23147/23147 active_lcd_interval=38/32002/40000/55000/57106 quiet=8 frame_ids=42650/42686 stack_free_bytes=3244/4680
+I (1894975) FaceTiming: mode=transition n/mean/p50/p95/max_us tick=9/44518/45000/87113/87113 advance=9/195/356/356/356 compose=12/1836/2000/4414/4414 gfx=12/12503/15000/21138/21138 submit=12/3554/5691/5691/5691 wait=12/4768/6000/8607/8607 lcd_interval=11/35818/40000/50222/50222 lcd_px=297008/297008 lcd_tiles=38/38 skipped_tiles=0 incomplete=0
+I (1895005) FacePipeline: mode=transition n/mean/p50/p95/max_us raster=9/21503/25000/32949/32949 ready_queue=9/5392/4000/16302/16302 active_lcd_interval=11/35818/40000/50222/50222 quiet=1 frame_ids=42641/42649 stack_free_bytes=3244/4680
+I (1895195) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-5 internal_free=28995 internal_min=17260 dma_largest=8192 psram_free=13446536
+I (1895195) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-5","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":290,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1895001,"lease_ms":30000,"application":{"revision":5,"phase":"settled","value":"listening"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1895225) TouchProbe: pad=7 raw=14046 down=0 up=0 held=0 err=0
+I (1895285) TouchProbe: pad=6 raw=15169 down=0 up=0 held=0 err=0
+I (1895785) TouchProbe: pad=7 raw=14051 down=0 up=0 held=0 err=0
+I (1895785) TouchProbe: pad=6 raw=15194 down=0 up=0 held=0 err=0
+I (1895825) FaceTrace: mode=2 gfx=done/3ms lcd=done/19ms raster=done/35ms status=done/2951ms subtitle=done/1893707ms
+I (1896255) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-6 internal_free=30339 internal_min=17260 dma_largest=12288 psram_free=13446024
+I (1896255) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-6","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":291,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1896061,"lease_ms":30000,"application":{"revision":5,"phase":"settled","value":"listening"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1896285) TouchProbe: pad=7 raw=14051 down=0 up=0 held=0 err=0
+I (1896345) TouchProbe: pad=6 raw=15171 down=0 up=0 held=0 err=0
+I (1896835) FaceTrace: mode=2 gfx=timers/0ms lcd=done/34ms raster=done/17ms status=done/3956ms subtitle=done/1894712ms
+I (1896855) TouchProbe: pad=7 raw=14056 down=0 up=0 held=0 err=0
+I (1896855) TouchProbe: pad=6 raw=15173 down=0 up=0 held=0 err=0
+I (1897335) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-7 internal_free=28995 internal_min=17260 dma_largest=9728 psram_free=13446024
+I (1897335) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-7","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":292,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1897137,"lease_ms":30000,"application":{"revision":5,"phase":"settled","value":"listening"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1897355) TouchProbe: pad=7 raw=14040 down=0 up=0 held=0 err=0
+I (1897435) TouchProbe: pad=6 raw=15171 down=0 up=0 held=0 err=0
+I (1897485) Application: >> 到将来。
+I (1897485) EmoteDisplay: SetChatMessage: user, 到将来。
+I (1897675) Application: STATE: speaking
+I (1897675) EmoteDisplay: SetStatus: 说话中...
+I (1897835) FaceTrace: mode=3 gfx=flush/11ms lcd=wait/11ms raster=done/0ms status=done/156ms subtitle=done/334ms
+I (1897935) TouchProbe: pad=7 raw=14046 down=0 up=0 held=0 err=0
+I (1897935) TouchProbe: pad=6 raw=15167 down=0 up=0 held=0 err=0
+I (1898385) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-8 internal_free=28295 internal_min=17260 dma_largest=8192 psram_free=13446024
+I (1898385) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-8","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":293,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1898191,"lease_ms":30000,"application":{"revision":6,"phase":"settled","value":"speaking"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1898435) TouchProbe: pad=7 raw=14043 down=0 up=0 held=0 err=0
+I (1898475) TouchProbe: pad=6 raw=15178 down=0 up=0 held=0 err=0
+I (1898755) EmoteDisplay: SetEmotion: confused
+I (1898755) EchoBase: Set echo base action: 2
+Output: AA 55 00 03 02 00 02 04
+I (1898845) FaceTrace: mode=3 gfx=done/0ms lcd=done/27ms raster=done/4ms status=done/1162ms subtitle=done/1340ms
+I (1898925) AudioService: Resampling audio from 24000 to 16000
+I (1898925) OpusResampler: Resampler configured with input sample rate 24000 and output sample rate 16000
+I (1898935) Application: << 蛤，
+I (1898945) EmoteDisplay: SetChatMessage: assistant, 蛤，
+I (1898975) Application: First reply packet queued
+I (1899005) TouchProbe: pad=7 raw=14042 down=0 up=0 held=0 err=0
+I (1899005) TouchProbe: pad=6 raw=15172 down=0 up=0 held=0 err=0
+I (1899005) FaceFrame: frame=42781 mode=transition cadence_us=85078 raster_us=25728 queue_us=20441 promote_us=5 damage_us=34 compose_us=14115 gfx_us=36784 submit_us=20643 wait_us=6389 tiles=6/6 stack_free_bytes=3244 ready_after_previous_us=27763 ready_to_promote_us=20441 promoted_to_damage_us=34 ready_to_draw_us=22249 draw_to_finished_us=35066 draw_queue_us=1774 gfx_ready_to_loop_us=20362 gfx_lock_wait_us=13 gfx_lock_to_timer_us=7 gfx_timer_to_tick_us=44 gfx_tick_to_promote_us=15 gfx_wait=delay/1/30255 gfx_lcd_to_report_us=-1 gfx_report_us=1 gfx_report_to_wait_us=3 gfx_return_to_loop_us=5 promote_pass=152483 draw_pass=152483 promote_should_render=yes promote_to_render_us=165 render_to_draw_us=1643 worker_start_after_previous_us=1853 worker_wake_late_us=923 worker_prepare_us=140
+I (1899055) I2S_IF: channel mode 0 bits:16/16 channel:2 mask:1
+I (1899085) I2S_IF: STD Mode 1 bits:16/16 channel:2 sample_rate:16000 mask:1
+I (1899105) Adev_Codec: Open codec device OK
+I (1899105) AudioCodec: Set output enable to true
+I (1899115) FaceFrame: frame=42782 mode=transition cadence_us=80670 raster_us=80189 queue_us=14642 promote_us=5 damage_us=30 compose_us=33958 gfx_us=51173 submit_us=21020 wait_us=4687 tiles=6/6 stack_free_bytes=3244 ready_after_previous_us=14767 ready_to_promote_us=14642 promoted_to_damage_us=30 ready_to_draw_us=15877 draw_to_finished_us=50026 draw_queue_us=1205 gfx_ready_to_loop_us=14560 gfx_lock_wait_us=18 gfx_lock_to_timer_us=7 gfx_timer_to_tick_us=43 gfx_tick_to_promote_us=14 gfx_wait=delay/1/9807 gfx_lcd_to_report_us=-1 gfx_report_us=3 gfx_report_to_wait_us=4 gfx_return_to_loop_us=6 promote_pass=152489 draw_pass=152489 promote_should_render=yes promote_to_render_us=157 render_to_draw_us=1078 worker_start_after_previous_us=-65668 worker_wake_late_us=14501 worker_prepare_us=226
+I (1899225) FaceFrame: frame=42783 mode=transition cadence_us=99390 raster_us=49368 queue_us=24625 promote_us=6 damage_us=44 compose_us=13622 gfx_us=37506 submit_us=20449 wait_us=6332 tiles=6/6 stack_free_bytes=3244 ready_after_previous_us=37017 ready_to_promote_us=24625 promoted_to_damage_us=44 ready_to_draw_us=26662 draw_to_finished_us=35711 draw_queue_us=1993 gfx_ready_to_loop_us=24550 gfx_lock_wait_us=15 gfx_lock_to_timer_us=9 gfx_timer_to_tick_us=34 gfx_tick_to_promote_us=17 gfx_wait=delay/1/22862 gfx_lcd_to_report_us=-1 gfx_report_us=3 gfx_report_to_wait_us=2 gfx_return_to_loop_us=4 promote_pass=152495 draw_pass=152495 promote_should_render=yes promote_to_render_us=308 render_to_draw_us=1729 worker_start_after_previous_us=-12561 worker_wake_late_us=38700 worker_prepare_us=190
+I (1899325) FaceFrame: frame=42784 mode=transition cadence_us=84343 raster_us=55918 queue_us=5290 promote_us=7 damage_us=53 compose_us=16859 gfx_us=59367 submit_us=20712 wait_us=24776 tiles=6/6 stack_free_bytes=3244 ready_after_previous_us=19755 ready_to_promote_us=5290 promoted_to_damage_us=53 ready_to_draw_us=7150 draw_to_finished_us=57438 draw_queue_us=1807 gfx_ready_to_loop_us=5165 gfx_lock_wait_us=23 gfx_lock_to_timer_us=13 gfx_timer_to_tick_us=66 gfx_tick_to_promote_us=23 gfx_wait=delay/1/24640 gfx_lcd_to_report_us=-1 gfx_report_us=2 gfx_report_to_wait_us=3 gfx_return_to_loop_us=5 promote_pass=152497 draw_pass=152497 promote_should_render=yes promote_to_render_us=264 render_to_draw_us=1596 worker_start_after_previous_us=-36455 worker_wake_late_us=1293 worker_prepare_us=254
+I (1899455) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-9 internal_free=29383 internal_min=17260 dma_largest=9728 psram_free=13443140
+I (1899455) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-9","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":294,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1899261,"lease_ms":30000,"application":{"revision":6,"phase":"settled","value":"speaking"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1899505) TouchProbe: pad=7 raw=14013 down=0 up=0 held=0 err=0
+I (1899545) TouchProbe: pad=6 raw=15130 down=0 up=0 held=0 err=0
+I (1899595) Application: << 到将来？
+I (1899605) EmoteDisplay: SetChatMessage: assistant, 到将来？
+I (1899845) FaceTrace: mode=3 gfx=draw/1ms lcd=done/1ms raster=done/14ms status=done/2163ms subtitle=done/198ms
+I (1899855) FaceTiming: mode=listening n/mean/p50/p95/max_us tick=67/42384/45000/65000/68392 advance=67/207/416/416/416 compose=74/2152/4000/5291/5291 gfx=74/12103/15000/25000/25795 submit=74/3504/6000/6745/6745 wait=74/3941/4000/9930/9930 lcd_interval=74/37438/40000/70000/73642 lcd_px=1743482/1743482 lcd_tiles=220/220 skipped_tiles=0 incomplete=0
+I (1899875) FacePipeline: mode=listening n/mean/p50/p95/max_us raster=67/19493/25000/45000/49904 ready_queue=67/13254/15000/22241/22241 active_lcd_interval=60/32675/35000/45000/59841 quiet=24 frame_ids=42687/42753 stack_free_bytes=3244/4680
+I (1899895) FaceTiming: mode=speaking n/mean/p50/p95/max_us tick=28/48911/50000/65000/77140 advance=28/181/255/255/255 compose=19/5490/6000/26745/26745 gfx=19/17493/15000/36109/36109 submit=19/7188/6000/24365/24365 wait=19/4663/6000/8352/8352 lcd_interval=18/73694/60000/473978/473978 lcd_px=755485/755485 lcd_tiles=85/85 skipped_tiles=0 incomplete=0
+I (1899925) FacePipeline: mode=speaking n/mean/p50/p95/max_us raster=28/18675/25000/40000/44655 ready_queue=28/10821/10000/30164/30164 active_lcd_interval=17/50148/60000/75101/75101 quiet=10 frame_ids=42762/42795 stack_free_bytes=3244/4680
+I (1899945) FaceTiming: mode=transition n/mean/p50/p95/max_us tick=14/56477/55000/112900/112900 advance=14/177/254/254/254 compose=13/9991/6000/33958/33958 gfx=13/28238/35000/59367/59367 submit=13/9878/6000/21020/21020 wait=13/9432/6000/28484/28484 lcd_interval=13/63348/65000/99390/99390 lcd_px=826304/826304 lcd_tiles=60/60 skipped_tiles=0 incomplete=0
+I (1899975) FacePipeline: mode=transition n/mean/p50/p95/max_us raster=14/29644/25000/80189/80189 ready_queue=14/12720/15000/24625/24625 active_lcd_interval=11/59586/65000/99390/99390 quiet=2 frame_ids=42754/42784 stack_free_bytes=3244/4680
+I (1900045) TouchProbe: pad=7 raw=14028 down=0 up=0 held=0 err=0
+I (1900045) TouchProbe: pad=6 raw=15163 down=0 up=0 held=0 err=0
+I (1900185) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":189,"uptime_ms":1900000,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"528e034621f5b69b010dc0a8dc58f68cf25a5f2b0b5f94979ff5db47ff45c760"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+I (1900525) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-10 internal_free=31067 internal_min=17260 dma_largest=12288 psram_free=13443140
+I (1900525) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-10","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":295,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1900331,"lease_ms":30000,"application":{"revision":6,"phase":"settled","value":"speaking"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1900545) TouchProbe: pad=7 raw=14023 down=0 up=0 held=0 err=0
+I (1900625) TouchProbe: pad=6 raw=15149 down=0 up=0 held=0 err=0
+W (1900545) MQTT: Received audio packet with wrong sequence: 30, expected: 29
+I (1900735) Application: << 你是想说啥啦，
+I (1900735) EmoteDisplay: SetChatMessage: assistant, 你是想说啥啦，
+I (1900775) FaceFrame: frame=42811 mode=speaking cadence_us=120006 raster_us=81542 queue_us=13545 promote_us=6 damage_us=143 compose_us=3124 gfx_us=35997 submit_us=5064 wait_us=27349 tiles=4/4 stack_free_bytes=3244 ready_after_previous_us=70162 ready_to_promote_us=13545 promoted_to_damage_us=143 ready_to_draw_us=14901 draw_to_finished_us=34943 draw_queue_us=1213 gfx_ready_to_loop_us=13444 gfx_lock_wait_us=16 gfx_lock_to_timer_us=11 gfx_timer_to_tick_us=54 gfx_tick_to_promote_us=20 gfx_wait=delay/1/10070 gfx_lcd_to_report_us=-1 gfx_report_us=3 gfx_report_to_wait_us=2 gfx_return_to_loop_us=6 promote_pass=152604 draw_pass=152604 promote_should_render=yes promote_to_render_us=353 render_to_draw_us=1003 worker_start_after_previous_us=-11568 worker_wake_late_us=2159 worker_prepare_us=168
+I (1900845) FaceTrace: mode=3 gfx=flush/1ms lcd=submit/1ms raster=done/32ms status=done/3164ms subtitle=done/60ms
+I (1901125) TouchProbe: pad=7 raw=14014 down=0 up=0 held=0 err=0
+I (1901125) TouchProbe: pad=6 raw=15137 down=0 up=0 held=0 err=0
+I (1901205) FaceFrame: frame=42818 mode=transition cadence_us=109992 raster_us=32848 queue_us=8620 promote_us=6 damage_us=46 compose_us=15215 gfx_us=63217 submit_us=40558 wait_us=6062 tiles=6/6 stack_free_bytes=3244 ready_after_previous_us=37982 ready_to_promote_us=8620 promoted_to_damage_us=46 ready_to_draw_us=10235 draw_to_finished_us=61775 draw_queue_us=1569 gfx_ready_to_loop_us=8484 gfx_lock_wait_us=15 gfx_lock_to_timer_us=7 gfx_timer_to_tick_us=98 gfx_tick_to_promote_us=16 gfx_wait=delay/1/26279 gfx_lcd_to_report_us=-1 gfx_report_us=6 gfx_report_to_wait_us=4 gfx_return_to_loop_us=4 promote_pass=152626 draw_pass=152626 promote_should_render=yes promote_to_render_us=227 render_to_draw_us=1388 worker_start_after_previous_us=4968 worker_wake_late_us=9955 worker_prepare_us=141
+I (1901455) FaceFrame: frame=42822 mode=transition cadence_us=85904 raster_us=36715 queue_us=14099 promote_us=7 damage_us=55 compose_us=15783 gfx_us=62009 submit_us=43298 wait_us=8421 tiles=6/6 stack_free_bytes=3244 ready_after_previous_us=9566 ready_to_promote_us=14099 promoted_to_damage_us=55 ready_to_draw_us=15495 draw_to_finished_us=60843 draw_queue_us=1341 gfx_ready_to_loop_us=14006 gfx_lock_wait_us=15 gfx_lock_to_timer_us=7 gfx_timer_to_tick_us=55 gfx_tick_to_promote_us=16 gfx_wait=yield/0/77 gfx_lcd_to_report_us=23477 gfx_report_us=4 gfx_report_to_wait_us=10 gfx_return_to_loop_us=4 promote_pass=152631 draw_pass=152631 promote_should_render=yes promote_to_render_us=282 render_to_draw_us=1114 worker_start_after_previous_us=-27400 worker_wake_late_us=10476 worker_prepare_us=217
+I (1901575) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-11 internal_free=29359 internal_min=17260 dma_largest=8192 psram_free=13443140
+I (1901575) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-11","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":296,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1901381,"lease_ms":30000,"application":{"revision":6,"phase":"settled","value":"speaking"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1901625) TouchProbe: pad=7 raw=14035 down=0 up=0 held=0 err=0
+I (1901665) TouchProbe: pad=6 raw=15133 down=0 up=0 held=0 err=0
+I (1901845) FaceTrace: mode=3 gfx=done/15ms lcd=done/373ms raster=done/10ms status=done/4167ms subtitle=done/1063ms
+I (1902165) TouchProbe: pad=7 raw=14030 down=0 up=0 held=0 err=0
+I (1902165) TouchProbe: pad=6 raw=15139 down=0 up=0 held=0 err=0
+I (1902475) Application: << 我没听清楚喔。
+I (1902475) EmoteDisplay: SetChatMessage: assistant, 我没听清楚喔。
+I (1902635) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-12 internal_free=31911 internal_min=17260 dma_largest=12288 psram_free=13443140
+I (1902635) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-12","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":297,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1902441,"lease_ms":30000,"application":{"revision":6,"phase":"settled","value":"speaking"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1902675) TouchProbe: pad=7 raw=14025 down=0 up=0 held=0 err=0
+I (1902725) TouchProbe: pad=6 raw=15143 down=0 up=0 held=0 err=0
+I (1902855) FaceTrace: mode=3 gfx=done/0ms lcd=done/28ms raster=draw/27ms status=done/5172ms subtitle=done/355ms
+I (1903225) TouchProbe: pad=7 raw=14037 down=0 up=0 held=0 err=0
+I (1903225) TouchProbe: pad=6 raw=15147 down=0 up=0 held=0 err=0
+I (1903675) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-13 internal_free=31703 internal_min=17260 dma_largest=12288 psram_free=13443140
+I (1903675) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-13","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":298,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1903481,"lease_ms":30000,"application":{"revision":6,"phase":"settled","value":"speaking"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1903725) TouchProbe: pad=7 raw=14018 down=0 up=0 held=0 err=0
+I (1903765) TouchProbe: pad=6 raw=15145 down=0 up=0 held=0 err=0
+I (1903855) FaceTrace: mode=3 gfx=done/0ms lcd=done/6ms raster=draw/15ms status=done/6172ms subtitle=done/1355ms
+I (1904245) AudioService: ReplyAudio rx=85 rejected=0 decoded=85 errors=0 written=85 first_write_ms=1429 rx_gap_ms=212 decode_wait_ms=16 decode_ms=19 pcm_wait_ms=279 write_gap_ms=0 write_ms=66 empty_pcm_with_input=0 empty_pcm_without_input=0 first_rx_ms=1249 prebuffer_ms=110 start_frames=5 missing_frames=1 concealed_frames=1
+I (1904265) Application: STATE: listening
+I (1904275) EmoteDisplay: SetStatus: 聆听中...
+I (1904275) TouchProbe: pad=7 raw=14021 down=0 up=0 held=0 err=0
+I (1904285) TouchProbe: pad=6 raw=15144 down=0 up=0 held=0 err=0
+I (1904285) EmoteDisplay: SetEmotion: neutral
+I (1904295) DisplayLab: memory phase=listening-ready internal_free=28371 internal_min=17260 dma_largest=12288 psram_free=13438904
+I (1904745) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-14 internal_free=28503 internal_min=17260 dma_largest=8192 psram_free=13439864
+I (1904745) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-14","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":299,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1904551,"lease_ms":30000,"application":{"revision":7,"phase":"settled","value":"listening"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1904795) TouchProbe: pad=7 raw=14030 down=0 up=0 held=0 err=0
+I (1904835) TouchProbe: pad=6 raw=15137 down=0 up=0 held=0 err=0
+I (1904855) FaceTrace: mode=2 gfx=done/0ms lcd=done/4ms raster=done/12ms status=done/569ms subtitle=done/2355ms
+I (1904855) FaceTiming: mode=listening n/mean/p50/p95/max_us tick=4/44169/40000/60037/60037 advance=4/207/255/255/255 compose=6/2252/4000/4428/4428 gfx=6/13219/15000/24287/24287 submit=6/3770/5957/5957/5957 wait=6/4232/6000/7813/7813 lcd_interval=5/31316/30000/44655/44655 lcd_px=150945/150945 lcd_tiles=19/19 skipped_tiles=0 incomplete=0
+I (1904885) FacePipeline: mode=listening n/mean/p50/p95/max_us raster=4/25197/25000/27835/27835 ready_queue=4/10399/10000/18938/18938 active_lcd_interval=5/31316/30000/44655/44655 quiet=0 frame_ids=42893/42896 stack_free_bytes=3244/4680
+I (1904905) FaceTiming: mode=speaking n/mean/p50/p95/max_us tick=82/49579/55000/75000/97440 advance=82/239/500/500/3805 compose=53/4766/6000/20000/24453 gfx=53/17922/15000/40000/61984 submit=53/6251/6000/8000/41952 wait=53/6211/6000/25000/27349 lcd_interval=53/70370/60000/125000/679217 lcd_px=1873093/1873093 lcd_tiles=204/204 skipped_tiles=0 incomplete=0
+I (1904935) FacePipeline: mode=speaking n/mean/p50/p95/max_us raster=82/20352/25000/45000/81542 ready_queue=82/13387/15000/30000/32356 active_lcd_interval=51/52179/60000/80000/120006 quiet=31 frame_ids=42796/42883 stack_free_bytes=3244/4680
+I (1904955) FaceTiming: mode=transition n/mean/p50/p95/max_us tick=15/51617/50000/74321/74321 advance=15/406/500/3474/3474 compose=18/7382/4000/36130/36130 gfx=18/26529/20000/63217/63217 submit=18/11088/6000/43298/43298 wait=18/6177/6000/26389/26389 lcd_interval=18/44356/40000/109992/109992 lcd_px=1017716/1017716 lcd_tiles=72/72 skipped_tiles=0 incomplete=0
+I (1904985) FacePipeline: mode=transition n/mean/p50/p95/max_us raster=15/26822/25000/46102/46102 ready_queue=15/13663/15000/22887/22887 active_lcd_interval=17/43920/40000/109992/109992 quiet=1 frame_ids=42817/42892 stack_free_bytes=3244/4680
+I (1905345) TouchProbe: pad=7 raw=14030 down=0 up=0 held=0 err=0
+I (1905345) TouchProbe: pad=6 raw=15139 down=0 up=0 held=0 err=0
+I (1905785) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-15 internal_free=28503 internal_min=17260 dma_largest=8192 psram_free=13439352
+I (1905785) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-15","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":300,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1905591,"lease_ms":30000,"application":{"revision":7,"phase":"settled","value":"listening"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1905875) FaceTrace: mode=2 gfx=flush/1ms lcd=submit/2ms raster=done/26ms status=done/1593ms subtitle=done/3379ms
+I (1905845) TouchProbe: pad=7 raw=14021 down=0 up=0 held=0 err=0
+I (1905885) TouchProbe: pad=6 raw=15140 down=0 up=0 held=0 err=0
+I (1906395) TouchProbe: pad=7 raw=14047 down=0 up=0 held=0 err=0
+I (1906395) TouchProbe: pad=6 raw=15166 down=0 up=0 held=0 err=0
+I (1906845) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-16 internal_free=28415 internal_min=17260 dma_largest=8192 psram_free=13437428
+I (1906855) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-16","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":301,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1906656,"lease_ms":30000,"application":{"revision":7,"phase":"settled","value":"listening"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1906935) FaceTrace: mode=2 gfx=draw/1ms lcd=submit/2ms raster=done/14ms status=done/2653ms subtitle=done/4439ms
+I (1906895) TouchProbe: pad=7 raw=14037 down=0 up=0 held=0 err=0
+I (1906945) TouchProbe: pad=6 raw=15147 down=0 up=0 held=0 err=0
+I (1907455) TouchProbe: pad=7 raw=14050 down=0 up=0 held=0 err=0
+I (1907455) TouchProbe: pad=6 raw=15169 down=0 up=0 held=0 err=0
+E (1907525) esp-tls: [sock=56] select() timeout
+E (1907525) esp-tls: Failed to open new connection
+E (1907525) transport_base: Failed to open a new connection
+E (1907525) HTTP_CLIENT: Connection failed, sock < 0
+I (1907905) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-17 internal_free=30651 internal_min=17260 dma_largest=8192 psram_free=13444036
+I (1907905) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-17","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":302,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1907711,"lease_ms":30000,"application":{"revision":7,"phase":"settled","value":"listening"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1907955) TouchProbe: pad=7 raw=14021 down=0 up=0 held=0 err=0
+I (1907995) TouchProbe: pad=6 raw=15161 down=0 up=0 held=0 err=0
+I (1907985) FaceTrace: mode=2 gfx=done/7ms lcd=done/10ms raster=done/15ms status=done/3706ms subtitle=done/5492ms
+I (1908495) TouchProbe: pad=7 raw=14021 down=0 up=0 held=0 err=0
+I (1908495) TouchProbe: pad=6 raw=15147 down=0 up=0 held=0 err=0
+I (1908955) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-18 internal_free=30651 internal_min=17260 dma_largest=8192 psram_free=13443908
+I (1908955) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-18","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":303,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1908761,"lease_ms":30000,"application":{"revision":7,"phase":"settled","value":"listening"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1909035) FaceTrace: mode=2 gfx=done/7ms lcd=done/11ms raster=done/6ms status=done/4756ms subtitle=done/6542ms
+I (1908995) TouchProbe: pad=7 raw=14023 down=0 up=0 held=0 err=0
+I (1909055) TouchProbe: pad=6 raw=15140 down=0 up=0 held=0 err=0
+I (1909555) TouchProbe: pad=7 raw=14027 down=0 up=0 held=0 err=0
+I (1909555) TouchProbe: pad=6 raw=15136 down=0 up=0 held=0 err=0
+I (1909865) FaceTiming: mode=listening n/mean/p50/p95/max_us tick=119/42044/45000/65000/79943 advance=119/224/500/500/954 compose=132/2270/4000/5510/5510 gfx=132/12736/15000/25000/26259 submit=132/3567/6000/7905/7905 wait=132/4257/6000/10000/11699 lcd_interval=132/37840/40000/70000/71237 lcd_px=3161202/3161202 lcd_tiles=399/399 skipped_tiles=0 incomplete=0
+I (1909885) FacePipeline: mode=listening n/mean/p50/p95/max_us raster=119/17868/25000/35000/39769 ready_queue=119/11699/15000/20000/21661 active_lcd_interval=109/33213/35000/50000/64260 quiet=36 frame_ids=42897/43015 stack_free_bytes=3244/4680
+I (1910015) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-19 internal_free=30651 internal_min=17260 dma_largest=8192 psram_free=13443652
+I (1910015) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-19","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":304,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1909821,"lease_ms":30000,"application":{"revision":7,"phase":"settled","value":"listening"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1910055) TouchProbe: pad=7 raw=14037 down=0 up=0 held=0 err=0
+I (1910095) FaceTrace: mode=2 gfx=done/7ms lcd=done/31ms raster=done/27ms status=done/5816ms subtitle=done/7602ms
+I (1910105) TouchProbe: pad=6 raw=15154 down=0 up=0 held=0 err=0
+I (1910235) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":190,"uptime_ms":1910041,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"528e034621f5b69b010dc0a8dc58f68cf25a5f2b0b5f94979ff5db47ff45c760"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+I (1910615) TouchProbe: pad=7 raw=14058 down=0 up=0 held=0 err=0
+I (1910615) TouchProbe: pad=6 raw=15175 down=0 up=0 held=0 err=0
+I (1911065) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-20 internal_free=30651 internal_min=17260 dma_largest=8192 psram_free=13443140
+I (1911065) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-20","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":305,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1910871,"lease_ms":30000,"application":{"revision":7,"phase":"settled","value":"listening"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1911145) FaceTrace: mode=2 gfx=done/7ms lcd=done/31ms raster=draw/6ms status=done/6866ms subtitle=done/8652ms
+I (1911115) TouchProbe: pad=7 raw=14040 down=0 up=0 held=0 err=0
+I (1911165) TouchProbe: pad=6 raw=15134 down=0 up=0 held=0 err=0
+I (1911665) TouchProbe: pad=7 raw=14031 down=0 up=0 held=0 err=0
+I (1911665) TouchProbe: pad=6 raw=15159 down=0 up=0 held=0 err=0
+I (1912115) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-21 internal_free=28987 internal_min=17260 dma_largest=8192 psram_free=13443140
+I (1912115) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-21","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":306,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1911914,"lease_ms":30000,"application":{"revision":7,"phase":"settled","value":"listening"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1912195) FaceTrace: mode=2 gfx=done/5ms lcd=done/9ms raster=draw/3ms status=done/7914ms subtitle=done/9700ms
+I (1912165) TouchProbe: pad=7 raw=14025 down=0 up=0 held=0 err=0
+I (1912215) TouchProbe: pad=6 raw=15146 down=0 up=0 held=0 err=0
+I (1912725) TouchProbe: pad=7 raw=14048 down=0 up=0 held=0 err=0
+I (1912725) TouchProbe: pad=6 raw=15150 down=0 up=0 held=0 err=0
+I (1913175) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-22 internal_free=30651 internal_min=17260 dma_largest=8192 psram_free=13444036
+I (1913175) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-22","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":307,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1912978,"lease_ms":30000,"application":{"revision":7,"phase":"settled","value":"listening"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1913245) SystemInfo: free sram: 30331 minimal sram: 17260
+I (1913225) TouchProbe: pad=7 raw=14034 down=0 up=0 held=0 err=0
+I (1913255) FaceTrace: mode=2 gfx=flush/0ms lcd=wait/0ms raster=done/1ms status=done/8974ms subtitle=done/10760ms
+I (1913265) TouchProbe: pad=6 raw=15157 down=0 up=0 held=0 err=0
+I (1913785) TouchProbe: pad=7 raw=14037 down=0 up=0 held=0 err=0
+I (1913785) TouchProbe: pad=6 raw=15153 down=0 up=0 held=0 err=0
+I (1914235) DisplayLab: memory req=rq-2e9be9e818de44af83a2db3b-23 internal_free=30651 internal_min=17260 dma_largest=8192 psram_free=13443908
+I (1914235) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-2e9be9e818de44af83a2db3b-23","target_id":"device-redacted","boot_id":"boot-3d7fb4103b0c61ac0e2f1378a5b577a6","sequence":308,"session_id":"session-3d7fb4103b0c61ac0e2f1378a5b577a6-3","at_ms":1914041,"lease_ms":30000,"application":{"revision":7,"phase":"settled","value":"listening"},"page":{"revision":1,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"application_busy"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+I (1914315) FaceTrace: mode=2 gfx=flush/1ms lcd=wait/1ms raster=done/2ms status=done/10035ms subtitle=done/11821ms
+I (1914285) TouchProbe: pad=7 raw=14028 down=0 up=0 held=0 err=0
+I (1914335) TouchProbe: pad=6 raw=15144 down=0 up=0 held=0 err=0
+I (1914515) EchoBase: Set echo base angle: 75
+Output: AA 55 00 03 01 00 4B 4C
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x40056ea0  PS      : 0x00060330  A0      : 0x821cb4f1  A1      : 0x3fcc24c0
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0xffffffff  A5      : 0x3fcc2553
+A6      : 0x421d228c  A7      : 0x3fce8ad0  A8      : 0x3fcb98cf  A9      : 0x3fcb98d0
+A10     : 0x3fce8ad0  A11     : 0x0000003d  A12     : 0x3fcb961c  A13     : 0x3fcc2553
+A14     : 0x3fcec57a  A15     : 0x3fce8ad0  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c
+EXCVADDR: 0x00000000  LBEG    : 0x40054bf0  LEND    : 0x40054c0f  LCOUNT  : 0x00000000
+
+
+Backtrace: 0x40056e9d:0x3fcc24c0 0x421cb4ee:0x3fcc24e0 0x421d253a:0x3fcc2510 0x421cc7e1:0x3fcc25c0 0x40392786:0x3fcc25f0 0x42024069:0x3fcc2650 0x420240c3:0x3fcc26a0 0x4201d6ad:0x3fcc26e0 0x4201d6f1:0x3fcc2770
+
+
+
+
+ELF file SHA256: 528e03462
+
+Rebooting...
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0xb (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4038a539
+SPIWP:0xee
+Octal Flash Mode Enabled
+For OPI Flash, Use Default Flash Boot Mode
+mode:SLOW_RD, clock div:1
+load:0x3fce2820,len:0x498
+load:0x403c8700,len:0xc14
+load:0x403cb700,len:0x2b8c
+entry 0x403c8918
+I (59) octal_psram: vendor id    : 0x0d (AP)
+I (59) octal_psram: dev id       : 0x03 (generation 4)
+I (60) octal_psram: density      : 0x05 (128 Mbit)
+I (61) octal_psram: good-die     : 0x01 (Pass)
+I (66) octal_psram: Latency      : 0x01 (Fixed)
+I (70) octal_psram: VCC          : 0x00 (1.8V)
+I (74) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (79) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (84) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (88) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (93) octal_psram: DriveStrength: 0x00 (1/1)
+I (97) MSPI Timing: Enter psram timing tuning
+I (102) esp_psram: Found 16MB PSRAM device
+I (105) esp_psram: Speed: 80MHz
+I (108) cpu_start: Multicore app
+I (122) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (123) cpu_start: Pro cpu start user code
+I (123) cpu_start: cpu freq: 240000000 Hz
+I (125) app_init: Application information:
+I (128) app_init: Project name:     xiaozhi
+I (132) app_init: App version:      2.0.5
+I (136) app_init: ELF file SHA256:  528e03462...
+I (140) app_init: ESP-IDF:          v5.5.5-dirty
+I (145) efuse_init: Min chip rev:     v0.0
+I (149) efuse_init: Max chip rev:     v0.99
+I (153) efuse_init: Chip rev:         v0.2
+I (156) heap_init: Initializing. RAM available for dynamic allocation:
+I (163) heap_init: At 3FCB8F38 len 000307D8 (193 KiB): RAM
+I (168) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (173) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (178) heap_init: At 600FE000 len 00001FD8 (7 KiB): RTCRAM
+I (184) esp_psram: Adding pool of 16366K of PSRAM memory to heap allocator
+I (191) spi_flash: detected chip: mxic (opi)
+I (194) spi_flash: flash io: opi_str
+W (198) legacy_touch_driver: legacy touch driver is deprecated, please migrate to use driver/touch_sens.h
+I (207) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (213) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (220) main_task: Started on CPU0
+I (220) esp_psram: Reserving pool of 64K of internal memory for DMA/internal allocations
+I (230) main_task: Calling app_main()
+I (270) Board: UUID=dc1ea60f-922f-48bb-9daf-da2262b9dcb4 SKU=esp_vocat
+I (270) button: IoT Button Version: 4.1.7
+I (270) esp_vocat: EchoEar PCB Version: 2
+I (370) temperature_sensor: Range [-10°C ~ 80°C], error < 1°C
+I (370) st77916: LCD panel create success, version: 1.0.1
+I (620) gfx_timer: Timer manager initialized with FPS: 40 (period: 25 ms)
+I (620) gfx_render: DeskBot LCD pipeline ready
+I (620) Expression_init: Create default objects: label: [0x3fcee794]
+I (620) esp_vocat: Use 2MB of PSRAM for image cache
+I (630) esp_vocat: Initializing LVGL adapter, width:360, height:360
+I (630) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (640) esp_vocat: Starting LVGL adapter
+I (650) esp_lvgl:adapter: LVGL task started successfully
+I (650) ui_bridge: Cached emote display pointer: 0x3fcee030
+I (680) DisplayLab: memory phase=menu-before internal_free=197359 internal_min=130804 dma_largest=90112 psram_free=16554072
+I (1370) ToolFace: startup backgrounds: 5/5, 1296000 PSRAM bytes, 689358 us
+I (1380) DisplayLab: memory phase=menu-after internal_free=197215 internal_min=130692 dma_largest=90112 psram_free=15240576
+I (1380) ui_bridge: LVGL display bridge initialized for 360x360
+I (1390) Backlight: Set brightness to 5
+I (1390) Cst816s: Initializing CST816S touch controller
+I (1490) CST816S: Read ID disabled
+I (1490) Cst816s: CST816S touch controller initialized successfully
+I (1490) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: enabled)
+I (1490) ui_bridge: Attaching gesture handler to input device: 0x3c4e7444
+I (1500) esp_vocat: Touch registered successfully
+I (1500) Touch: touch channel num: 2
+
+I (1510) touch_lowlevel: Touch sensor lowlevel (v0.9.1) configured with 2 channels
+I (1510) touch_lowlevel: Using default sample period: 11 ms (channels <= 8: 11ms, channels > 8: 17ms)
+I (1520) Touch: Touch button 1 channel: 7
+I (1530) button_touch: Touch Button Version: 0.1.0
+touch_fsm: Creating FSM with configuration:
+touch_fsm:   Mode: 1
+touch_fsm:   Channel num: 1
+touch_fsm:   User data: 0x3fcd1fe0
+touch_fsm:   Channels:
+touch_fsm:     Channel 0: 7
+touch_fsm:       Threshold P: 0.010
+touch_fsm:       Noise P: 0.002
+touch_fsm:       Noise N: 0.002
+touch_fsm:   Smooth coef: 0.400
+touch_fsm:   Baseline coef: 0.100
+touch_fsm:   Gold baseline coef: 0.010000
+touch_fsm:   Max P: 0.020
+touch_fsm:   Min N: 0.020
+touch_fsm:   Hysteresis active: 0.100
+touch_fsm:   Hysteresis inactive: 0.100
+touch_fsm:   Debounce active: 1
+touch_fsm:   Debounce inactive: 2
+touch_fsm:   Reset cover: 1000
+touch_fsm:   Reset calibration: 3
+touch_fsm:   Raw buf size: 10
+touch_fsm:   Scale factor: 100
+touch_fsm:   Active low: 0
+touch_fsm:   Calibration times: 20
+touch_fsm:   Reset cover: 1000
+touch_fsm:   Reset calibration: 3
+touch_fsm:   Scale factor: 100
+touch_fsm:   Mode: 1
+touch_fsm:   Polling callback: 0
+touch_fsm:   State callback: 0x420d519c
+touch_fsm:   User data: 0x3fcd1fe0
+touch_fsm: Control command 0
+I (1620) Touch: Touch button 2 channel: 6
+I (1630) button_touch: Touch Button Version: 0.1.0
+touch_fsm: Creating FSM with configuration:
+touch_fsm:   Mode: 1
+touch_fsm:   Channel num: 1
+touch_fsm:   User data: 0x3fcd35c0
+touch_fsm:   Channels:
+touch_fsm:     Channel 0: 6
+touch_fsm:       Threshold P: 0.010
+touch_fsm:       Noise P: 0.002
+touch_fsm:       Noise N: 0.002
+touch_fsm:   Smooth coef: 0.400
+touch_fsm:   Baseline coef: 0.100
+touch_fsm:   Gold baseline coef: 0.010000
+touch_fsm:   Max P: 0.020
+touch_fsm:   Min N: 0.020
+touch_fsm:   Hysteresis active: 0.100
+touch_fsm:   Hysteresis inactive: 0.100
+touch_fsm:   Debounce active: 1
+touch_fsm:   Debounce inactive: 2
+touch_fsm:   Reset cover: 1000
+touch_fsm:   Reset calibration: 3
+touch_fsm:   Raw buf size: 10
+touch_fsm:   Scale factor: 100
+touch_fsm:   Active low: 0
+touch_fsm:   Calibration times: 20
+touch_fsm:   Reset cover: 1000
+touch_fsm:   Reset calibration: 3
+touch_fsm:   Scale factor: 100
+touch_fsm:   Mode: 1
+touch_fsm:   Polling callback: 0
+touch_fsm:   State callback: 0x420d519c
+touch_fsm:   User data: 0x3fcd35c0
+touch_fsm: Control command 0
+I (1720) touch_lowlevel: Touch sensor lowlevel started
+I (1730) Touch: Registering button event callbacks for handle: 0x3fcd245c
+I (1730) TouchProbe: ready period_ms=500 threshold_percent=1 gesture=original
+touch_fsm: Creating FSM with configuration:
+touch_fsm:   Mode: 1
+touch_fsm:   Channel num: 2
+touch_fsm:   User data: 0x3fcd474c
+touch_fsm:   Channels:
+touch_fsm:     Channel 0: 7
+touch_fsm:       Threshold P: 0.015
+touch_fsm:       Noise P: 0.004
+touch_fsm:       Noise N: 0.004
+touch_fsm:     Channel 1: 6
+touch_fsm:       Threshold P: 0.015
+touch_fsm:       Noise P: 0.004
+touch_fsm:       Noise N: 0.004
+touch_fsm:   Smooth coef: 0.200
+touch_fsm:   Baseline coef: 0.100
+touch_fsm:   Gold baseline coef: 0.010000
+touch_fsm:   Max P: 0.022
+touch_fsm:   Min N: 0.022
+touch_fsm:   Hysteresis active: 0.100
+touch_fsm:   Hysteresis inactive: 0.100
+touch_fsm:   Debounce active: 1
+touch_fsm:   Debounce inactive: 3
+touch_fsm:   Reset cover: 300
+touch_fsm:   Reset calibration: 3
+touch_fsm:   Raw buf size: 20
+touch_fsm:   Scale factor: 100
+touch_fsm:   Active low: 0
+touch_fsm:   Calibration times: 20
+touch_fsm:   Reset cover: 300
+touch_fsm:   Reset calibration: 3
+touch_fsm:   Scale factor: 100
+touch_fsm:   Mode: 1
+touch_fsm:   Polling callback: 0
+touch_fsm:   State callback: 0x421e09b4
+touch_fsm:   User data: 0x3fcd474c
+touch_fsm: Control command 0
+I (1840) Touch: Touch slider control task started
+I (1850) Touch: Touch slider control initialized successfully
+I (1850) esp_vocat: Touch sensor initialized successfully
+I (1860) uart: ESP_INTR_FLAG_IRAM flag not set while CONFIG_UART_ISR_IN_IRAM is enabled, flag updated
+I (1870) uart: queue free spaces: 20
+I (1870) EchoBase: Echo base control initialized: UART1, TX=5, RX=4, Baud=115200
+I (1880) BEAT_DETECTION: Bass frequency range: 200-300 Hz, bins: 6-10
+I (1880) AudioAnalysis: Beat detection initialized successfully (channels: 2)
+I (1930) DOA_TRACKER: DOA tracker initialized
+I (1930) DOA_TRACKER: DOA tracker enabled
+I (1930) audio_doa_app: audio_doa_app_create success
+I (1930) AudioAnalysis: Audio DOA app created successfully
+I (1940) MCP: Add tool: self.memo.add
+touch_fsm: Channel 6: Baseline found: 15177
+I (1940) DeskBotSession: USB input ready: /dev/secondary
+touch_fsm: Channel 7: Baseline found: 14059
+I (1940) DeskBotBodyWifi: ready
+I (1950) MCP: Add tool: self.memo.list
+I (1960) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-5dc268efb76b2fe75e32779844d6487a","sequence":0,"uptime_ms":1774,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"528e034621f5b69b010dc0a8dc58f68cf25a5f2b0b5f94979ff5db47ff45c760"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+I (1960) MCP: Add tool: self.get_flash_capacity
+I (2020) MCP: Add tool: self.probe_flash_addressing
+I (2020) MCP: Add tool: self.echo_base.set_action
+I (2030) MCP: Add tool: self.echo_base.events
+I (2030) MCP: Add tool: self.shell.identify
+I (2040) MCP: Add tool: self.shell.list
+I (2040) MCP: Add tool: self.expression.observation
+I (2040) MCP: Add tool: self.expression.observation.clear
+I (2050) MCP: Add tool: self.echo_base.set_audio_mode
+I (2050) MCP: Add tool: self.pomodoro.start
+I (2060) MCP: Add tool: self.pomodoro.control
+I (2060) MCP: Add tool: self.alarm.list
+I (2070) MCP: Add tool: self.alarm.set
+I (2070) MCP: Add tool: self.alarm.update
+I (2070) MCP: Add tool: self.alarm.cancel
+I (2080) MCP: Add tool: self.sleep.start
+I (2080) Application: STATE: starting
+I (2080) EmoteDisplay: SetChatMessage: system, esp_vocat/2.0.5
+touch_fsm: Channel 7: Baseline found: 14055
+touch_fsm: Channel 6: Baseline found: 15177
+E (2100) Expression_op: emote_set_icon_image(164): Not found:"icon_speaker"
+I (2100) BoxAudioCodec: input_reference: 0, input_channels: 2
+I (2110) BoxAudioCodec: input_sample_rate: 16000, output_sample_rate: 16000
+I (2120) BoxAudioCodec: Duplex channels created
+I (2120) ES8311: Work in Slave mode
+I (2130) ES7210: Work in Slave mode
+I (2140) ES7210: Enable ES7210_INPUT_MIC1
+I (2140) ES7210: Enable ES7210_INPUT_MIC2
+I (2140) ES7210: Enable ES7210_INPUT_MIC3
+I (2150) ES7210: Enable ES7210_INPUT_MIC4
+I (2150) ES7210: Enable TDM mode
+I (2150) BoxAudioCodec: BoxAudioDevice initialized
+I (2150) I2S_IF: channel mode 2 bits:16/16 channel:2 mask:3
+I (2150) I2S_IF: TDM Mode 0 bits:16/16 channel:2 sample_rate:16000 mask:3
+I (2160) I2S_IF: channel mode 0 bits:16/16 channel:2 mask:3
+I (2170) I2S_IF: STD Mode 1 bits:16/16 channel:2 sample_rate:16000 mask:3
+I (2170) ES7210: Bits 16
+I (2180) ES7210: Enable ES7210_INPUT_MIC1
+I (2190) ES7210: Enable ES7210_INPUT_MIC2
+I (2190) ES7210: Enable ES7210_INPUT_MIC3
+I (2190) ES7210: Enable ES7210_INPUT_MIC4
+I (2190) ES7210: Enable TDM mode
+I (2200) ES7210: Unmuted
+I (2200) Adev_Codec: Open codec device OK
+I (2200) AudioCodec: Set input enable to true
+I (2200) I2S_IF: channel mode 0 bits:16/16 channel:2 mask:1
+I (2210) I2S_IF: STD Mode 1 bits:16/16 channel:2 sample_rate:16000 mask:1
+I (2230) Adev_Codec: Open codec device OK
+I (2230) AudioCodec: Set output enable to true
+I (2230) AudioCodec: Audio codec started
+I (2230) AudioService: Opus task stack in PSRAM
+I (2240) DisplayLab: memory phase=wifi-before internal_free=95063 internal_min=41972 dma_largest=51200 psram_free=15017608
+I (2250) pp: pp rom version: e7ae62f
+I (2250) net80211: net80211 rom version: e7ae62f
+I (2260) wifi:wifi driver task: 3fcc5740, prio:23, stack:6144, core=0
+I (2260) wifi:wifi firmware version: b9f67df
+I (2260) wifi:wifi certification version: v7.0
+I (2270) wifi:config NVS flash: disabled
+I (2270) wifi:config nano formatting: enabled
+I (2280) wifi:Init data frame dynamic rx buffer num: 6
+I (2280) wifi:Init dynamic rx mgmt buffer num: 5
+I (2280) wifi:Init management short buffer num: 32
+I (2290) wifi:Init dynamic tx buffer num: 32
+I (2290) wifi:Init static tx FG buffer num: 2
+I (2300) wifi:Init static rx buffer size: 1600
+I (2300) wifi:Init static rx buffer num: 3
+I (2310) wifi:Init dynamic rx buffer num: 6
+I (2310) wifi_init: rx ba win: 3
+I (2310) wifi_init: accept mbox: 6
+I (2320) wifi_init: tcpip mbox: 16
+I (2320) wifi_init: udp mbox: 6
+I (2320) wifi_init: tcp mbox: 6
+I (2320) wifi_init: tcp tx win: 5760
+I (2330) wifi_init: tcp rx win: 5760
+I (2330) wifi_init: tcp mss: 1440
+I (2330) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+I (2380) wifi:mode : sta (<private-mac>)
+I (2380) wifi:enable tsf
+I (2380) EmoteDisplay: ShowNotification: 扫描 Wi-Fi...
+E (2380) Expression_op: emote_set_icon_image(164): Not found:"icon_tips"

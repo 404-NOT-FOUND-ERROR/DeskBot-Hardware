@@ -1,0 +1,61 @@
+{
+  "boot": {
+    "firmware_matches_candidate": true,
+    "hardware_matches_target": true,
+    "hello": {
+      "boot_id": "boot-e1673eba9793916291d3275a138146d4",
+      "capabilities": [
+        "device_identity"
+      ],
+      "catalog_id": null,
+      "controls_available": false,
+      "device_id": "device-redacted",
+      "firmware": {
+        "app_elf_sha256": "cd01388fa6f805c44003b832b08143469ca7928890c61028559c0cc5b115127d",
+        "edition": "E3b",
+        "version": "2.0.5"
+      },
+      "hardware": {
+        "board": "esp_vocat",
+        "chip": "esp32s3",
+        "flash_bytes": 33554432,
+        "psram_bytes": 16777216
+      },
+      "limits": {
+        "hello_interval_ms": 10000,
+        "max_frame_bytes": 2048
+      },
+      "message_type": "hello",
+      "schema": "deskbot.device_link/v1",
+      "sequence": 4,
+      "transport": "usb_console",
+      "uptime_ms": 41963
+    },
+    "hello_count": 5,
+    "normal_boot": true,
+    "periodic_identity_verified": true,
+    "sequence_start": 0
+  },
+  "hardware_acceptance": "pending",
+  "readback": {
+    "app_byte_equal": true,
+    "app_bytes": 3686400,
+    "app_sha256": "f08b1010165c5c730d61f9da52e44585f67e7b3aac19732a41a01cdaf787896b",
+    "method": "app_byte_readback_and_outside_app_device_md5",
+    "nvs_equal": true,
+    "static_outside_app_equal": true,
+    "verified_ranges": [
+      {
+        "bytes": 65536,
+        "offset": 0,
+        "reference_sha256": "005b1eb2b630bd1d5023978972570781b8839f791ae892d5a9308180a44103b5"
+      },
+      {
+        "bytes": 29802496,
+        "offset": 3751936,
+        "reference_sha256": "1a0e7581dec52ac185c6fc5bc0ab36417d97a413f283ec1d7b75da6ef30cbda8"
+      }
+    ]
+  },
+  "result": "candidate_installed"
+}

@@ -1,0 +1,12 @@
+2026-12-20T15:14:45.455+00:00	5484250	SystemInfo	free sram: 27863 minimal sram: 11892
+2026-12-20T15:14:48.966+00:00	5487710	FaceTiming	mode=idle n/mean/p50/p95/max_us tick=114/43859/45000/65000/80004 advance=114/162/266/266/266 compose=54/3920/4000/20000/28766 gfx=54/16982/15000/39762/39762 submit=54/4383/6000/8000/29299 wait=54/8124/6000/27342/27342 lcd_interval=54/100448/60000/674235/674235 lcd_px=1437288/1437288 lcd_tiles=172/172 skipped_tiles=0 incomplete=0
+2026-12-20T15:14:48.966+00:00	5487730	FacePipeline	mode=idle n/mean/p50/p95/max_us raster=114/9041/500/30000/34270 ready_queue=114/11117/15000/25000/26151 active_lcd_interval=47/47435/60000/73327/73327 quiet=63 frame_ids=124432/124545 stack_free_bytes=3244/4656
+2026-12-20T15:14:49.137+00:00	5487890	SensorLab	begin id=sensor-236206cc8a084d1b94afb7f8c8b6d9bd mode=csi duration_ms=18000 internal_free=26167 dma_largest=3712 numbered=1
+2026-12-20T15:14:49.137+00:00	5487930	SensorLab	radio id=sensor-236206cc8a084d1b94afb7f8c8b6d9bd channel=11
+2026-12-20T15:14:49.137+00:00	5487940	spi_master	setup_dma_priv_buffer(1214): Failed to allocate priv TX buffer
+2026-12-20T15:14:49.137+00:00	5487950	lcd_panel.io.spi	panel_io_spi_tx_color(432): spi transmit (queue) color failed
+2026-12-20T15:14:49.137+00:00	5487950	esp_lvgl:bridge_v9	Blit area failed: ESP_ERR_NO_MEM
+2026-12-20T15:14:49.137+00:00	5487960	spi_master	setup_dma_priv_buffer(1214): Failed to allocate priv TX buffer
+2026-12-20T15:14:49.137+00:00	5487970	lcd_panel.io.spi	panel_io_spi_tx_color(432): spi transmit (queue) color failed
+2026-12-20T15:14:49.137+00:00	5487980	esp_lvgl:bridge_v9	Blit area failed: ESP_ERR_NO_MEM
+2026-12-20T15:14:49.137+00:00	5487980	spi_master	setup_dma_priv_buffer(1214): Failed to allocate priv TX buffer

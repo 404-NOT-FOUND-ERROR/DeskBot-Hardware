@@ -1,0 +1,264 @@
+{
+  "schema": "deskbot.agent_task/v1",
+  "scope": "device",
+  "module_id": "xiaozhi-voice",
+  "module_name": "小智会话与回复音频",
+  "build_profile": "body-n32r16",
+  "scenario_id": null,
+  "scenario": null,
+  "sources": {
+    "application_session": "firmware/body/main/application.cc",
+    "progress_watchdog": "firmware/body/main/speech_progress_watchdog.h",
+    "audio_pipeline": "firmware/body/main/audio/audio_service.cc",
+    "mqtt_session": "firmware/body/main/protocols/mqtt_protocol.cc",
+    "websocket_session": "firmware/body/main/protocols/websocket_protocol.cc",
+    "udp_receiver_derivation": "protocol/udp_receive_stack.py",
+    "n32r16_driver_preparation": "scripts/prepare-n32r16-display.py",
+    "reply_audio_observation": "scripts/display_menu_observation.py",
+    "native_watchdog_test": "tests/cpp/speech_progress_watchdog_test.cc"
+  },
+  "interfaces": {
+    "application_api": "firmware/body/main/application.h",
+    "audio_api": "firmware/body/main/audio/audio_service.h",
+    "transport_api": "firmware/body/main/protocols/protocol.h",
+    "n32r16_build_adapter": "firmware/body/cmake/deskbot_n32r16.cmake"
+  },
+  "references": {
+    "voice_handoff": "docs/voice-handoff.md",
+    "mainline_handoff": "docs/mainline-handoff-20261217.md"
+  },
+  "preview": null,
+  "checks": [
+    "tests/test_daily_interaction.py",
+    "tests/test_afe_memory_lifecycle.py",
+    "tests/test_printf_portability_guard.py::PrintfPortabilityTests.test_voice_turn_logging_uses_nano_safe_arguments",
+    "tests/test_device_memo.py::DeviceMemoTests.test_speech_progress_watchdog_deadline_and_reset",
+    "tests/test_display_menu_observation.py::DisplayMenuObservationTests.test_reply_audio_telemetry_is_correlated_to_the_verified_device",
+    "tests/test_display_menu_observation.py::DisplayMenuObservationTests.test_malformed_reply_audio_telemetry_is_ignored"
+  ],
+  "check_inputs": [],
+  "browser_check": null,
+  "input_digest": "103b401ddf2b27b2bc9f3a812859cc803eb4669913bc8eaf3a1aa89800094a9b",
+  "stages": [
+    {
+      "id": "module-check",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-20T10:02:15+00:00",
+          "log": "tmp/agent-development/task-runs/task-vxziy1y5/module-check-ogi4p2u_/checks.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-20T10:02:31+00:00",
+          "diagnostic": null
+        }
+      ]
+    },
+    {
+      "id": "doctor",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-20T10:02:32+00:00",
+          "log": "tmp/agent-development/task-runs/task-vxziy1y5/doctor-0mked7z2/checks.log",
+          "build_run": "doctor-dyetbgd2",
+          "build_report": "tmp/agent-development/build-runs/doctor-dyetbgd2/report.json",
+          "build_report_sha256": "39aa7c9dff39161b6d1d3b8b0d541a5f16456b92a3aacd7b9c3c1d338917ba04",
+          "diagnostic": null,
+          "exit_code": 0,
+          "finished_at": "2026-12-20T10:02:46+00:00"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-20T10:02:47+00:00",
+          "log": "tmp/agent-development/task-runs/task-vxziy1y5/build-_6rzb_dh/checks.log",
+          "build_run": "build-7v_17elq",
+          "build_report": "tmp/agent-development/build-runs/build-7v_17elq/report.json",
+          "build_report_sha256": "957bb4c31a1161c49a0e75df17005a6f850dfbb08fb7516f1f9f0dae47ab362a",
+          "diagnostic": null,
+          "exit_code": 0,
+          "finished_at": "2026-12-20T10:10:31+00:00"
+        }
+      ]
+    },
+    {
+      "id": "artifact-check",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-20T10:10:33+00:00",
+          "log": "tmp/agent-development/task-runs/task-vxziy1y5/artifact-check-v1j9fbfa/checks.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-20T10:10:34+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-vxziy1y5/artifact-check-v1j9fbfa/artifacts.json"
+        }
+      ]
+    },
+    {
+      "id": "device-plan",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-20T11:26:06+00:00",
+          "log": "tmp/agent-development/task-runs/task-vxziy1y5/device-plan-5s_sqr_2/checks.log",
+          "tool_sha256": "4a15945862b19b5984de07c71d3087b0a3307fcaba6c83b0773ded7e319aff26",
+          "exit_code": 0,
+          "finished_at": "2026-12-20T11:26:09+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-vxziy1y5/device-plan-5s_sqr_2/report.json"
+        }
+      ]
+    },
+    {
+      "id": "device-preflight",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-20T11:27:16+00:00",
+          "log": "tmp/agent-development/task-runs/task-vxziy1y5/device-preflight-16wrtw3o/checks.log",
+          "tool_sha256": "4a15945862b19b5984de07c71d3087b0a3307fcaba6c83b0773ded7e319aff26",
+          "exit_code": 0,
+          "finished_at": "2026-12-20T11:27:25+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-vxziy1y5/device-preflight-16wrtw3o/report.json"
+        }
+      ]
+    },
+    {
+      "id": "device-install",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-20T11:31:33+00:00",
+          "log": "tmp/agent-development/task-runs/task-vxziy1y5/device-install-zp_4872a/checks.log",
+          "tool_sha256": "4a15945862b19b5984de07c71d3087b0a3307fcaba6c83b0773ded7e319aff26",
+          "exit_code": 0,
+          "finished_at": "2026-12-20T11:43:06+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-vxziy1y5/device-install-zp_4872a/report.json"
+        }
+      ]
+    },
+    {
+      "id": "device-reconnect",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "interrupted",
+          "started_at": "2026-12-20T11:47:34+00:00",
+          "log": "tmp/agent-development/task-runs/task-vxziy1y5/device-reconnect-myjcd98j/checks.log",
+          "finished_at": "2026-12-20T11:49:52+00:00"
+        },
+        {
+          "state": "passed",
+          "started_at": "2026-12-20T11:49:52+00:00",
+          "log": "tmp/agent-development/task-runs/task-vxziy1y5/device-reconnect-oos5drxf/checks.log",
+          "tool_sha256": "4a15945862b19b5984de07c71d3087b0a3307fcaba6c83b0773ded7e319aff26",
+          "exit_code": 0,
+          "finished_at": "2026-12-20T11:49:55+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-vxziy1y5/device-reconnect-oos5drxf/report.json"
+        }
+      ]
+    },
+    {
+      "id": "device-regression",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-20T11:50:06+00:00",
+          "log": "tmp/agent-development/task-runs/task-vxziy1y5/device-regression-rmnibrg_/checks.log",
+          "tool_sha256": "4a15945862b19b5984de07c71d3087b0a3307fcaba6c83b0773ded7e319aff26",
+          "exit_code": 0,
+          "finished_at": "2026-12-20T11:50:23+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-vxziy1y5/device-regression-rmnibrg_/report.json"
+        }
+      ]
+    }
+  ],
+  "recipe": {
+    "id": "daily",
+    "name": "日常固件",
+    "description": "全实时表情、帧时限调度和日常工具，使用本机配对配置。",
+    "profile": "body-n32r16",
+    "pairing": "local",
+    "features": {
+      "procedural_face": true,
+      "frame_deadline": true,
+      "display_lab": false,
+      "memo_first_open": false
+    }
+  },
+  "wifi_profile": {
+    "path": "tmp/agent-development/build-runs/build-io2g5g46/wifi",
+    "sha256": "95e2b089a21929e817aaee3629839aa2a1aa74fb31cb08f885f71bfd51603be2"
+  },
+  "run_id": "task-vxziy1y5",
+  "created_at": "2026-12-20T10:02:13+00:00",
+  "device": {
+    "port": "COM4",
+    "baseline_run": "tmp/e3c-live-20261214-wifi-peer-paired",
+    "rollback_edition": "build-4fv7az6c",
+    "device_id": "device-redacted",
+    "identity_sha256": "1232890adbc14b7a1b677968e67e0eab8df37784762209cc69987d1c98e938e2",
+    "baseline_app_elf_sha256": "79d893d6e0aa3be328417734942371fdb079d3338a2c5e84051114970b543734",
+    "candidate_app_elf_sha256": "79d41ce1c50879db76dda6ea722085ba56730545e6ff9190bbc509150c2c3e3e",
+    "build_report": "tmp/agent-development/build-runs/build-7v_17elq/report.json",
+    "build_report_sha256": "957bb4c31a1161c49a0e75df17005a6f850dfbb08fb7516f1f9f0dae47ab362a",
+    "profile": "tmp/agent-development/build-runs/build-7v_17elq/wifi/expression",
+    "graph_sha256": "d0be9242911015557b1269b6b362b7e66a38e0a09f8550ef68511f36e4d0225e",
+    "workbench": null,
+    "manual_acceptance": {
+      "screen": "passed",
+      "three_round_voice": "passed"
+    },
+    "plan_run": "tmp/e3c-live-20261220-wifi-vxziy1y5-plan",
+    "candidate_build_report_sha256": "3c5728c22a720569c4b233544f4160c357cc263a24028d7aa8a259797cf4632e",
+    "usb_key": "017717f9d5ae71eb7e8bd6ebf22ecfa3ab878a1690f8d0c578551bfc34ce2db4",
+    "preflight_boot_id": "boot-1749fda6327419de779a9ee9c5f61142",
+    "live_run": "tmp/e3c-live-20261220-wifi-vxziy1y5-live",
+    "installation": {
+      "plan_id": "fb4f23607e76f3591f321c9fe739ef7389d21778f5cb3f46aa57c28ba493782a",
+      "boot_id": "boot-06cf126fc4a2b86f12ce92ce575cf33d",
+      "readback": {
+        "app_byte_equal": true,
+        "app_bytes": 3694592,
+        "app_sha256": "a0029b75a5620b0e25fb727fcc60f35d3bbe0705d71085a94035a0ec818ad8ba",
+        "method": "app_byte_readback_and_outside_app_device_md5",
+        "nvs_equal": true,
+        "static_outside_app_equal": true,
+        "verified_ranges": [
+          {
+            "bytes": 65536,
+            "offset": 0,
+            "reference_sha256": "617b1725ccb26698c4dc084d41f8e6a70b04cbe978ee8304c8803870be54138a"
+          },
+          {
+            "bytes": 29794304,
+            "offset": 3760128,
+            "reference_sha256": "57ab116223c3939d4462dcc7e900f6f552a1b01967abcd3ac08a66f6558623b1"
+          }
+        ]
+      }
+    },
+    "observed_boot_id": "boot-06cf126fc4a2b86f12ce92ce575cf33d",
+    "regression_report": "tmp/agent-development/task-runs/task-vxziy1y5/device-regression-rmnibrg_/observation/report.json",
+    "regression_report_sha256": "55e5f87c9d8a6d034fed18131e8e9c97b134f4938f3fb2f9af217ea9d8ef20bb",
+    "automatic_result": "passed",
+    "accepted_at": "2026-12-20T11:54:23+00:00"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "backup_verification": "fresh_prefix_and_full_device_md5",
+  "candidate": {
+    "app_elf_sha256": "157efefc9cc8e65b1564c408beee4d4fca2e2733172eed6c04bb1b70672ff137",
+    "bytes": 3685808,
+    "sha256": "5d5d838015e18ccfe002da11aa744b4647a2d878d582d26853c89839d48d0faa",
+    "variant": "E3f-9d.7-network-settings"
+  },
+  "checksums": {
+    "build_report": "bc6fde3d58fe041852d0761668353289dcdd9c66fda4f886d64746e99f309f99",
+    "offline_tests": null,
+    "path_audit": null
+  },
+  "device_written": false,
+  "edition": "E3f-9d.7-network-settings",
+  "fresh_device_check_required_before_install": false,
+  "hardware_acceptance": "pending",
+  "hardware_accessed": true,
+  "plan_id": "ed5d507a2a7674c6619579d42daf6eb10beb9051390f8c69c8369a2c07fcbd81",
+  "result": "device_preflight_ready",
+  "rollback_sha256": "4806437665fa4ab541f580f5e00a4d3e7a8620118da214d5512a0ff81061b7c9",
+  "rollback_target": "build-gc1s636_",
+  "schema": "deskbot.usb_path_install_preflight/v1",
+  "source_plan_id": "14c9306493522416016ed323c08228f89ba37fc38f9779be3c7be4c5935e3619",
+  "target": "body_COM4",
+  "write": {
+    "end_exclusive": 3751936,
+    "erase_bytes": 3686400,
+    "offset": 65536
+  }
+}

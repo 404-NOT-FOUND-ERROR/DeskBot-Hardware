@@ -1,0 +1,249 @@
+{
+  "schema": "deskbot.display_menu_install_check/v1",
+  "plan_id": "dd1f8b0b6601793807244872bf3c5423a96746521c4f67e4a800690c8246db90",
+  "suite": "tools",
+  "port": "COM4",
+  "device_id": "device-redacted",
+  "app_elf_sha256": "c0c5776b81164642cd980e08ab9d5e9605d8c2c035a5d75f292a52a18a3610f9",
+  "install_boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+  "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+  "steps": [
+    {
+      "step": "menu-open",
+      "result": "observed",
+      "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "menu-open/report.json"
+    },
+    {
+      "step": "muyu-tap",
+      "result": "observed",
+      "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "muyu-tap/report.json"
+    },
+    {
+      "step": "memo-open",
+      "result": "observed",
+      "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "memo-open/report.json",
+      "first_open_memory": {
+        "before": {
+          "phase": "memo-widgets-before",
+          "log_ms": 195139,
+          "internal_free": 28695,
+          "internal_min": 17260,
+          "dma_largest": 8192,
+          "psram_free": 13447040
+        },
+        "after": {
+          "phase": "memo-widgets-after",
+          "log_ms": 195169,
+          "internal_free": 28695,
+          "internal_min": 17260,
+          "dma_largest": 8192,
+          "psram_free": 13437116
+        }
+      },
+      "missing_memory_phases": []
+    },
+    {
+      "step": "alarm-open",
+      "result": "observed",
+      "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "alarm-open/report.json",
+      "first_open_memory": {
+        "before": {
+          "phase": "alarm-widgets-before",
+          "log_ms": 205109,
+          "internal_free": 32999,
+          "internal_min": 17260,
+          "dma_largest": 12800,
+          "psram_free": 13440836
+        },
+        "after": {
+          "phase": "alarm-widgets-after",
+          "log_ms": 205139,
+          "internal_free": 32995,
+          "internal_min": 17260,
+          "dma_largest": 12800,
+          "psram_free": 13434400
+        }
+      },
+      "missing_memory_phases": []
+    },
+    {
+      "step": "timer-open",
+      "result": "observed",
+      "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "timer-open/report.json",
+      "first_open_memory": {
+        "before": {
+          "phase": "timer-widgets-before",
+          "log_ms": 215179,
+          "internal_free": 30439,
+          "internal_min": 17260,
+          "dma_largest": 8192,
+          "psram_free": 13434360
+        },
+        "after": {
+          "phase": "timer-widgets-after",
+          "log_ms": 215219,
+          "internal_free": 30439,
+          "internal_min": 17260,
+          "dma_largest": 8192,
+          "psram_free": 13427868
+        }
+      },
+      "missing_memory_phases": []
+    },
+    {
+      "step": "timer-back",
+      "result": "observed",
+      "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "timer-back/report.json"
+    },
+    {
+      "step": "alarm-back",
+      "result": "observed",
+      "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "alarm-back/report.json"
+    },
+    {
+      "step": "memo-back",
+      "result": "observed",
+      "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "memo-back/report.json"
+    },
+    {
+      "step": "menu-back",
+      "result": "observed",
+      "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "menu-back/report.json",
+      "resumed_frame": {
+        "completed_px": 129600,
+        "requested_px": 129600,
+        "completed_tiles": 6,
+        "requested_tiles": 6,
+        "skipped_tiles": 0
+      }
+    },
+    {
+      "step": "start-listening",
+      "result": "observed",
+      "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "start-listening/report.json"
+    },
+    {
+      "step": "listening-menu-open",
+      "result": "observed",
+      "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "listening-menu-open/report.json"
+    },
+    {
+      "step": "listening-menu-back",
+      "result": "observed",
+      "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "listening-menu-back/report.json"
+    },
+    {
+      "step": "return-idle",
+      "result": "observed",
+      "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "return-idle/report.json"
+    },
+    {
+      "step": "timer-test",
+      "result": "observed",
+      "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+      "samples": 59,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "timer-test/report.json",
+      "first_open_memory": {
+        "before": {
+          "phase": "reminder-widgets-before",
+          "log_ms": 365599,
+          "internal_free": 29279,
+          "internal_min": 17260,
+          "dma_largest": 9728,
+          "psram_free": 13428740
+        },
+        "after": {
+          "phase": "reminder-widgets-after",
+          "log_ms": 365609,
+          "internal_free": 29279,
+          "internal_min": 17260,
+          "dma_largest": 9728,
+          "psram_free": 13425172
+        }
+      },
+      "missing_memory_phases": []
+    },
+    {
+      "step": "reminder-stop",
+      "result": "observed",
+      "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "reminder-stop/report.json",
+      "resumed_frame": {
+        "completed_px": 129600,
+        "requested_px": 129600,
+        "completed_tiles": 6,
+        "requested_tiles": 6,
+        "skipped_tiles": 0
+      }
+    },
+    {
+      "step": "reminder-return-idle",
+      "result": "observed",
+      "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "reminder-return-idle/report.json"
+    }
+  ],
+  "result": "passed",
+  "started_at": "2026-12-22T05:35:50+00:00",
+  "finished_at": "2026-12-22T05:39:34+00:00"
+}

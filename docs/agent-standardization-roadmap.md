@@ -19,6 +19,14 @@ flowchart LR
     G --> H[发布说明与 CI]
 ```
 
+## 2026-12-27 · 阶段 3.0 · 干净构建与回归边界
+
+Agent 构建依赖已集中到 `tests/requirements-agent-toolchain.txt`。Windows CI 使用独立 ESP-IDF 目录、回环配对和同一任务入口，完成 N32R16 预检、构建、产物检查与候选清单。电脑端任务 `task-0qk5zhwj` 的构建 `build-4lxnknmu` 与候选归档均通过；本轮没有写入设备。19 项 USB／Wi-Fi 测试、166 项 Agent 和模块测试、ESPDesign 与实时表情浏览器流程也通过。
+
+全量套件跑完 1,355 项后，发现 9 项旧工作台产物复现不一致、3 项旧源码边界测试和 5 项历史锚点检查失败。它们属于 11 月发布记录和更早实验的来源追踪，原记录继续保留。阶段 3.1 为历史报告建立了 12 月 27 日来源审查，并把发布快照更新、历史回放、当前模块回归分开展示。旧报告沿当时输入重放，当前源码变化逐条保存前后摘要和原因。275 条文档回执链接现已指向 210 份仓库内证据副本，总量约 8 MB。公开副本去掉设备唯一标识、本机路径和 Wi-Fi 地址，清单同时保留原件摘要与副本摘要。完整发布检查恢复通过。下一步在 GitHub 托管运行中核对 Linux、Windows 两类作业的同版产物与失败摘要。
+
+[构建与专项结果](agent-development.md#n32r16-独立构建记录) · [任务记录](../artifacts/agent-evidence/2026-12-27/agent-development/task-runs/task-0qk5zhwj/manifest.json) · [产物归档](../artifacts/agent-evidence/2026-12-27/agent-development/task-runs/task-0qk5zhwj/release-candidate.json) · [当前源码审查](../artifacts/publication-20261227/source-review.json)
+
 ## 标准化里程碑
 
 截至 12 月 12 日，圆屏设计 2.1 已覆盖五个工具。工具场景与主页资源索引各有明确入口，备忘录动态列表继续由现有存储控制器创建与更新。下表用于检查场景描述、真机工具与发布说明的覆盖度，后续批次按当前固件管线安排。 [备忘录验收记录](device-memo.md#验收记录) · [圆屏布局与预览](display-menu-layout.md)
@@ -87,11 +95,11 @@ flowchart LR
 
 **03 的结果**　在[备忘录](../artifacts/esp-design/index.html#feature-templates/memo)试存第九条，模拟丢失回执后重启读回。在[番茄钟](../artifacts/esp-design/index.html#feature-templates/timer)暂停后快进，在[闹钟](../artifacts/esp-design/index.html#feature-templates/alarm)改成单次，看看响过后开关是否关闭。[喝水计数](../artifacts/esp-design/index.html#feature-templates/sip-counter)让手指滑开再回来，看看数字还在不在原处。
 
-[回环构建](../tmp/agent-development/build-runs/build-sib3f8iq/report.json) `build-sib3f8iq` 已通过八项归档产物核对。App 3,691,104 B，分区余 2,452,896 B。小智语音电脑专项 17 项通过，实际编译的 `deskbot-display/esp_udp.cc` 摘要为 `b53f8600…37d33`。本轮为离线回环版，设备继续使用原装版本。安装回读、回退点、实屏与三轮问答随下次装机记录。
+[回环构建](../artifacts/agent-evidence/2026-12-27/agent-development/build-runs/build-sib3f8iq/report.json) `build-sib3f8iq` 已通过八项归档产物核对。App 3,691,104 B，分区余 2,452,896 B。小智语音电脑专项 17 项通过，实际编译的 `deskbot-display/esp_udp.cc` 摘要为 `b53f8600…37d33`。本轮为离线回环版，设备继续使用原装版本。安装回读、回退点、实屏与三轮问答随下次装机记录。
 
 **04 的结果**　在[交互演示](../artifacts/esp-design/index.html#interaction-policy)里，试试番茄钟到点时你还在和小智聊天，或连网时已经点了停止。再看[聊完回主页](../artifacts/esp-design/index.html#standby-power)，把电量计从充电中切到已充满。两处演示分别复用固件的交互决策和电量判读。
 
-[回环构建](../tmp/agent-development/build-runs/build-2yejd45a/report.json) `build-2yejd45a` 通过八项产物核对。App 3,694,336 B，分区余 2,449,664 B。电脑端通过[日常交互 40 项](../tmp/agent-development/module-checks/daily-interaction-xv2265sr/report.json)、[圆屏 139 项](../tmp/agent-development/module-checks/display-menu-ouu3iqds/report.json)、[语音 21 项](../tmp/agent-development/module-checks/xiaozhi-voice-s9drhdo4/report.json)和圆屏浏览器 115 项检查。实机结果见[同版记录](voice-handoff.md#交互调度与主页电量)。
+[回环构建](../artifacts/agent-evidence/2026-12-27/agent-development/build-runs/build-2yejd45a/report.json) `build-2yejd45a` 通过八项产物核对。App 3,694,336 B，分区余 2,449,664 B。电脑端通过[日常交互 40 项](../artifacts/agent-evidence/2026-12-27/agent-development/module-checks/daily-interaction-xv2265sr/report.json)、[圆屏 139 项](../artifacts/agent-evidence/2026-12-27/agent-development/module-checks/display-menu-ouu3iqds/report.json)、[语音 21 项](../artifacts/agent-evidence/2026-12-27/agent-development/module-checks/xiaozhi-voice-s9drhdo4/report.json)和圆屏浏览器 115 项检查。实机结果见[同版记录](voice-handoff.md#交互调度与主页电量)。
 
 **05 的结果**　性能预算已经接到 16 步工具回归、表情送屏、语音与内存报告。第二阶段先给同版重复测量建立分布入口，按设备、App、动作和起始状态聚合 P50、P95、最大值及证据来源。12 月 24 日实时形态版的木鱼打开已有 5 个有效样本，P50 为 84.121 ms，P95 为 110.356 ms；现在能看见中位表现和尾部波动，也能过滤同一回执的重复引用。[本轮记录](firmware-performance-architecture.md#同版重复测量入口) · [性能复跑命令](agent-development.md#圆屏性能汇总)
 

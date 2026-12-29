@@ -1,0 +1,116 @@
+{
+  "schema": "deskbot.agent_task/v1",
+  "scope": "firmware",
+  "module_id": "realtime-face",
+  "module_name": "全实时表情",
+  "build_profile": "body-n32r16",
+  "scenario_id": null,
+  "scenario": null,
+  "sources": {
+    "motion_poses": "assets/procedural-face/motion.json",
+    "motion_generator": "scripts/build-procedural-face.py",
+    "generated_motion_table": "firmware/body/main/boards/esp_vocat/studio_procedural_motion.h",
+    "renderer": "firmware/body/main/boards/esp_vocat/studio_procedural_face.inc",
+    "display_handoff": "firmware/body/main/boards/esp_vocat/studio_layered_runtime.inc",
+    "frame_scheduler_patch": "protocol/frame_timing_patch.py",
+    "native_rendering_tests": "tests/cpp/procedural_face_test.cc"
+  },
+  "interfaces": {
+    "renderer_api": "firmware/body/main/boards/esp_vocat/studio_procedural_face.h",
+    "player_api": "firmware/body/main/boards/esp_vocat/studio_role_player.h",
+    "n32r16_build_adapter": "firmware/body/cmake/deskbot_n32r16.cmake"
+  },
+  "references": {
+    "mainline_handoff": "docs/mainline-handoff-20261217.md",
+    "device_observation": "docs/display-menu-device.md"
+  },
+  "preview": null,
+  "checks": [
+    "tests/test_procedural_face.py",
+    "tests/test_layered_face.py::LayeredFaceTests.test_gaze_uses_fresh_direction_and_matching_presentation"
+  ],
+  "check_inputs": [],
+  "browser_check": null,
+  "input_digest": "e807b5a966e92ac1978e0bce45ff2126fc3880322bbeaaf7ee2b098b02747efb",
+  "stages": [
+    {
+      "id": "module-check",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-20T09:52:37+00:00",
+          "log": "tmp/agent-development/task-runs/task-x2h2lph3/module-check-aibvp_9m/checks.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-20T09:52:52+00:00",
+          "diagnostic": null
+        }
+      ]
+    },
+    {
+      "id": "doctor",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-20T09:52:54+00:00",
+          "log": "tmp/agent-development/task-runs/task-x2h2lph3/doctor-o_oqy1v8/checks.log",
+          "build_run": "doctor-y9o7mxua",
+          "build_report": "tmp/agent-development/build-runs/doctor-y9o7mxua/report.json",
+          "build_report_sha256": "9f5dbe2d21aa59c7a58e3f9ec94fba8b220eac596dc95413acee9dd5b2b816fb",
+          "diagnostic": null,
+          "exit_code": 0,
+          "finished_at": "2026-12-20T09:53:07+00:00"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-20T09:53:08+00:00",
+          "log": "tmp/agent-development/task-runs/task-x2h2lph3/build-rxdyljw3/checks.log",
+          "build_run": "build-b6uwwh_g",
+          "build_report": "tmp/agent-development/build-runs/build-b6uwwh_g/report.json",
+          "build_report_sha256": "ab5aabe5cf466971b24da71acc2a42859a8b69a3954a4f37f86fea298337a192",
+          "diagnostic": null,
+          "exit_code": 0,
+          "finished_at": "2026-12-20T10:00:48+00:00"
+        }
+      ]
+    },
+    {
+      "id": "artifact-check",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-20T10:00:49+00:00",
+          "log": "tmp/agent-development/task-runs/task-x2h2lph3/artifact-check-_7e6tq1r/checks.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-20T10:00:50+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-x2h2lph3/artifact-check-_7e6tq1r/artifacts.json"
+        }
+      ]
+    }
+  ],
+  "recipe": {
+    "id": "offline-ci",
+    "name": "CI 回环构建",
+    "description": "编译诊断功能，自动生成回环地址的实验配对，用于电脑端和 CI 产物核对。",
+    "profile": "body-n32r16",
+    "pairing": "loopback",
+    "features": {
+      "procedural_face": true,
+      "frame_deadline": true,
+      "display_lab": true,
+      "memo_first_open": false
+    }
+  },
+  "wifi_profile": null,
+  "run_id": "task-x2h2lph3",
+  "created_at": "2026-12-20T09:52:36+00:00"
+}

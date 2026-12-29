@@ -23,7 +23,7 @@ jobs:
       - name: Install test dependencies
         id: module-dependencies
         run: |
-          python -m pip install -r tests/requirements-body-facts-validation.txt ziglang==0.15.2
+          python -m pip install -r tests/requirements-body-facts-validation.txt -r tests/requirements-agent-toolchain.txt
           npm install --prefix tmp/browser-runtime --no-save --no-package-lock --no-audit --no-fund playwright@1.62.1
           node tmp/browser-runtime/node_modules/playwright/cli.js install --with-deps chromium
       - name: Round-screen layout, touch, display and install checks
@@ -84,7 +84,7 @@ jobs:
           node-version: '22'
       - name: Install schema validator
         id: host-dependencies
-        run: python -m pip install -r tests/requirements-body-facts-validation.txt ziglang==0.15.2
+        run: python -m pip install -r tests/requirements-body-facts-validation.txt -r tests/requirements-agent-toolchain.txt
       - name: Install browser test runtime
         id: host-browser-runtime
         run: |
@@ -164,12 +164,15 @@ jobs:
         run: node tests/studio-role-overview-browser.cjs
       - name: Patch whitespace
         run: git diff HEAD^ HEAD --check
-      - name: Verify the November 29 release snapshot
+      - name: Verify archived local evidence
+        if: ${{ !cancelled() && steps.host-python.outcome == 'success' }}
+        run: python scripts/publish-local-evidence.py --check
+      - name: Verify the public publication and current source review
         if: ${{ !cancelled() && steps.host-python.outcome == 'success' }}
         run: python scripts/check-publication.py
-      - name: Reproduce the November 29 source review
+      - name: Reproduce the December 27 source review
         if: ${{ !cancelled() && steps.host-python.outcome == 'success' }}
-        run: python scripts/build-publication-20261129.py --check
+        run: python scripts/build-publication-20261227.py --check
 
   firmware-build:
     name: N32R16 firmware artifact checks
@@ -208,14 +211,16 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python "$env:IDF_PATH/tools/idf_tools.py" install-python-env --features core
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          & "$env:IDF_PYTHON_ENV_PATH/Scripts/python.exe" -m pip install -r tests/requirements-firmware-build.txt -r tests/requirements-body-facts-validation.txt
+          & "$env:IDF_PYTHON_ENV_PATH/Scripts/python.exe" -m pip install -r tests/requirements-firmware-build.txt -r tests/requirements-body-facts-validation.txt -r tests/requirements-agent-toolchain.txt
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - uses: ilammy/msvc-dev-cmd@v1
       - name: Verify and build through one task run
-        env:
-          DESKBOT_CXX: clang++
         run: |
           $idfPython = "$env:IDF_PYTHON_ENV_PATH/Scripts/python.exe"
+          $zigPath = & $idfPython -c "import pathlib, ziglang; print(pathlib.Path(ziglang.__file__).parent / 'zig.exe')"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (!(Test-Path -LiteralPath $zigPath -PathType Leaf)) { throw "Pinned Zig compiler missing: $zigPath" }
+          $env:DESKBOT_ZIG = $zigPath
           $taskResult = & $idfPython -B scripts/dev-task.py start realtime-face --recipe offline-ci
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $taskRun = ($taskResult | ConvertFrom-Json).run_id

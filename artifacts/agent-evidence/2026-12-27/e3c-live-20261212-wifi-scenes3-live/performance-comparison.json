@@ -1,0 +1,194 @@
+{
+  "schema": "deskbot.tool_scene_optimization/v1",
+  "build": "build-85znzbpb",
+  "baseline": "build-3ys6cchx",
+  "app": {
+    "bytes": 3665824,
+    "sha256": "4eb614e78fb0498b3a7e3e70dee3630a1ee7322337a4dffaf238974182a2f351"
+  },
+  "app_elf_sha256": "064c3aaf59d6479bc9aac087f75cdb91f28df4aa93d8d5fec70f3df58c0d3125",
+  "app_headroom_bytes": 2478176,
+  "voice_sources_equal": true,
+  "voice_sources": [
+    "main/application.cc",
+    "main/application.h",
+    "main/speech_progress_watchdog.h",
+    "main/audio/audio_service.cc",
+    "main/audio/audio_service.h",
+    "main/audio/processors/afe_audio_processor.cc",
+    "main/audio/wake_words/afe_wake_word.cc",
+    "main/protocols/protocol.cc",
+    "main/protocols/protocol.h",
+    "main/protocols/mqtt_protocol.cc",
+    "main/protocols/mqtt_protocol.h",
+    "main/protocols/websocket_protocol.cc",
+    "main/protocols/websocket_protocol.h"
+  ],
+  "changed_firmware_sources": [
+    "main/CMakeLists.txt",
+    "main/boards/esp_vocat/customer_ui/alarm_end.cc",
+    "main/boards/esp_vocat/customer_ui/alarm_manager.cc",
+    "main/boards/esp_vocat/customer_ui/alarm_muyu.cc",
+    "main/boards/esp_vocat/customer_ui/alarm_pomodoro.cc",
+    "main/boards/esp_vocat/customer_ui/alarm_sleep_24h.cc",
+    "main/boards/esp_vocat/customer_ui/clock_face.cc",
+    "main/boards/esp_vocat/customer_ui/clock_face.h",
+    "main/boards/esp_vocat/customer_ui/memo_page.cc",
+    "main/boards/esp_vocat/customer_ui/shell_page.cc",
+    "main/boards/esp_vocat/customer_ui/shell_page.h",
+    "main/boards/esp_vocat/customer_ui/tool_face.cc",
+    "main/boards/esp_vocat/customer_ui/tool_face.h",
+    "main/boards/esp_vocat/display-menu-layout.json",
+    "main/boards/esp_vocat/studio_display_lab_input.inc",
+    "scripts/display_menu_layout.py",
+    "scripts/tool_scenes.py"
+  ],
+  "compiled_udp": {
+    "path": "tmp/agent-development/body-n32r16/b/deskbot-display/esp_udp.cc",
+    "sha256": "b53f86000390bedd9aefb2a548d7986f24cab611274d5df835eaba6b51237d33"
+  },
+  "manual_acceptance": "pending",
+  "host_checks": {
+    "display_menu": 97,
+    "browser": 103,
+    "daily_interaction": 15,
+    "speech_watchdog": 1
+  },
+  "warning_count": 3,
+  "prior_attempts": {
+    "usb_read_timeout": {
+      "run": "e3c-live-20261212-wifi-scenes-live",
+      "restored_verified": true
+    },
+    "button_alignment": {
+      "run": "e3c-live-20261212-wifi-scenes2-live",
+      "failed_step": "shell-live-first",
+      "fixed_in": "build-85znzbpb"
+    }
+  },
+  "result": "passed",
+  "boot_id": "boot-7b929d96599cd2978b114827e0ea522f",
+  "regression": {
+    "report": "tmp\\e3c-live-20261212-wifi-scenes3-live\\display-regression\\run-7z2d24pm\\report.json",
+    "steps": 34,
+    "samples": 126,
+    "complete_presentations": 31,
+    "display_errors": 0,
+    "uncompleted_tiles": 0,
+    "memory_floor": {
+      "internal_free": 44007,
+      "internal_min": 33468,
+      "dma_largest": 25600,
+      "psram_free": 11205152
+    }
+  },
+  "latency_comparison": [
+    {
+      "step": "menu-open",
+      "old_us": 92046,
+      "new_us": 105894
+    },
+    {
+      "step": "muyu-tap",
+      "old_us": 116908,
+      "new_us": 122667
+    },
+    {
+      "step": "memo-open",
+      "old_us": 332733,
+      "new_us": 165232
+    },
+    {
+      "step": "alarm-open",
+      "old_us": 365882,
+      "new_us": 121308
+    },
+    {
+      "step": "timer-open",
+      "old_us": 362705,
+      "new_us": 161762
+    },
+    {
+      "step": "shell-open-first",
+      "old_us": 320923,
+      "new_us": 101640
+    },
+    {
+      "step": "shell-live-first",
+      "old_us": 143098,
+      "new_us": 141197
+    },
+    {
+      "step": "shell-archive-first",
+      "old_us": 146516,
+      "new_us": 135012
+    },
+    {
+      "step": "menu-back",
+      "old_us": 66590,
+      "new_us": 95855
+    },
+    {
+      "step": "listening-menu-back",
+      "old_us": 71583,
+      "new_us": 60897
+    },
+    {
+      "step": "timer-test",
+      "old_us": 106568,
+      "new_us": 125483
+    }
+  ],
+  "backgrounds": {
+    "policy": "startup",
+    "max_bytes": 1296000,
+    "count": 5,
+    "elapsed_us": 682716,
+    "baseline_menu_init_ms": 159,
+    "current_menu_init_ms": 700
+  },
+  "shell_repeat_range_us": [
+    85757,
+    127419
+  ],
+  "last_state": {
+    "at_ms": 697936,
+    "application": {
+      "revision": 20,
+      "phase": "settled",
+      "value": "idle"
+    },
+    "page": {
+      "revision": 21,
+      "phase": "settled",
+      "value": "home"
+    },
+    "player": {
+      "revision": 1,
+      "state": "initialized"
+    },
+    "sleep": "unknown",
+    "received_at": "2026-12-12T14:05:04.970+00:00",
+    "memory": {
+      "internal_free": 44227,
+      "internal_min": 33468,
+      "dma_largest": 25600,
+      "psram_free": 11230388
+    }
+  },
+  "rollback": {
+    "direct_build": "build-k7zut_e9",
+    "direct_known_issue": "absolute button alignment before fix",
+    "validated_build": "build-3ys6cchx",
+    "commands": [
+      "deploy-wifi-trial.py recover --run e3c-live-20261212-wifi-scenes3-live",
+      "deploy-wifi-trial.py recover --run e3c-live-20261212-wifi-scenes2-live"
+    ]
+  },
+  "installation_basic_check": {
+    "result": "failed",
+    "reason": "touch_precondition_unmet",
+    "step": "return-idle",
+    "completed_by_latency_suite": true
+  }
+}

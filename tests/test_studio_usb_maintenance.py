@@ -1,9 +1,9 @@
 """Verify USB ownership is handed back through the workbench's existing bridge."""
 
 from copy import deepcopy
+from http.server import ThreadingHTTPServer
 import json
 from pathlib import Path
-import tempfile
 import threading
 import unittest
 from urllib.error import HTTPError
@@ -74,10 +74,8 @@ class UsbMaintenanceTests(unittest.TestCase):
         bridge.close()
 
     def test_production_http_route_retains_header_and_origin_checks(self):
-        temporary = self.enterContext(tempfile.TemporaryDirectory(dir=ROOT / "tmp", prefix="usb-task-http-"))
-        folder = Path(temporary)
-        server = service_module().StudioServer(0, bridge=self.bridge, state_path=folder / "state.json",
-            profiles_path=folder / "profiles.json", shell_root=folder / "shells", package_output=folder / "packages")
+        server = ThreadingHTTPServer(("127.0.0.1", 0), service_module().Handler)
+        server.usb_maintenance = self.owner
         worker = threading.Thread(target=server.serve_forever, daemon=True)
         worker.start()
         opener = build_opener(ProxyHandler({}))

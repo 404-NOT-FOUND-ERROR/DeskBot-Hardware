@@ -1,0 +1,60 @@
+{
+  "schema": "deskbot.display_menu_install_check/v1",
+  "plan_id": "45a2ec8516f53dc4746d252527aa269c9771bcf3f06dc59de05620de30c3ceb9",
+  "suite": "basic",
+  "port": "COM4",
+  "device_id": "device-redacted",
+  "app_elf_sha256": "1bd44a2d9688ec6c2c8e1b60ed0ce473420fd51d8b7be190a9cd989529e92dcc",
+  "install_boot_id": "boot-686cb8e73a7b2cd92ca2484319dbedaa",
+  "boot_id": "boot-686cb8e73a7b2cd92ca2484319dbedaa",
+  "steps": [
+    {
+      "step": "menu-open",
+      "result": "observed",
+      "boot_id": "boot-686cb8e73a7b2cd92ca2484319dbedaa",
+      "samples": 12,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "menu-open/report.json"
+    },
+    {
+      "step": "muyu-tap",
+      "result": "observed",
+      "boot_id": "boot-686cb8e73a7b2cd92ca2484319dbedaa",
+      "samples": 12,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "muyu-tap/report.json"
+    },
+    {
+      "step": "menu-back",
+      "result": "observed",
+      "boot_id": "boot-686cb8e73a7b2cd92ca2484319dbedaa",
+      "samples": 18,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "menu-back/report.json"
+    },
+    {
+      "step": "start-listening",
+      "result": "observed",
+      "boot_id": "boot-686cb8e73a7b2cd92ca2484319dbedaa",
+      "samples": 8,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "start-listening/report.json"
+    },
+    {
+      "step": "return-idle",
+      "result": "already_idle",
+      "boot_id": "boot-686cb8e73a7b2cd92ca2484319dbedaa",
+      "samples": 1,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "return-idle/report.json"
+    }
+  ],
+  "result": "passed",
+  "started_at": "2026-12-19T12:44:40+00:00",
+  "finished_at": "2026-12-19T12:46:19+00:00"
+}

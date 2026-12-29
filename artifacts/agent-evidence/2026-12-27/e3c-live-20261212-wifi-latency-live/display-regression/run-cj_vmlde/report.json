@@ -1,0 +1,52 @@
+{
+  "schema": "deskbot.display_menu_install_check/v1",
+  "plan_id": "a2c250e0859fe6f565f93cd0843f2be9ce66b7f51e9c8c94470a12e5a3929953",
+  "suite": "latency",
+  "port": "COM4",
+  "device_id": "device-redacted",
+  "app_elf_sha256": "1d997a9de0799d5a8e983a7c286f67f97ac6c61d2e2e7cf1f6e6f950ed763bbc",
+  "install_boot_id": "boot-0b2af71bec1e8f36380e3b4f381d966e",
+  "boot_id": "boot-0b2af71bec1e8f36380e3b4f381d966e",
+  "steps": [
+    {
+      "step": "menu-open",
+      "result": "presentation_unconfirmed",
+      "boot_id": "boot-0b2af71bec1e8f36380e3b4f381d966e",
+      "samples": 17,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "menu-open/report.json",
+      "action": "menu-open",
+      "initial_application": "idle",
+      "visit": null,
+      "presentation_expected": true,
+      "presentation": null,
+      "memory_floor": {
+        "internal_free": 45115,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12177948
+      }
+    }
+  ],
+  "result": "failed",
+  "started_at": "2026-12-12T05:17:08+00:00",
+  "presentation_summary": [
+    {
+      "action": "menu-open",
+      "application": "idle",
+      "visit": null,
+      "attempted": 1,
+      "completed": 0,
+      "memory_floor": {
+        "internal_free": 45115,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12177948
+      }
+    }
+  ],
+  "failed_step": "menu-open",
+  "reason": "presentation_unconfirmed",
+  "finished_at": "2026-12-12T05:17:28+00:00"
+}

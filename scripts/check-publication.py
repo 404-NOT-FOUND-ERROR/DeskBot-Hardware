@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import argparse
 import json
 from pathlib import Path
 import re
@@ -15,6 +16,10 @@ sys.path.insert(0, str(ROOT))
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-review-only", action="store_true",
+        help="verify the current source snapshot and retained report hashes")
+    args = parser.parse_args()
     failures = []
     from scripts.publication_evidence import E3E_REVIEW, SourceReview
     try:
@@ -22,7 +27,7 @@ def main() -> int:
         # The current review covers both workbench and deployment-source
         # revisions against every retained report; previous reviews stay archived.
         current = json.loads((ROOT / source_review.current_report).read_bytes())
-        if (current.get("edition") != "PUB-2026-11-29"
+        if (current.get("edition") != "PUB-2026-12-27"
                 or current.get("schema") != "deskbot.publication_source_snapshot/v1"
                 or current.get("hardware_accessed") is not False
                 or current.get("device_written") is not False):
@@ -44,6 +49,11 @@ def main() -> int:
     except (OSError, ValueError, KeyError, TypeError) as error:
         print("FAIL: source revision review:", error)
         return 1
+    if args.source_review_only:
+        print(f"current source review passed: {len(current['sources'])} files, "
+              f"{len(current['historical_files'])} retained evidence files, "
+              f"{len(source_review.report_paths)} historical reports")
+        return 0
     # Only public inputs: never scan ignored local logs, caches or .git objects.
     names = subprocess.check_output(
         ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"], cwd=ROOT,
@@ -246,7 +256,8 @@ def main() -> int:
                 or source_review.report_paths != expected_history | {e3e_review.current_report,
                     "artifacts/deskbot-studio-e3d1-20261105/report.json",
                     "artifacts/publication-20261122/source-snapshot.json",
-                    "artifacts/publication-20261127/source-snapshot.json"}
+                    "artifacts/publication-20261127/source-snapshot.json",
+                    "artifacts/publication-20261129/source-snapshot.json"}
                 or firmware.get("result") != "isolated_off_on_builds_verified"
                 or firmware.get("device_written") is not False or firmware.get("hardware_accessed") is not False
                 or [row.get("enabled") for row in firmware.get("builds", [])] != [False, True]
@@ -279,7 +290,8 @@ def main() -> int:
         for link in re.findall(r"!?\[[^\]]*\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
             if re.match(r"(?:[a-z]+:|#)", link):
                 continue
-            target = (path.parent / unquote(link.strip("<>").split("#", 1)[0])).resolve()
+            link_path = link.strip("<>").split("#", 1)[0].split("?", 1)[0]
+            target = (path.parent / unquote(link_path)).resolve()
             if not target.is_relative_to(ROOT):
                 failures.append(f"local link outside publication: {path.relative_to(ROOT)} -> {link}")
             elif not (target.relative_to(ROOT).as_posix() in public_names or

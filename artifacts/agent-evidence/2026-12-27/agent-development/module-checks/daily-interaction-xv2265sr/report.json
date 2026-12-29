@@ -1,0 +1,17 @@
+{
+  "schema": "deskbot.dev_module_check/v1",
+  "module": "daily-interaction",
+  "exit_code": 0,
+  "tests": [
+    "tests/test_daily_interaction.py",
+    "tests/test_base_insert_expression.py",
+    "tests/test_head_touch_wifi.py",
+    "tests/test_wifi_expression.py",
+    "tests/test_layered_face.py::LayeredFaceTests.test_gaze_uses_fresh_direction_and_matching_presentation",
+    "tests/test_display_menu_observation.py::DisplayMenuObservationTests.test_native_adapter_uses_existing_input_and_session",
+    "tests/test_voice_gaze_turn.py",
+    "tests/test_interaction_trace.py"
+  ],
+  "log": "<local-path-redacted>",
+  "diagnostic": null
+}

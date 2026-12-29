@@ -1,0 +1,505 @@
+{
+  "schema": "deskbot.csi_action_comparison/v1",
+  "app_elf_sha256": "1bd44a2d9688ec6c2c8e1b60ed0ce473420fd51d8b7be190a9cd989529e92dcc",
+  "boot_id": "boot-686cb8e73a7b2cd92ca2484319dbedaa",
+  "guide": "tmp\\e3c-live-20261220-wifi-csi-psram\\action-guide.json",
+  "cue_s": [
+    6,
+    11
+  ],
+  "method": {
+    "carriers": 8,
+    "amplitude": "sqrt(power)",
+    "normalization": "per_frame_amplitude_sum",
+    "reference": "per_carrier_median_of_1_to_6_seconds",
+    "distance": "euclidean",
+    "maximum_jitter_pair_gap_ms": 250
+  },
+  "limitations": [
+    "quiet_conditions_not_physically_confirmed",
+    "action_timing_derived_from_usb_and_browser_cues",
+    "browser_delivery_latency_not_measured",
+    "eight_selected_carriers_only",
+    "gain_compensation_not_applied",
+    "classifier_not_evaluated"
+  ],
+  "records": [
+    {
+      "report": "tmp/agent-development/sensor-observations/csi-quiet-jy7k9kwq/report.json",
+      "label": "quiet",
+      "count": 180,
+      "hz": 9.99,
+      "gap": 137,
+      "transfer": {
+        "numbered": true,
+        "live_rows": 180,
+        "replay_rows": 180,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "invalid": 0,
+      "dropped": 0,
+      "errors": 0,
+      "unfinished": 0,
+      "dma_min": 7424,
+      "memory_low": 15216,
+      "metrics": [
+        {
+          "start_ms": 1000,
+          "end_ms": 6000,
+          "count": 50,
+          "offset": 0.01449,
+          "offset_p90": 0.01996,
+          "step_p90": 0.02132,
+          "rssi_sd": 0.676
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 11000,
+          "count": 50,
+          "offset": 0.01859,
+          "offset_p90": 0.03524,
+          "step_p90": 0.02131,
+          "rssi_sd": 0.6
+        },
+        {
+          "start_ms": 11000,
+          "end_ms": 17500,
+          "count": 65,
+          "offset": 0.02321,
+          "offset_p90": 0.03598,
+          "step_p90": 0.024,
+          "rssi_sd": 0.991
+        }
+      ],
+      "gain_transitions": {
+        "1": 141
+      }
+    },
+    {
+      "report": "tmp/agent-development/sensor-observations/csi-quiet-1euy_lwe/report.json",
+      "label": "quiet",
+      "count": 179,
+      "hz": 9.95,
+      "gap": 220,
+      "transfer": {
+        "numbered": true,
+        "live_rows": 179,
+        "replay_rows": 179,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "invalid": 0,
+      "dropped": 0,
+      "errors": 0,
+      "unfinished": 0,
+      "dma_min": 5888,
+      "memory_low": 15216,
+      "metrics": [
+        {
+          "start_ms": 1000,
+          "end_ms": 6000,
+          "count": 50,
+          "offset": 0.01121,
+          "offset_p90": 0.01487,
+          "step_p90": 0.01896,
+          "rssi_sd": 1.073
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 11000,
+          "count": 51,
+          "offset": 0.0117,
+          "offset_p90": 0.01763,
+          "step_p90": 0.02092,
+          "rssi_sd": 0.681
+        },
+        {
+          "start_ms": 11000,
+          "end_ms": 17500,
+          "count": 65,
+          "offset": 0.01507,
+          "offset_p90": 0.02121,
+          "step_p90": 0.01998,
+          "rssi_sd": 1.498
+        }
+      ],
+      "gain_transitions": {
+        "1": 137
+      }
+    },
+    {
+      "report": "tmp/agent-development/sensor-observations/csi-quiet-0j2e2mkc/report.json",
+      "label": "quiet",
+      "count": 180,
+      "hz": 10.0,
+      "gap": 131,
+      "transfer": {
+        "numbered": true,
+        "live_rows": 180,
+        "replay_rows": 180,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "invalid": 0,
+      "dropped": 0,
+      "errors": 0,
+      "unfinished": 0,
+      "dma_min": 5888,
+      "memory_low": 15216,
+      "metrics": [
+        {
+          "start_ms": 1000,
+          "end_ms": 6000,
+          "count": 50,
+          "offset": 0.01638,
+          "offset_p90": 0.02609,
+          "step_p90": 0.0212,
+          "rssi_sd": 0.498
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 11000,
+          "count": 50,
+          "offset": 0.01537,
+          "offset_p90": 0.02183,
+          "step_p90": 0.02179,
+          "rssi_sd": 0.412
+        },
+        {
+          "start_ms": 11000,
+          "end_ms": 17500,
+          "count": 65,
+          "offset": 0.01707,
+          "offset_p90": 0.0264,
+          "step_p90": 0.02087,
+          "rssi_sd": 1.191
+        }
+      ],
+      "gain_transitions": {
+        "1": 122
+      }
+    },
+    {
+      "report": "tmp/agent-development/sensor-observations/csi-near_hand-yge7vwka/report.json",
+      "label": "near_hand",
+      "count": 154,
+      "hz": 8.56,
+      "gap": 300,
+      "transfer": {
+        "numbered": true,
+        "live_rows": 154,
+        "replay_rows": 154,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "invalid": 0,
+      "dropped": 0,
+      "errors": 0,
+      "unfinished": 0,
+      "dma_min": 5888,
+      "memory_low": 15216,
+      "metrics": [
+        {
+          "start_ms": 1000,
+          "end_ms": 6000,
+          "count": 31,
+          "offset": 0.01148,
+          "offset_p90": 0.0165,
+          "step_p90": 0.01955,
+          "rssi_sd": 0.296
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 11000,
+          "count": 47,
+          "offset": 0.01836,
+          "offset_p90": 0.02722,
+          "step_p90": 0.02303,
+          "rssi_sd": 0.934
+        },
+        {
+          "start_ms": 11000,
+          "end_ms": 17500,
+          "count": 65,
+          "offset": 0.01214,
+          "offset_p90": 0.01524,
+          "step_p90": 0.02217,
+          "rssi_sd": 0.48
+        }
+      ],
+      "gain_transitions": {
+        "1": 104
+      }
+    },
+    {
+      "report": "tmp/agent-development/sensor-observations/csi-near_hand-kmk_vy98/report.json",
+      "label": "near_hand",
+      "count": 178,
+      "hz": 10.0,
+      "gap": 133,
+      "transfer": {
+        "numbered": true,
+        "live_rows": 178,
+        "replay_rows": 178,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "invalid": 0,
+      "dropped": 0,
+      "errors": 0,
+      "unfinished": 0,
+      "dma_min": 5888,
+      "memory_low": 15216,
+      "metrics": [
+        {
+          "start_ms": 1000,
+          "end_ms": 6000,
+          "count": 51,
+          "offset": 0.01026,
+          "offset_p90": 0.01309,
+          "step_p90": 0.02021,
+          "rssi_sd": 0.499
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 11000,
+          "count": 49,
+          "offset": 0.0122,
+          "offset_p90": 0.01835,
+          "step_p90": 0.02102,
+          "rssi_sd": 0.476
+        },
+        {
+          "start_ms": 11000,
+          "end_ms": 17500,
+          "count": 65,
+          "offset": 0.01131,
+          "offset_p90": 0.01554,
+          "step_p90": 0.01994,
+          "rssi_sd": 0.455
+        }
+      ],
+      "gain_transitions": {
+        "1": 105
+      }
+    },
+    {
+      "report": "tmp/agent-development/sensor-observations/csi-near_hand-ca8u8rl_/report.json",
+      "label": "near_hand",
+      "count": 180,
+      "hz": 9.99,
+      "gap": 133,
+      "transfer": {
+        "numbered": true,
+        "live_rows": 180,
+        "replay_rows": 180,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "invalid": 0,
+      "dropped": 0,
+      "errors": 0,
+      "unfinished": 0,
+      "dma_min": 5888,
+      "memory_low": 15216,
+      "metrics": [
+        {
+          "start_ms": 1000,
+          "end_ms": 6000,
+          "count": 50,
+          "offset": 0.01009,
+          "offset_p90": 0.01344,
+          "step_p90": 0.01913,
+          "rssi_sd": 0.449
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 11000,
+          "count": 50,
+          "offset": 0.01639,
+          "offset_p90": 0.02514,
+          "step_p90": 0.02079,
+          "rssi_sd": 0.887
+        },
+        {
+          "start_ms": 11000,
+          "end_ms": 17500,
+          "count": 65,
+          "offset": 0.0174,
+          "offset_p90": 0.02652,
+          "step_p90": 0.01954,
+          "rssi_sd": 0.75
+        }
+      ],
+      "gain_transitions": {
+        "1": 127
+      }
+    },
+    {
+      "report": "tmp/agent-development/sensor-observations/csi-pass-42qk18c4/report.json",
+      "label": "pass",
+      "count": 180,
+      "hz": 10.0,
+      "gap": 132,
+      "transfer": {
+        "numbered": true,
+        "live_rows": 180,
+        "replay_rows": 180,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "invalid": 0,
+      "dropped": 0,
+      "errors": 0,
+      "unfinished": 0,
+      "dma_min": 5888,
+      "memory_low": 15216,
+      "metrics": [
+        {
+          "start_ms": 1000,
+          "end_ms": 6000,
+          "count": 50,
+          "offset": 0.01047,
+          "offset_p90": 0.01611,
+          "step_p90": 0.02009,
+          "rssi_sd": 1.468
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 11000,
+          "count": 50,
+          "offset": 0.0108,
+          "offset_p90": 0.0157,
+          "step_p90": 0.02062,
+          "rssi_sd": 0.31
+        },
+        {
+          "start_ms": 11000,
+          "end_ms": 17500,
+          "count": 65,
+          "offset": 0.01025,
+          "offset_p90": 0.01478,
+          "step_p90": 0.01904,
+          "rssi_sd": 0.173
+        }
+      ],
+      "gain_transitions": {
+        "1": 125
+      }
+    },
+    {
+      "report": "tmp/agent-development/sensor-observations/csi-pass-k55oh3ug/report.json",
+      "label": "pass",
+      "count": 180,
+      "hz": 10.0,
+      "gap": 135,
+      "transfer": {
+        "numbered": true,
+        "live_rows": 180,
+        "replay_rows": 180,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "invalid": 0,
+      "dropped": 0,
+      "errors": 0,
+      "unfinished": 0,
+      "dma_min": 7424,
+      "memory_low": 15216,
+      "metrics": [
+        {
+          "start_ms": 1000,
+          "end_ms": 6000,
+          "count": 50,
+          "offset": 0.0093,
+          "offset_p90": 0.01204,
+          "step_p90": 0.01669,
+          "rssi_sd": 0.0
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 11000,
+          "count": 50,
+          "offset": 0.01153,
+          "offset_p90": 0.01637,
+          "step_p90": 0.0213,
+          "rssi_sd": 0.237
+        },
+        {
+          "start_ms": 11000,
+          "end_ms": 17500,
+          "count": 65,
+          "offset": 0.0107,
+          "offset_p90": 0.01413,
+          "step_p90": 0.01848,
+          "rssi_sd": 0.173
+        }
+      ],
+      "gain_transitions": {
+        "1": 131
+      }
+    },
+    {
+      "report": "tmp/agent-development/sensor-observations/csi-pass-pvs4nyl4/report.json",
+      "label": "pass",
+      "count": 171,
+      "hz": 9.5,
+      "gap": 298,
+      "transfer": {
+        "numbered": true,
+        "live_rows": 171,
+        "replay_rows": 171,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "invalid": 0,
+      "dropped": 0,
+      "errors": 0,
+      "unfinished": 0,
+      "dma_min": 5888,
+      "memory_low": 15216,
+      "metrics": [
+        {
+          "start_ms": 1000,
+          "end_ms": 6000,
+          "count": 44,
+          "offset": 0.01073,
+          "offset_p90": 0.01447,
+          "step_p90": 0.02138,
+          "rssi_sd": 0.0
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 11000,
+          "count": 50,
+          "offset": 0.01199,
+          "offset_p90": 0.01855,
+          "step_p90": 0.02266,
+          "rssi_sd": 0.196
+        },
+        {
+          "start_ms": 11000,
+          "end_ms": 17500,
+          "count": 65,
+          "offset": 0.01205,
+          "offset_p90": 0.01884,
+          "step_p90": 0.01946,
+          "rssi_sd": 0.123
+        }
+      ],
+      "gain_transitions": {
+        "1": 106
+      }
+    }
+  ]
+}

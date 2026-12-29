@@ -1,0 +1,174 @@
+{
+  "schema": "deskbot.mainline_evidence/v1",
+  "created_at": "2026-12-17T14:23:43.986646+00:00",
+  "result": "passed",
+  "acceptance": "pending",
+  "candidate": {
+    "build_run": "build-jbafai0h",
+    "build_report": "tmp/agent-development/build-runs/build-jbafai0h/report.json",
+    "profile": "body-n32r16",
+    "board": "esp_vocat",
+    "app_sha256": "bdce1d8b4cd75c7d556b4d5fae358f5deee2600790690068d8aede01a592c5b2",
+    "app_bytes": 3680192,
+    "app_elf_sha256": "b3cbb82919532d4440f00ce890e1f4d86d5b72cbcc2fc7f156c90479ac190e98",
+    "archived_build_report_sha256": "78980ef4dfdc4d7e961fcfa9c04f8a85eedcecca22bae55b0c5a6c566422f1b1",
+    "source_sha256": "78cc21eecba126b1ed4d138954880046760b45b24dd935ff45f727ce625b78e3",
+    "options": {
+      "procedural_face": true,
+      "display_lab": true,
+      "frame_deadline": true
+    },
+    "effective_config": {
+      "config/sdkconfig.json": "8e5b25f336b22f7eca2c71dc176ab0fe911f638cca8687e49098c13b47f95491",
+      "bootloader/config/sdkconfig.json": "982fe217577032645300cf300634d82dd500af515f80670b5b872ead5195ce60"
+    },
+    "lock_sha256": "83ae931f2698e2fab52b3dc0297bbcbe1a6b90d7caeb119d8d0b494f1855fb87",
+    "compiled_replacements": {
+      "esp_udp.cc": {
+        "path": "deskbot-display/esp_udp.cc",
+        "sha256": "b53f86000390bedd9aefb2a548d7986f24cab611274d5df835eaba6b51237d33"
+      },
+      "lv_mem_core_clib.c": {
+        "path": "deskbot-display/lv_mem_core_clib.c",
+        "sha256": "9cf81048483f7394fde4281ed459022193a609918c25029bdc2175cf1f45ea7b"
+      },
+      "lvgl_bridge_v9.c": {
+        "path": "deskbot-display/lvgl_bridge_v9.c",
+        "sha256": "149ceda09d7d90780d35f9a6860b08557efcdb488a7084854fdbafa155fa52bb"
+      }
+    },
+    "layout": {
+      "scene_sha256": "e43a32e8a6b28de5e951ed820f4d1340975a8139cafdd21b1117dca490863df4",
+      "header_sha256": "efb91a6f3f385e0a46fdecbe5002a460e0693decf11040ac6a88325f1cea9d3c"
+    },
+    "resources": {
+      "path": "artifacts/layered-face-20261124-r8/assets-8m.bin",
+      "image_sha256": "a787e600172c173313110ea191bf57c2af771dc496ef4b7876484ba7760a1638",
+      "graph_sha256": "d0be9242911015557b1269b6b362b7e66a38e0a09f8550ef68511f36e4d0225e",
+      "bytes": 8388608
+    },
+    "procedural_face_generation": {
+      "schema": "deskbot.procedural_face_generation/v1",
+      "performances": 19,
+      "sparse_poses": 148,
+      "aliases": 10,
+      "input": {
+        "path": "assets/procedural-face/motion.json",
+        "bytes": 53576,
+        "sha256": "d60f04f3a917177f6ecd531f6a2931b4f749a03aeb61cd85a6ed72d356cfb419"
+      },
+      "generator": {
+        "path": "scripts/build-procedural-face.py",
+        "sha256": "8ac2916dd10e2e6c5cb1476ccd246680309211f9779e67ba15aa230f8967fe28"
+      },
+      "output": {
+        "path": "tmp/agent-development/build-runs/build-jbafai0h/studio_procedural_motion.h",
+        "bytes": 32285,
+        "sha256": "f01c4d288408042b1a813128ed624c827957d56e41c15318bf421760e2ff1050"
+      },
+      "summary_path": "tmp/agent-development/build-runs/build-jbafai0h/procedural-face-generation.json"
+    },
+    "compiled_procedural_face_motion_sha256": "f01c4d288408042b1a813128ed624c827957d56e41c15318bf421760e2ff1050"
+  },
+  "installation": {
+    "run": "tmp/e3c-live-20261217-wifi-mainline-live",
+    "edition": "E3f-9d.7-network-settings",
+    "plan_id": "9b1fe4c3a6038ba08018fd7fd3e880a1597b9f0aa80ce53fcfe9255fbc71c0d3",
+    "pinned_build_report_sha256": "6b44d96a638a395b1326789a3b8de6ff5b0a6cff7830b5a0e8c604d360b4fdb9",
+    "device_id": "device-redacted",
+    "boot_id": "boot-a7251bc537868581824eeafc93912151",
+    "readback": {
+      "app_byte_equal": true,
+      "app_bytes": 3682304,
+      "app_sha256": "ee586e0f260725f523ae26168400545ab478265e4861e9797fcda5b6359ebebf",
+      "method": "app_byte_readback_and_outside_app_device_md5",
+      "nvs_equal": true,
+      "static_outside_app_equal": true,
+      "verified_ranges": [
+        {
+          "bytes": 65536,
+          "offset": 0,
+          "reference_sha256": "3a7adfb042d569fbf86af45b5cde1633fadeffaa3ed70a9060f8e7f1fb462874"
+        },
+        {
+          "bytes": 29806592,
+          "offset": 3747840,
+          "reference_sha256": "c2154739b2244ab3c11c2666c15f50086a065fdd83f57ecae269093d8d50375e"
+        }
+      ]
+    },
+    "rollback": {
+      "edition": "build-_drrs5x_",
+      "app_sha256": "bdce1d8b4cd75c7d556b4d5fae358f5deee2600790690068d8aede01a592c5b2",
+      "app_elf_sha256": "b3cbb82919532d4440f00ce890e1f4d86d5b72cbcc2fc7f156c90479ac190e98",
+      "backup_file": "tmp/e3c-live-20261217-wifi-mainline-live/rollback-app-union.bin",
+      "backup_sha256": "ee586e0f260725f523ae26168400545ab478265e4861e9797fcda5b6359ebebf",
+      "same_app_as_candidate": true
+    }
+  },
+  "automatic_checks": {
+    "result": "passed",
+    "checks": [
+      {
+        "name": "build_completed",
+        "result": "passed",
+        "detail": "build-jbafai0h · exit 0 · verification"
+      },
+      {
+        "name": "build_artifacts_match_report",
+        "result": "passed",
+        "detail": "App and ELF files match the archived build report"
+      },
+      {
+        "name": "procedural_face_generation_binding",
+        "result": "passed",
+        "detail": "Generation summary and retained header match the archived build"
+      },
+      {
+        "name": "installation_pins_match_build_artifacts",
+        "result": "passed",
+        "detail": "Installation App and ELF fingerprints match the candidate"
+      },
+      {
+        "name": "build_report_binding",
+        "result": "same_artifact",
+        "detail": "Build report differs, while installed App and ELF fingerprints match"
+      },
+      {
+        "name": "installation_readback_and_boot",
+        "result": "passed",
+        "detail": "App, protected Flash, NVS, board, and boot identity passed readback"
+      },
+      {
+        "name": "installation_transaction_matches",
+        "result": "passed",
+        "detail": "Plan 9b1fe4c3a6038ba08018fd7fd3e880a1597b9f0aa80ce53fcfe9255fbc71c0d3 · boot boot-a7251bc537868581824eeafc93912151"
+      },
+      {
+        "name": "display_regression_matches",
+        "result": "passed",
+        "detail": "basic · 5 steps · same device, plan and boot"
+      },
+      {
+        "name": "face_sequence_matches",
+        "result": "passed",
+        "detail": "12/12 requests · same device and boot"
+      },
+      {
+        "name": "rollback_reference_retained",
+        "result": "passed",
+        "detail": "build-_drrs5x_ · backup ee586e0f260725f523ae26168400545ab478265e4861e9797fcda5b6359ebebf"
+      }
+    ]
+  },
+  "manual_acceptance": {
+    "screen": "pending",
+    "three_round_voice": "pending"
+  },
+  "evidence": {
+    "install_result": "tmp/e3c-live-20261217-wifi-mainline-live/install-result.json",
+    "display_regression": "tmp/e3c-live-20261217-wifi-mainline-live/display-regression/run-dfrha2gi/report.json",
+    "face_sequence": "tmp/e3c-live-20261217-wifi-mainline-live/face-sequence-20261217-193234/result.json",
+    "face_dispatches": "tmp/e3c-live-20261217-wifi-mainline-live/face-sequence-20261217-193234/events.jsonl"
+  }
+}

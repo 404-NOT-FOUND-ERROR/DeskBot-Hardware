@@ -85,8 +85,8 @@ flowchart LR
 
 | 任务 | 配置与候选 | 电脑验证 | App 与分区余量 |
 | --- | --- | --- | --- |
-| [`task-x2h2lph3`](../tmp/agent-development/task-runs/task-x2h2lph3/manifest.json) | `offline-ci` · [`build-b6uwwh_g`](../tmp/agent-development/build-runs/build-b6uwwh_g/report.json) | 全实时表情专项 5 项、工具链预检、构建和归档核对通过。 | App 3,689,584 B，余 2,454,416 B。 |
-| [`task-vxziy1y5`](../tmp/agent-development/task-runs/task-vxziy1y5/manifest.json) | `daily` · [`build-7v_17elq`](../tmp/agent-development/build-runs/build-7v_17elq/report.json) | 小智专项 17 项、工具链预检、构建和归档核对通过。 | App 3,683,440 B，余 2,460,560 B。 |
+| [`task-x2h2lph3`](../artifacts/agent-evidence/2026-12-27/agent-development/task-runs/task-x2h2lph3/manifest.json) | `offline-ci` · [`build-b6uwwh_g`](../artifacts/agent-evidence/2026-12-27/agent-development/build-runs/build-b6uwwh_g/report.json) | 全实时表情专项 5 项、工具链预检、构建和归档核对通过。 | App 3,689,584 B，余 2,454,416 B。 |
+| [`task-vxziy1y5`](../artifacts/agent-evidence/2026-12-27/agent-development/task-runs/task-vxziy1y5/manifest.json) | `daily` · [`build-7v_17elq`](../artifacts/agent-evidence/2026-12-27/agent-development/build-runs/build-7v_17elq/report.json) | 小智专项 17 项、工具链预检、构建和归档核对通过。 | App 3,683,440 B，余 2,460,560 B。 |
 
 两版的 `deskbot-display/esp_udp.cc` 摘要均为 `b53f8600…37d33`，与已验收基线一致。保护产物及分区核对通过。两轮各记录八条编译警告，来自视频组件的宏重定义、IFFT 的 IRAM 属性冲突和工具页未使用符号。完整上下文保存在各轮 `clean.log`。
 
@@ -94,7 +94,7 @@ flowchart LR
 
 `task-vxziy1y5` 随后完成设备身份、安装回读、同版重连与自动观察。主人确认画面完整、表情切换正常，三轮字幕、声音首尾与续听正常。任务 `acceptance` 为 `passed`。直接回退入口和装机摘要保存在该任务。 [同版状态](baseline-status.md#12-月-20-日任务闭环日常版)
 
-实时表情回环任务在 `task-y21pouqn` 完成重新验证。5 项专项、工具链预检、`build-rvgnswtj` 与七项归档核对通过，App 为 3,689,584 B、余 2,454,416 B，记录 8 条警告。离线专项使用已安装 `jsonschema` 的 Python，构建和串口阶段使用固定 ESP-IDF Python。 [回环构建](../tmp/agent-development/build-runs/build-rvgnswtj/report.json)
+实时表情回环任务在 `task-y21pouqn` 完成重新验证。5 项专项、工具链预检、`build-rvgnswtj` 与七项归档核对通过，App 为 3,689,584 B、余 2,454,416 B，记录 8 条警告。离线专项使用已安装 `jsonschema` 的 Python，构建和串口阶段使用固定 ESP-IDF Python。 [回环构建](../artifacts/agent-evidence/2026-12-27/agent-development/build-runs/build-rvgnswtj/report.json)
 
 ### 共享按钮接续
 
@@ -107,7 +107,7 @@ python scripts/dev-module.py display-menu preview --firmware
 node tests/display-menu-layout-browser.cjs
 ```
 
-本轮候选从 `daily` 配置和已验收配对目录构建。构建报告、专项、浏览器与安装状态集中在[共享按钮交付记录](../tmp/agent-development/shared-button-summary.json)。下一次实机围绕备忘录确认、番茄钟启停、闹钟模式、形象页往返和三轮语音集中验收。
+本轮候选从 `daily` 配置和已验收配对目录构建。构建报告、专项、浏览器与安装状态集中在[共享按钮交付记录](../artifacts/agent-evidence/2026-12-27/agent-development/shared-button-summary.json)。下一次实机围绕备忘录确认、番茄钟启停、闹钟模式、形象页往返和三轮语音集中验收。
 
 ## 同版证据汇总
 
@@ -125,7 +125,7 @@ python scripts/mainline-evidence.py `
   --output "$deskbotRun/mainline-evidence.json"
 ```
 
-汇总读取表情序列旁的 `events.jsonl`，按设备、开机和请求 ID 核验派发回执。安装校验复用部署计划，逐段校验 App 回读、App 区外 Flash、NVS 记录和备份。重启后可复测同一 ELF，报告保留安装和复测的开机 ID，圆屏步骤与表情回执须来自同一次复测开机。收到实屏和三轮有声问答结果后，用 `--screen-status` 与 `--voice-status` 回填，省略时为 `pending`。闹钟改动可用 `--alarm-status` 回填同版人工验收。重复安装同一 App 时，报告仍会标识现场备份的实际 ELF。新构建在主报告与归档报告中同时保存动作描述、生成器和输出头文件摘要，汇总再对照实际编译清单与保留头文件。两份报告的生成记录缺失或不一致都会使自动验收失败。历史构建没有完整记录时保留 `not_recorded`，自动结果为 `failed`。 [重连后同版汇总](../tmp/e3c-live-20261218-wifi-alarm-mode-live/mainline-evidence.json)
+汇总读取表情序列旁的 `events.jsonl`，按设备、开机和请求 ID 核验派发回执。安装校验复用部署计划，逐段校验 App 回读、App 区外 Flash、NVS 记录和备份。重启后可复测同一 ELF，报告保留安装和复测的开机 ID，圆屏步骤与表情回执须来自同一次复测开机。收到实屏和三轮有声问答结果后，用 `--screen-status` 与 `--voice-status` 回填，省略时为 `pending`。闹钟改动可用 `--alarm-status` 回填同版人工验收。重复安装同一 App 时，报告仍会标识现场备份的实际 ELF。新构建在主报告与归档报告中同时保存动作描述、生成器和输出头文件摘要，汇总再对照实际编译清单与保留头文件。两份报告的生成记录缺失或不一致都会使自动验收失败。历史构建没有完整记录时保留 `not_recorded`，自动结果为 `failed`。 [重连后同版汇总](../artifacts/agent-evidence/2026-12-27/e3c-live-20261218-wifi-alarm-mode-live/mainline-evidence.json)
 
 ## 圆屏性能汇总
 
@@ -246,9 +246,11 @@ python scripts/dev-module.py daily-interaction trace `
 
 ## N32R16 独立构建记录
 
-- 2026-12-17，增量构建 `build-jbafai0h` 补齐实时动作表的生成记录，记录 0 条警告。App 为 3,680,192 B，分区余 2,463,808 B。两个构建的 App 和 ELF 逐字节相同，因此沿用 `build-ewxjund0` 对应的设备回读和自动回归。生成记录覆盖 19 段表演、148 个姿态和 10 个别名，动作 JSON、生成器和头文件的 SHA-256 均写入构建输入清单。同版自动检查通过，实屏观感与三轮有声问答待主人确认。 [构建报告](../tmp/agent-development/build-runs/build-jbafai0h/report.json) · [同版汇总](../tmp/e3c-live-20261217-wifi-mainline-live/mainline-evidence.json)
-- 2026-12-17，源码快照 `clean-source-21a89bb72cb4` 以 3,853 个文件的清单完成校验。回环配对的全量构建 `build-xvgmrh1f` 通过。App 为 3,680,288 B，分区余 2,463,712 B，ELF 为 `948eaa06cc9b…`。构建记录 9 条警告，涉及触摸与视频组件、FFT 段属性和未使用的圆屏变量。ESP-IDF 报 `v5.5.5-dirty`，Git 提交为 `b774170f…`。 [本机构建报告](../tmp/agent-development/clean-source-21a89bb72cb4/tmp/agent-development/build-runs/build-xvgmrh1f/report.json) · [源码清单](../tmp/agent-development/clean-source-21a89bb72cb4/SNAPSHOT-MANIFEST.json)
-- 隔离构建与实机配对构建的生成头文件和实际编译的 UDP 派生源码摘要一致。最初安装用的动作头文件采用 CRLF，换行统一为 LF 后与生成结果逐字节相同。本轮归档清单在既有 1,144 项上增加动作 JSON 与生成器，共 1,146 项。隔离构建使用回环配对，App 与 ELF 有独立摘要，用于电脑端全量复验。 [隔离版生成清单](../tmp/agent-development/clean-source-21a89bb72cb4/tmp/agent-development/build-runs/build-xvgmrh1f/procedural-face-generation.json) · [同版实机证据](../tmp/e3c-live-20261217-wifi-mainline-live/mainline-evidence.json)
+- 2026-12-27，干净任务 `task-0qk5zhwj` 按 `offline-ci` 完成模块检查、工具链预检、全量回环构建和产物检查。构建 `build-4lxnknmu` 的 App 分区余量为 2,449,584 B，记录 9 条编译警告；候选 `candidate-build-4lxnknmu-25b39d74cd` 已生成并复核，设备写入为 0。CI 固定依赖集中在 `tests/requirements-agent-toolchain.txt`。USB 维护和 Wi-Fi 部署的 19 项测试通过；Agent 任务、发布候选、指南和传感器模块 166 项测试通过，ESPDesign 与实时表情两个浏览器流程通过。全量 1,355 项离线套件仍有 9 项历史工作台产物复现失败、3 项旧源码边界测试失败和 5 项历史锚点错误。阶段 3.1 已为 11 月 29 日之后的来源变化建立独立审查，历史报告保持原样。[阶段 3.0 / 3.1 复核](agent-standardization-roadmap.md) · [当前 CI 来源检查](../scripts/check-publication.py)
+- 阶段 3.1 为 11 月 29 日之后的主线建立了新来源快照与审查记录，按每份历史报告保存旧摘要、当前摘要和变更说明。另将 275 条回执链接收拢为 210 份仓库内证据副本，公开副本清除了设备唯一标识、本机路径和网络地址，并以双摘要记录来源和副本完整性。15 项来源审查与归档专项通过，完整发布扫描核对了 4,188 个文件，链接、JSON、源码摘要和离线页面均通过。[来源生成器](../scripts/build-publication-20261227.py) · [回执归档工具](../scripts/publish-local-evidence.py) · [来源审查](../artifacts/publication-20261227/source-review.json) · [证据清单](../artifacts/agent-evidence/2026-12-27/manifest.json)
+- 2026-12-17，增量构建 `build-jbafai0h` 补齐实时动作表的生成记录，记录 0 条警告。App 为 3,680,192 B，分区余 2,463,808 B。两个构建的 App 和 ELF 逐字节相同，因此沿用 `build-ewxjund0` 对应的设备回读和自动回归。生成记录覆盖 19 段表演、148 个姿态和 10 个别名，动作 JSON、生成器和头文件的 SHA-256 均写入构建输入清单。同版自动检查通过，实屏观感与三轮有声问答待主人确认。 [构建报告](../artifacts/agent-evidence/2026-12-27/agent-development/build-runs/build-jbafai0h/report.json) · [同版汇总](../artifacts/agent-evidence/2026-12-27/e3c-live-20261217-wifi-mainline-live/mainline-evidence.json)
+- 2026-12-17，源码快照 `clean-source-21a89bb72cb4` 以 3,853 个文件的清单完成校验。回环配对的全量构建 `build-xvgmrh1f` 通过。App 为 3,680,288 B，分区余 2,463,712 B，ELF 为 `948eaa06cc9b…`。构建记录 9 条警告，涉及触摸与视频组件、FFT 段属性和未使用的圆屏变量。ESP-IDF 报 `v5.5.5-dirty`，Git 提交为 `b774170f…`。 [本机构建报告](../artifacts/agent-evidence/2026-12-27/agent-development/clean-source-21a89bb72cb4/tmp/agent-development/build-runs/build-xvgmrh1f/report.json) · [源码清单](../artifacts/agent-evidence/2026-12-27/agent-development/clean-source-21a89bb72cb4/SNAPSHOT-MANIFEST.json)
+- 隔离构建与实机配对构建的生成头文件和实际编译的 UDP 派生源码摘要一致。最初安装用的动作头文件采用 CRLF，换行统一为 LF 后与生成结果逐字节相同。本轮归档清单在既有 1,144 项上增加动作 JSON 与生成器，共 1,146 项。隔离构建使用回环配对，App 与 ELF 有独立摘要，用于电脑端全量复验。 [隔离版生成清单](../artifacts/agent-evidence/2026-12-27/agent-development/clean-source-21a89bb72cb4/tmp/agent-development/build-runs/build-xvgmrh1f/procedural-face-generation.json) · [同版实机证据](../artifacts/agent-evidence/2026-12-27/e3c-live-20261217-wifi-mainline-live/mainline-evidence.json)
 - 2026-12-07，独立检出以 ESP-IDF `b774170f…` 和按锁校验的原版组件缓存完成全量编译。Windows 工具链报告 `v5.5.5-dirty`，Registry 首次下载待复测。圆屏 79 项电脑端测试、97 项浏览器检查、日常交互 13 项、表情工作台 48 项及其浏览器流程通过。16 MiB 兼容构建 `build-np99zlie` 通过。
 - 回环构建 `build-ukj8643c` 与恢复后增量构建 `build-s3_zmhe_` 的 App、ELF 和分区表 SHA-256 一致。故障演练 `build-vohreg80` 保留非零退出码，摘要指到 `alarm_muyu.cc:205`，关键词可展开上下文。
 - 实机配对诊断候选 `build-kxrafb0j` 的 App ELF 为 `de0c8cfd4622…`。App 为 4,611,760 B，分区余 1,532,240 B。App 内嵌 ELF 身份、布局、r8、有效配置和六项保护产物通过核对。独立复核检查了构建与安装契约，修正了回环配对生成时两路设备 ID 不一致的问题。

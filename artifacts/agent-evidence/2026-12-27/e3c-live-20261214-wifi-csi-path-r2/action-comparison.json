@@ -1,0 +1,291 @@
+{
+  "schema": "deskbot.csi_fixed_path_comparison/v1",
+  "complete": true,
+  "app_elf_sha256": "1bd44a2d9688ec6c2c8e1b60ed0ce473420fd51d8b7be190a9cd989529e92dcc",
+  "boot_id": "boot-a853a241f58d5abb509cd2d484005888",
+  "conditions": [
+    "quiet",
+    "pass",
+    "quiet",
+    "pass",
+    "quiet",
+    "pass"
+  ],
+  "records": [
+    {
+      "round": 1,
+      "label": "quiet",
+      "report": "tmp/agent-development/sensor-observations/csi-quiet-_2gdhggq/report.json",
+      "count": 178,
+      "channel": [
+        {
+          "channel": 11
+        }
+      ],
+      "transfer": {
+        "numbered": true,
+        "live_rows": 178,
+        "replay_rows": 178,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "effective_hz": 9.99,
+      "windows": [
+        {
+          "start_ms": 1000,
+          "end_ms": 6000,
+          "count": 49,
+          "offset_median": 0.03532795517967802,
+          "offset_p90": 0.04576706200459287
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 11000,
+          "count": 50,
+          "offset_median": 0.07410864518245366,
+          "offset_p90": 0.12251845368779817
+        },
+        {
+          "start_ms": 11000,
+          "end_ms": 17500,
+          "count": 65,
+          "offset_median": 0.061009911374056716,
+          "offset_p90": 0.09960232669069495
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "label": "pass",
+      "report": "tmp/agent-development/sensor-observations/csi-pass-8iq4rjxr/report.json",
+      "count": 154,
+      "channel": [
+        {
+          "channel": 11
+        }
+      ],
+      "transfer": {
+        "numbered": true,
+        "live_rows": 154,
+        "replay_rows": 154,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "effective_hz": 8.6,
+      "windows": [
+        {
+          "start_ms": 1000,
+          "end_ms": 6000,
+          "count": 44,
+          "offset_median": 0.021665996272262237,
+          "offset_p90": 0.03481392180045014
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 11000,
+          "count": 32,
+          "offset_median": 0.11617284991568752,
+          "offset_p90": 0.15536932600982342
+        },
+        {
+          "start_ms": 11000,
+          "end_ms": 17500,
+          "count": 64,
+          "offset_median": 0.13545952565171301,
+          "offset_p90": 0.15213586785506644
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "label": "quiet",
+      "report": "tmp/agent-development/sensor-observations/csi-quiet-xfkto9ms/report.json",
+      "count": 178,
+      "channel": [
+        {
+          "channel": 11
+        }
+      ],
+      "transfer": {
+        "numbered": true,
+        "live_rows": 178,
+        "replay_rows": 178,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "effective_hz": 9.99,
+      "windows": [
+        {
+          "start_ms": 1000,
+          "end_ms": 6000,
+          "count": 50,
+          "offset_median": 0.03363325481124317,
+          "offset_p90": 0.048240111187098485
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 11000,
+          "count": 50,
+          "offset_median": 0.04273005018060908,
+          "offset_p90": 0.0788029252194479
+        },
+        {
+          "start_ms": 11000,
+          "end_ms": 17500,
+          "count": 65,
+          "offset_median": 0.08742477356999445,
+          "offset_p90": 0.11897788748466036
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "label": "pass",
+      "report": "tmp/agent-development/sensor-observations/csi-pass-uqv7vog3/report.json",
+      "count": 179,
+      "channel": [
+        {
+          "channel": 11
+        }
+      ],
+      "transfer": {
+        "numbered": true,
+        "live_rows": 179,
+        "replay_rows": 179,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "effective_hz": 10.0,
+      "windows": [
+        {
+          "start_ms": 1000,
+          "end_ms": 6000,
+          "count": 51,
+          "offset_median": 0.016384852875224856,
+          "offset_p90": 0.022443035956245357
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 11000,
+          "count": 49,
+          "offset_median": 0.05821015491382449,
+          "offset_p90": 0.11718341668982342
+        },
+        {
+          "start_ms": 11000,
+          "end_ms": 17500,
+          "count": 65,
+          "offset_median": 0.04434508956104796,
+          "offset_p90": 0.051978111747734736
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "label": "quiet",
+      "report": "tmp/agent-development/sensor-observations/csi-quiet-q5ld6mj_/report.json",
+      "count": 180,
+      "channel": [
+        {
+          "channel": 11
+        }
+      ],
+      "transfer": {
+        "numbered": true,
+        "live_rows": 180,
+        "replay_rows": 180,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "effective_hz": 10.02,
+      "windows": [
+        {
+          "start_ms": 1000,
+          "end_ms": 6000,
+          "count": 50,
+          "offset_median": 0.013782305510280968,
+          "offset_p90": 0.020502454092254492
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 11000,
+          "count": 50,
+          "offset_median": 0.018021138031711785,
+          "offset_p90": 0.022576490419198104
+        },
+        {
+          "start_ms": 11000,
+          "end_ms": 17500,
+          "count": 65,
+          "offset_median": 0.01583137602311739,
+          "offset_p90": 0.021121884629788666
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "label": "pass",
+      "report": "tmp/agent-development/sensor-observations/csi-pass-0tqvd_46/report.json",
+      "count": 176,
+      "channel": [
+        {
+          "channel": 11
+        }
+      ],
+      "transfer": {
+        "numbered": true,
+        "live_rows": 176,
+        "replay_rows": 176,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "effective_hz": 9.82,
+      "windows": [
+        {
+          "start_ms": 1000,
+          "end_ms": 6000,
+          "count": 49,
+          "offset_median": 0.01414702454923996,
+          "offset_p90": 0.0208144697581044
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 11000,
+          "count": 50,
+          "offset_median": 0.06847093009866026,
+          "offset_p90": 0.11408064983780235
+        },
+        {
+          "start_ms": 11000,
+          "end_ms": 17500,
+          "count": 66,
+          "offset_median": 0.04062652726971741,
+          "offset_p90": 0.05138395824391386
+        }
+      ]
+    }
+  ],
+  "method": {
+    "carriers": 8,
+    "amplitude": "sqrt(power)",
+    "normalization": "per_frame_amplitude_sum",
+    "reference": "per_carrier_median_1_to_6_seconds",
+    "distance": "euclidean",
+    "action_window_ms": [
+      6000,
+      11000
+    ]
+  },
+  "limitations": [
+    "browser_cue_latency_not_measured",
+    "eight_carriers_only",
+    "gain_compensation_not_applied",
+    "classifier_not_evaluated"
+  ]
+}

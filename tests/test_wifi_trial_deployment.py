@@ -6,6 +6,7 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -26,6 +27,11 @@ class WifiDeploymentTests(unittest.TestCase):
     def setUp(self):
         guard = patch.object(Runner, 'run', side_effect=AssertionError('real process in offline test'))
         guard.start(); self.addCleanup(guard.stop)
+        # The transport imports its interpreter when the adapter is constructed.
+        # Keep the real process boundary blocked and use this test interpreter.
+        python_path = patch('protocol.storage_upper_experiment_esptool.ESPYTHON', Path(sys.executable))
+        python_path.start(); self.addCleanup(python_path.stop)
+        (ROOT / 'tmp').mkdir(exist_ok=True)
         folder = tempfile.TemporaryDirectory(prefix='wifi-deploy-test-', dir=ROOT / 'tmp')
         self.addCleanup(folder.cleanup); self.folder = Path(folder.name)
         snapshot, original, candidate = synthetic_snapshot()

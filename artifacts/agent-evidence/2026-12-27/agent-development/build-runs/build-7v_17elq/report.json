@@ -1,0 +1,258 @@
+{
+  "schema": "deskbot.idf_build/v1",
+  "run": "build-7v_17elq",
+  "action": "build",
+  "profile": "body-n32r16",
+  "stage": "verification",
+  "raw_log": "<local-path-redacted>",
+  "clean_log": "<local-path-redacted>",
+  "frame_deadline": true,
+  "state": "passed",
+  "recipe": {
+    "id": "daily",
+    "name": "日常固件",
+    "description": "全实时表情、帧时限调度和日常工具，使用本机配对配置。",
+    "profile": "body-n32r16",
+    "pairing": "local",
+    "features": {
+      "procedural_face": true,
+      "frame_deadline": true,
+      "display_lab": false,
+      "memo_first_open": false
+    }
+  },
+  "recipe_catalog_sha256": "0ddef0b43f276b0e61606f90d9f33cf748ae858244c94e246dab48fff3b20165",
+  "procedural_face": true,
+  "display_lab": false,
+  "memo_first_open": false,
+  "task_run_id": "task-vxziy1y5",
+  "progress": [
+    {
+      "stage": "preflight",
+      "started_at": "2026-12-20T10:02:47.842462+00:00"
+    },
+    {
+      "stage": "prepare",
+      "started_at": "2026-12-20T10:02:59.608389+00:00"
+    },
+    {
+      "stage": "configure",
+      "started_at": "2026-12-20T10:03:02.319478+00:00"
+    },
+    {
+      "stage": "build",
+      "started_at": "2026-12-20T10:04:02.323527+00:00"
+    },
+    {
+      "stage": "verification",
+      "started_at": "2026-12-20T10:10:19.413540+00:00"
+    }
+  ],
+  "target": "esp32s3",
+  "board": "esp_vocat",
+  "idf_revision": "b774170ff46c393eeb5e495ea37936038d3f4f4f",
+  "idf_requirement": ">=5.4.0",
+  "config": "firmware/releases/esp_vocat_n32r16/sdkconfig.daily",
+  "partitions": "partitions/deskbot-upper-assets-8m.csv",
+  "toolchain": {
+    "schema": "deskbot.toolchain_preflight/v1",
+    "mode": "Build",
+    "repository": "<local-path-redacted>",
+    "idf_python": {
+      "path": "D:\\Espressif\\python_env\\idf5.5_py3.11_env\\Scripts\\python.exe",
+      "version": "Python 3.11.2",
+      "esptool": "esptool.py v4.12.0\r\n4.12.0",
+      "serial": "serial=3.5",
+      "yaml": "yaml=6.0.3"
+    },
+    "idf": {
+      "path": "D:\\Espressif\\frameworks\\esp-idf-v5.5.5",
+      "version": "ESP-IDF v5.5.5-dirty"
+    },
+    "build_tools": {
+      "cmake": "cmake version 3.30.2",
+      "ninja": "1.12.1",
+      "gcc": "xtensa-esp-elf-gcc.exe (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+      "nm": {
+        "path": "D:\\Espressif\\tools\\xtensa-esp-elf\\esp-14.2.0_20260121\\xtensa-esp-elf\\bin\\xtensa-esp32s3-elf-nm.exe",
+        "version": "GNU nm (crosstool-NG esp-14.2.0_20260121) 2.43.1"
+      }
+    },
+    "offline_python": null,
+    "donor": {
+      "path": null,
+      "lock_present": false,
+      "managed_components_present": false
+    },
+    "serial_opened": false,
+    "device_written": false,
+    "tool_paths": {
+      "cmake": "D:\\Espressif\\tools\\cmake\\3.30.2\\bin\\cmake.exe",
+      "ninja": "D:\\Espressif\\tools\\ninja\\1.12.1\\ninja.exe",
+      "gcc": "D:\\Espressif\\tools\\xtensa-esp-elf\\esp-14.2.0_20260121\\xtensa-esp-elf\\bin\\xtensa-esp32s3-elf-gcc.exe"
+    },
+    "tools_path": "D:\\Espressif"
+  },
+  "release_target": {
+    "schema": "deskbot.release_target/v1",
+    "id": "esp-vocat-n32r16-upper-assets-8m-v1",
+    "chip": "esp32s3",
+    "board": "esp_vocat",
+    "flash_bytes": 33554432,
+    "psram_bytes": 16777216,
+    "flash_mode": "dout",
+    "flash_memory_interface": "opi",
+    "flash_frequency_mhz": 80,
+    "sample_mode": "str",
+    "layout": "upper-assets-8m",
+    "partition_table_sha256": "245506195778fcca47a93c90b89c5031bdd7c7b727cb9f674febfd67317a0c8d",
+    "assets": {
+      "name": "assets",
+      "offset": 16777216,
+      "bytes": 8388608,
+      "soft_limit_bytes": 7340032
+    },
+    "package": {
+      "format": "legacy_mmap_v1",
+      "name_slot_bytes": 32
+    },
+    "minimum_app_headroom_bytes": 1048576
+  },
+  "config_sha256": "0d716b62f9034549ad25081c56d5b4433bbc7f6410fc5ebb92c4b9bd79c53c01",
+  "partition_csv_sha256": "ae03fb3c0aef2201b3abd75e81e5a7f1d77a0795c8ee03ac35e7add52555b7e1",
+  "lock_sha256": "83ae931f2698e2fab52b3dc0297bbcbe1a6b90d7caeb119d8d0b494f1855fb87",
+  "release_inputs": {
+    "firmware/releases/esp_vocat_n32r16/target.json": "6fd3e9bfccf3c41956c2094dff5c947e29baa2a26abef836f553a6d3c6582cc0",
+    "firmware/releases/esp_vocat_n32r16/partitions.csv": "ae03fb3c0aef2201b3abd75e81e5a7f1d77a0795c8ee03ac35e7add52555b7e1",
+    "firmware/releases/esp_vocat_n32r16/sdkconfig.defaults": "f7e56ae28bd28795c597f2406e8a7ce16fdcd7b37529b00d37fbf2f4d17ffd09",
+    "firmware/releases/esp_vocat_n32r16/sdkconfig.daily": "8955fd8a49c858a5502eca4b4dd273bf7631ce11273beb4217cf5a9d50c19ec0",
+    "firmware/body/sdkconfig.defaults.o2f2": "7836be493da120c1e6c18695eedf991c7f2d72a1fe29cce10b584bebe88ae1cd",
+    "firmware/body/dependencies.lock": "83ae931f2698e2fab52b3dc0297bbcbe1a6b90d7caeb119d8d0b494f1855fb87",
+    "artifacts/display-clock-e3f9d3/firmware-build-report.json": "2c7b302258369f31206f1fd8b319aaa4e171aa094e5dc3f0eba69fa4d3d5a21a"
+  },
+  "layout": {
+    "scene_sha256": "5fc3d89a6c83f1e86ceccae7a3976a370c588ecf08aa932c151790b3ade67320",
+    "header_sha256": "260dd0ca18d91ef804e5ff05923e635620d67c732941dbd06f21ad89c4caf6fc"
+  },
+  "resources": {
+    "path": "artifacts/layered-face-20261124-r8/assets-8m.bin",
+    "image_sha256": "a787e600172c173313110ea191bf57c2af771dc496ef4b7876484ba7760a1638",
+    "graph_sha256": "d0be9242911015557b1269b6b362b7e66a38e0a09f8550ef68511f36e4d0225e",
+    "bytes": 8388608
+  },
+  "procedural_face_generation": {
+    "schema": "deskbot.procedural_face_generation/v1",
+    "performances": 19,
+    "sparse_poses": 148,
+    "aliases": 10,
+    "input": {
+      "path": "assets/procedural-face/motion.json",
+      "bytes": 53576,
+      "sha256": "d60f04f3a917177f6ecd531f6a2931b4f749a03aeb61cd85a6ed72d356cfb419"
+    },
+    "generator": {
+      "path": "scripts/build-procedural-face.py",
+      "sha256": "8ac2916dd10e2e6c5cb1476ccd246680309211f9779e67ba15aa230f8967fe28"
+    },
+    "output": {
+      "path": "tmp/agent-development/build-runs/build-7v_17elq/studio_procedural_motion.h",
+      "bytes": 32285,
+      "sha256": "f01c4d288408042b1a813128ed624c827957d56e41c15318bf421760e2ff1050"
+    },
+    "summary_path": "tmp/agent-development/build-runs/build-7v_17elq/procedural-face-generation.json"
+  },
+  "source_revision": "a69f1ddc8178a6a1b09d676f8f991785b05b53e6",
+  "patch_inputs": {
+    "scripts/prepare-n32r16-display.py": "4d2436e7b2ad5fd8e72a32ff30479d5b84dad25bb16f61f0b7cf87cc40bb6a15",
+    "scripts/e3c3b_display_dma.py": "4cc6f51295eca05933874655ac14a5ee403bcfa79f7291881edbd3a684b9645a",
+    "protocol/udp_receive_stack.py": "aeaa7ebb5bfefc73c2c61b12e32955746b0f729f486e94ffc1650a7e24b36bb8",
+    "protocol/lvgl_psram_heap.py": "8ad1814605fc09461a49cdb08c880c4bba8209af75158ca5829a2beb75fbea4f",
+    "scripts/idf-build.py": "ca6408d7c7c621f07bd8e277c35ecbaac672b998265812fd3d5be13fd46763e9",
+    "scripts/touch_feedback_diagnostic.py": "1348c3034004e71676f961eb4d7f7ce8c64843274c5e044833acb53c05450c82",
+    "protocol/gfx_role_timer.py": "34d4dd220dc11127d2542cf414bd825684082df23850ffad1a05646cc663bb3d",
+    "protocol/layered_gfx_patch.py": "b4b1bdd88f11a579589b417441d3aaecfc60e5ba5fda3e1e39712aa4dea8684a",
+    "protocol/frame_timing_patch.py": "8237ec58180dc07aa6a6cb3a3b81f9e81e2ca5c51ef4ce604e21696a1030beca",
+    "protocol/lcd_spi_short_dma.py": "2544c3cb44e5f4b49450c6e8c880f62dbeee55eeca1e33c1dca1c68e0c09a041",
+    "scripts/build-body.ps1": "3d37570cd67edbbf573818e9cc4740875af326b9eece13c2d14078c0a9b40fc2",
+    "scripts/build-expression-e1-26-body.py": "68625b9875a62a00674590d5a661304233b69d57273cf74b1f4bbce83b1043cf"
+  },
+  "configure": true,
+  "effective_config": {
+    "config/sdkconfig.json": "8e5b25f336b22f7eca2c71dc176ab0fe911f638cca8687e49098c13b47f95491",
+    "bootloader/config/sdkconfig.json": "982fe217577032645300cf300634d82dd500af515f80670b5b872ead5195ce60"
+  },
+  "protected_equal": {
+    "bootloader/bootloader.bin": true,
+    "partition_table/partition-table.bin": true,
+    "srmodels/srmodels.bin": true,
+    "ota_data_initial.bin": true,
+    "flasher_args.json": true,
+    "bootloader/config/sdkconfig.json": true
+  },
+  "compiled_replacements": {
+    "esp_udp.cc": {
+      "path": "deskbot-display/esp_udp.cc",
+      "sha256": "b53f86000390bedd9aefb2a548d7986f24cab611274d5df835eaba6b51237d33"
+    },
+    "lv_mem_core_clib.c": {
+      "path": "deskbot-display/lv_mem_core_clib.c",
+      "sha256": "9cf81048483f7394fde4281ed459022193a609918c25029bdc2175cf1f45ea7b"
+    },
+    "lvgl_bridge_v9.c": {
+      "path": "deskbot-display/lvgl_bridge_v9.c",
+      "sha256": "149ceda09d7d90780d35f9a6860b08557efcdb488a7084854fdbafa155fa52bb"
+    }
+  },
+  "app_elf_sha256": "79d41ce1c50879db76dda6ea722085ba56730545e6ff9190bbc509150c2c3e3e",
+  "app_headroom_bytes": 2460560,
+  "artifacts": {
+    "partition_table/partition-table.bin": {
+      "path": "<local-path-redacted>",
+      "archive_path": "artifacts/partition_table/partition-table.bin",
+      "bytes": 3072,
+      "sha256": "245506195778fcca47a93c90b89c5031bdd7c7b727cb9f674febfd67317a0c8d"
+    },
+    "deskbot-display/esp_udp.cc": {
+      "path": "<local-path-redacted>",
+      "archive_path": "artifacts/deskbot-display/esp_udp.cc",
+      "bytes": 4239,
+      "sha256": "b53f86000390bedd9aefb2a548d7986f24cab611274d5df835eaba6b51237d33"
+    },
+    "deskbot-display/lv_mem_core_clib.c": {
+      "path": "<local-path-redacted>",
+      "archive_path": "artifacts/deskbot-display/lv_mem_core_clib.c",
+      "bytes": 1677,
+      "sha256": "9cf81048483f7394fde4281ed459022193a609918c25029bdc2175cf1f45ea7b"
+    },
+    "deskbot-display/lvgl_bridge_v9.c": {
+      "path": "<local-path-redacted>",
+      "archive_path": "artifacts/deskbot-display/lvgl_bridge_v9.c",
+      "bytes": 74396,
+      "sha256": "149ceda09d7d90780d35f9a6860b08557efcdb488a7084854fdbafa155fa52bb"
+    },
+    "xiaozhi.bin": {
+      "path": "<local-path-redacted>",
+      "archive_path": "wifi/expression/build/xiaozhi.bin",
+      "bytes": 3683440,
+      "sha256": "aa8e6428d9c54f4fc3ed43c17abc1b873eac82cb145d902ddb9ba0781015570c"
+    },
+    "xiaozhi.elf": {
+      "path": "<local-path-redacted>",
+      "archive_path": "wifi/expression/build/xiaozhi.elf",
+      "bytes": 45101548,
+      "sha256": "79d41ce1c50879db76dda6ea722085ba56730545e6ff9190bbc509150c2c3e3e"
+    },
+    "report.json": {
+      "path": "<local-path-redacted>",
+      "archive_path": "wifi/expression/build/report.json",
+      "bytes": 134424,
+      "sha256": "3c5728c22a720569c4b233544f4160c357cc263a24028d7aa8a259797cf4632e"
+    }
+  },
+  "display_presentation_timing": false,
+  "source_sha256": "9f2620247cd96b87c29e16b181330e3a15e8fdc6ad386b2c867942f2ee7e3d0a",
+  "exit_code": 0,
+  "warning_count": 8,
+  "diagnostic": null,
+  "finished_at": "2026-12-20T10:10:22.049633+00:00"
+}

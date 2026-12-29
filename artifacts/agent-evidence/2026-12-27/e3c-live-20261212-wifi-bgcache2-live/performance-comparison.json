@@ -1,0 +1,667 @@
+{
+  "schema": "deskbot.display_optimization_comparison/v1",
+  "build": "build-3ys6cchx",
+  "app": {
+    "bytes": 3664304,
+    "sha256": "fbd0412cf88359e15daffb480d128f503be727f62c6c8283929b471ece9d9c17"
+  },
+  "app_elf_sha256": "476bc1434bc69508dcf096e95f3e2b690c82db0a7a21755580a459cddf7a5f07",
+  "app_headroom_bytes": 2479696,
+  "protected_equal": {
+    "bootloader/bootloader.bin": true,
+    "partition_table/partition-table.bin": true,
+    "srmodels/srmodels.bin": true,
+    "ota_data_initial.bin": true,
+    "flasher_args.json": true,
+    "bootloader/config/sdkconfig.json": true
+  },
+  "effective_config_equal": true,
+  "voice_sources_equal": true,
+  "voice_sources": [
+    "main/application.cc",
+    "main/application.h",
+    "main/speech_progress_watchdog.h",
+    "main/audio/audio_service.cc",
+    "main/audio/audio_service.h",
+    "main/audio/processors/afe_audio_processor.cc",
+    "main/audio/wake_words/afe_wake_word.cc",
+    "main/protocols/protocol.cc",
+    "main/protocols/protocol.h",
+    "main/protocols/mqtt_protocol.cc",
+    "main/protocols/mqtt_protocol.h",
+    "main/protocols/websocket_protocol.cc",
+    "main/protocols/websocket_protocol.h"
+  ],
+  "changed_firmware_sources": [
+    "main/boards/esp_vocat/customer_ui/clock_face.cc",
+    "main/boards/esp_vocat/customer_ui/memo_page.cc",
+    "main/boards/esp_vocat/customer_ui/tool_face.cc",
+    "main/boards/esp_vocat/customer_ui/tool_face.h"
+  ],
+  "compiled_udp": {
+    "path": "deskbot-display/esp_udp.cc",
+    "sha256": "b53f86000390bedd9aefb2a548d7986f24cab611274d5df835eaba6b51237d33"
+  },
+  "manual_acceptance": "pending",
+  "benchmarks": {
+    "full_frame": {
+      "report": "tmp/e3c-live-20261212-wifi-latency4-live/display-regression/run-hmekydpb/report.json",
+      "app_elf_sha256": "cc331bd5d771819d1aac20380dd8c15e6ad74289d8769af7663a23c7d083b9c1",
+      "boot_id": "boot-4cc2603ab069a3c6a951db1790bd93b6",
+      "steps": 34,
+      "samples": 125,
+      "complete_presentations": 31,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "memory_floor": {
+        "internal_free": 44403,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12090620
+      },
+      "timings": [
+        {
+          "step": "menu-open",
+          "first_delay_us": 262899,
+          "frame_delay_us": 262899
+        },
+        {
+          "step": "muyu-tap",
+          "first_delay_us": 109509,
+          "frame_delay_us": 154126
+        },
+        {
+          "step": "memo-open",
+          "first_delay_us": 295534,
+          "frame_delay_us": 295534
+        },
+        {
+          "step": "alarm-open",
+          "first_delay_us": 313286,
+          "frame_delay_us": 313286
+        },
+        {
+          "step": "timer-open",
+          "first_delay_us": 328999,
+          "frame_delay_us": 328999
+        },
+        {
+          "step": "shell-open-first",
+          "first_delay_us": 304268,
+          "frame_delay_us": 304268
+        },
+        {
+          "step": "shell-live-first",
+          "first_delay_us": 300466,
+          "frame_delay_us": 300466
+        },
+        {
+          "step": "shell-archive-first",
+          "first_delay_us": 308242,
+          "frame_delay_us": 308242
+        },
+        {
+          "step": "shell-to-live-first",
+          "first_delay_us": 258057,
+          "frame_delay_us": 258057
+        },
+        {
+          "step": "shell-to-home-first",
+          "first_delay_us": 256658,
+          "frame_delay_us": 256658
+        },
+        {
+          "step": "shell-back-first",
+          "first_delay_us": 277896,
+          "frame_delay_us": 277896
+        },
+        {
+          "step": "shell-open-repeat",
+          "first_delay_us": 260090,
+          "frame_delay_us": 260090
+        },
+        {
+          "step": "shell-live-repeat",
+          "first_delay_us": 252558,
+          "frame_delay_us": 252558
+        },
+        {
+          "step": "shell-archive-repeat",
+          "first_delay_us": 257054,
+          "frame_delay_us": 257054
+        },
+        {
+          "step": "shell-to-live-repeat",
+          "first_delay_us": 256034,
+          "frame_delay_us": 256034
+        },
+        {
+          "step": "shell-to-home-repeat",
+          "first_delay_us": 254975,
+          "frame_delay_us": 254975
+        },
+        {
+          "step": "shell-back-repeat",
+          "first_delay_us": 279613,
+          "frame_delay_us": 279613
+        },
+        {
+          "step": "shell-open-repeat-2",
+          "first_delay_us": 259429,
+          "frame_delay_us": 259429
+        },
+        {
+          "step": "shell-live-repeat-2",
+          "first_delay_us": 255622,
+          "frame_delay_us": 255622
+        },
+        {
+          "step": "shell-archive-repeat-2",
+          "first_delay_us": 240729,
+          "frame_delay_us": 240729
+        },
+        {
+          "step": "shell-to-live-repeat-2",
+          "first_delay_us": 252874,
+          "frame_delay_us": 252874
+        },
+        {
+          "step": "shell-to-home-repeat-2",
+          "first_delay_us": 241110,
+          "frame_delay_us": 241110
+        },
+        {
+          "step": "shell-back-repeat-2",
+          "first_delay_us": 279194,
+          "frame_delay_us": 279194
+        },
+        {
+          "step": "timer-back",
+          "first_delay_us": 268089,
+          "frame_delay_us": 268089
+        },
+        {
+          "step": "alarm-back",
+          "first_delay_us": 238874,
+          "frame_delay_us": 238874
+        },
+        {
+          "step": "memo-back",
+          "first_delay_us": 256596,
+          "frame_delay_us": 256596
+        },
+        {
+          "step": "menu-back",
+          "first_delay_us": 25431,
+          "frame_delay_us": 66208
+        },
+        {
+          "step": "listening-menu-open",
+          "first_delay_us": 190390,
+          "frame_delay_us": 190390
+        },
+        {
+          "step": "listening-menu-back",
+          "first_delay_us": 23526,
+          "frame_delay_us": 51578
+        },
+        {
+          "step": "timer-test",
+          "first_delay_us": 275210,
+          "frame_delay_us": 275210
+        },
+        {
+          "step": "reminder-stop",
+          "first_delay_us": 82112,
+          "frame_delay_us": 110948
+        }
+      ]
+    },
+    "stripe60": {
+      "report": "tmp/e3c-live-20261212-wifi-buffer60-live/display-regression/run-u6g3ci5x/report.json",
+      "app_elf_sha256": "1d06927abb793053038242d5ce46fa3bb48be540e4f82a62ac894bf69f7a4768",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "steps": 34,
+      "samples": 126,
+      "complete_presentations": 31,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "memory_floor": {
+        "internal_free": 44063,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12519200
+      },
+      "timings": [
+        {
+          "step": "menu-open",
+          "first_delay_us": 37927,
+          "frame_delay_us": 266797
+        },
+        {
+          "step": "muyu-tap",
+          "first_delay_us": 108975,
+          "frame_delay_us": 155127
+        },
+        {
+          "step": "memo-open",
+          "first_delay_us": 105797,
+          "frame_delay_us": 308200
+        },
+        {
+          "step": "alarm-open",
+          "first_delay_us": 98421,
+          "frame_delay_us": 341141
+        },
+        {
+          "step": "timer-open",
+          "first_delay_us": 111618,
+          "frame_delay_us": 357790
+        },
+        {
+          "step": "shell-open-first",
+          "first_delay_us": 83905,
+          "frame_delay_us": 312587
+        },
+        {
+          "step": "shell-live-first",
+          "first_delay_us": 77541,
+          "frame_delay_us": 290333
+        },
+        {
+          "step": "shell-archive-first",
+          "first_delay_us": 86697,
+          "frame_delay_us": 298826
+        },
+        {
+          "step": "shell-to-live-first",
+          "first_delay_us": 36100,
+          "frame_delay_us": 265932
+        },
+        {
+          "step": "shell-to-home-first",
+          "first_delay_us": 35875,
+          "frame_delay_us": 264968
+        },
+        {
+          "step": "shell-back-first",
+          "first_delay_us": 59788,
+          "frame_delay_us": 308976
+        },
+        {
+          "step": "shell-open-repeat",
+          "first_delay_us": 55137,
+          "frame_delay_us": 283376
+        },
+        {
+          "step": "shell-live-repeat",
+          "first_delay_us": 35292,
+          "frame_delay_us": 263549
+        },
+        {
+          "step": "shell-archive-repeat",
+          "first_delay_us": 50245,
+          "frame_delay_us": 265514
+        },
+        {
+          "step": "shell-to-live-repeat",
+          "first_delay_us": 52466,
+          "frame_delay_us": 279681
+        },
+        {
+          "step": "shell-to-home-repeat",
+          "first_delay_us": 35664,
+          "frame_delay_us": 264964
+        },
+        {
+          "step": "shell-back-repeat",
+          "first_delay_us": 41012,
+          "frame_delay_us": 291008
+        },
+        {
+          "step": "shell-open-repeat-2",
+          "first_delay_us": 40581,
+          "frame_delay_us": 268902
+        },
+        {
+          "step": "shell-live-repeat-2",
+          "first_delay_us": 36845,
+          "frame_delay_us": 266420
+        },
+        {
+          "step": "shell-archive-repeat-2",
+          "first_delay_us": 53979,
+          "frame_delay_us": 282235
+        },
+        {
+          "step": "shell-to-live-repeat-2",
+          "first_delay_us": 52171,
+          "frame_delay_us": 264100
+        },
+        {
+          "step": "shell-to-home-repeat-2",
+          "first_delay_us": 52018,
+          "frame_delay_us": 262433
+        },
+        {
+          "step": "shell-back-repeat-2",
+          "first_delay_us": 42487,
+          "frame_delay_us": 291818
+        },
+        {
+          "step": "timer-back",
+          "first_delay_us": 57746,
+          "frame_delay_us": 301984
+        },
+        {
+          "step": "alarm-back",
+          "first_delay_us": 39576,
+          "frame_delay_us": 258289
+        },
+        {
+          "step": "memo-back",
+          "first_delay_us": 54139,
+          "frame_delay_us": 283920
+        },
+        {
+          "step": "menu-back",
+          "first_delay_us": 22378,
+          "frame_delay_us": 66641
+        },
+        {
+          "step": "listening-menu-open",
+          "first_delay_us": 41289,
+          "frame_delay_us": 213884
+        },
+        {
+          "step": "listening-menu-back",
+          "first_delay_us": 26476,
+          "frame_delay_us": 51392
+        },
+        {
+          "step": "timer-test",
+          "first_delay_us": 77175,
+          "frame_delay_us": 289400
+        },
+        {
+          "step": "reminder-stop",
+          "first_delay_us": 32759,
+          "frame_delay_us": 68054
+        }
+      ]
+    },
+    "cached_stripe60": {
+      "report": "tmp/e3c-live-20261212-wifi-bgcache2-live/display-regression/run-ra9c_rdf/report.json",
+      "app_elf_sha256": "476bc1434bc69508dcf096e95f3e2b690c82db0a7a21755580a459cddf7a5f07",
+      "boot_id": "boot-b085a97f95a76482276c9c9dc4187d09",
+      "steps": 34,
+      "samples": 126,
+      "complete_presentations": 31,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "memory_floor": {
+        "internal_free": 44475,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 11231948
+      },
+      "timings": [
+        {
+          "step": "menu-open",
+          "first_delay_us": 16504,
+          "frame_delay_us": 92046
+        },
+        {
+          "step": "muyu-tap",
+          "first_delay_us": 103882,
+          "frame_delay_us": 116908
+        },
+        {
+          "step": "memo-open",
+          "first_delay_us": 267203,
+          "frame_delay_us": 332733
+        },
+        {
+          "step": "alarm-open",
+          "first_delay_us": 261603,
+          "frame_delay_us": 365882
+        },
+        {
+          "step": "timer-open",
+          "first_delay_us": 255515,
+          "frame_delay_us": 362705
+        },
+        {
+          "step": "shell-open-first",
+          "first_delay_us": 247997,
+          "frame_delay_us": 320923
+        },
+        {
+          "step": "shell-live-first",
+          "first_delay_us": 67486,
+          "frame_delay_us": 143098
+        },
+        {
+          "step": "shell-archive-first",
+          "first_delay_us": 70208,
+          "frame_delay_us": 146516
+        },
+        {
+          "step": "shell-to-live-first",
+          "first_delay_us": 27939,
+          "frame_delay_us": 84295
+        },
+        {
+          "step": "shell-to-home-first",
+          "first_delay_us": 14352,
+          "frame_delay_us": 83444
+        },
+        {
+          "step": "shell-back-first",
+          "first_delay_us": 19691,
+          "frame_delay_us": 131311
+        },
+        {
+          "step": "shell-open-repeat",
+          "first_delay_us": 18619,
+          "frame_delay_us": 89883
+        },
+        {
+          "step": "shell-live-repeat",
+          "first_delay_us": 27925,
+          "frame_delay_us": 101633
+        },
+        {
+          "step": "shell-archive-repeat",
+          "first_delay_us": 12069,
+          "frame_delay_us": 85781
+        },
+        {
+          "step": "shell-to-live-repeat",
+          "first_delay_us": 14172,
+          "frame_delay_us": 86471
+        },
+        {
+          "step": "shell-to-home-repeat",
+          "first_delay_us": 11975,
+          "frame_delay_us": 83212
+        },
+        {
+          "step": "shell-back-repeat",
+          "first_delay_us": 37131,
+          "frame_delay_us": 128844
+        },
+        {
+          "step": "shell-open-repeat-2",
+          "first_delay_us": 33783,
+          "frame_delay_us": 106988
+        },
+        {
+          "step": "shell-live-repeat-2",
+          "first_delay_us": 28706,
+          "frame_delay_us": 101585
+        },
+        {
+          "step": "shell-archive-repeat-2",
+          "first_delay_us": 11934,
+          "frame_delay_us": 84335
+        },
+        {
+          "step": "shell-to-live-repeat-2",
+          "first_delay_us": 14531,
+          "frame_delay_us": 83692
+        },
+        {
+          "step": "shell-to-home-repeat-2",
+          "first_delay_us": 13090,
+          "frame_delay_us": 86606
+        },
+        {
+          "step": "shell-back-repeat-2",
+          "first_delay_us": 21147,
+          "frame_delay_us": 112336
+        },
+        {
+          "step": "timer-back",
+          "first_delay_us": 34815,
+          "frame_delay_us": 122670
+        },
+        {
+          "step": "alarm-back",
+          "first_delay_us": 15843,
+          "frame_delay_us": 96585
+        },
+        {
+          "step": "memo-back",
+          "first_delay_us": 16261,
+          "frame_delay_us": 88130
+        },
+        {
+          "step": "menu-back",
+          "first_delay_us": 22508,
+          "frame_delay_us": 66590
+        },
+        {
+          "step": "listening-menu-open",
+          "first_delay_us": 15649,
+          "frame_delay_us": 75508
+        },
+        {
+          "step": "listening-menu-back",
+          "first_delay_us": 41588,
+          "frame_delay_us": 71583
+        },
+        {
+          "step": "timer-test",
+          "first_delay_us": 33215,
+          "frame_delay_us": 106568
+        },
+        {
+          "step": "reminder-stop",
+          "first_delay_us": 31593,
+          "frame_delay_us": 74241
+        }
+      ]
+    },
+    "warm_reuse": {
+      "report": "tmp/e3c-live-20261212-wifi-bgcache2-live/display-regression/warm-620fkfx3/report.json",
+      "result": "passed",
+      "steps": 18,
+      "samples": 36,
+      "memory_floor": {
+        "internal_free": 44367,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 11230556
+      },
+      "final_page": "home",
+      "final_application": "idle",
+      "cycles": {
+        "1": {
+          "memory_floor": {
+            "internal_free": 44919,
+            "internal_min": 33468,
+            "dma_largest": 25600,
+            "psram_free": 11230556
+          },
+          "timings": [
+            {
+              "step": "cycle-1-menu-open",
+              "frame_delay_us": 97845
+            },
+            {
+              "step": "cycle-1-memo-open",
+              "frame_delay_us": 80785
+            },
+            {
+              "step": "cycle-1-alarm-open",
+              "frame_delay_us": 121718
+            },
+            {
+              "step": "cycle-1-timer-open",
+              "frame_delay_us": 123544
+            },
+            {
+              "step": "cycle-1-timer-back",
+              "frame_delay_us": 106745
+            },
+            {
+              "step": "cycle-1-alarm-back",
+              "frame_delay_us": 84630
+            },
+            {
+              "step": "cycle-1-memo-back",
+              "frame_delay_us": 107940
+            },
+            {
+              "step": "cycle-1-menu-back",
+              "frame_delay_us": 66603
+            }
+          ]
+        },
+        "2": {
+          "memory_floor": {
+            "internal_free": 44367,
+            "internal_min": 33468,
+            "dma_largest": 25600,
+            "psram_free": 11230556
+          },
+          "timings": [
+            {
+              "step": "cycle-2-menu-open",
+              "frame_delay_us": 103544
+            },
+            {
+              "step": "cycle-2-memo-open",
+              "frame_delay_us": 82059
+            },
+            {
+              "step": "cycle-2-alarm-open",
+              "frame_delay_us": 120158
+            },
+            {
+              "step": "cycle-2-timer-open",
+              "frame_delay_us": 124177
+            },
+            {
+              "step": "cycle-2-timer-back",
+              "frame_delay_us": 123466
+            },
+            {
+              "step": "cycle-2-alarm-back",
+              "frame_delay_us": 81629
+            },
+            {
+              "step": "cycle-2-memo-back",
+              "frame_delay_us": 106469
+            },
+            {
+              "step": "cycle-2-menu-back",
+              "frame_delay_us": 67154
+            }
+          ]
+        }
+      }
+    }
+  }
+}

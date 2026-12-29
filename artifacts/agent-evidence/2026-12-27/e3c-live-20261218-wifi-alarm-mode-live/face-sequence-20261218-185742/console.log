@@ -1,0 +1,490 @@
+2026-12-18T18:57:42.530+08:00	15860228d2d1f9","target_id":"device-redactedI (832031) TouchProbe: pad=7 raw=14070 down=2 up=2 held=0 err=0
+2026-12-18T18:57:42.533+08:00	I (832031) TouchProbe: pad=6 raw=15207 down=6 up=6 held=0 err=0
+2026-12-18T18:57:43.031+08:00	I (832531) TouchProbe: pad=7 raw=14074 down=2 up=2 held=0 err=0
+2026-12-18T18:57:43.031+08:00	I (832531) TouchProbe: pad=6 raw=15211 down=6 up=6 held=0 err=0
+2026-12-18T18:57:43.528+08:00	I (833031) TouchProbe: pad=7 raw=14073 down=2 up=2 held=0 err=0
+2026-12-18T18:57:43.529+08:00	I (833031) TouchProbe: pad=6 raw=15207 down=6 up=6 held=0 err=0
+2026-12-18T18:57:43.680+08:00	I (833161) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=114/44210/45000/62895/62895 advance=114/170/282/282/282 compose=59/3709/4000/6000/26525 gfx=59/16512/15000/39687/39687 submit=59/5160/6000/8000/30578 wait=59/7427/6000/30000/30322 lcd_interval=59/79218/60000/1020167/1020167 lcd_px=1705002/1705002 lcd_tiles=198/198 skipped_tiles=0 incomplete=0
+2026-12-18T18:57:43.700+08:00	I (833181) FacePipeline: mode=idle n/mean/p50/p95/max_us raster=114/10844/10000/30000/31644 ready_queue=114/12293/15000/30000/33451 active_lcd_interval=54/45894/55000/70000/74748 quiet=58 frame_ids=16152/16265 stack_free_bytes=3276/4520
+2026-12-18T18:57:44.004+08:00	I (833501) AudioAnalysis: Estimated direction: 97.50
+2026-12-18T18:57:44.004+08:00	I (833501) EchoBase: Set echo base angle: 97
+2026-12-18T18:57:44.004+08:00	Output: AA 55 00 03 01 00 61 62
+2026-12-18T18:57:44.029+08:00	I (833531) TouchProbe: pad=7 raw=14064 down=2 up=2 held=0 err=0
+2026-12-18T18:57:44.029+08:00	I (833531) TouchProbe: pad=6 raw=15198 down=6 up=6 held=0 err=0
+2026-12-18T18:57:44.538+08:00	I (834031) TouchProbe: pad=7 raw=14050 down=2 up=2 held=0 err=0
+2026-12-18T18:57:44.538+08:00	I (834031) TouchProbe: pad=6 raw=15187 down=6 up=6 held=0 err=0
+2026-12-18T18:57:45.030+08:00	I (834531) AudioAnalysis: Estimated direction: 70.00
+2026-12-18T18:57:45.030+08:00	I (834531) EchoBase: Set echo base angle: 70
+2026-12-18T18:57:45.030+08:00	Output: AA 55 00 03 01 00 46 47
+2026-12-18T18:57:45.040+08:00	I (834541) TouchProbe: pad=7 raw=14057 down=2 up=2 held=0 err=0
+2026-12-18T18:57:45.043+08:00	I (834541) TouchProbe: pad=6 raw=15197 down=6 up=6 held=0 err=0
+2026-12-18T18:57:45.111+08:00	E (834611) esp-tls: [sock=55] select() timeout
+2026-12-18T18:57:45.117+08:00	E (834611) esp-tls: Failed to open new connection
+2026-12-18T18:57:45.117+08:00	E (834611) transport_base: Failed to open a new connection
+2026-12-18T18:57:45.120+08:00	E (834611) HTTP_CLIENT: Connection failed, sock < 0
+2026-12-18T18:57:45.541+08:00	I (835041) TouchProbe: pad=7 raw=14064 down=2 up=2 held=0 err=0
+2026-12-18T18:57:45.541+08:00	I (835041) TouchProbe: pad=6 raw=15193 down=6 up=6 held=0 err=0
+2026-12-18T18:57:46.012+08:00	I (835471) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":83,"uptime_ms":835281,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"157efefc9cc8e65b1564c408beee4d4fca2e2733172eed6c04bb1b70672ff137"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+2026-12-18T18:57:46.040+08:00	I (835541) TouchProbe: pad=7 raw=14062 down=2 up=2 held=0 err=0
+2026-12-18T18:57:46.040+08:00	I (835541) TouchProbe: pad=6 raw=15205 down=6 up=6 held=0 err=0
+2026-12-18T18:57:46.210+08:00	I (835681) DeskBotSession: {"schema":"deskbot.studio_session/v1","message_type":"session","request_id":"rq-c4c85362880439154f330a1c-1","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":155,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","state":"ready","reason":"session_opened","at_ms":835496,"lease_ms":30000,"controls_available":false}
+2026-12-18T18:57:46.444+08:00	I (835941) DisplayLab: memory req=rq-c4c85362880439154f330a1c-2 internal_free=30055 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:57:46.525+08:00	I (835941) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-2","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":156,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":835752,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:57:46.540+08:00	I (836041) TouchProbe: pad=7 raw=14077 down=2 up=2 held=0 err=0
+2026-12-18T18:57:46.540+08:00	I (836041) TouchProbe: pad=6 raw=15209 down=6 up=6 held=0 err=0
+2026-12-18T18:57:46.764+08:00	I (836191) AudioAnalysis: Estimated direction: 85.00
+2026-12-18T18:57:46.764+08:00	I (836191) EchoBase: Set echo base angle: 85
+2026-12-18T18:57:46.764+08:00	Output: AA 55 00 03 01 00 55 56
+2026-12-18T18:57:46.764+08:00	I (836261) EmoteDisplay: SetEmotion: idle
+2026-12-18T18:57:46.799+08:00	I (836261) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":1,"request_id":"expression-ca83e9c45c38941d5de8495c1c4a6f91","request_sequence":1,"status":"accepted","reason":"queued_for_owner","source":"device","correlated":true,"original_status":null,"at_ms":836076}
+2026-12-18T18:57:46.840+08:00	I (836301) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":2,"request_id":"expression-ca83e9c45c38941d5de8495c1c4a6f91","request_sequence":1,"status":"dispatched","reason":"submitted_to_display","source":"device","correlated":true,"original_status":null,"at_ms":836111}
+2026-12-18T18:57:47.039+08:00	I (836541) TouchProbe: pad=7 raw=14047 down=2 up=2 held=0 err=0
+2026-12-18T18:57:47.039+08:00	I (836541) TouchProbe: pad=6 raw=15195 down=6 up=6 held=0 err=0
+2026-12-18T18:57:47.537+08:00	I (837041) TouchProbe: pad=7 raw=14057 down=2 up=2 held=0 err=0
+2026-12-18T18:57:47.541+08:00	I (837041) TouchProbe: pad=6 raw=15192 down=6 up=6 held=0 err=0
+2026-12-18T18:57:47.790+08:00	I (837231) FaceFrame: frame=16355 mode=idle cadence_us=82618 raster_us=24677 queue_us=20586 promote_us=3 damage_us=154 compose_us=4303 gfx_us=38895 submit_us=5560 wait_us=28678 tiles=4/4 stack_free_bytes=3276 ready_after_previous_us=22982 ready_to_promote_us=20586 promoted_to_damage_us=154 ready_to_draw_us=21647 draw_to_finished_us=37989 draw_queue_us=907 gfx_ready_to_loop_us=20539 gfx_lock_wait_us=5 gfx_lock_to_timer_us=4 gfx_timer_to_tick_us=27 gfx_tick_to_promote_us=11 gfx_wait=delay/1/9893 gfx_lcd_to_report_us=-1 gfx_report_us=9 gfx_report_to_wait_us=6 gfx_return_to_loop_us=3 promote_pass=67653 draw_pass=67653 promote_should_render=yes promote_to_render_us=342 render_to_draw_us=719 worker_start_after_previous_us=-1832 worker_wake_late_us=42 worker_prepare_us=125
+2026-12-18T18:57:47.793+08:00	I (837281) AudioAnalysis: Estimated direction: 100.00
+2026-12-18T18:57:47.798+08:00	I (837291) EchoBase: Set echo base angle: 100
+2026-12-18T18:57:47.803+08:00	Output: AA 55 00 03 01 00 64 65
+2026-12-18T18:57:47.803+08:00	Handle: cmd=01, 00 64
+2026-12-18T18:57:47.807+08:00	I (837301) BaseControl: Unknown command: 0x01
+2026-12-18T18:57:47.814+08:00	I (837261) SystemInfo: free sram: 31687 minimal sram: 17776
+2026-12-18T18:57:48.039+08:00	I (837541) TouchProbe: pad=7 raw=14062 down=2 up=2 held=0 err=0
+2026-12-18T18:57:48.039+08:00	I (837541) TouchProbe: pad=6 raw=15195 down=6 up=6 held=0 err=0
+2026-12-18T18:57:48.544+08:00	I (838041) TouchProbe: pad=7 raw=14046 down=2 up=2 held=0 err=0
+2026-12-18T18:57:48.544+08:00	I (838041) TouchProbe: pad=6 raw=15195 down=6 up=6 held=0 err=0
+2026-12-18T18:57:48.680+08:00	I (838161) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=113/44083/45000/63725/63725 advance=113/165/277/277/277 compose=57/3792/4000/6000/27080 gfx=57/18098/20000/39731/39731 submit=57/4965/6000/8000/28069 wait=57/8837/6000/30000/31590 lcd_interval=57/93485/60000/985568/985568 lcd_px=1743333/1743333 lcd_tiles=202/202 skipped_tiles=0 incomplete=0
+2026-12-18T18:57:48.700+08:00	I (838181) FacePipeline: mode=idle n/mean/p50/p95/max_us raster=113/10567/6000/30000/30957 ready_queue=113/12423/15000/25000/28334 active_lcd_interval=51/47586/55000/75000/82618 quiet=59 frame_ids=16266/16378 stack_free_bytes=3276/4520
+2026-12-18T18:57:49.039+08:00	I (838541) TouchProbe: pad=7 raw=14070 down=2 up=2 held=0 err=0
+2026-12-18T18:57:49.039+08:00	I (838541) TouchProbe: pad=6 raw=15209 down=6 up=6 held=0 err=0
+2026-12-18T18:57:49.540+08:00	I (839041) TouchProbe: pad=7 raw=14063 down=2 up=2 held=0 err=0
+2026-12-18T18:57:49.540+08:00	I (839041) TouchProbe: pad=6 raw=15209 down=6 up=6 held=0 err=0
+2026-12-18T18:57:50.039+08:00	I (839541) TouchProbe: pad=7 raw=14048 down=2 up=2 held=0 err=0
+2026-12-18T18:57:50.039+08:00	I (839541) TouchProbe: pad=6 raw=15196 down=6 up=6 held=0 err=0
+2026-12-18T18:57:50.543+08:00	I (840041) TouchProbe: pad=7 raw=14053 down=2 up=2 held=0 err=0
+2026-12-18T18:57:50.547+08:00	I (840041) TouchProbe: pad=6 raw=15200 down=6 up=6 held=0 err=0
+2026-12-18T18:57:51.042+08:00	I (840541) TouchProbe: pad=7 raw=14055 down=2 up=2 held=0 err=0
+2026-12-18T18:57:51.042+08:00	I (840541) TouchProbe: pad=6 raw=15204 down=6 up=6 held=0 err=0
+2026-12-18T18:57:51.541+08:00	I (841041) TouchProbe: pad=7 raw=14069 down=2 up=2 held=0 err=0
+2026-12-18T18:57:51.544+08:00	I (841041) TouchProbe: pad=6 raw=15182 down=6 up=6 held=0 err=0
+2026-12-18T18:57:51.829+08:00	I (841271) FaceFrame: frame=16448 mode=idle cadence_us=82099 raster_us=35244 queue_us=12889 promote_us=4 damage_us=140 compose_us=4483 gfx_us=33233 submit_us=23918 wait_us=4776 tiles=4/4 stack_free_bytes=3276 ready_after_previous_us=35694 ready_to_promote_us=12889 promoted_to_damage_us=140 ready_to_draw_us=13921 draw_to_finished_us=32484 draw_queue_us=892 gfx_ready_to_loop_us=12842 gfx_lock_wait_us=8 gfx_lock_to_timer_us=5 gfx_timer_to_tick_us=22 gfx_tick_to_promote_us=12 gfx_wait=delay/1/9908 gfx_lcd_to_report_us=-1 gfx_report_us=5 gfx_report_to_wait_us=4 gfx_return_to_loop_us=5 promote_pass=67966 draw_pass=67966 promote_should_render=yes promote_to_render_us=321 render_to_draw_us=711 worker_start_after_previous_us=279 worker_wake_late_us=43 worker_prepare_us=157
+2026-12-18T18:57:52.039+08:00	I (841541) TouchProbe: pad=7 raw=14060 down=2 up=2 held=0 err=0
+2026-12-18T18:57:52.039+08:00	I (841541) TouchProbe: pad=6 raw=15201 down=6 up=6 held=0 err=0
+2026-12-18T18:57:52.538+08:00	I (842041) TouchProbe: pad=7 raw=14064 down=2 up=2 held=0 err=0
+2026-12-18T18:57:52.541+08:00	I (842041) TouchProbe: pad=6 raw=15198 down=6 up=6 held=0 err=0
+2026-12-18T18:57:53.040+08:00	I (842541) TouchProbe: pad=7 raw=14067 down=2 up=2 held=0 err=0
+2026-12-18T18:57:53.040+08:00	I (842541) TouchProbe: pad=6 raw=15198 down=6 up=6 held=0 err=0
+2026-12-18T18:57:53.544+08:00	I (843041) TouchProbe: pad=7 raw=14071 down=2 up=2 held=0 err=0
+2026-12-18T18:57:53.544+08:00	I (843041) TouchProbe: pad=6 raw=15201 down=6 up=6 held=0 err=0
+2026-12-18T18:57:53.680+08:00	I (843161) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=113/44223/45000/60000/64057 advance=113/172/315/315/315 compose=60/3693/4000/6000/26635 gfx=60/15993/15000/38489/38489 submit=60/5602/6000/8000/28948 wait=60/6868/6000/30000/30067 lcd_interval=60/83249/55000/882863/882863 lcd_px=1839409/1839409 lcd_tiles=209/209 skipped_tiles=0 incomplete=0
+2026-12-18T18:57:53.699+08:00	I (843181) FacePipeline: mode=idle n/mean/p50/p95/max_us raster=113/11143/10000/30000/35244 ready_queue=113/12207/15000/30000/37957 active_lcd_interval=55/44953/50000/70000/82099 quiet=57 frame_ids=16379/16491 stack_free_bytes=3276/4520
+2026-12-18T18:57:53.802+08:00	I (843301) AudioAnalysis: Estimated direction: 82.50
+2026-12-18T18:57:53.802+08:00	I (843301) EchoBase: Set echo base angle: 82
+2026-12-18T18:57:53.802+08:00	Output: AA 55 00 03 01 00 52 53
+2026-12-18T18:57:54.043+08:00	I (843541) TouchProbe: pad=7 raw=14063 down=2 up=2 held=0 err=0
+2026-12-18T18:57:54.045+08:00	I (843541) TouchProbe: pad=6 raw=15196 down=6 up=6 held=0 err=0
+2026-12-18T18:57:54.539+08:00	I (844041) TouchProbe: pad=7 raw=14073 down=2 up=2 held=0 err=0
+2026-12-18T18:57:54.539+08:00	I (844041) TouchProbe: pad=6 raw=15190 down=6 up=6 held=0 err=0
+2026-12-18T18:57:54.984+08:00	I (844481) DisplayLab: memory req=rq-c4c85362880439154f330a1c-4 internal_free=31331 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:57:55.096+08:00	I (844481) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-4","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":157,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":844291,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:57:55.099+08:00	I (844541) TouchProbe: pad=7 raw=14045 down=2 up=2 held=0 err=0
+2026-12-18T18:57:55.099+08:00	I (844591) TouchProbe: pad=6 raw=15195 down=6 up=6 held=0 err=0
+2026-12-18T18:57:55.324+08:00	I (844791) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":3,"request_id":"expression-4eb8a7dc1d59c243824116c1d910c13e","request_sequence":2,"status":"accepted","reason":"queued_for_owner","source":"device","correlated":true,"original_status":null,"at_ms":844605}
+2026-12-18T18:57:55.327+08:00	I (844791) EmoteDisplay: SetEmotion: happy
+2026-12-18T18:57:55.333+08:00	I (844821) EchoBase: Set echo base action: 0
+2026-12-18T18:57:55.337+08:00	Output: AA 55 00 03 02 00 00 02
+2026-12-18T18:57:55.375+08:00	I (844831) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":4,"request_id":"expression-4eb8a7dc1d59c243824116c1d910c13e","request_sequence":2,"status":"dispatched","reason":"submitted_to_display","source":"device","correlated":true,"original_status":null,"at_ms":844647}
+2026-12-18T18:57:55.591+08:00	I (845091) TouchProbe: pad=7 raw=14052 down=2 up=2 held=0 err=0
+2026-12-18T18:57:55.591+08:00	I (845091) TouchProbe: pad=6 raw=15198 down=6 up=6 held=0 err=0
+2026-12-18T18:57:56.072+08:00	I (845511) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":84,"uptime_ms":845321,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"157efefc9cc8e65b1564c408beee4d4fca2e2733172eed6c04bb1b70672ff137"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+2026-12-18T18:57:56.100+08:00	I (845601) TouchProbe: pad=7 raw=14042 down=2 up=2 held=0 err=0
+2026-12-18T18:57:56.100+08:00	I (845601) TouchProbe: pad=6 raw=15163 down=6 up=6 held=0 err=0
+2026-12-18T18:57:56.313+08:00	I (845801) AudioAnalysis: Estimated direction: 100.00
+2026-12-18T18:57:56.313+08:00	I (845801) EchoBase: Set echo base angle: 100
+2026-12-18T18:57:56.313+08:00	Output: AA 55 00 03 01 00 64 65
+2026-12-18T18:57:56.601+08:00	I (846101) TouchProbe: pad=7 raw=14075 down=2 up=2 held=0 err=0
+2026-12-18T18:57:56.601+08:00	I (846101) TouchProbe: pad=6 raw=15198 down=6 up=6 held=0 err=0
+2026-12-18T18:57:57.099+08:00	I (846601) TouchProbe: pad=7 raw=14061 down=2 up=2 held=0 err=0
+2026-12-18T18:57:57.099+08:00	I (846601) TouchProbe: pad=6 raw=15193 down=6 up=6 held=0 err=0
+2026-12-18T18:57:57.601+08:00	I (847101) TouchProbe: pad=7 raw=14067 down=2 up=2 held=0 err=0
+2026-12-18T18:57:57.601+08:00	I (847101) TouchProbe: pad=6 raw=15187 down=6 up=6 held=0 err=0
+2026-12-18T18:57:57.737+08:00	I (847231) SystemInfo: free sram: 35495 minimal sram: 17776
+2026-12-18T18:57:58.127+08:00	I (847621) TouchProbe: pad=7 raw=14049 down=2 up=2 held=0 err=0
+2026-12-18T18:57:58.127+08:00	I (847621) TouchProbe: pad=6 raw=15151 down=6 up=6 held=0 err=0
+2026-12-18T18:57:58.620+08:00	I (848121) TouchProbe: pad=7 raw=14052 down=2 up=2 held=0 err=0
+2026-12-18T18:57:58.620+08:00	I (848121) TouchProbe: pad=6 raw=15198 down=6 up=6 held=0 err=0
+2026-12-18T18:57:58.723+08:00	I (848201) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=94/45581/50000/65000/75191 advance=94/167/255/255/255 compose=65/4021/4000/8000/30738 gfx=65/20470/20000/40000/59112 submit=65/6892/6000/30000/43435 wait=65/9586/8000/30000/32500 lcd_interval=65/58584/55000/80000/587669 lcd_px=2329487/2329487 lcd_tiles=246/246 skipped_tiles=0 incomplete=0
+2026-12-18T18:57:58.744+08:00	I (848221) FacePipeline: mode=idle n/mean/p50/p95/max_us raster=94/14333/20000/30000/37733 ready_queue=94/14269/15000/30000/37732 active_lcd_interval=62/45560/55000/70000/78698 quiet=33 frame_ids=16492/16597 stack_free_bytes=3276/4520
+2026-12-18T18:57:58.769+08:00	I (848241) FaceTiming: mode=transition n/mean/p50/p95/max_us tick=12/63767/65000/98594/98594 advance=12/196/235/235/235 compose=11/20506/20000/42663/42663 gfx=11/41231/40000/61310/61310 submit=11/20121/20285/20285/20285 wait=11/7228/8000/10155/10155 lcd_interval=11/112885/65000/455756/455756 lcd_px=1425600/1425600 lcd_tiles=66/66 skipped_tiles=0 incomplete=0
+2026-12-18T18:57:58.792+08:00	I (848271) FacePipeline: mode=transition n/mean/p50/p95/max_us raster=12/28824/30000/40128/40128 ready_queue=12/22640/20000/52571/52571 active_lcd_interval=9/65100/65000/75930/75930 quiet=1 frame_ids=16530/16587 stack_free_bytes=3276/4520
+2026-12-18T18:57:59.122+08:00	I (848621) TouchProbe: pad=7 raw=14058 down=2 up=2 held=0 err=0
+2026-12-18T18:57:59.122+08:00	I (848621) TouchProbe: pad=6 raw=15195 down=6 up=6 held=0 err=0
+2026-12-18T18:57:59.639+08:00	I (849141) TouchProbe: pad=7 raw=14043 down=2 up=2 held=0 err=0
+2026-12-18T18:57:59.639+08:00	I (849141) TouchProbe: pad=6 raw=15177 down=6 up=6 held=0 err=0
+2026-12-18T18:58:00.143+08:00	I (849641) TouchProbe: pad=7 raw=14059 down=2 up=2 held=0 err=0
+2026-12-18T18:58:00.146+08:00	I (849641) TouchProbe: pad=6 raw=15195 down=6 up=6 held=0 err=0
+2026-12-18T18:58:00.643+08:00	I (850141) TouchProbe: pad=7 raw=14057 down=2 up=2 held=0 err=0
+2026-12-18T18:58:00.647+08:00	I (850141) TouchProbe: pad=6 raw=15202 down=6 up=6 held=0 err=0
+2026-12-18T18:58:01.138+08:00	I (850641) TouchProbe: pad=7 raw=14058 down=2 up=2 held=0 err=0
+2026-12-18T18:58:01.141+08:00	I (850641) TouchProbe: pad=6 raw=15196 down=6 up=6 held=0 err=0
+2026-12-18T18:58:01.641+08:00	I (851141) TouchProbe: pad=7 raw=14057 down=2 up=2 held=0 err=0
+2026-12-18T18:58:01.641+08:00	I (851141) TouchProbe: pad=6 raw=15191 down=6 up=6 held=0 err=0
+2026-12-18T18:58:02.139+08:00	I (851641) TouchProbe: pad=7 raw=14059 down=2 up=2 held=0 err=0
+2026-12-18T18:58:02.139+08:00	I (851641) TouchProbe: pad=6 raw=15202 down=6 up=6 held=0 err=0
+2026-12-18T18:58:02.638+08:00	I (852141) TouchProbe: pad=7 raw=14064 down=2 up=2 held=0 err=0
+2026-12-18T18:58:02.641+08:00	I (852141) TouchProbe: pad=6 raw=15207 down=6 up=6 held=0 err=0
+2026-12-18T18:58:03.146+08:00	I (852641) TouchProbe: pad=7 raw=14052 down=2 up=2 held=0 err=0
+2026-12-18T18:58:03.146+08:00	I (852641) TouchProbe: pad=6 raw=15201 down=6 up=6 held=0 err=0
+2026-12-18T18:58:03.529+08:00	I (853021) DisplayLab: memory req=rq-c4c85362880439154f330a1c-6 internal_free=31879 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:03.613+08:00	I (853031) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-6","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":158,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":852836,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:03.644+08:00	I (853141) TouchProbe: pad=7 raw=14056 down=2 up=2 held=0 err=0
+2026-12-18T18:58:03.644+08:00	I (853141) TouchProbe: pad=6 raw=15200 down=6 up=6 held=0 err=0
+2026-12-18T18:58:03.835+08:00	I (853201) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=109/45690/45000/65000/74972 advance=109/166/307/307/307 compose=65/3970/4000/6000/26610 gfx=65/16452/20000/39722/39722 submit=65/4397/6000/6660/6660 wait=65/8198/6000/30000/31737 lcd_interval=65/76619/60000/697727/697727 lcd_px=1895364/1895364 lcd_tiles=222/222 skipped_tiles=0 incomplete=0
+2026-12-18T18:58:03.835+08:00	I (853231) FacePipeline: mode=idle n/mean/p50/p95/max_us raster=109/11678/10000/27537/27537 ready_queue=109/13875/15000/25000/38228 active_lcd_interval=60/48921/55000/70000/79379 quiet=47 frame_ids=16598/16706 stack_free_bytes=3276/4520
+2026-12-18T18:58:03.839+08:00	I (853331) EmoteDisplay: SetEmotion: surprised
+2026-12-18T18:58:03.839+08:00	I (853331) EchoBase: Set echo base action: 2
+2026-12-18T18:58:03.840+08:00	Output: AA 55 00 03 02 00 02 04
+2026-12-18T18:58:03.878+08:00	I (853331) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":5,"request_id":"expression-c66fbfa89be554ebaa9e63741ff0c32f","request_sequence":3,"status":"accepted","reason":"queued_for_owner","source":"device","correlated":true,"original_status":null,"at_ms":853147}
+2026-12-18T18:58:03.919+08:00	I (853371) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":6,"request_id":"expression-c66fbfa89be554ebaa9e63741ff0c32f","request_sequence":3,"status":"dispatched","reason":"submitted_to_display","source":"device","correlated":true,"original_status":null,"at_ms":853189}
+2026-12-18T18:58:04.155+08:00	I (853641) TouchProbe: pad=7 raw=14055 down=2 up=2 held=0 err=0
+2026-12-18T18:58:04.155+08:00	I (853641) TouchProbe: pad=6 raw=15180 down=6 up=6 held=0 err=0
+2026-12-18T18:58:04.159+08:00	I (853651) DisplayLab: memory req=rq-c4c85362880439154f330a1c-7 internal_free=29667 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:04.315+08:00	I (853651) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-7","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":159,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":853461,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:04.431+08:00	I (853841) FaceFrame: frame=16716 mode=transition cadence_us=88503 raster_us=52394 queue_us=2498 promote_us=3 damage_us=54 compose_us=15055 gfx_us=59679 submit_us=42440 wait_us=9071 tiles=6/6 stack_free_bytes=3276 ready_after_previous_us=26130 ready_to_promote_us=2498 promoted_to_damage_us=54 ready_to_draw_us=4001 draw_to_finished_us=58372 draw_queue_us=1449 gfx_ready_to_loop_us=2429 gfx_lock_wait_us=9 gfx_lock_to_timer_us=8 gfx_timer_to_tick_us=37 gfx_tick_to_promote_us=15 gfx_wait=delay/1/3725 gfx_lcd_to_report_us=-1 gfx_report_us=3 gfx_report_to_wait_us=3 gfx_return_to_loop_us=8 promote_pass=68857 draw_pass=68857 promote_should_render=yes promote_to_render_us=247 render_to_draw_us=1256 worker_start_after_previous_us=-26510 worker_wake_late_us=10322 worker_prepare_us=233
+2026-12-18T18:58:04.642+08:00	I (854141) TouchProbe: pad=7 raw=14048 down=2 up=2 held=0 err=0
+2026-12-18T18:58:04.642+08:00	I (854141) TouchProbe: pad=6 raw=15188 down=6 up=6 held=0 err=0
+2026-12-18T18:58:05.140+08:00	I (854641) TouchProbe: pad=7 raw=14043 down=2 up=2 held=0 err=0
+2026-12-18T18:58:05.144+08:00	I (854641) TouchProbe: pad=6 raw=15164 down=6 up=6 held=0 err=0
+2026-12-18T18:58:05.373+08:00	I (854871) DisplayLab: memory req=rq-c4c85362880439154f330a1c-8 internal_free=32215 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:05.455+08:00	I (854871) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-8","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":160,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":854681,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:05.643+08:00	I (855141) TouchProbe: pad=7 raw=14058 down=2 up=2 held=0 err=0
+2026-12-18T18:58:05.649+08:00	I (855141) TouchProbe: pad=6 raw=15199 down=6 up=6 held=0 err=0
+2026-12-18T18:58:06.147+08:00	I (855581) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":85,"uptime_ms":855391,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"157efefc9cc8e65b1564c408beee4d4fca2e2733172eed6c04bb1b70672ff137"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+2026-12-18T18:58:06.151+08:00	I (855641) TouchProbe: pad=7 raw=14048 down=2 up=2 held=0 err=0
+2026-12-18T18:58:06.154+08:00	I (855641) TouchProbe: pad=6 raw=15172 down=6 up=6 held=0 err=0
+2026-12-18T18:58:06.493+08:00	I (855991) DisplayLab: memory req=rq-c4c85362880439154f330a1c-9 internal_free=30175 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:06.574+08:00	I (855991) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-9","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":161,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":855801,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:06.650+08:00	I (856151) TouchProbe: pad=7 raw=14058 down=2 up=2 held=0 err=0
+2026-12-18T18:58:06.650+08:00	I (856151) TouchProbe: pad=6 raw=15204 down=6 up=6 held=0 err=0
+2026-12-18T18:58:07.149+08:00	I (856651) TouchProbe: pad=7 raw=14057 down=2 up=2 held=0 err=0
+2026-12-18T18:58:07.151+08:00	I (856651) TouchProbe: pad=6 raw=15198 down=6 up=6 held=0 err=0
+2026-12-18T18:58:07.651+08:00	I (857151) DisplayLab: memory req=rq-c4c85362880439154f330a1c-10 internal_free=30879 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:07.733+08:00	I (857151) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-10","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":162,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":856949,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:07.739+08:00	I (857151) TouchProbe: pad=7 raw=14049 down=2 up=2 held=0 err=0
+2026-12-18T18:58:07.742+08:00	I (857231) SystemInfo: free sram: 31135 minimal sram: 17776
+2026-12-18T18:58:07.748+08:00	I (857231) TouchProbe: pad=6 raw=15188 down=6 up=6 held=0 err=0
+2026-12-18T18:58:08.234+08:00	I (857731) EmoteDisplay: SetEmotion: thinking
+2026-12-18T18:58:08.235+08:00	I (857731) EchoBase: Set echo base action: 0
+2026-12-18T18:58:08.235+08:00	Output: AA 55 00 03 02 00 00 02
+2026-12-18T18:58:08.277+08:00	I (857731) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":7,"request_id":"expression-021f25e170a5818a98bb22c31430835f","request_sequence":4,"status":"accepted","reason":"queued_for_owner","source":"device","correlated":true,"original_status":null,"at_ms":857546}
+2026-12-18T18:58:08.277+08:00	Handle: cmd=02, 00 00
+2026-12-18T18:58:08.284+08:00	I (857771) BaseControl: Action response, data_len=2
+2026-12-18T18:58:08.326+08:00	I (857771) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":8,"request_id":"expression-021f25e170a5818a98bb22c31430835f","request_sequence":4,"status":"dispatched","reason":"submitted_to_display","source":"device","correlated":true,"original_status":null,"at_ms":857590}
+2026-12-18T18:58:08.328+08:00	I (857781) BaseControl: Unknown action event: 0
+2026-12-18T18:58:08.335+08:00	I (857741) TouchProbe: pad=7 raw=14070 down=2 up=2 held=0 err=0
+2026-12-18T18:58:08.341+08:00	I (857831) TouchProbe: pad=6 raw=15202 down=6 up=6 held=0 err=0
+2026-12-18T18:58:08.567+08:00	I (858061) DisplayLab: memory req=rq-c4c85362880439154f330a1c-11 internal_free=29667 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:08.709+08:00	I (858061) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-11","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":163,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":857873,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:08.750+08:00	I (858231) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=81/47195/50000/65000/74614 advance=81/174/281/281/281 compose=49/4978/4000/15000/31099 gfx=49/19504/20000/45000/59327 submit=49/7863/6000/30000/42906 wait=49/7595/6000/27772/27772 lcd_interval=49/56975/60000/80000/357113 lcd_px=2043330/2043330 lcd_tiles=211/211 skipped_tiles=0 incomplete=0
+2026-12-18T18:58:08.774+08:00	I (858251) FacePipeline: mode=idle n/mean/p50/p95/max_us raster=81/16313/25000/40000/44230 ready_queue=81/12429/15000/25000/35658 active_lcd_interval=47/49081/60000/75000/79449 quiet=33 frame_ids=16707/16807 stack_free_bytes=3276/4520
+2026-12-18T18:58:08.802+08:00	I (858271) FaceTiming: mode=transition n/mean/p50/p95/max_us tick=20/61647/65000/90000/99522 advance=20/197/234/234/234 compose=18/16991/20000/41252/41252 gfx=18/44043/40000/61084/61084 submit=18/26417/25000/47651/47651 wait=18/8077/8000/21537/21537 lcd_interval=18/125914/65000/704979/704979 lcd_px=2206400/2206400 lcd_tiles=103/103 skipped_tiles=0 incomplete=0
+2026-12-18T18:58:08.823+08:00	I (858301) FacePipeline: mode=transition n/mean/p50/p95/max_us raster=20/32750/35000/54475/54475 ready_queue=20/17297/15000/40000/51665 active_lcd_interval=15/56185/65000/88503/88503 quiet=3 frame_ids=16711/16806 stack_free_bytes=3276/4520
+2026-12-18T18:58:08.844+08:00	I (858341) TouchProbe: pad=7 raw=14065 down=2 up=2 held=0 err=0
+2026-12-18T18:58:08.844+08:00	I (858341) TouchProbe: pad=6 raw=15200 down=6 up=6 held=0 err=0
+2026-12-18T18:58:09.345+08:00	I (858841) TouchProbe: pad=7 raw=14066 down=2 up=2 held=0 err=0
+2026-12-18T18:58:09.345+08:00	I (858841) TouchProbe: pad=6 raw=15200 down=6 up=6 held=0 err=0
+2026-12-18T18:58:09.769+08:00	I (859261) DisplayLab: memory req=rq-c4c85362880439154f330a1c-12 internal_free=29015 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:09.855+08:00	I (859261) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-12","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":164,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":859073,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:09.855+08:00	I (859341) TouchProbe: pad=7 raw=14058 down=2 up=2 held=0 err=0
+2026-12-18T18:58:09.862+08:00	I (859351) TouchProbe: pad=6 raw=15201 down=6 up=6 held=0 err=0
+2026-12-18T18:58:10.366+08:00	I (859861) TouchProbe: pad=7 raw=14031 down=2 up=2 held=0 err=0
+2026-12-18T18:58:10.366+08:00	I (859861) TouchProbe: pad=6 raw=15175 down=6 up=6 held=0 err=0
+2026-12-18T18:58:10.925+08:00	I (860361) TouchProbe: pad=7 raw=14060 down=2 up=2 held=0 err=0
+2026-12-18T18:58:10.925+08:00	I (860361) TouchProbe: pad=6 raw=15199 down=6 up=6 held=0 err=0
+2026-12-18T18:58:10.926+08:00	I (860421) DisplayLab: memory req=rq-c4c85362880439154f330a1c-13 internal_free=30063 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:11.008+08:00	I (860421) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-13","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":165,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":860232,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:11.080+08:00	I (860581) AudioAnalysis: Estimated direction: 82.50
+2026-12-18T18:58:11.080+08:00	I (860581) EchoBase: Set echo base angle: 82
+2026-12-18T18:58:11.081+08:00	Output: AA 55 00 03 01 00 52 53
+2026-12-18T18:58:11.361+08:00	I (860861) TouchProbe: pad=7 raw=14052 down=2 up=2 held=0 err=0
+2026-12-18T18:58:11.361+08:00	I (860861) TouchProbe: pad=6 raw=15197 down=6 up=6 held=0 err=0
+2026-12-18T18:58:11.869+08:00	I (861361) TouchProbe: pad=7 raw=14044 down=2 up=2 held=0 err=0
+2026-12-18T18:58:11.869+08:00	I (861371) TouchProbe: pad=6 raw=15189 down=6 up=6 held=0 err=0
+2026-12-18T18:58:12.064+08:00	I (861561) DisplayLab: memory req=rq-c4c85362880439154f330a1c-14 internal_free=32247 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:12.156+08:00	I (861561) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-14","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":166,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":861361,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:12.372+08:00	I (861871) TouchProbe: pad=7 raw=14051 down=2 up=2 held=0 err=0
+2026-12-18T18:58:12.372+08:00	I (861871) TouchProbe: pad=6 raw=15185 down=6 up=6 held=0 err=0
+2026-12-18T18:58:12.552+08:00	I (862021) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":9,"request_id":"expression-b9c5afc2b8933f442d8ca5d21c27c6ae","request_sequence":5,"status":"accepted","reason":"queued_for_owner","source":"device","correlated":true,"original_status":null,"at_ms":861833}
+2026-12-18T18:58:12.566+08:00	I (862021) EmoteDisplay: SetEmotion: neutral
+2026-12-18T18:58:12.602+08:00	I (862071) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":10,"request_id":"expression-b9c5afc2b8933f442d8ca5d21c27c6ae","request_sequence":5,"status":"dispatched","reason":"submitted_to_display","source":"device","correlated":true,"original_status":null,"at_ms":861881}
+2026-12-18T18:58:12.790+08:00	I (862281) DisplayLab: memory req=rq-c4c85362880439154f330a1c-15 internal_free=29655 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:12.919+08:00	I (862291) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-15","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":167,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":862095,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:12.922+08:00	I (862371) TouchProbe: pad=7 raw=14042 down=2 up=2 held=0 err=0
+2026-12-18T18:58:12.934+08:00	I (862421) TouchProbe: pad=6 raw=15147 down=6 up=6 held=0 err=0
+2026-12-18T18:58:13.094+08:00	I (862531) FaceFrame: frame=16894 mode=transition cadence_us=82919 raster_us=30717 queue_us=11747 promote_us=2 damage_us=31 compose_us=16950 gfx_us=58959 submit_us=20213 wait_us=27099 tiles=6/6 stack_free_bytes=3276 ready_after_previous_us=12049 ready_to_promote_us=11747 promoted_to_damage_us=31 ready_to_draw_us=13109 draw_to_finished_us=57761 draw_queue_us=1331 gfx_ready_to_loop_us=11684 gfx_lock_wait_us=8 gfx_lock_to_timer_us=6 gfx_timer_to_tick_us=37 gfx_tick_to_promote_us=12 gfx_wait=delay/1/23530 gfx_lcd_to_report_us=-1 gfx_report_us=1 gfx_report_to_wait_us=4 gfx_return_to_loop_us=3 promote_pass=69425 draw_pass=69425 promote_should_render=yes promote_to_render_us=231 render_to_draw_us=1131 worker_start_after_previous_us=-18906 worker_wake_late_us=17318 worker_prepare_us=209
+2026-12-18T18:58:13.429+08:00	I (862931) TouchProbe: pad=7 raw=14059 down=2 up=2 held=0 err=0
+2026-12-18T18:58:13.429+08:00	I (862931) TouchProbe: pad=6 raw=15202 down=6 up=6 held=0 err=0
+2026-12-18T18:58:13.759+08:00	I (863241) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=97/47826/50000/65000/74231 advance=97/171/272/272/272 compose=91/4166/4000/20000/28033 gfx=91/17929/20000/40000/43461 submit=91/4877/6000/8000/25031 wait=91/8959/6000/30000/32768 lcd_interval=91/50735/55000/70000/264989 lcd_px=2817726/2817726 lcd_tiles=320/320 skipped_tiles=0 incomplete=0
+2026-12-18T18:58:13.787+08:00	I (863261) FacePipeline: mode=idle n/mean/p50/p95/max_us raster=97/19216/25000/30000/39799 ready_queue=97/13831/15000/30000/37185 active_lcd_interval=89/47662/55000/70000/73160 quiet=8 frame_ids=16808/16910 stack_free_bytes=3276/4520
+2026-12-18T18:58:13.793+08:00	I (863281) AudioAnalysis: Estimated direction: 97.50
+2026-12-18T18:58:13.796+08:00	I (863291) EchoBase: Set echo base angle: 97
+2026-12-18T18:58:13.826+08:00	I (863291) FaceTiming: mode=transition n/mean/p50/p95/max_us tick=6/59145/65000/74083/74083 advance=6/202/231/231/231 compose=5/15843/16950/16950/16950 gfx=5/41717/40000/58959/58959 submit=5/20495/22000/22000/22000 wait=5/11775/10000/27099/27099 lcd_interval=5/75087/75000/97212/97212 lcd_px=648000/648000 lcd_tiles=30/30 skipped_tiles=0 incomplete=0
+2026-12-18T18:58:13.830+08:00	Output: AA 55 00 03 01 00 61 62
+2026-12-18T18:58:13.863+08:00	I (863321) FacePipeline: mode=transition n/mean/p50/p95/max_us raster=6/29352/30000/38626/38626 ready_queue=6/18826/20000/31001/31001 active_lcd_interval=4/69556/65000/82919/82919 quiet=1 frame_ids=16889/16894 stack_free_bytes=3276/4520
+2026-12-18T18:58:14.014+08:00	I (863411) FaceFrame: frame=16913 mode=idle cadence_us=101887 raster_us=44451 queue_us=24044 promote_us=6 damage_us=139 compose_us=4565 gfx_us=14350 submit_us=5704 wait_us=4703 tiles=4/4 stack_free_bytes=3276 ready_after_previous_us=63200 ready_to_promote_us=24044 promoted_to_damage_us=139 ready_to_draw_us=24943 draw_to_finished_us=13744 draw_queue_us=760 gfx_ready_to_loop_us=23959 gfx_lock_wait_us=10 gfx_lock_to_timer_us=8 gfx_timer_to_tick_us=49 gfx_tick_to_promote_us=18 gfx_wait=delay/1/23483 gfx_lcd_to_report_us=-1 gfx_report_us=7 gfx_report_to_wait_us=5 gfx_return_to_loop_us=5 promote_pass=69489 draw_pass=69489 promote_should_render=yes promote_to_render_us=323 render_to_draw_us=576 worker_start_after_previous_us=18511 worker_wake_late_us=33294 worker_prepare_us=221
+2026-12-18T18:58:14.014+08:00	I (863431) TouchProbe: pad=7 raw=14055 down=2 up=2 held=0 err=0
+2026-12-18T18:58:14.015+08:00	I (863481) TouchProbe: pad=6 raw=15182 down=6 up=6 held=0 err=0
+2026-12-18T18:58:14.016+08:00	I (863511) DisplayLab: memory req=rq-c4c85362880439154f330a1c-16 internal_free=35511 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:14.099+08:00	I (863511) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-16","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":168,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":863321,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:14.483+08:00	I (863981) TouchProbe: pad=7 raw=14046 down=2 up=2 held=0 err=0
+2026-12-18T18:58:14.483+08:00	I (863981) TouchProbe: pad=6 raw=15179 down=6 up=6 held=0 err=0
+2026-12-18T18:58:14.847+08:00	I (864341) EmoteDisplay: SetEmotion: happy
+2026-12-18T18:58:14.847+08:00	I (864341) EchoBase: Set echo base action: 0
+2026-12-18T18:58:14.847+08:00	Output: AA 55 00 03 02 00 00 02
+2026-12-18T18:58:14.887+08:00	I (864341) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":11,"request_id":"expression-c9d4982ea8dcc96c2ebe5aa4698b9bd9","request_sequence":6,"status":"accepted","reason":"queued_for_owner","source":"device","correlated":true,"original_status":null,"at_ms":864157}
+2026-12-18T18:58:14.960+08:00	I (864381) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":12,"request_id":"expression-c9d4982ea8dcc96c2ebe5aa4698b9bd9","request_sequence":6,"status":"dispatched","reason":"submitted_to_display","source":"device","correlated":true,"original_status":null,"at_ms":864198}
+2026-12-18T18:58:14.984+08:00	I (864481) TouchProbe: pad=7 raw=14069 down=2 up=2 held=0 err=0
+2026-12-18T18:58:14.984+08:00	I (864481) TouchProbe: pad=6 raw=15198 down=6 up=6 held=0 err=0
+2026-12-18T18:58:15.106+08:00	I (864601) DisplayLab: memory req=rq-c4c85362880439154f330a1c-17 internal_free=29651 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:15.230+08:00	I (864601) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-17","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":169,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":864411,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:15.453+08:00	I (864931) EmoteDisplay: SetEmotion: surprised
+2026-12-18T18:58:15.454+08:00	I (864931) EchoBase: Set echo base action: 2
+2026-12-18T18:58:15.454+08:00	Output: AA 55 00 03 02 00 02 04
+2026-12-18T18:58:15.470+08:00	I (864931) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":13,"request_id":"expression-3adedbe37df0bacab10c386bd0a742db","request_sequence":7,"status":"accepted","reason":"queued_for_owner","source":"device","correlated":true,"original_status":null,"at_ms":864740}
+2026-12-18T18:58:15.514+08:00	I (864971) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":14,"request_id":"expression-3adedbe37df0bacab10c386bd0a742db","request_sequence":7,"status":"dispatched","reason":"submitted_to_display","source":"device","correlated":true,"original_status":null,"at_ms":864783}
+2026-12-18T18:58:15.526+08:00	I (864981) TouchProbe: pad=7 raw=14057 down=2 up=2 held=0 err=0
+2026-12-18T18:58:15.526+08:00	I (865021) TouchProbe: pad=6 raw=15196 down=6 up=6 held=0 err=0
+2026-12-18T18:58:15.763+08:00	I (865261) AudioAnalysis: Estimated direction: 82.50
+2026-12-18T18:58:15.763+08:00	I (865261) EchoBase: Set echo base angle: 82
+2026-12-18T18:58:15.764+08:00	Output: AA 55 00 03 01 00 52 53
+2026-12-18T18:58:15.779+08:00	W (865271) EchoBase: Checksum error: expected 01, got 11
+2026-12-18T18:58:15.780+08:00	W (865281) EchoBase: Failed to parse frame
+2026-12-18T18:58:15.927+08:00	I (865331) FaceFrame: frame=16951 mode=transition cadence_us=82086 raster_us=51641 queue_us=1126 promote_us=7 damage_us=43 compose_us=15131 gfx_us=55426 submit_us=39176 wait_us=8003 tiles=6/6 stack_free_bytes=3276 ready_after_previous_us=25394 ready_to_promote_us=1126 promoted_to_damage_us=43 ready_to_draw_us=2490 draw_to_finished_us=54202 draw_queue_us=1321 gfx_ready_to_loop_us=1022 gfx_lock_wait_us=14 gfx_lock_to_timer_us=8 gfx_timer_to_tick_us=60 gfx_tick_to_promote_us=22 gfx_wait=delay/1/26107 gfx_lcd_to_report_us=-1 gfx_report_us=2 gfx_report_to_wait_us=2 gfx_return_to_loop_us=6 promote_pass=69600 draw_pass=69600 promote_should_render=yes promote_to_render_us=188 render_to_draw_us=1176 worker_start_after_previous_us=-26501 worker_wake_late_us=11012 worker_prepare_us=226
+2026-12-18T18:58:16.017+08:00	I (865431) FaceFrame: frame=16952 mode=transition cadence_us=80189 raster_us=53384 queue_us=11472 promote_us=4 damage_us=37 compose_us=13875 gfx_us=53530 submit_us=38906 wait_us=6278 tiles=6/6 stack_free_bytes=3276 ready_after_previous_us=15027 ready_to_promote_us=11472 promoted_to_damage_us=37 ready_to_draw_us=13489 draw_to_finished_us=51673 draw_queue_us=1980 gfx_ready_to_loop_us=11421 gfx_lock_wait_us=5 gfx_lock_to_timer_us=3 gfx_timer_to_tick_us=33 gfx_tick_to_promote_us=10 gfx_wait=delay/1/9914 gfx_lcd_to_report_us=-1 gfx_report_us=6 gfx_report_to_wait_us=6 gfx_return_to_loop_us=1 promote_pass=69604 draw_pass=69604 promote_should_render=yes promote_to_render_us=237 render_to_draw_us=1780 worker_start_after_previous_us=-38590 worker_wake_late_us=16976 worker_prepare_us=218
+2026-12-18T18:58:16.042+08:00	I (865541) TouchProbe: pad=7 raw=14040 down=2 up=2 held=0 err=0
+2026-12-18T18:58:16.046+08:00	I (865541) TouchProbe: pad=6 raw=15196 down=6 up=6 held=0 err=0
+2026-12-18T18:58:16.192+08:00	I (865641) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":86,"uptime_ms":865460,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"157efefc9cc8e65b1564c408beee4d4fca2e2733172eed6c04bb1b70672ff137"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+2026-12-18T18:58:16.542+08:00	I (866041) TouchProbe: pad=7 raw=14053 down=2 up=2 held=0 err=0
+2026-12-18T18:58:16.542+08:00	I (866041) TouchProbe: pad=6 raw=15196 down=6 up=6 held=0 err=0
+2026-12-18T18:58:17.039+08:00	I (866541) TouchProbe: pad=7 raw=14057 down=2 up=2 held=0 err=0
+2026-12-18T18:58:17.042+08:00	I (866541) TouchProbe: pad=6 raw=15196 down=6 up=6 held=0 err=0
+2026-12-18T18:58:17.083+08:00	I (866581) AudioAnalysis: Estimated direction: 62.50
+2026-12-18T18:58:17.084+08:00	I (866581) EchoBase: Set echo base angle: 62
+2026-12-18T18:58:17.084+08:00	Output: AA 55 00 03 01 00 3E 3F
+2026-12-18T18:58:17.101+08:00	Handle: cmd=01, 00 3E
+2026-12-18T18:58:17.101+08:00	I (866601) BaseControl: Unknown command: 0x01
+2026-12-18T18:58:17.541+08:00	I (867041) TouchProbe: pad=7 raw=14057 down=2 up=2 held=0 err=0
+2026-12-18T18:58:17.541+08:00	I (867041) TouchProbe: pad=6 raw=15188 down=6 up=6 held=0 err=0
+2026-12-18T18:58:17.864+08:00	I (867281) FaceFrame: frame=16989 mode=transition cadence_us=84558 raster_us=40260 queue_us=11066 promote_us=8 damage_us=53 compose_us=15642 gfx_us=58426 submit_us=20487 wait_us=29761 tiles=6/6 stack_free_bytes=3276 ready_after_previous_us=14915 ready_to_promote_us=11066 promoted_to_damage_us=53 ready_to_draw_us=12512 draw_to_finished_us=57131 draw_queue_us=1393 gfx_ready_to_loop_us=10963 gfx_lock_wait_us=16 gfx_lock_to_timer_us=9 gfx_timer_to_tick_us=51 gfx_tick_to_promote_us=27 gfx_wait=delay/1/25639 gfx_lcd_to_report_us=-1 gfx_report_us=2 gfx_report_to_wait_us=2 gfx_return_to_loop_us=36 promote_pass=69720 draw_pass=69720 promote_should_render=yes promote_to_render_us=369 render_to_draw_us=1077 worker_start_after_previous_us=-25613 worker_wake_late_us=11321 worker_prepare_us=235
+2026-12-18T18:58:17.867+08:00	I (867351) SystemInfo: free sram: 27403 minimal sram: 17776
+2026-12-18T18:58:18.040+08:00	I (867541) TouchProbe: pad=7 raw=14063 down=2 up=2 held=0 err=0
+2026-12-18T18:58:18.040+08:00	I (867541) TouchProbe: pad=6 raw=15203 down=6 up=6 held=0 err=0
+2026-12-18T18:58:18.380+08:00	I (867881) AudioAnalysis: Estimated direction: 77.50
+2026-12-18T18:58:18.380+08:00	I (867881) EchoBase: Set echo base angle: 77
+2026-12-18T18:58:18.383+08:00	Output: AA 55 00 03 01 00 4D 4E
+2026-12-18T18:58:18.384+08:00	Handle: cmd=01, 00 4D
+2026-12-18T18:58:18.389+08:00	I (867881) BaseControl: Unknown command: 0x01
+2026-12-18T18:58:18.540+08:00	I (868041) TouchProbe: pad=7 raw=14057 down=2 up=2 held=0 err=0
+2026-12-18T18:58:18.541+08:00	I (868041) TouchProbe: pad=6 raw=15204 down=6 up=6 held=0 err=0
+2026-12-18T18:58:18.721+08:00	E (868221) esp-tls: [sock=55] select() timeout
+2026-12-18T18:58:18.721+08:00	E (868221) esp-tls: Failed to open new connection
+2026-12-18T18:58:18.725+08:00	E (868221) transport_base: Failed to open a new connection
+2026-12-18T18:58:18.727+08:00	E (868221) HTTP_CLIENT: Connection failed, sock < 0
+2026-12-18T18:58:18.799+08:00	I (868281) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=80/48037/50000/65000/102274 advance=80/175/259/259/259 compose=51/6193/4000/30000/31727 gfx=51/21637/20000/50000/50840 submit=51/7972/6000/30000/34459 wait=51/8602/8000/35000/43019 lcd_interval=51/63284/60000/125000/377092 lcd_px=2069637/2069637 lcd_tiles=225/225 skipped_tiles=0 incomplete=0
+2026-12-18T18:58:18.828+08:00	I (868301) FacePipeline: mode=idle n/mean/p50/p95/max_us raster=80/16866/25000/40000/46445 ready_queue=80/13100/15000/30000/37482 active_lcd_interval=48/49769/60000/80000/101887 quiet=31 frame_ids=16911/17010 stack_free_bytes=3276/4520
+2026-12-18T18:58:18.853+08:00	I (868321) FaceTiming: mode=transition n/mean/p50/p95/max_us tick=20/60433/65000/75000/82077 advance=20/210/247/247/247 compose=18/14822/16674/16674/16674 gfx=18/42072/40000/61315/61315 submit=18/21668/25000/39176/39176 wait=18/9861/8000/29761/29761 lcd_interval=18/101479/75000/438220/438220 lcd_px=2252960/2252960 lcd_tiles=108/108 skipped_tiles=0 incomplete=0
+2026-12-18T18:58:18.874+08:00	I (868351) FacePipeline: mode=transition n/mean/p50/p95/max_us raster=20/32411/35000/53384/53384 ready_queue=20/14021/15000/28348/28348 active_lcd_interval=15/68877/75000/84558/84558 quiet=2 frame_ids=16935/16992 stack_free_bytes=3276/4520
+2026-12-18T18:58:19.039+08:00	I (868541) TouchProbe: pad=7 raw=14046 down=2 up=2 held=0 err=0
+2026-12-18T18:58:19.039+08:00	I (868541) TouchProbe: pad=6 raw=15198 down=6 up=6 held=0 err=0
+2026-12-18T18:58:19.545+08:00	I (869041) TouchProbe: pad=7 raw=14066 down=2 up=2 held=0 err=0
+2026-12-18T18:58:19.545+08:00	I (869041) TouchProbe: pad=6 raw=15199 down=6 up=6 held=0 err=0
+2026-12-18T18:58:20.047+08:00	I (869541) TouchProbe: pad=7 raw=14068 down=2 up=2 held=0 err=0
+2026-12-18T18:58:20.047+08:00	I (869541) TouchProbe: pad=6 raw=15200 down=6 up=6 held=0 err=0
+2026-12-18T18:58:20.541+08:00	I (870041) TouchProbe: pad=7 raw=14069 down=2 up=2 held=0 err=0
+2026-12-18T18:58:20.541+08:00	I (870041) TouchProbe: pad=6 raw=15203 down=6 up=6 held=0 err=0
+2026-12-18T18:58:21.090+08:00	I (870531) FaceFrame: frame=17060 mode=idle cadence_us=81283 raster_us=21572 queue_us=18921 promote_us=1 damage_us=84 compose_us=4883 gfx_us=39769 submit_us=24813 wait_us=9165 tiles=4/4 stack_free_bytes=3276 ready_after_previous_us=22472 ready_to_promote_us=18921 promoted_to_damage_us=84 ready_to_draw_us=20197 draw_to_finished_us=38614 draw_queue_us=1192 gfx_ready_to_loop_us=18898 gfx_lock_wait_us=6 gfx_lock_to_timer_us=4 gfx_timer_to_tick_us=11 gfx_tick_to_promote_us=2 gfx_wait=delay/1/9997 gfx_lcd_to_report_us=-1 gfx_report_us=2 gfx_report_to_wait_us=2 gfx_return_to_loop_us=2 promote_pass=69962 draw_pass=69962 promote_should_render=yes promote_to_render_us=278 render_to_draw_us=998 worker_start_after_previous_us=730 worker_wake_late_us=14426 worker_prepare_us=159
+2026-12-18T18:58:21.093+08:00	I (870541) TouchProbe: pad=7 raw=14054 down=2 up=2 held=0 err=0
+2026-12-18T18:58:21.101+08:00	I (870591) TouchProbe: pad=6 raw=15191 down=6 up=6 held=0 err=0
+2026-12-18T18:58:21.599+08:00	I (871101) TouchProbe: pad=7 raw=14065 down=2 up=2 held=0 err=0
+2026-12-18T18:58:21.603+08:00	I (871101) TouchProbe: pad=6 raw=15201 down=6 up=6 held=0 err=0
+2026-12-18T18:58:22.100+08:00	I (871601) TouchProbe: pad=7 raw=14067 down=2 up=2 held=0 err=0
+2026-12-18T18:58:22.100+08:00	I (871601) TouchProbe: pad=6 raw=15199 down=6 up=6 held=0 err=0
+2026-12-18T18:58:22.606+08:00	I (872101) TouchProbe: pad=7 raw=14044 down=2 up=2 held=0 err=0
+2026-12-18T18:58:22.606+08:00	I (872101) TouchProbe: pad=6 raw=15191 down=6 up=6 held=0 err=0
+2026-12-18T18:58:23.115+08:00	I (872611) TouchProbe: pad=7 raw=14041 down=2 up=2 held=0 err=0
+2026-12-18T18:58:23.117+08:00	I (872611) TouchProbe: pad=6 raw=15190 down=6 up=6 held=0 err=0
+2026-12-18T18:58:23.605+08:00	I (873101) DisplayLab: memory req=rq-c4c85362880439154f330a1c-19 internal_free=27987 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:23.685+08:00	I (873101) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-19","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":170,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":872911,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:23.693+08:00	I (873111) TouchProbe: pad=7 raw=14071 down=2 up=2 held=0 err=0
+2026-12-18T18:58:23.696+08:00	I (873191) TouchProbe: pad=6 raw=15192 down=6 up=6 held=0 err=0
+2026-12-18T18:58:23.799+08:00	I (873281) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=113/44205/45000/63596/63596 advance=113/174/272/272/272 compose=63/3142/4000/6000/21601 gfx=63/17072/15000/39769/39769 submit=63/5358/6000/24813/24813 wait=63/8243/6000/27324/27324 lcd_interval=63/76176/55000/90000/989346 lcd_px=1772475/1772475 lcd_tiles=209/209 skipped_tiles=0 incomplete=0
+2026-12-18T18:58:23.904+08:00	I (873301) FacePipeline: mode=idle n/mean/p50/p95/max_us raster=113/11196/10000/30000/34080 ready_queue=113/12322/15000/30000/31859 active_lcd_interval=60/46158/55000/70000/81283 quiet=52 frame_ids=17011/17123 stack_free_bytes=3276/4520
+2026-12-18T18:58:23.936+08:00	I (873401) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":15,"request_id":"expression-9c7f1decc7967a487ab965cf1d4b802d","request_sequence":8,"status":"accepted","reason":"queued_for_owner","source":"device","correlated":true,"original_status":null,"at_ms":873216}
+2026-12-18T18:58:23.939+08:00	I (873401) EmoteDisplay: SetEmotion: thinking
+2026-12-18T18:58:23.945+08:00	I (873431) EchoBase: Set echo base action: 0
+2026-12-18T18:58:23.945+08:00	Output: AA 55 00 03 02 00 00 02
+2026-12-18T18:58:23.986+08:00	I (873441) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":16,"request_id":"expression-9c7f1decc7967a487ab965cf1d4b802d","request_sequence":8,"status":"dispatched","reason":"submitted_to_display","source":"device","correlated":true,"original_status":null,"at_ms":873257}
+2026-12-18T18:58:23.990+08:00	Handle: cmd=02, 00 00
+2026-12-18T18:58:23.994+08:00	I (873491) BaseControl: Action response, data_len=2
+2026-12-18T18:58:23.999+08:00	I (873491) BaseControl: Unknown action event: 0
+2026-12-18T18:58:24.201+08:00	I (873701) TouchProbe: pad=7 raw=14048 down=2 up=2 held=0 err=0
+2026-12-18T18:58:24.201+08:00	I (873701) TouchProbe: pad=6 raw=15192 down=6 up=6 held=0 err=0
+2026-12-18T18:58:24.248+08:00	I (873741) DisplayLab: memory req=rq-c4c85362880439154f330a1c-20 internal_free=27859 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:24.373+08:00	I (873741) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-20","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":171,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":873555,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:24.649+08:00	I (874111) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":17,"request_id":"expression-77ed6c7b98634a22552923ec6c814fa4","request_sequence":9,"status":"accepted","reason":"queued_for_owner","source":"device","correlated":true,"original_status":null,"at_ms":873922}
+2026-12-18T18:58:24.653+08:00	I (874121) EmoteDisplay: SetEmotion: neutral
+2026-12-18T18:58:24.697+08:00	I (874151) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":18,"request_id":"expression-77ed6c7b98634a22552923ec6c814fa4","request_sequence":9,"status":"dispatched","reason":"submitted_to_display","source":"device","correlated":true,"original_status":null,"at_ms":873964}
+2026-12-18T18:58:24.704+08:00	I (874201) TouchProbe: pad=7 raw=14066 down=2 up=2 held=0 err=0
+2026-12-18T18:58:24.706+08:00	I (874201) TouchProbe: pad=6 raw=15205 down=6 up=6 held=0 err=0
+2026-12-18T18:58:25.073+08:00	I (874471) FaceFrame: frame=17144 mode=transition cadence_us=81964 raster_us=30350 queue_us=26000 promote_us=4 damage_us=50 compose_us=40554 gfx_us=81605 submit_us=20112 wait_us=29483 tiles=6/6 stack_free_bytes=3276 ready_after_previous_us=-25854 ready_to_promote_us=26000 promoted_to_damage_us=50 ready_to_draw_us=27676 draw_to_finished_us=80142 draw_queue_us=1626 gfx_ready_to_loop_us=25935 gfx_lock_wait_us=10 gfx_lock_to_timer_us=5 gfx_timer_to_tick_us=40 gfx_tick_to_promote_us=10 gfx_wait=yield/0/6 gfx_lcd_to_report_us=60 gfx_report_us=5 gfx_report_to_wait_us=7 gfx_return_to_loop_us=3 promote_pass=70251 draw_pass=70251 promote_should_render=yes promote_to_render_us=262 render_to_draw_us=1414 worker_start_after_previous_us=-56434 worker_wake_late_us=53 worker_prepare_us=207
+2026-12-18T18:58:25.202+08:00	I (874701) TouchProbe: pad=7 raw=14056 down=2 up=2 held=0 err=0
+2026-12-18T18:58:25.202+08:00	I (874701) TouchProbe: pad=6 raw=15204 down=6 up=6 held=0 err=0
+2026-12-18T18:58:25.699+08:00	I (875201) TouchProbe: pad=7 raw=14056 down=2 up=2 held=0 err=0
+2026-12-18T18:58:25.699+08:00	I (875201) TouchProbe: pad=6 raw=15199 down=6 up=6 held=0 err=0
+2026-12-18T18:58:26.235+08:00	I (875691) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":87,"uptime_ms":875501,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"157efefc9cc8e65b1564c408beee4d4fca2e2733172eed6c04bb1b70672ff137"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+2026-12-18T18:58:26.239+08:00	I (875701) TouchProbe: pad=7 raw=14051 down=2 up=2 held=0 err=0
+2026-12-18T18:58:26.246+08:00	I (875731) TouchProbe: pad=6 raw=15194 down=6 up=6 held=0 err=0
+2026-12-18T18:58:26.741+08:00	I (876241) TouchProbe: pad=7 raw=14074 down=2 up=2 held=0 err=0
+2026-12-18T18:58:26.741+08:00	I (876241) TouchProbe: pad=6 raw=15205 down=6 up=6 held=0 err=0
+2026-12-18T18:58:27.241+08:00	I (876741) TouchProbe: pad=7 raw=14057 down=2 up=2 held=0 err=0
+2026-12-18T18:58:27.241+08:00	I (876741) TouchProbe: pad=6 raw=15208 down=6 up=6 held=0 err=0
+2026-12-18T18:58:27.740+08:00	I (877241) TouchProbe: pad=7 raw=14063 down=2 up=2 held=0 err=0
+2026-12-18T18:58:27.740+08:00	I (877241) TouchProbe: pad=6 raw=15199 down=6 up=6 held=0 err=0
+2026-12-18T18:58:27.745+08:00	I (877241) SystemInfo: free sram: 29791 minimal sram: 17776
+2026-12-18T18:58:28.241+08:00	I (877741) TouchProbe: pad=7 raw=14055 down=2 up=2 held=0 err=0
+2026-12-18T18:58:28.244+08:00	I (877741) TouchProbe: pad=6 raw=15200 down=6 up=6 held=0 err=0
+2026-12-18T18:58:28.745+08:00	I (878241) TouchProbe: pad=7 raw=14045 down=2 up=2 held=0 err=0
+2026-12-18T18:58:28.745+08:00	I (878241) TouchProbe: pad=6 raw=15199 down=6 up=6 held=0 err=0
+2026-12-18T18:58:28.825+08:00	I (878301) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=96/44208/45000/65000/74959 advance=96/164/259/259/259 compose=55/4670/4000/25000/37817 gfx=55/17335/15000/40000/56240 submit=55/5651/6000/24706/24706 wait=55/6892/6000/28102/28102 lcd_interval=55/67667/55000/200000/642019 lcd_px=1689698/1689698 lcd_tiles=190/190 skipped_tiles=0 incomplete=0
+2026-12-18T18:58:28.847+08:00	I (878321) FacePipeline: mode=idle n/mean/p50/p95/max_us raster=96/11977/10000/30000/34491 ready_queue=96/13290/15000/30000/36344 active_lcd_interval=51/46788/55000/70000/78163 quiet=43 frame_ids=17124/17232 stack_free_bytes=3276/4520
+2026-12-18T18:58:28.877+08:00	I (878341) FaceTiming: mode=transition n/mean/p50/p95/max_us tick=13/60802/65000/88439/88439 advance=13/206/252/252/252 compose=12/15892/15000/40554/40554 gfx=12/43203/40000/81605/81605 submit=12/24243/25000/48178/48178 wait=12/8649/8000/29483/29483 lcd_interval=12/100199/65000/511140/511140 lcd_px=1428800/1428800 lcd_tiles=67/67 skipped_tiles=0 incomplete=0
+2026-12-18T18:58:28.898+08:00	I (878371) FacePipeline: mode=transition n/mean/p50/p95/max_us raster=13/27936/34109/34109/34109 ready_queue=13/18464/20000/57255/57255 active_lcd_interval=10/55161/65000/81964/81964 quiet=2 frame_ids=17128/17146 stack_free_bytes=3276/4520
+2026-12-18T18:58:29.241+08:00	I (878741) TouchProbe: pad=7 raw=14070 down=2 up=2 held=0 err=0
+2026-12-18T18:58:29.241+08:00	I (878741) TouchProbe: pad=6 raw=15205 down=6 up=6 held=0 err=0
+2026-12-18T18:58:29.742+08:00	I (879241) TouchProbe: pad=7 raw=14059 down=2 up=2 held=0 err=0
+2026-12-18T18:58:29.742+08:00	I (879241) TouchProbe: pad=6 raw=15203 down=6 up=6 held=0 err=0
+2026-12-18T18:58:30.241+08:00	I (879741) TouchProbe: pad=7 raw=14050 down=2 up=2 held=0 err=0
+2026-12-18T18:58:30.241+08:00	I (879741) TouchProbe: pad=6 raw=15193 down=6 up=6 held=0 err=0
+2026-12-18T18:58:30.744+08:00	I (880241) TouchProbe: pad=7 raw=14058 down=2 up=2 held=0 err=0
+2026-12-18T18:58:30.745+08:00	I (880241) TouchProbe: pad=6 raw=15181 down=6 up=6 held=0 err=0
+2026-12-18T18:58:31.244+08:00	I (880741) TouchProbe: pad=7 raw=14059 down=2 up=2 held=0 err=0
+2026-12-18T18:58:31.244+08:00	I (880741) TouchProbe: pad=6 raw=15199 down=6 up=6 held=0 err=0
+2026-12-18T18:58:31.747+08:00	I (881241) TouchProbe: pad=7 raw=14066 down=2 up=2 held=0 err=0
+2026-12-18T18:58:31.748+08:00	I (881241) TouchProbe: pad=6 raw=15203 down=6 up=6 held=0 err=0
+2026-12-18T18:58:32.242+08:00	I (881741) TouchProbe: pad=7 raw=14065 down=2 up=2 held=0 err=0
+2026-12-18T18:58:32.243+08:00	I (881741) TouchProbe: pad=6 raw=15206 down=6 up=6 held=0 err=0
+2026-12-18T18:58:32.739+08:00	I (882241) TouchProbe: pad=7 raw=14066 down=2 up=2 held=0 err=0
+2026-12-18T18:58:32.742+08:00	I (882241) TouchProbe: pad=6 raw=15200 down=6 up=6 held=0 err=0
+2026-12-18T18:58:32.840+08:00	I (882331) DisplayLab: memory req=rq-c4c85362880439154f330a1c-22 internal_free=30583 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:32.922+08:00	I (882341) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-22","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":172,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":882146,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:32.998+08:00	I (882421) FaceFrame: frame=17322 mode=idle cadence_us=81227 raster_us=24955 queue_us=21989 promote_us=4 damage_us=187 compose_us=4635 gfx_us=36848 submit_us=5600 wait_us=26481 tiles=4/4 stack_free_bytes=3276 ready_after_previous_us=22246 ready_to_promote_us=21989 promoted_to_damage_us=187 ready_to_draw_us=23078 draw_to_finished_us=35903 draw_queue_us=902 gfx_ready_to_loop_us=21941 gfx_lock_wait_us=8 gfx_lock_to_timer_us=3 gfx_timer_to_tick_us=25 gfx_tick_to_promote_us=12 gfx_wait=delay/1/9920 gfx_lcd_to_report_us=-1 gfx_report_us=7 gfx_report_to_wait_us=5 gfx_return_to_loop_us=4 promote_pass=70855 draw_pass=70855 promote_should_render=yes promote_to_render_us=362 render_to_draw_us=727 worker_start_after_previous_us=-2865 worker_wake_late_us=38 worker_prepare_us=139
+2026-12-18T18:58:33.133+08:00	I (882601) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":19,"request_id":"expression-91ece920febc29a8c19fd442a4478e74","request_sequence":10,"status":"accepted","reason":"queued_for_owner","source":"device","correlated":true,"original_status":null,"at_ms":882413}
+2026-12-18T18:58:33.136+08:00	I (882601) EmoteDisplay: SetEmotion: listening
+2026-12-18T18:58:33.178+08:00	I (882641) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":20,"request_id":"expression-91ece920febc29a8c19fd442a4478e74","request_sequence":10,"status":"dispatched","reason":"submitted_to_display","source":"device","correlated":true,"original_status":null,"at_ms":882451}
+2026-12-18T18:58:33.243+08:00	I (882741) TouchProbe: pad=7 raw=14045 down=2 up=2 held=0 err=0
+2026-12-18T18:58:33.248+08:00	I (882741) TouchProbe: pad=6 raw=15194 down=6 up=6 held=0 err=0
+2026-12-18T18:58:33.369+08:00	I (882861) DisplayLab: memory req=rq-c4c85362880439154f330a1c-23 internal_free=32467 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:33.456+08:00	I (882861) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-23","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":173,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":882674,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:33.750+08:00	I (883241) TouchProbe: pad=7 raw=14057 down=2 up=2 held=0 err=0
+2026-12-18T18:58:33.751+08:00	I (883241) TouchProbe: pad=6 raw=15181 down=6 up=6 held=0 err=0
+2026-12-18T18:58:33.849+08:00	I (883331) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=103/44935/45000/63173/63173 advance=103/168/270/270/270 compose=59/3792/4000/6000/25706 gfx=59/18475/20000/39730/39730 submit=59/5078/6000/8000/25614 wait=59/9415/8000/30000/31596 lcd_interval=59/80574/60000/823883/823883 lcd_px=1861301/1861301 lcd_tiles=213/213 skipped_tiles=0 incomplete=0
+2026-12-18T18:58:33.874+08:00	I (883351) FacePipeline: mode=idle n/mean/p50/p95/max_us raster=103/12279/15000/30000/35812 ready_queue=103/12249/15000/25000/30566 active_lcd_interval=55/47891/60000/70000/81227 quiet=46 frame_ids=17233/17344 stack_free_bytes=3276/4520
+2026-12-18T18:58:33.903+08:00	I (883371) FaceTiming: mode=transition n/mean/p50/p95/max_us tick=9/43341/45000/59912/59912 advance=9/148/215/215/215 compose=8/3522/4000/4298/4298 gfx=8/22098/20000/38354/38354 submit=8/7443/6000/24174/24174 wait=8/10777/8000/25622/25622 lcd_interval=8/71019/60000/252366/252366 lcd_px=279680/279680 lcd_tiles=33/33 skipped_tiles=0 incomplete=0
+2026-12-18T18:58:33.923+08:00	I (883401) FacePipeline: mode=transition n/mean/p50/p95/max_us raster=9/20383/24993/24993/24993 ready_queue=9/11056/15000/19949/19949 active_lcd_interval=7/45112/60000/61512/61512 quiet=1 frame_ids=17331/17339 stack_free_bytes=3276/4520
+2026-12-18T18:58:34.255+08:00	I (883751) TouchProbe: pad=7 raw=14064 down=2 up=2 held=0 err=0
+2026-12-18T18:58:34.259+08:00	I (883751) TouchProbe: pad=6 raw=15203 down=6 up=6 held=0 err=0
+2026-12-18T18:58:34.521+08:00	I (884021) DisplayLab: memory req=rq-c4c85362880439154f330a1c-24 internal_free=30055 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:34.619+08:00	I (884021) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-24","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":174,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":883831,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:34.757+08:00	I (884251) TouchProbe: pad=7 raw=14070 down=2 up=2 held=0 err=0
+2026-12-18T18:58:34.757+08:00	I (884251) TouchProbe: pad=6 raw=15207 down=6 up=6 held=0 err=0
+2026-12-18T18:58:35.252+08:00	I (884751) TouchProbe: pad=7 raw=14066 down=2 up=2 held=0 err=0
+2026-12-18T18:58:35.252+08:00	I (884751) TouchProbe: pad=6 raw=15208 down=6 up=6 held=0 err=0
+2026-12-18T18:58:35.675+08:00	I (885171) DisplayLab: memory req=rq-c4c85362880439154f330a1c-25 internal_free=27875 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:35.756+08:00	I (885171) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-25","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":175,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":884976,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:35.763+08:00	I (885251) TouchProbe: pad=7 raw=14063 down=2 up=2 held=0 err=0
+2026-12-18T18:58:35.769+08:00	I (885261) TouchProbe: pad=6 raw=15196 down=6 up=6 held=0 err=0
+2026-12-18T18:58:36.274+08:00	I (885731) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":88,"uptime_ms":885541,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"157efefc9cc8e65b1564c408beee4d4fca2e2733172eed6c04bb1b70672ff137"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+2026-12-18T18:58:36.277+08:00	I (885761) TouchProbe: pad=7 raw=14067 down=2 up=2 held=0 err=0
+2026-12-18T18:58:36.287+08:00	I (885771) TouchProbe: pad=6 raw=15208 down=6 up=6 held=0 err=0
+2026-12-18T18:58:36.832+08:00	I (886281) TouchProbe: pad=7 raw=14061 down=2 up=2 held=0 err=0
+2026-12-18T18:58:36.833+08:00	I (886281) TouchProbe: pad=6 raw=15203 down=6 up=6 held=0 err=0
+2026-12-18T18:58:36.840+08:00	I (886331) DisplayLab: memory req=rq-c4c85362880439154f330a1c-26 internal_free=27875 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:36.917+08:00	I (886331) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-26","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":176,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":886114,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:37.282+08:00	I (886781) TouchProbe: pad=7 raw=14058 down=2 up=2 held=0 err=0
+2026-12-18T18:58:37.282+08:00	I (886781) TouchProbe: pad=6 raw=15204 down=6 up=6 held=0 err=0
+2026-12-18T18:58:37.740+08:00	I (887231) SystemInfo: free sram: 30627 minimal sram: 17776
+2026-12-18T18:58:37.781+08:00	I (887281) TouchProbe: pad=7 raw=14046 down=2 up=2 held=0 err=0
+2026-12-18T18:58:37.781+08:00	I (887281) TouchProbe: pad=6 raw=15180 down=6 up=6 held=0 err=0
+2026-12-18T18:58:37.960+08:00	I (887451) DisplayLab: memory req=rq-c4c85362880439154f330a1c-27 internal_free=29759 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:38.043+08:00	I (887461) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-27","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":177,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":887266,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:38.285+08:00	I (887781) TouchProbe: pad=7 raw=14052 down=2 up=2 held=0 err=0
+2026-12-18T18:58:38.286+08:00	I (887781) TouchProbe: pad=6 raw=15194 down=6 up=6 held=0 err=0
+2026-12-18T18:58:38.460+08:00	I (887921) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":21,"request_id":"expression-bf82349692eb08c6cba93f6adf611a32","request_sequence":11,"status":"accepted","reason":"queued_for_owner","source":"device","correlated":true,"original_status":null,"at_ms":887740}
+2026-12-18T18:58:38.463+08:00	I (887931) EmoteDisplay: SetEmotion: neutral
+2026-12-18T18:58:38.506+08:00	I (887961) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":22,"request_id":"expression-bf82349692eb08c6cba93f6adf611a32","request_sequence":11,"status":"dispatched","reason":"submitted_to_display","source":"device","correlated":true,"original_status":null,"at_ms":887775}
+2026-12-18T18:58:38.781+08:00	I (888281) TouchProbe: pad=7 raw=14046 down=2 up=2 held=0 err=0
+2026-12-18T18:58:38.781+08:00	I (888281) TouchProbe: pad=6 raw=15199 down=6 up=6 held=0 err=0
+2026-12-18T18:58:38.851+08:00	I (888331) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=100/46620/50000/65000/79984 advance=100/171/285/285/285 compose=71/4037/4000/6000/22726 gfx=71/18085/15000/39774/39774 submit=71/5341/6000/6000/25793 wait=71/8626/8000/30000/31822 lcd_interval=71/65695/60000/320000/348520 lcd_px=2276283/2276283 lcd_tiles=269/269 skipped_tiles=0 incomplete=0
+2026-12-18T18:58:38.875+08:00	I (888351) FacePipeline: mode=idle n/mean/p50/p95/max_us raster=100/16193/25000/30000/35784 ready_queue=100/13105/15000/26985/26985 active_lcd_interval=63/47899/55000/67497/67497 quiet=34 frame_ids=17345/17444 stack_free_bytes=3276/4520
+2026-12-18T18:58:38.902+08:00	I (888371) FaceTiming: mode=transition n/mean/p50/p95/max_us tick=7/47104/50000/59947/59947 advance=7/171/249/249/249 compose=6/4166/4000/4914/4914 gfx=6/20610/15000/35993/35993 submit=6/8855/6000/24314/24314 wait=6/7770/6000/24811/24811 lcd_interval=6/54260/50000/120014/120014 lcd_px=225792/225792 lcd_tiles=24/24 skipped_tiles=0 incomplete=0
+2026-12-18T18:58:38.924+08:00	I (888401) FacePipeline: mode=transition n/mean/p50/p95/max_us raster=7/24428/25000/26624/26624 ready_queue=7/12042/10000/20588/20588 active_lcd_interval=5/41110/50000/64283/64283 quiet=1 frame_ids=17445/17451 stack_free_bytes=3276/4520
+2026-12-18T18:58:39.283+08:00	I (888781) TouchProbe: pad=7 raw=14060 down=2 up=2 held=0 err=0
+2026-12-18T18:58:39.284+08:00	I (888781) TouchProbe: pad=6 raw=15203 down=6 up=6 held=0 err=0
+2026-12-18T18:58:39.783+08:00	I (889281) TouchProbe: pad=7 raw=14062 down=2 up=2 held=0 err=0
+2026-12-18T18:58:39.784+08:00	I (889281) TouchProbe: pad=6 raw=15191 down=6 up=6 held=0 err=0
+2026-12-18T18:58:40.285+08:00	I (889781) TouchProbe: pad=7 raw=14057 down=2 up=2 held=0 err=0
+2026-12-18T18:58:40.286+08:00	I (889781) TouchProbe: pad=6 raw=15187 down=6 up=6 held=0 err=0
+2026-12-18T18:58:40.782+08:00	I (890281) TouchProbe: pad=7 raw=14070 down=2 up=2 held=0 err=0
+2026-12-18T18:58:40.782+08:00	I (890281) TouchProbe: pad=6 raw=15199 down=6 up=6 held=0 err=0
+2026-12-18T18:58:41.296+08:00	I (890781) TouchProbe: pad=7 raw=14057 down=2 up=2 held=0 err=0
+2026-12-18T18:58:41.297+08:00	I (890791) TouchProbe: pad=6 raw=15190 down=6 up=6 held=0 err=0
+2026-12-18T18:58:41.796+08:00	I (891291) TouchProbe: pad=7 raw=14058 down=2 up=2 held=0 err=0
+2026-12-18T18:58:41.796+08:00	I (891291) TouchProbe: pad=6 raw=15200 down=6 up=6 held=0 err=0
+2026-12-18T18:58:42.291+08:00	I (891791) TouchProbe: pad=7 raw=14070 down=2 up=2 held=0 err=0
+2026-12-18T18:58:42.292+08:00	I (891791) TouchProbe: pad=6 raw=15204 down=6 up=6 held=0 err=0
+2026-12-18T18:58:42.789+08:00	I (892291) TouchProbe: pad=7 raw=14066 down=2 up=2 held=0 err=0
+2026-12-18T18:58:42.793+08:00	I (892291) TouchProbe: pad=6 raw=15208 down=6 up=6 held=0 err=0
+2026-12-18T18:58:43.290+08:00	I (892791) TouchProbe: pad=7 raw=14039 down=2 up=2 held=0 err=0
+2026-12-18T18:58:43.290+08:00	I (892791) TouchProbe: pad=6 raw=15199 down=6 up=6 held=0 err=0
+2026-12-18T18:58:43.711+08:00	I (893211) AudioAnalysis: Estimated direction: 97.50
+2026-12-18T18:58:43.712+08:00	I (893211) EchoBase: Set echo base angle: 97
+2026-12-18T18:58:43.717+08:00	Output: AA 55 00 03 01 00 61 62
+2026-12-18T18:58:43.799+08:00	I (893291) TouchProbe: pad=7 raw=14054 down=2 up=2 held=0 err=0
+2026-12-18T18:58:43.799+08:00	I (893291) TouchProbe: pad=6 raw=15185 down=6 up=6 held=0 err=0
+2026-12-18T18:58:43.906+08:00	I (893381) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=113/44234/45000/65000/74821 advance=113/167/284/284/284 compose=63/2752/4000/5428/5428 gfx=63/17601/15000/39652/39652 submit=63/5613/6000/25000/25583 wait=63/8886/6000/29267/29267 lcd_interval=63/79282/55000/320000/988554 lcd_px=1727380/1727380 lcd_tiles=204/204 skipped_tiles=0 incomplete=0
+2026-12-18T18:58:43.921+08:00	I (893401) FacePipeline: mode=idle n/mean/p50/p95/max_us raster=113/10637/10000/30000/33963 ready_queue=113/13551/15000/35000/37978 active_lcd_interval=58/44450/50000/70000/79817 quiet=55 frame_ids=17453/17565 stack_free_bytes=3276/4520
+2026-12-18T18:58:43.952+08:00	I (893421) FaceTiming: mode=transition n/mean/p50/p95/max_us tick=1/59879/59879/59879/59879 advance=1/145/145/145/145 compose=1/5024/5024/5024/5024 gfx=1/16101/16101/16101/16101 submit=1/5564/5564/5564/5564 wait=1/6351/6351/6351/6351 lcd_interval=1/64730/64730/64730/64730 lcd_px=35328/35328 lcd_tiles=4/4 skipped_tiles=0 incomplete=0
+2026-12-18T18:58:43.973+08:00	I (893451) FacePipeline: mode=transition n/mean/p50/p95/max_us raster=1/22034/22034/22034/22034 ready_queue=1/23195/23195/23195/23195 active_lcd_interval=1/64730/64730/64730/64730 quiet=0 frame_ids=17452/17452 stack_free_bytes=3276/4520
+2026-12-18T18:58:44.314+08:00	I (893801) TouchProbe: pad=7 raw=14048 down=2 up=2 held=0 err=0
+2026-12-18T18:58:44.316+08:00	I (893811) TouchProbe: pad=6 raw=15183 down=6 up=6 held=0 err=0
+2026-12-18T18:58:44.815+08:00	I (894311) TouchProbe: pad=7 raw=14061 down=2 up=2 held=0 err=0
+2026-12-18T18:58:44.815+08:00	I (894311) TouchProbe: pad=6 raw=15203 down=6 up=6 held=0 err=0
+2026-12-18T18:58:45.315+08:00	I (894811) TouchProbe: pad=7 raw=14064 down=2 up=2 held=0 err=0
+2026-12-18T18:58:45.315+08:00	I (894811) TouchProbe: pad=6 raw=15201 down=6 up=6 held=0 err=0
+2026-12-18T18:58:45.810+08:00	I (895311) TouchProbe: pad=7 raw=14064 down=2 up=2 held=0 err=0
+2026-12-18T18:58:45.810+08:00	I (895311) TouchProbe: pad=6 raw=15198 down=6 up=6 held=0 err=0
+2026-12-18T18:58:46.319+08:00	I (895771) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":89,"uptime_ms":895586,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"157efefc9cc8e65b1564c408beee4d4fca2e2733172eed6c04bb1b70672ff137"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+2026-12-18T18:58:46.323+08:00	I (895811) TouchProbe: pad=7 raw=14064 down=2 up=2 held=0 err=0
+2026-12-18T18:58:46.329+08:00	I (895821) TouchProbe: pad=6 raw=15196 down=6 up=6 held=0 err=0
+2026-12-18T18:58:46.635+08:00	I (896131) DisplayLab: memory req=rq-c4c85362880439154f330a1c-29 internal_free=30879 internal_min=17776 dma_largest=8192 psram_free=13391384
+2026-12-18T18:58:46.730+08:00	I (896131) DeskBotSession: {"schema":"deskbot.studio_display/v1","message_type":"display","request_id":"rq-c4c85362880439154f330a1c-29","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","sequence":178,"session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","at_ms":895941,"lease_ms":30000,"application":{"revision":17,"phase":"settled","value":"idle"},"page":{"revision":13,"phase":"settled","value":"home"},"sleep":"unknown","controls_available":false,"player":{"revision":1,"state":"initialized"},"preview":{"available":false,"reason":"sleep_unknown"},"expression_semantics":["neutral","embarrassed","eat","happy","sad","sleepy","confused","surprised","idle","listening","thinking","shocked","question","look_around","winking","beat_swing","relaxed","laughing","funny","loving","confident","delicious","crying","silly","angry","insert","look_left","look_right","tried"]}
+2026-12-18T18:58:46.821+08:00	I (896321) TouchProbe: pad=7 raw=14052 down=2 up=2 held=0 err=0
+2026-12-18T18:58:46.822+08:00	I (896321) TouchProbe: pad=6 raw=15198 down=6 up=6 held=0 err=0
+2026-12-18T18:58:46.931+08:00	I (896421) EmoteDisplay: SetEmotion: idle
+2026-12-18T18:58:46.966+08:00	I (896431) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":23,"request_id":"expression-e6d6de598d5426b9853af91aa1d18392","request_sequence":12,"status":"accepted","reason":"queued_for_owner","source":"device","correlated":true,"original_status":null,"at_ms":896240}
+2026-12-18T18:58:47.008+08:00	I (896461) DeskBotSession: {"schema":"deskbot.expression_control/v1","message_type":"receipt","target_id":"device-redacted","boot_id":"boot-ba82384eb30fa636a5fbf4e9718c4c81","session_id":"session-ba82384eb30fa636a5fbf4e9718c4c81-18","sequence":24,"request_id":"expression-e6d6de598d5426b9853af91aa1d18392","request_sequence":12,"status":"dispatched","reason":"submitted_to_display","source":"device","correlated":true,"original_status":null,"at_ms":896275}
+2026-12-18T18:58:47.321+08:00	I (896821) TouchProbe: pad=7 raw=14069 down=2 up=2 held=0 err=0
+2026-12-18T18:58:47.322+08:00	I (896821) TouchProbe: pad=6 raw=15204 down=6 up=6 held=0 err=0
+2026-12-18T18:58:47.778+08:00	I (897271) SystemInfo: free sram: 31859 minimal sram: 17776
+2026-12-18T18:58:47.824+08:00	I (897321) TouchProbe: pad=7 raw=14063 down=2 up=2 held=0 err=0
+2026-12-18T18:58:47.824+08:00	I (897321) TouchProbe: pad=6 raw=15191 down=6 up=6 held=0 err=0
+2026-12-18T18:58:48.320+08:00	I (897821) TouchProbe: pad=7 raw=14055 down=2 up=2 held=0 err=0
+2026-12-18T18:58:48.321+08:00	I (897821) TouchProbe: pad=6 raw=15196 down=6 up=6 held=0 err=0
+2026-12-18T18:58:48.820+08:00	I (898321) TouchProbe: pad=7 raw=14057 down=2 up=2 held=0 err=0
+2026-12-18T18:58:48.820+08:00	I (898321) TouchProbe: pad=6 raw=15195 down=6 up=6 held=0 err=0
+2026-12-18T18:58:48.902+08:00	I (898381) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=113/44169/45000/65000/75155 advance=113/166/290/290/290 compose=63/3375/4000/6000/22194 gfx=63/17272/15000/39857/39857 submit=63/5086/6000/8000/25293 wait=63/8269/6000/30000/30037 lcd_interval=63/76590/60000/669215/669215 lcd_px=1877892/1877892 lcd_tiles=216/216 skipped_tiles=0 incomplete=0
+2026-12-18T18:58:48.921+08:00	I (898401) FacePipeline: mode=idle n/mean/p50/p95/max_us raster=113/11631/10000/30000/34589 ready_queue=113/13055/15000/25000/26622 active_lcd_interval=58/47654/55000/75000/78905 quiet=52 frame_ids=17566/17678 stack_free_bytes=3276/4520
+2026-12-18T18:58:49.321+08:00	I (898821) TouchProbe: pad=7 raw=14055 down=2 up=2 held=0 err=0
+2026-12-18T18:58:49.321+08:00	I (898821) TouchProbe: pad=6 raw=15205 down=6 up=6 held=0 err=0
+2026-12-18T18:58:49.820+08:00	I (899321) TouchProbe: pad=7 raw=14051 down=2 up=2 held=0 err=0
+2026-12-18T18:58:49.823+08:00	I (899321) TouchProbe: pad=6 raw=15179 down=6 up=6 held=0 err=0

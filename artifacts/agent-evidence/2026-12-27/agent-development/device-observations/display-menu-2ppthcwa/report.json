@@ -1,0 +1,252 @@
+{
+  "schema": "deskbot.display_menu_observation/v1",
+  "result": "observed",
+  "recorded_at": "2026-12-19T12:20:41+00:00",
+  "port": "COM4",
+  "app_elf_sha256": "78a7e693a12a84fbd5861c821338ee82e1c0aaeeb35633fc3e844b7f23bdf8a1",
+  "device_id": "device-redacted",
+  "boot_id": "boot-6f249e8ecc3d728c6a633c0d10ef6d81",
+  "samples": [
+    {
+      "at_ms": 53251,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-19T12:20:34.475+00:00",
+      "memory": {
+        "internal_free": 36139,
+        "internal_min": 22392,
+        "dma_largest": 15872,
+        "psram_free": 13520936
+      }
+    },
+    {
+      "at_ms": 54301,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-19T12:20:35.534+00:00",
+      "memory": {
+        "internal_free": 39019,
+        "internal_min": 22392,
+        "dma_largest": 11776,
+        "psram_free": 13520936
+      }
+    },
+    {
+      "at_ms": 55361,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-19T12:20:36.589+00:00",
+      "memory": {
+        "internal_free": 39579,
+        "internal_min": 22392,
+        "dma_largest": 15872,
+        "psram_free": 13520936
+      }
+    },
+    {
+      "at_ms": 56431,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-19T12:20:37.654+00:00",
+      "memory": {
+        "internal_free": 38119,
+        "internal_min": 22392,
+        "dma_largest": 11776,
+        "psram_free": 13520936
+      }
+    },
+    {
+      "at_ms": 57475,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-19T12:20:38.705+00:00",
+      "memory": {
+        "internal_free": 39019,
+        "internal_min": 22392,
+        "dma_largest": 11776,
+        "psram_free": 13520936
+      }
+    },
+    {
+      "at_ms": 58531,
+      "application": {
+        "revision": 3,
+        "phase": "settled",
+        "value": "idle"
+      },
+      "page": {
+        "revision": 1,
+        "phase": "settled",
+        "value": "home"
+      },
+      "player": {
+        "revision": 1,
+        "state": "initialized"
+      },
+      "sleep": "unknown",
+      "received_at": "2026-12-19T12:20:39.755+00:00",
+      "memory": {
+        "internal_free": 37931,
+        "internal_min": 22392,
+        "dma_largest": 15872,
+        "psram_free": 13520936
+      }
+    }
+  ],
+  "internal_memory": {
+    "free_internal_bytes": 35879,
+    "minimum_internal_bytes": 22392,
+    "received_at": "2026-12-19T12:20:39.270+00:00",
+    "age_ms": 1828
+  },
+  "heap_phases": [],
+  "display_errors": 0,
+  "completed_tiles": 600,
+  "home_refresh_tiles": 0,
+  "resumed_frame": null,
+  "uncompleted_tiles": 0,
+  "skipped_tiles": 0,
+  "incomplete_timing_windows": 0,
+  "face_pipeline": [
+    {
+      "mode": "idle",
+      "log_ms": 55800,
+      "metrics": {
+        "raster": {
+          "count": 109,
+          "mean_us": 10737,
+          "p50_us": 8000,
+          "p95_us": 30000,
+          "max_us": 44660
+        },
+        "ready_queue": {
+          "count": 109,
+          "mean_us": 14232,
+          "p50_us": 20000,
+          "p95_us": 29254,
+          "max_us": 29254
+        },
+        "active_lcd_interval": {
+          "count": 50,
+          "mean_us": 52172,
+          "p50_us": 60000,
+          "p95_us": 75000,
+          "max_us": 171875
+        }
+      },
+      "quiet_frames": 56,
+      "first_frame_id": 965,
+      "last_frame_id": 1073,
+      "worker_stack_free_bytes": 3404,
+      "gfx_stack_free_bytes": 4680
+    }
+  ],
+  "face_frames": [
+    {
+      "log_ms": 54670,
+      "frame_id": 1048,
+      "mode": "idle",
+      "cadence_us": 171875,
+      "raster_us": 44660,
+      "queue_us": 147,
+      "promote_us": 5,
+      "damage_us": 68,
+      "compose_us": 3821,
+      "gfx_us": 39718,
+      "submit_us": 27709,
+      "wait_us": 8211,
+      "completed_tiles": 4,
+      "requested_tiles": 4,
+      "stack_free_bytes": 3404,
+      "ready_after_previous_us": 131822,
+      "ready_to_promote_us": 147,
+      "promoted_to_damage_us": 68,
+      "ready_to_draw_us": 1071,
+      "draw_to_finished_us": 38982,
+      "draw_queue_us": 856,
+      "gfx_ready_to_loop_us": 84,
+      "gfx_lock_wait_us": 6,
+      "gfx_lock_to_timer_us": 5,
+      "gfx_timer_to_tick_us": 40,
+      "gfx_tick_to_promote_us": 12,
+      "promote_pass": 4471,
+      "draw_pass": 4471,
+      "promote_should_render": "yes",
+      "promote_to_render_us": 281,
+      "render_to_draw_us": 643,
+      "worker_start_after_previous_us": 86864,
+      "worker_wake_late_us": 78706,
+      "worker_prepare_us": 279
+    }
+  ],
+  "reply_audio": [],
+  "touch": null,
+  "connection_error": null,
+  "notes": [],
+  "log": "<local-path-redacted>"
+}

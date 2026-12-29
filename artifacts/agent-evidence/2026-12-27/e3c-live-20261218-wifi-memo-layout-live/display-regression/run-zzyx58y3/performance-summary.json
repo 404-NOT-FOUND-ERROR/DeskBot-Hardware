@@ -1,0 +1,799 @@
+{
+  "schema": "deskbot.display_menu_performance/v1",
+  "port": "COM4",
+  "device_id": "device-redacted",
+  "boot_id": "boot-d5a72a1f3c17d6c882e93216ecfcb1e4",
+  "app_elf_sha256": "9b97c0ea92f4556b6d263e9738fcc66aeed0e7549cab8538ca13bbe74cd941b7",
+  "plan_id": "04462df5c53d36aa16e86f06c353dac727144bbeca2a9be8e21010eee11f17c3",
+  "suite": "tools",
+  "install_boot_id": "boot-d5a72a1f3c17d6c882e93216ecfcb1e4",
+  "display_regression": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/report.json",
+  "memory_floor": {
+    "internal_free": 27279,
+    "internal_min": 18292,
+    "dma_largest": 8704,
+    "psram_free": 13364916
+  },
+  "display_errors": 0,
+  "uncompleted_tiles": 0,
+  "observations": [
+    {
+      "step": "menu-open",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/menu-open/report.json",
+      "action": "menu-open",
+      "application": "idle",
+      "visit": null,
+      "samples": 2,
+      "memory_floor": {
+        "internal_free": 31563,
+        "internal_min": 18292,
+        "dma_largest": 8704,
+        "psram_free": 13448592
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "presentation": {
+        "ready_delay_us": 3744,
+        "first_delay_us": 15543,
+        "frame_delay_us": 89303,
+        "pixels": 129600,
+        "blocks": 6,
+        "render_queue_us": 332,
+        "first_draw_us": 5660,
+        "swap_total_us": 11674,
+        "lcd_total_us": 22811,
+        "origin": "touch_release"
+      }
+    },
+    {
+      "step": "muyu-tap",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/muyu-tap/report.json",
+      "action": "muyu-tap",
+      "application": "idle",
+      "visit": null,
+      "samples": 2,
+      "memory_floor": {
+        "internal_free": 32079,
+        "internal_min": 18292,
+        "dma_largest": 8704,
+        "psram_free": 13448592
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "presentation": {
+        "ready_delay_us": 35184,
+        "first_delay_us": 87369,
+        "frame_delay_us": 97024,
+        "pixels": 40458,
+        "blocks": 3,
+        "render_queue_us": 696,
+        "first_draw_us": 45701,
+        "swap_total_us": 3477,
+        "lcd_total_us": 7263,
+        "origin": "touch_release"
+      }
+    },
+    {
+      "step": "memo-open",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/memo-open/report.json",
+      "action": "memo-open",
+      "application": "idle",
+      "visit": null,
+      "samples": 2,
+      "memory_floor": {
+        "internal_free": 32099,
+        "internal_min": 18292,
+        "dma_largest": 8704,
+        "psram_free": 13438604
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "presentation": {
+        "ready_delay_us": 61598,
+        "first_delay_us": 73176,
+        "frame_delay_us": 116223,
+        "pixels": 129600,
+        "blocks": 6,
+        "render_queue_us": 437,
+        "first_draw_us": 5331,
+        "swap_total_us": 10948,
+        "lcd_total_us": 22323,
+        "origin": "touch_release"
+      },
+      "first_open_memory": {
+        "before": {
+          "phase": "memo-widgets-before",
+          "log_ms": 546869,
+          "internal_free": 32099,
+          "internal_min": 18292,
+          "dma_largest": 8704,
+          "psram_free": 13448592
+        },
+        "after": {
+          "phase": "memo-widgets-after",
+          "log_ms": 546909,
+          "internal_free": 32135,
+          "internal_min": 18292,
+          "dma_largest": 8704,
+          "psram_free": 13438648
+        }
+      }
+    },
+    {
+      "step": "alarm-open",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/alarm-open/report.json",
+      "action": "alarm-open",
+      "application": "idle",
+      "visit": null,
+      "samples": 2,
+      "memory_floor": {
+        "internal_free": 32079,
+        "internal_min": 18292,
+        "dma_largest": 8704,
+        "psram_free": 13432100
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "presentation": {
+        "ready_delay_us": 39845,
+        "first_delay_us": 76758,
+        "frame_delay_us": 160274,
+        "pixels": 129600,
+        "blocks": 6,
+        "render_queue_us": 22795,
+        "first_draw_us": 8268,
+        "swap_total_us": 10893,
+        "lcd_total_us": 22479,
+        "origin": "touch_release"
+      },
+      "first_open_memory": {
+        "before": {
+          "phase": "alarm-widgets-before",
+          "log_ms": 556939,
+          "internal_free": 35151,
+          "internal_min": 18292,
+          "dma_largest": 12800,
+          "psram_free": 13438604
+        },
+        "after": {
+          "phase": "alarm-widgets-after",
+          "log_ms": 556959,
+          "internal_free": 35151,
+          "internal_min": 18292,
+          "dma_largest": 12800,
+          "psram_free": 13432140
+        }
+      }
+    },
+    {
+      "step": "timer-open",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/timer-open/report.json",
+      "action": "timer-open",
+      "application": "idle",
+      "visit": null,
+      "samples": 2,
+      "memory_floor": {
+        "internal_free": 29331,
+        "internal_min": 18292,
+        "dma_largest": 8704,
+        "psram_free": 13425552
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "presentation": {
+        "ready_delay_us": 49759,
+        "first_delay_us": 63775,
+        "frame_delay_us": 169558,
+        "pixels": 129600,
+        "blocks": 6,
+        "render_queue_us": 575,
+        "first_draw_us": 7969,
+        "swap_total_us": 10966,
+        "lcd_total_us": 22388,
+        "origin": "touch_release"
+      },
+      "first_open_memory": {
+        "before": {
+          "phase": "timer-widgets-before",
+          "log_ms": 566949,
+          "internal_free": 31563,
+          "internal_min": 18292,
+          "dma_largest": 8704,
+          "psram_free": 13432100
+        },
+        "after": {
+          "phase": "timer-widgets-after",
+          "log_ms": 566989,
+          "internal_free": 31563,
+          "internal_min": 18292,
+          "dma_largest": 8704,
+          "psram_free": 13425584
+        }
+      }
+    },
+    {
+      "step": "timer-back",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/timer-back/report.json",
+      "action": "timer-back",
+      "application": "idle",
+      "visit": null,
+      "samples": 2,
+      "memory_floor": {
+        "internal_free": 32075,
+        "internal_min": 18292,
+        "dma_largest": 8704,
+        "psram_free": 13425552
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "presentation": {
+        "ready_delay_us": 3867,
+        "first_delay_us": 16536,
+        "frame_delay_us": 115835,
+        "pixels": 129600,
+        "blocks": 6,
+        "render_queue_us": 452,
+        "first_draw_us": 6787,
+        "swap_total_us": 11390,
+        "lcd_total_us": 38835,
+        "origin": "touch_release"
+      }
+    },
+    {
+      "step": "alarm-back",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/alarm-back/report.json",
+      "action": "alarm-back",
+      "application": "idle",
+      "visit": null,
+      "samples": 2,
+      "memory_floor": {
+        "internal_free": 31563,
+        "internal_min": 18292,
+        "dma_largest": 8704,
+        "psram_free": 13425552
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "presentation": {
+        "ready_delay_us": 4781,
+        "first_delay_us": 14242,
+        "frame_delay_us": 75677,
+        "pixels": 129600,
+        "blocks": 6,
+        "render_queue_us": 268,
+        "first_draw_us": 3476,
+        "swap_total_us": 27893,
+        "lcd_total_us": 22700,
+        "origin": "touch_release"
+      }
+    },
+    {
+      "step": "memo-back",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/memo-back/report.json",
+      "action": "memo-back",
+      "application": "idle",
+      "visit": null,
+      "samples": 2,
+      "memory_floor": {
+        "internal_free": 29843,
+        "internal_min": 18292,
+        "dma_largest": 8704,
+        "psram_free": 13421764
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "presentation": {
+        "ready_delay_us": 4328,
+        "first_delay_us": 16775,
+        "frame_delay_us": 85910,
+        "pixels": 129600,
+        "blocks": 6,
+        "render_queue_us": 837,
+        "first_draw_us": 5678,
+        "swap_total_us": 27593,
+        "lcd_total_us": 22613,
+        "origin": "touch_release"
+      }
+    },
+    {
+      "step": "menu-back",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/menu-back/report.json",
+      "action": "menu-back",
+      "application": "idle",
+      "visit": null,
+      "samples": 2,
+      "memory_floor": {
+        "internal_free": 31575,
+        "internal_min": 18292,
+        "dma_largest": 8704,
+        "psram_free": 13425552
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "presentation": {
+        "ready_delay_us": 3481,
+        "first_delay_us": 21783,
+        "frame_delay_us": 64129,
+        "pixels": 129600,
+        "blocks": 6,
+        "origin": "touch_release"
+      }
+    },
+    {
+      "step": "start-listening",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/start-listening/report.json",
+      "action": "home-tap",
+      "application": "idle",
+      "visit": null,
+      "samples": 2,
+      "memory_floor": {
+        "internal_free": 31843,
+        "internal_min": 18292,
+        "dma_largest": 12800,
+        "psram_free": 13421544
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0
+    },
+    {
+      "step": "listening-menu-open",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/listening-menu-open/report.json",
+      "action": "menu-open",
+      "application": "listening",
+      "visit": null,
+      "samples": 9,
+      "memory_floor": {
+        "internal_free": 27279,
+        "internal_min": 18292,
+        "dma_largest": 8704,
+        "psram_free": 13418268
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "presentation": {
+        "ready_delay_us": 3645,
+        "first_delay_us": 15995,
+        "frame_delay_us": 72040,
+        "pixels": 129600,
+        "blocks": 6,
+        "render_queue_us": 702,
+        "first_draw_us": 5798,
+        "swap_total_us": 11917,
+        "lcd_total_us": 22602,
+        "origin": "touch_release"
+      }
+    },
+    {
+      "step": "listening-menu-back",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/listening-menu-back/report.json",
+      "action": "menu-back",
+      "application": "listening",
+      "visit": null,
+      "samples": 2,
+      "memory_floor": {
+        "internal_free": 31295,
+        "internal_min": 18292,
+        "dma_largest": 8704,
+        "psram_free": 13421992
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "presentation": {
+        "ready_delay_us": 3420,
+        "first_delay_us": 31704,
+        "frame_delay_us": 54051,
+        "pixels": 129600,
+        "blocks": 6,
+        "origin": "touch_release"
+      }
+    },
+    {
+      "step": "return-idle",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/return-idle/report.json",
+      "action": "home-tap",
+      "application": "listening",
+      "visit": null,
+      "samples": 2,
+      "memory_floor": {
+        "internal_free": 29439,
+        "internal_min": 18292,
+        "dma_largest": 8704,
+        "psram_free": 13422760
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0
+    },
+    {
+      "step": "timer-test",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/timer-test/report.json",
+      "action": "timer-test",
+      "application": "idle",
+      "visit": null,
+      "samples": 59,
+      "memory_floor": {
+        "internal_free": 27395,
+        "internal_min": 18292,
+        "dma_largest": 8704,
+        "psram_free": 13364916
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "presentation": {
+        "ready_delay_us": 15149,
+        "first_delay_us": 48102,
+        "frame_delay_us": 121666,
+        "pixels": 129600,
+        "blocks": 6,
+        "render_queue_us": 22638,
+        "first_draw_us": 4452,
+        "swap_total_us": 11288,
+        "lcd_total_us": 22569,
+        "origin": "reminder_due"
+      },
+      "first_open_memory": {
+        "before": {
+          "phase": "reminder-widgets-before",
+          "log_ms": 727279,
+          "internal_free": 31055,
+          "internal_min": 18292,
+          "dma_largest": 12800,
+          "psram_free": 13426448
+        },
+        "after": {
+          "phase": "reminder-widgets-after",
+          "log_ms": 727289,
+          "internal_free": 31055,
+          "internal_min": 18292,
+          "dma_largest": 12800,
+          "psram_free": 13422848
+        }
+      }
+    },
+    {
+      "step": "reminder-stop",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/reminder-stop/report.json",
+      "action": "reminder-stop",
+      "application": "listening",
+      "visit": null,
+      "samples": 2,
+      "memory_floor": {
+        "internal_free": 30395,
+        "internal_min": 18292,
+        "dma_largest": 8704,
+        "psram_free": 13385856
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "presentation": {
+        "ready_delay_us": 6879,
+        "first_delay_us": 29715,
+        "frame_delay_us": 59917,
+        "pixels": 129600,
+        "blocks": 6,
+        "origin": "touch_release"
+      }
+    },
+    {
+      "step": "reminder-return-idle",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/reminder-return-idle/report.json",
+      "action": "home-tap",
+      "application": "listening",
+      "visit": null,
+      "samples": 2,
+      "memory_floor": {
+        "internal_free": 31683,
+        "internal_min": 18292,
+        "dma_largest": 8704,
+        "psram_free": 13388292
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0
+    }
+  ],
+  "face_modes": {
+    "idle": {
+      "active_lcd_interval": {
+        "windows": 16,
+        "samples": 935,
+        "max_window_p95_us": 80000,
+        "max_us": 85020
+      },
+      "raster": {
+        "windows": 15,
+        "samples": 1701,
+        "max_window_p95_us": 35000,
+        "max_us": 38004
+      },
+      "ready_queue": {
+        "windows": 15,
+        "samples": 1701,
+        "max_window_p95_us": 30000,
+        "max_us": 38761
+      }
+    },
+    "listening": {
+      "active_lcd_interval": {
+        "windows": 3,
+        "samples": 317,
+        "max_window_p95_us": 60000,
+        "max_us": 79081
+      },
+      "raster": {
+        "windows": 3,
+        "samples": 327,
+        "max_window_p95_us": 40000,
+        "max_us": 41179
+      },
+      "ready_queue": {
+        "windows": 3,
+        "samples": 327,
+        "max_window_p95_us": 24285,
+        "max_us": 24966
+      }
+    },
+    "other": {
+      "active_lcd_interval": {
+        "windows": 1,
+        "samples": 1,
+        "max_window_p95_us": 21921,
+        "max_us": 21921
+      },
+      "raster": {
+        "windows": 1,
+        "samples": 1,
+        "max_window_p95_us": 9963,
+        "max_us": 9963
+      },
+      "ready_queue": {
+        "windows": 1,
+        "samples": 1,
+        "max_window_p95_us": 13808,
+        "max_us": 13808
+      }
+    },
+    "speaking": {
+      "active_lcd_interval": {
+        "windows": 2,
+        "samples": 84,
+        "max_window_p95_us": 72164,
+        "max_us": 72164
+      },
+      "raster": {
+        "windows": 2,
+        "samples": 106,
+        "max_window_p95_us": 40082,
+        "max_us": 43639
+      },
+      "ready_queue": {
+        "windows": 2,
+        "samples": 106,
+        "max_window_p95_us": 30000,
+        "max_us": 33651
+      }
+    },
+    "transition": {
+      "active_lcd_interval": {
+        "windows": 2,
+        "samples": 17,
+        "max_window_p95_us": 67605,
+        "max_us": 67605
+      },
+      "raster": {
+        "windows": 2,
+        "samples": 21,
+        "max_window_p95_us": 39659,
+        "max_us": 39659
+      },
+      "ready_queue": {
+        "windows": 2,
+        "samples": 21,
+        "max_window_p95_us": 38091,
+        "max_us": 38091
+      }
+    }
+  },
+  "logged_long_frames": [
+    {
+      "step": "timer-test",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/timer-test/report.json",
+      "log_ms": 669779,
+      "frame_id": 11613,
+      "mode": "idle",
+      "cadence_us": 85020,
+      "raster_us": 34682,
+      "queue_us": 11889,
+      "promote_us": 3,
+      "damage_us": 116,
+      "compose_us": 4570,
+      "gfx_us": 36214,
+      "submit_us": 5487,
+      "wait_us": 25795,
+      "completed_tiles": 4,
+      "requested_tiles": 4,
+      "stack_free_bytes": 3244,
+      "ready_after_previous_us": 36587,
+      "ready_to_promote_us": 11889,
+      "promoted_to_damage_us": 116,
+      "ready_to_draw_us": 13125,
+      "draw_to_finished_us": 35308,
+      "draw_queue_us": 1120,
+      "gfx_ready_to_loop_us": 11836,
+      "gfx_lock_wait_us": 5,
+      "gfx_lock_to_timer_us": 5,
+      "gfx_timer_to_tick_us": 32,
+      "gfx_tick_to_promote_us": 11,
+      "promote_pass": 59115,
+      "draw_pass": 59115,
+      "promote_should_render": "yes",
+      "promote_to_render_us": 377,
+      "render_to_draw_us": 859,
+      "worker_start_after_previous_us": 1758,
+      "worker_wake_late_us": 41,
+      "worker_prepare_us": 130
+    },
+    {
+      "step": "timer-test",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/timer-test/report.json",
+      "log_ms": 673329,
+      "frame_id": 11693,
+      "mode": "idle",
+      "cadence_us": 84586,
+      "raster_us": 21867,
+      "queue_us": 19242,
+      "promote_us": 2,
+      "damage_us": 91,
+      "compose_us": 4517,
+      "gfx_us": 19583,
+      "submit_us": 6214,
+      "wait_us": 9231,
+      "completed_tiles": 4,
+      "requested_tiles": 4,
+      "stack_free_bytes": 3244,
+      "ready_after_previous_us": 20576,
+      "ready_to_promote_us": 19242,
+      "promoted_to_damage_us": 91,
+      "ready_to_draw_us": 45295,
+      "draw_to_finished_us": 18715,
+      "draw_queue_us": 25962,
+      "gfx_ready_to_loop_us": 19217,
+      "gfx_lock_wait_us": 5,
+      "gfx_lock_to_timer_us": 4,
+      "gfx_timer_to_tick_us": 13,
+      "gfx_tick_to_promote_us": 3,
+      "promote_pass": 59410,
+      "draw_pass": 59410,
+      "promote_should_render": "yes",
+      "promote_to_render_us": 25215,
+      "render_to_draw_us": 838,
+      "worker_start_after_previous_us": -1460,
+      "worker_wake_late_us": 13542,
+      "worker_prepare_us": 155
+    },
+    {
+      "step": "timer-test",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/timer-test/report.json",
+      "log_ms": 678419,
+      "frame_id": 11809,
+      "mode": "idle",
+      "cadence_us": 82643,
+      "raster_us": 26110,
+      "queue_us": 19440,
+      "promote_us": 3,
+      "damage_us": 144,
+      "compose_us": 4421,
+      "gfx_us": 36579,
+      "submit_us": 26730,
+      "wait_us": 5262,
+      "completed_tiles": 4,
+      "requested_tiles": 4,
+      "stack_free_bytes": 3244,
+      "ready_after_previous_us": 26300,
+      "ready_to_promote_us": 19440,
+      "promoted_to_damage_us": 144,
+      "ready_to_draw_us": 20675,
+      "draw_to_finished_us": 35668,
+      "draw_queue_us": 1091,
+      "gfx_ready_to_loop_us": 19388,
+      "gfx_lock_wait_us": 5,
+      "gfx_lock_to_timer_us": 5,
+      "gfx_timer_to_tick_us": 31,
+      "gfx_tick_to_promote_us": 11,
+      "promote_pass": 59808,
+      "draw_pass": 59808,
+      "promote_should_render": "yes",
+      "promote_to_render_us": 394,
+      "render_to_draw_us": 841,
+      "worker_start_after_previous_us": -2,
+      "worker_wake_late_us": 47,
+      "worker_prepare_us": 178
+    },
+    {
+      "step": "timer-test",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/timer-test/report.json",
+      "log_ms": 673089,
+      "frame_id": 11688,
+      "mode": "idle",
+      "cadence_us": 80748,
+      "raster_us": 22881,
+      "queue_us": 7087,
+      "promote_us": 2,
+      "damage_us": 46,
+      "compose_us": 2487,
+      "gfx_us": 39799,
+      "submit_us": 5443,
+      "wait_us": 31399,
+      "completed_tiles": 4,
+      "requested_tiles": 4,
+      "stack_free_bytes": 3244,
+      "ready_after_previous_us": 33725,
+      "ready_to_promote_us": 7087,
+      "promoted_to_damage_us": 46,
+      "ready_to_draw_us": 7831,
+      "draw_to_finished_us": 39192,
+      "draw_queue_us": 698,
+      "gfx_ready_to_loop_us": 7049,
+      "gfx_lock_wait_us": 5,
+      "gfx_lock_to_timer_us": 4,
+      "gfx_timer_to_tick_us": 23,
+      "gfx_tick_to_promote_us": 6,
+      "promote_pass": 59394,
+      "draw_pass": 59394,
+      "promote_should_render": "yes",
+      "promote_to_render_us": 172,
+      "render_to_draw_us": 572,
+      "worker_start_after_previous_us": 10629,
+      "worker_wake_late_us": 34,
+      "worker_prepare_us": 195
+    }
+  ],
+  "reply_audio": [
+    {
+      "step": "listening-menu-open",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/listening-menu-open/report.json",
+      "log_ms": 633019,
+      "received": 101,
+      "rejected": 0,
+      "decoded": 101,
+      "decode_errors": 0,
+      "written": 101,
+      "first_write_ms": 981,
+      "max_receive_gap_ms": 76,
+      "max_decode_wait_ms": 8,
+      "max_decode_ms": 19,
+      "max_pcm_wait_ms": 269,
+      "max_write_gap_ms": 0,
+      "max_write_ms": 66,
+      "empty_pcm_with_input": 0,
+      "empty_pcm_without_input": 0,
+      "first_receive_ms": 811,
+      "prebuffer_ms": 124,
+      "start_frames": 4,
+      "missing_frames": 0,
+      "concealed_frames": 0
+    },
+    {
+      "step": "reminder-stop",
+      "report": "tmp/e3c-live-20261218-wifi-memo-layout-live/display-regression/run-zzyx58y3/reminder-stop/report.json",
+      "log_ms": 735559,
+      "received": 84,
+      "rejected": 0,
+      "decoded": 84,
+      "decode_errors": 0,
+      "written": 84,
+      "first_write_ms": 2089,
+      "max_receive_gap_ms": 116,
+      "max_decode_wait_ms": 6,
+      "max_decode_ms": 17,
+      "max_pcm_wait_ms": 198,
+      "max_write_gap_ms": 0,
+      "max_write_ms": 59,
+      "empty_pcm_with_input": 0,
+      "empty_pcm_without_input": 0,
+      "first_receive_ms": 1949,
+      "prebuffer_ms": 122,
+      "start_frames": 5,
+      "missing_frames": 0,
+      "concealed_frames": 0
+    }
+  ]
+}

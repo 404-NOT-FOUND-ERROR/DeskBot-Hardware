@@ -1,0 +1,767 @@
+{
+  "schema": "deskbot.agent_task/v1",
+  "scope": "device",
+  "module_id": "xiaozhi-voice",
+  "module_name": "小智会话与回复音频",
+  "build_profile": "body-n32r16",
+  "scenario_id": null,
+  "scenario": null,
+  "sources": {
+    "application_session": "firmware/body/main/application.cc",
+    "progress_watchdog": "firmware/body/main/speech_progress_watchdog.h",
+    "audio_pipeline": "firmware/body/main/audio/audio_service.cc",
+    "mqtt_session": "firmware/body/main/protocols/mqtt_protocol.cc",
+    "websocket_session": "firmware/body/main/protocols/websocket_protocol.cc",
+    "udp_receiver_derivation": "protocol/udp_receive_stack.py",
+    "n32r16_driver_preparation": "scripts/prepare-n32r16-display.py",
+    "reply_audio_observation": "scripts/display_menu_observation.py",
+    "native_watchdog_test": "tests/cpp/speech_progress_watchdog_test.cc"
+  },
+  "interfaces": {
+    "application_api": "firmware/body/main/application.h",
+    "audio_api": "firmware/body/main/audio/audio_service.h",
+    "transport_api": "firmware/body/main/protocols/protocol.h",
+    "n32r16_build_adapter": "firmware/body/cmake/deskbot_n32r16.cmake"
+  },
+  "references": {
+    "voice_handoff": "docs/voice-handoff.md",
+    "mainline_handoff": "docs/mainline-handoff-20261217.md"
+  },
+  "preview": null,
+  "checks": [
+    "tests/test_daily_interaction.py",
+    "tests/test_afe_memory_lifecycle.py",
+    "tests/test_printf_portability_guard.py::PrintfPortabilityTests.test_voice_turn_logging_uses_nano_safe_arguments",
+    "tests/test_device_memo.py::DeviceMemoTests.test_speech_progress_watchdog_deadline_and_reset",
+    "tests/test_display_menu_observation.py::DisplayMenuObservationTests.test_reply_audio_telemetry_is_correlated_to_the_verified_device",
+    "tests/test_display_menu_observation.py::DisplayMenuObservationTests.test_malformed_reply_audio_telemetry_is_ignored"
+  ],
+  "check_inputs": [],
+  "browser_check": null,
+  "input_digest": "8d405e2f67d48f795ff3538ff9aef613ea39806ef83874ea7b4534f36cae8116",
+  "stages": [
+    {
+      "id": "module-check",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-22T05:11:50+00:00",
+          "log": "tmp/agent-development/task-runs/task-mbrn0j5r/module-check-xk96gtg_/checks.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-22T05:12:09+00:00",
+          "diagnostic": null
+        }
+      ]
+    },
+    {
+      "id": "doctor",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-22T05:12:10+00:00",
+          "log": "tmp/agent-development/task-runs/task-mbrn0j5r/doctor-hq8nbkr3/checks.log",
+          "build_run": "doctor-8tsk8r48",
+          "build_report": "tmp/agent-development/build-runs/doctor-8tsk8r48/report.json",
+          "build_report_sha256": "ad09b2efb39a22fd4aab69312c0863cefb764814056d9440f122f69369cdadf1",
+          "diagnostic": null,
+          "exit_code": 0,
+          "finished_at": "2026-12-22T05:12:25+00:00"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-22T05:12:26+00:00",
+          "log": "tmp/agent-development/task-runs/task-mbrn0j5r/build-tcxorzn_/checks.log",
+          "build_run": "build-jb9zw_oc",
+          "build_report": "tmp/agent-development/build-runs/build-jb9zw_oc/report.json",
+          "build_report_sha256": "d636e1a0bc2cf96028016fdf91a8f45bcc2e73ad63218e384716aea5b1cc6ae7",
+          "diagnostic": null,
+          "exit_code": 0,
+          "finished_at": "2026-12-22T05:20:44+00:00"
+        }
+      ]
+    },
+    {
+      "id": "artifact-check",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-22T05:20:45+00:00",
+          "log": "tmp/agent-development/task-runs/task-mbrn0j5r/artifact-check-v039_0sk/checks.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-22T05:20:46+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-mbrn0j5r/artifact-check-v039_0sk/artifacts.json"
+        }
+      ]
+    },
+    {
+      "id": "device-plan",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-22T05:21:51+00:00",
+          "log": "tmp/agent-development/task-runs/task-mbrn0j5r/device-plan-ory9bms9/checks.log",
+          "tool_sha256": "4a15945862b19b5984de07c71d3087b0a3307fcaba6c83b0773ded7e319aff26",
+          "exit_code": 0,
+          "finished_at": "2026-12-22T05:21:53+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-mbrn0j5r/device-plan-ory9bms9/report.json"
+        }
+      ]
+    },
+    {
+      "id": "device-preflight",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "interrupted",
+          "started_at": "2026-12-22T05:21:53+00:00",
+          "log": "tmp/agent-development/task-runs/task-mbrn0j5r/device-preflight-zv9_dsoq/checks.log",
+          "finished_at": "2026-12-22T05:22:07+00:00"
+        },
+        {
+          "state": "passed",
+          "started_at": "2026-12-22T05:22:07+00:00",
+          "log": "tmp/agent-development/task-runs/task-mbrn0j5r/device-preflight-m2hsegbc/checks.log",
+          "tool_sha256": "4a15945862b19b5984de07c71d3087b0a3307fcaba6c83b0773ded7e319aff26",
+          "exit_code": 0,
+          "finished_at": "2026-12-22T05:22:13+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-mbrn0j5r/device-preflight-m2hsegbc/report.json"
+        }
+      ]
+    },
+    {
+      "id": "device-install",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-22T05:22:13+00:00",
+          "log": "tmp/agent-development/task-runs/task-mbrn0j5r/device-install-pgpoo6si/checks.log",
+          "tool_sha256": "4a15945862b19b5984de07c71d3087b0a3307fcaba6c83b0773ded7e319aff26",
+          "exit_code": 0,
+          "finished_at": "2026-12-22T05:33:53+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-mbrn0j5r/device-install-pgpoo6si/report.json"
+        }
+      ]
+    },
+    {
+      "id": "device-reconnect",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-22T05:33:53+00:00",
+          "log": "tmp/agent-development/task-runs/task-mbrn0j5r/device-reconnect-5flc9gxc/checks.log",
+          "tool_sha256": "4a15945862b19b5984de07c71d3087b0a3307fcaba6c83b0773ded7e319aff26",
+          "exit_code": 0,
+          "finished_at": "2026-12-22T05:34:00+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-mbrn0j5r/device-reconnect-5flc9gxc/report.json"
+        }
+      ]
+    },
+    {
+      "id": "device-regression",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-22T05:34:00+00:00",
+          "log": "tmp/agent-development/task-runs/task-mbrn0j5r/device-regression-4ika8lyf/checks.log",
+          "tool_sha256": "4a15945862b19b5984de07c71d3087b0a3307fcaba6c83b0773ded7e319aff26",
+          "exit_code": 0,
+          "finished_at": "2026-12-22T05:35:50+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-mbrn0j5r/device-regression-4ika8lyf/report.json"
+        }
+      ]
+    }
+  ],
+  "recipe": {
+    "id": "diagnostic",
+    "name": "设备诊断固件",
+    "description": "在日常功能上启用 USB 固定触控和送屏观测，使用本机配对配置。",
+    "profile": "body-n32r16",
+    "pairing": "local",
+    "features": {
+      "procedural_face": true,
+      "frame_deadline": true,
+      "display_lab": true,
+      "memo_first_open": false
+    }
+  },
+  "wifi_profile": {
+    "path": "tmp/agent-development/build-runs/build-4fv7az6c/wifi",
+    "sha256": "d72b00dfad9f8a963128a59784d70e356eb8f4da79c0e752497bd0a3d146c8df"
+  },
+  "run_id": "task-mbrn0j5r",
+  "created_at": "2026-12-22T05:11:49+00:00",
+  "device": {
+    "port": "COM4",
+    "baseline_run": "tmp/e3c-live-20261214-wifi-peer-paired",
+    "rollback_edition": "peer-paired",
+    "device_id": "device-redacted",
+    "identity_sha256": "1232890adbc14b7a1b677968e67e0eab8df37784762209cc69987d1c98e938e2",
+    "baseline_app_elf_sha256": "79d893d6e0aa3be328417734942371fdb079d3338a2c5e84051114970b543734",
+    "candidate_app_elf_sha256": "c0c5776b81164642cd980e08ab9d5e9605d8c2c035a5d75f292a52a18a3610f9",
+    "build_report": "tmp/agent-development/build-runs/build-jb9zw_oc/report.json",
+    "build_report_sha256": "d636e1a0bc2cf96028016fdf91a8f45bcc2e73ad63218e384716aea5b1cc6ae7",
+    "profile": "tmp/agent-development/build-runs/build-jb9zw_oc/wifi/expression",
+    "graph_sha256": "d0be9242911015557b1269b6b362b7e66a38e0a09f8550ef68511f36e4d0225e",
+    "workbench": null,
+    "manual_acceptance": {
+      "screen": "pending",
+      "three_round_voice": "pending"
+    },
+    "plan_run": "tmp/e3c-live-20261222-wifi-mbrn0j5r-plan",
+    "candidate_build_report_sha256": "9d1e8f87f596f035d6e5dd4304230bea580e98c164ca1d47a53750f69dfa1c89",
+    "usb_key": "017717f9d5ae71eb7e8bd6ebf22ecfa3ab878a1690f8d0c578551bfc34ce2db4",
+    "preflight_boot_id": "boot-10dc1035c99c9062db3b130a08aaba4a",
+    "live_run": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live",
+    "installation": {
+      "plan_id": "dd1f8b0b6601793807244872bf3c5423a96746521c4f67e4a800690c8246db90",
+      "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+      "readback": {
+        "app_byte_equal": true,
+        "app_bytes": 3694592,
+        "app_sha256": "5c9daea1bc43aaa5de72940d268025201c693cdac1b6cb2d5b5ad40fe2b9ae00",
+        "method": "app_byte_readback_and_outside_app_device_md5",
+        "nvs_equal": true,
+        "static_outside_app_equal": true,
+        "verified_ranges": [
+          {
+            "bytes": 65536,
+            "offset": 0,
+            "reference_sha256": "227aeac1d80f4a5f3fea36fb90691fb593790b157fb8652c6bc28d25a0a4981a"
+          },
+          {
+            "bytes": 29794304,
+            "offset": 3760128,
+            "reference_sha256": "57ab116223c3939d4462dcc7e900f6f552a1b01967abcd3ac08a66f6558623b1"
+          }
+        ]
+      }
+    },
+    "observed_boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+    "regression_report": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-1nsi1dg3/report.json",
+    "regression_report_sha256": "ca98d3e3161ca95adf81f943bab41fd6ac57d6ed93ee603dd382281251ae741e",
+    "automatic_result": "passed",
+    "comparison_baseline": {
+      "report": "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/report.json",
+      "observations": [
+        "tmp/agent-development/device-observations/display-menu-vxzc1zqt/report.json"
+      ]
+    },
+    "verification": {
+      "identity": {
+        "port": "COM4",
+        "device_id": "device-redacted",
+        "app_elf_sha256": "c0c5776b81164642cd980e08ab9d5e9605d8c2c035a5d75f292a52a18a3610f9",
+        "boot_id": "boot-963c385939cc09ee7b8955cccf317569",
+        "plan_id": "dd1f8b0b6601793807244872bf3c5423a96746521c4f67e4a800690c8246db90"
+      },
+      "basic": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-1nsi1dg3/report.json",
+      "tools": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json",
+      "replies": 0,
+      "required": 3,
+      "observations": [],
+      "baseline": {
+        "report": "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/report.json",
+        "observations": [
+          "tmp/agent-development/device-observations/display-menu-vxzc1zqt/report.json"
+        ]
+      },
+      "budget": {
+        "status": "pending",
+        "counts": {
+          "passed": 29,
+          "pending": 19
+        },
+        "first_issue": {
+          "group": "memory",
+          "metric": "speaking.internal_free",
+          "label": "说话时 · 内部 SRAM 空闲",
+          "baseline": 26479,
+          "candidate": null,
+          "limit": 20480,
+          "operator": ">=",
+          "unit": "B",
+          "samples": 0,
+          "required": 1,
+          "status": "pending",
+          "reason": "补采候选",
+          "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json"
+        }
+      },
+      "policy_sha256": "de39dd5a99940fb84eacd30602ab2e75ed570e6f5b51511e51f40bb46d66d0dd",
+      "retest": {
+        "schema": "deskbot.performance_retest/v1",
+        "actions": [
+          {
+            "id": "voice",
+            "title": "听小智回答",
+            "status": "pending",
+            "tip": "点脸连问两句，结束对话再开聊，问第三句。留出聆听和说话的时间，观察字幕、声音首尾和续听。",
+            "method": "voice",
+            "metrics": [
+              {
+                "group": "memory",
+                "metric": "speaking.internal_free",
+                "label": "说话时 · 内部 SRAM 空闲",
+                "status": "pending",
+                "unit": "B",
+                "limit": 20480,
+                "operator": ">=",
+                "samples": 0,
+                "required": 1,
+                "reason": "补采候选",
+                "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json",
+                "baseline": 26479,
+                "candidate": null,
+                "previous": null,
+                "delta": null,
+                "baseline_delta": null,
+                "missing": 1
+              },
+              {
+                "group": "memory",
+                "metric": "speaking.internal_min",
+                "label": "说话时 · 内部 SRAM 低水位",
+                "status": "pending",
+                "unit": "B",
+                "limit": 12288,
+                "operator": ">=",
+                "samples": 0,
+                "required": 1,
+                "reason": "补采候选",
+                "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json",
+                "baseline": 16116,
+                "candidate": null,
+                "previous": null,
+                "delta": null,
+                "baseline_delta": null,
+                "missing": 1
+              },
+              {
+                "group": "memory",
+                "metric": "speaking.dma_largest",
+                "label": "说话时 · 连续 DMA 余量",
+                "status": "pending",
+                "unit": "B",
+                "limit": 4096,
+                "operator": ">=",
+                "samples": 0,
+                "required": 1,
+                "reason": "补采候选",
+                "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json",
+                "baseline": 4352,
+                "candidate": null,
+                "previous": null,
+                "delta": null,
+                "baseline_delta": null,
+                "missing": 1
+              },
+              {
+                "group": "memory",
+                "metric": "speaking.psram_free",
+                "label": "说话时 · PSRAM 空闲",
+                "status": "pending",
+                "unit": "B",
+                "limit": 12582912,
+                "operator": ">=",
+                "samples": 0,
+                "required": 1,
+                "reason": "补采候选",
+                "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json",
+                "baseline": 13382652,
+                "candidate": null,
+                "previous": null,
+                "delta": null,
+                "baseline_delta": null,
+                "missing": 1
+              },
+              {
+                "group": "face",
+                "metric": "listening",
+                "label": "聆听 · 送屏间隔",
+                "status": "pending",
+                "unit": "us",
+                "limit": 100000,
+                "operator": "<=",
+                "samples": 0,
+                "required": 1,
+                "reason": "补采候选",
+                "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json",
+                "baseline": 60000,
+                "candidate": null,
+                "previous": null,
+                "delta": null,
+                "baseline_delta": null,
+                "missing": 1
+              },
+              {
+                "group": "face",
+                "metric": "speaking",
+                "label": "说话 · 送屏间隔",
+                "status": "pending",
+                "unit": "us",
+                "limit": 100000,
+                "operator": "<=",
+                "samples": 0,
+                "required": 1,
+                "reason": "补采候选",
+                "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json",
+                "baseline": 76818,
+                "candidate": null,
+                "previous": null,
+                "delta": null,
+                "baseline_delta": null,
+                "missing": 1
+              },
+              {
+                "group": "voice",
+                "metric": "first_write_ms",
+                "label": "回复首段写入",
+                "status": "pending",
+                "unit": "ms",
+                "limit": 3500,
+                "operator": "<=",
+                "samples": 0,
+                "required": 3,
+                "reason": "补采候选三轮问答",
+                "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json",
+                "baseline": 2905,
+                "candidate": null,
+                "previous": null,
+                "delta": null,
+                "baseline_delta": null,
+                "missing": 3
+              },
+              {
+                "group": "voice",
+                "metric": "max_receive_gap_ms",
+                "label": "收包间隔",
+                "status": "pending",
+                "unit": "ms",
+                "limit": 350,
+                "operator": "<=",
+                "samples": 0,
+                "required": 3,
+                "reason": "补采候选三轮问答",
+                "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json",
+                "baseline": 184,
+                "candidate": null,
+                "previous": null,
+                "delta": null,
+                "baseline_delta": null,
+                "missing": 3
+              },
+              {
+                "group": "voice",
+                "metric": "max_write_gap_ms",
+                "label": "播放写入间隔",
+                "status": "pending",
+                "unit": "ms",
+                "limit": 120,
+                "operator": "<=",
+                "samples": 0,
+                "required": 3,
+                "reason": "补采候选三轮问答",
+                "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json",
+                "baseline": 3,
+                "candidate": null,
+                "previous": null,
+                "delta": null,
+                "baseline_delta": null,
+                "missing": 3
+              },
+              {
+                "group": "voice",
+                "metric": "decode_errors",
+                "label": "解码错误",
+                "status": "pending",
+                "unit": "次",
+                "limit": 0,
+                "operator": "<=",
+                "samples": 0,
+                "required": 3,
+                "reason": "补采候选三轮问答",
+                "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json",
+                "baseline": 0,
+                "candidate": null,
+                "previous": null,
+                "delta": null,
+                "baseline_delta": null,
+                "missing": 3
+              },
+              {
+                "group": "voice",
+                "metric": "missing_frames",
+                "label": "缺帧",
+                "status": "pending",
+                "unit": "次",
+                "limit": 0,
+                "operator": "<=",
+                "samples": 0,
+                "required": 3,
+                "reason": "补采候选三轮问答",
+                "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json",
+                "baseline": 1,
+                "candidate": null,
+                "previous": null,
+                "delta": null,
+                "baseline_delta": null,
+                "missing": 3
+              },
+              {
+                "group": "voice",
+                "metric": "concealed_frames",
+                "label": "补帧",
+                "status": "pending",
+                "unit": "次",
+                "limit": 0,
+                "operator": "<=",
+                "samples": 0,
+                "required": 3,
+                "reason": "补采候选三轮问答",
+                "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json",
+                "baseline": 1,
+                "candidate": null,
+                "previous": null,
+                "delta": null,
+                "baseline_delta": null,
+                "missing": 3
+              },
+              {
+                "group": "voice",
+                "metric": "rejected",
+                "label": "拒收帧",
+                "status": "pending",
+                "unit": "次",
+                "limit": 0,
+                "operator": "<=",
+                "samples": 0,
+                "required": 3,
+                "reason": "补采候选三轮问答",
+                "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json",
+                "baseline": 0,
+                "candidate": null,
+                "previous": null,
+                "delta": null,
+                "baseline_delta": null,
+                "missing": 3
+              },
+              {
+                "group": "voice",
+                "metric": "empty_pcm_with_input",
+                "label": "有输入时播放队列见底",
+                "status": "pending",
+                "unit": "次",
+                "limit": 0,
+                "operator": "<=",
+                "samples": 0,
+                "required": 3,
+                "reason": "补采候选三轮问答",
+                "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json",
+                "baseline": 0,
+                "candidate": null,
+                "previous": null,
+                "delta": null,
+                "baseline_delta": null,
+                "missing": 3
+              },
+              {
+                "group": "voice",
+                "metric": "written",
+                "label": "每段写出帧数",
+                "status": "pending",
+                "unit": "帧",
+                "limit": 1,
+                "operator": ">=",
+                "samples": 0,
+                "required": 3,
+                "reason": "补采候选三轮问答",
+                "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json",
+                "baseline": 75,
+                "candidate": null,
+                "previous": null,
+                "delta": null,
+                "baseline_delta": null,
+                "missing": 3
+              }
+            ]
+          },
+          {
+            "id": "listening-menu-back",
+            "title": "对话中回主页",
+            "status": "pending",
+            "tip": "从主页开聊，进入木鱼页。看到提示后说一句话。小智进入说话状态后，Agent 执行「对话中回主页」，最后回到待机。",
+            "method": "listening-menu-back",
+            "metrics": [
+              {
+                "group": "page",
+                "metric": "listening-menu-back.first_delay_us",
+                "label": "对话中回主页 · 首块",
+                "status": "pending",
+                "unit": "us",
+                "limit": 120000,
+                "operator": "<=",
+                "samples": 1,
+                "required": 1,
+                "reason": "补采相同状态和触发方式",
+                "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/listening-menu-back/report.json",
+                "baseline": 24194,
+                "candidate": 21570,
+                "previous": null,
+                "delta": null,
+                "baseline_delta": null,
+                "missing": 1
+              },
+              {
+                "group": "page",
+                "metric": "listening-menu-back.frame_delay_us",
+                "label": "对话中回主页 · 整屏",
+                "status": "pending",
+                "unit": "us",
+                "limit": 200000,
+                "operator": "<=",
+                "samples": 1,
+                "required": 1,
+                "reason": "补采相同状态和触发方式",
+                "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/listening-menu-back/report.json",
+                "baseline": 49651,
+                "candidate": 42209,
+                "previous": null,
+                "delta": null,
+                "baseline_delta": null,
+                "missing": 1
+              }
+            ],
+            "target": "说话 · 触摸松开",
+            "current": "聆听 · 触摸松开",
+            "trigger": "menu-back",
+            "mismatch": "基线在说话，本版在聆听。"
+          },
+          {
+            "id": "reminder-stop",
+            "title": "停止提醒",
+            "status": "pending",
+            "tip": "从主页启动一分钟测试计时，等到时页出现。小智进入说话状态后，Agent 执行「停止提醒」，最后回到待机。",
+            "method": "reminder-stop",
+            "metrics": [
+              {
+                "group": "page",
+                "metric": "reminder-stop.first_delay_us",
+                "label": "停止提醒 · 首块",
+                "status": "pending",
+                "unit": "us",
+                "limit": 120000,
+                "operator": "<=",
+                "samples": 1,
+                "required": 1,
+                "reason": "补采相同状态和触发方式",
+                "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/reminder-stop/report.json",
+                "baseline": 57160,
+                "candidate": 21632,
+                "previous": null,
+                "delta": null,
+                "baseline_delta": null,
+                "missing": 1
+              },
+              {
+                "group": "page",
+                "metric": "reminder-stop.frame_delay_us",
+                "label": "停止提醒 · 整屏",
+                "status": "pending",
+                "unit": "us",
+                "limit": 200000,
+                "operator": "<=",
+                "samples": 1,
+                "required": 1,
+                "reason": "补采相同状态和触发方式",
+                "source": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/reminder-stop/report.json",
+                "baseline": 107131,
+                "candidate": 56608,
+                "previous": null,
+                "delta": null,
+                "baseline_delta": null,
+                "missing": 1
+              }
+            ],
+            "target": "说话 · 触摸松开",
+            "current": "聆听 · 触摸松开",
+            "trigger": "reminder-stop",
+            "mismatch": "基线在说话，本版在聆听。"
+          }
+        ]
+      },
+      "next": "voice",
+      "files": {
+        "tmp/agent-development/device-observations/display-menu-vxzc1zqt/report.json": "a5bc16f0b257c4292714bff318328be273cd300127777e62a334d02db2ae613c",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/alarm-back/report.json": "3356cbf0e18d60249aec66607ac1086c91d51837b51e49511c0e7c075bf8b2ef",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/alarm-open/report.json": "2167de49634fc662b7020fdc5d0fa2e4b6f5ebccf4a6a97b03289ea61e2f66a7",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/listening-menu-back/report.json": "b4c16c8385aca73abce4df738cea8aa2a46e2ab286c551d32de6406ce63451a0",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/listening-menu-open/report.json": "e1ac00a4648c71579635daff6a99fd1f47d11e7bfce4c96b485ba66cd80ad71d",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/memo-back/report.json": "b8df521a9c48cb798a767d54e132a582c7ad6ac8ad86358fed6e31a0777b525c",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/memo-open/report.json": "0df2bcde21c5581e269e05b8dd5f3519453d818b03d3c293340047bd8d7daddb",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/menu-back/report.json": "99b2f29e94c1661a1520b72c81623ac9702dfa91969af088655e667698ae6064",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/menu-open/report.json": "e9996a521c265acce8366fd0c976b7a5f85cc0cb451e8bc898ccb566dc9cee1a",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/muyu-tap/report.json": "549ea07f875ab55365ba211d4def12a489752e16520e424734f910e8d67ba60e",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/reminder-return-idle/report.json": "9bc2b9895d615f1b9fb79aa8b09ebc71ad4994ed975436471c8dc5fe0c23ed95",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/reminder-stop/report.json": "e042a12d5b7000a6e3407f51016ddc044b0650792db70a48a7c1459a283f6345",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/report.json": "97e941c1d272295db6c48c1c0d560dd4db35d5ec1afda77107b664d0d14c953b",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/return-idle/report.json": "7e3f79e8716640b2bf85e58361ff11d369e76eb49179b6ed1b91982eb7a92a0f",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/start-listening/report.json": "8ad39e711625f63f6d0475b302a4e81f5b7f1015933bfa5761ade48bb61765e7",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/timer-back/report.json": "420c2b08ff58beba145f3a9ffb413422cc2b1760c6fcaffd9148a47e28d5f95b",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/timer-open/report.json": "10810760bb817923ac9dbe1962bfeec3d3473083b6f43ffa622a0b7344466dc8",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/timer-test/report.json": "5552ee5057e1fc5d595e918140a3e49d325ba1df9831d8905c9c86168eeef42e",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-1nsi1dg3/menu-back/report.json": "c8c116cf3530f06d9c0df8bff6a7e4f4976283d9fd6ef5356c6e00d75dcbcab4",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-1nsi1dg3/menu-open/report.json": "8f87941434f7e1a50114629db500eac1c24d9956e044c55fb1822fecfc987e4b",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-1nsi1dg3/muyu-tap/report.json": "7fe5a159af84d6e07c8692c885902f30ad5479d276217c72b1bbefd80fc48448",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-1nsi1dg3/report.json": "ca98d3e3161ca95adf81f943bab41fd6ac57d6ed93ee603dd382281251ae741e",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-1nsi1dg3/return-idle/report.json": "98707924c4b19b701d9834701f0ab36427cd468448112a2363081a95cf35e6f9",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-1nsi1dg3/start-listening/report.json": "86f79f59fa3be5cbce7002a9ef9be2b2ebd3d8597d5b639ac2b9764c31aac14b",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/alarm-back/report.json": "9e8145465f0cff5934c4bbf86441432354a77c7397be7a8e928af4a4b435c124",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/alarm-open/report.json": "a89c278b1df605acb043a93a8b35f6d0343d6bb7594bcb0fe5076c0d86a16470",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/listening-menu-back/report.json": "3a2d1b251c4b343c85438c10036d7b7811890e96f68b8a6f243f81a69011ea00",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/listening-menu-open/report.json": "2df0049a073e7b22b7ca9a2e51b8e53ece0d778ccb34dc0f2fc2d4b71730b4e9",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/memo-back/report.json": "e885467110f8047c78ea28a34a950efea3d676c7ab1d01ee7d4cdc66cb35fe0a",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/memo-open/report.json": "71dddb7e99fd7653da5d2ad99727ba487ea69d61a075250323071922668a472d",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/menu-back/report.json": "c830848fe3f5b3e6c6bf706ae588fcc031e594dcc136ea533f26fd8547f9ea3b",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/menu-open/report.json": "e5ad8e5f146e591ac6440797b77758aac47230ffb5d1000149c0bbbbf4b38d6d",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/muyu-tap/report.json": "9bd0fd555a83400834c00c068684b622a816e22b53c0cb7f21f6e5b341b35624",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/reminder-return-idle/report.json": "ae1169d766c07c36afe5d8ee5248623ee62cdfde41534f8f0967987bfd51bb21",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/reminder-stop/report.json": "379c28a46559ca38459f75fb4396852d36f53442acbd62d7ec28e431f6f41d21",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/report.json": "7c3192585abfc8338aed86f7d6d56eec641883a898fec03876e69e5e184274e8",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/return-idle/report.json": "ce154c3b50a2c958bf3e6c10e17cd617f922ef1902b1da54c5ff28b926523a67",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/start-listening/report.json": "7d2704f925b9fa3779a7a284af5bfc818bf95774e9c1497647a1f46898b70d3b",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/timer-back/report.json": "cb75df803b9080306d77b6e3a36cffbf087adcf519fdaa5d1f484ac803ef72f6",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/timer-open/report.json": "eb24e7a159637006ba0978bb160d04d96e0b5eaf9f6407db85e061a608ae6c79",
+        "tmp/e3c-live-20261222-wifi-mbrn0j5r-live/display-regression/run-p_fi_4ai/timer-test/report.json": "4536d6d4769a75c1155b2c30338e937067328c315fa98607ec9d4d882600c3da"
+      },
+      "summary": "tmp/agent-development/task-runs/task-mbrn0j5r/verification-fgsijbnu/performance-summary.json",
+      "comparison": "tmp/agent-development/task-runs/task-mbrn0j5r/verification-fgsijbnu/performance-comparison.json",
+      "outputs": {
+        "tmp/agent-development/task-runs/task-mbrn0j5r/verification-fgsijbnu/performance-summary.json": "e4add6bf52371af4fca52ebe3b2de0aa8087e55f7c478ebbf64abe3c7534ca7b",
+        "tmp/agent-development/task-runs/task-mbrn0j5r/verification-fgsijbnu/performance-comparison.json": "e7322156b1bca5c577b72ac08b93ad5cada4743e68e4f3fb04cecf99397db678"
+      },
+      "report": "tmp/agent-development/task-runs/task-mbrn0j5r/verification-fgsijbnu/report.json"
+    },
+    "verification_history": [
+      "tmp/agent-development/task-runs/task-mbrn0j5r/verification-7unx5zsx/report.json"
+    ]
+  }
+}

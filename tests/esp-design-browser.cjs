@@ -885,7 +885,7 @@ async function main() {
       name: 'interaction-trace-with-outbox.json', mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(importedJoined)),
     });
-    await page.locator('#trace-restore').waitFor();
+    await page.waitForFunction(() => document.querySelector('#trace-origin').textContent.includes('outbox'));
     assert.match(await page.locator('#trace-command').innerText(), /--outbox "<客户端 outbox 导出\.json>"/);
     for (const invalid of [{}, {...importedTrace, steps: importedTrace.steps.slice(0, 1)}]) {
       await traceFile.setInputFiles({

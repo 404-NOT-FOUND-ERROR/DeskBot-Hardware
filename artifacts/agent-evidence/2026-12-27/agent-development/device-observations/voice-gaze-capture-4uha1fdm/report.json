@@ -1,0 +1,52 @@
+{
+  "schema": "deskbot.voice_gaze_turn_report/v1",
+  "result": "pending",
+  "first_missing_step": "lateral_direction",
+  "reason": "center_only",
+  "identity": {
+    "device_id": "device-redacted",
+    "boot_id": "boot-6f249e8ecc3d728c6a633c0d10ef6d81",
+    "app_elf_sha256": "78a7e693a12a84fbd5861c821338ee82e1c0aaeeb35633fc3e844b7f23bdf8a1"
+  },
+  "speaker_side": null,
+  "direction": {
+    "status": "center_only",
+    "tracker_outputs": [
+      {
+        "kind": "tracker_output",
+        "log_ms": 576310,
+        "angle": 97.5
+      }
+    ]
+  },
+  "eye_and_angle_api": {
+    "turns": [],
+    "angle_calls": [
+      {
+        "kind": "angle_call",
+        "log_ms": 576310,
+        "angle": 97
+      }
+    ],
+    "matching_angle_call": false
+  },
+  "base": {
+    "status": "not_provided"
+  },
+  "physical_observation": {
+    "status": "pending",
+    "note": ""
+  },
+  "unscoped_events": 0,
+  "dropped_lines": 0,
+  "expected_app_elf_sha256": "78a7e693a12a84fbd5861c821338ee82e1c0aaeeb35633fc3e844b7f23bdf8a1",
+  "evidence": {
+    "body_log": "<local-path-redacted>",
+    "base_log": null
+  },
+  "capture_mode": "capture",
+  "port": "COM4",
+  "started_at": "2026-12-19T12:29:03+00:00",
+  "finished_at": "2026-12-19T12:29:19+00:00",
+  "observation_error": null
+}

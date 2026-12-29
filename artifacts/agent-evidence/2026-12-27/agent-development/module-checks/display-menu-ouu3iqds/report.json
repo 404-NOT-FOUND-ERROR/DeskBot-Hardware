@@ -1,0 +1,21 @@
+{
+  "schema": "deskbot.dev_module_check/v1",
+  "module": "display-menu",
+  "exit_code": 0,
+  "tests": [
+    "tests/test_sip_counter.py",
+    "tests/test_battery_status.py",
+    "tests/test_preview_controllers.py",
+    "tests/test_display_menu_layout.py",
+    "tests/test_alarm_management.py",
+    "tests/test_studio_display_query.py",
+    "tests/test_display_menu_observation.py",
+    "tests/test_display_menu_performance.py",
+    "tests/test_display_menu_contract.py",
+    "tests/test_wifi_trial_deployment.py",
+    "tests/test_afe_memory_lifecycle.py",
+    "tests/test_agent_development.py"
+  ],
+  "log": "<local-path-redacted>",
+  "diagnostic": null
+}

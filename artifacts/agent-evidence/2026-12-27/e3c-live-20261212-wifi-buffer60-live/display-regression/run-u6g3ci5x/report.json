@@ -1,0 +1,2617 @@
+{
+  "schema": "deskbot.display_menu_install_check/v1",
+  "plan_id": "5be2fcd6dfd01d523dc79b6338d20f6f9c1349b307486140d606bbc2b48e70ba",
+  "suite": "latency",
+  "port": "COM4",
+  "device_id": "device-redacted",
+  "app_elf_sha256": "1d06927abb793053038242d5ce46fa3bb48be540e4f82a62ac894bf69f7a4768",
+  "install_boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+  "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+  "steps": [
+    {
+      "step": "menu-open",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "menu-open/report.json",
+      "action": "menu-open",
+      "initial_application": "idle",
+      "visit": null,
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-4d936030eac9409bad3ab2b9460d42e7",
+        "page": "MUYU",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 184263070,
+        "page_us": 184266709,
+        "first_us": 184300997,
+        "frame_us": 184529867,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 3639,
+        "first_delay_us": 37927,
+        "frame_delay_us": 266797,
+        "render_us": 184267034,
+        "convert_us": 184294471,
+        "submit_us": 184296196,
+        "render_queue_us": 325,
+        "first_draw_us": 27437,
+        "swap_total_us": 10900,
+        "lcd_total_us": 44921
+      },
+      "memory_floor": {
+        "internal_free": 47023,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12614180
+      }
+    },
+    {
+      "step": "muyu-tap",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "muyu-tap/report.json",
+      "action": "muyu-tap",
+      "initial_application": "idle",
+      "visit": null,
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-f23f89cc9be44fcfaa70863c3c658871",
+        "page": "MUYU",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 194310575,
+        "page_us": 194346013,
+        "first_us": 194419550,
+        "frame_us": 194465702,
+        "pixels": 40458,
+        "blocks": 3,
+        "ready_delay_us": 35438,
+        "first_delay_us": 108975,
+        "frame_delay_us": 155127,
+        "render_us": 194346588,
+        "convert_us": 194413111,
+        "submit_us": 194414767,
+        "render_queue_us": 575,
+        "first_draw_us": 66523,
+        "swap_total_us": 3401,
+        "lcd_total_us": 9241
+      },
+      "memory_floor": {
+        "internal_free": 44803,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12610392
+      }
+    },
+    {
+      "step": "memo-open",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "memo-open/report.json",
+      "first_open_memory": {
+        "before": {
+          "phase": "memo-widgets-before",
+          "log_ms": 204479,
+          "internal_free": 47027,
+          "internal_min": 33468,
+          "dma_largest": 25600,
+          "psram_free": 12614180
+        },
+        "after": {
+          "phase": "memo-widgets-after",
+          "log_ms": 204519,
+          "internal_free": 47027,
+          "internal_min": 33468,
+          "dma_largest": 25600,
+          "psram_free": 12604184
+        }
+      },
+      "missing_memory_phases": [],
+      "action": "memo-open",
+      "initial_application": "idle",
+      "visit": null,
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-1439bcc71f3e434c9115a82d4b265d09",
+        "page": "MEMO",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 204291380,
+        "page_us": 204346678,
+        "first_us": 204397177,
+        "frame_us": 204599580,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 55298,
+        "first_delay_us": 105797,
+        "frame_delay_us": 308200,
+        "render_us": 204347378,
+        "convert_us": 204390528,
+        "submit_us": 204392349,
+        "render_queue_us": 700,
+        "first_draw_us": 43150,
+        "swap_total_us": 11003,
+        "lcd_total_us": 45004
+      },
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12604140
+      }
+    },
+    {
+      "step": "alarm-open",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "alarm-open/report.json",
+      "first_open_memory": {
+        "before": {
+          "phase": "alarm-widgets-before",
+          "log_ms": 214529,
+          "internal_free": 47531,
+          "internal_min": 33468,
+          "dma_largest": 25600,
+          "psram_free": 12604140
+        },
+        "after": {
+          "phase": "alarm-widgets-after",
+          "log_ms": 214559,
+          "internal_free": 47531,
+          "internal_min": 33468,
+          "dma_largest": 25600,
+          "psram_free": 12597612
+        }
+      },
+      "missing_memory_phases": [],
+      "action": "alarm-open",
+      "initial_application": "idle",
+      "visit": null,
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-c2cb9c0a8c024d8ca42e49cce82aec06",
+        "page": "SLEEP",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 214341365,
+        "page_us": 214380319,
+        "first_us": 214439786,
+        "frame_us": 214682506,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 38954,
+        "first_delay_us": 98421,
+        "frame_delay_us": 341141,
+        "render_us": 214386410,
+        "convert_us": 214432685,
+        "submit_us": 214434945,
+        "render_queue_us": 6091,
+        "first_draw_us": 46275,
+        "swap_total_us": 11467,
+        "lcd_total_us": 61517
+      },
+      "memory_floor": {
+        "internal_free": 47015,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12597572
+      }
+    },
+    {
+      "step": "timer-open",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "timer-open/report.json",
+      "first_open_memory": {
+        "before": {
+          "phase": "timer-widgets-before",
+          "log_ms": 224559,
+          "internal_free": 47027,
+          "internal_min": 33468,
+          "dma_largest": 25600,
+          "psram_free": 12597572
+        },
+        "after": {
+          "phase": "timer-widgets-after",
+          "log_ms": 224599,
+          "internal_free": 47027,
+          "internal_min": 33468,
+          "dma_largest": 25600,
+          "psram_free": 12590976
+        }
+      },
+      "missing_memory_phases": [],
+      "action": "timer-open",
+      "initial_application": "idle",
+      "visit": null,
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-d7bb56a00b224ebe9c3bff88d6ba28da",
+        "page": "POMODORO",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 224371382,
+        "page_us": 224428179,
+        "first_us": 224483000,
+        "frame_us": 224729172,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 56797,
+        "first_delay_us": 111618,
+        "frame_delay_us": 357790,
+        "render_us": 224428745,
+        "convert_us": 224476094,
+        "submit_us": 224478142,
+        "render_queue_us": 566,
+        "first_draw_us": 47349,
+        "swap_total_us": 11420,
+        "lcd_total_us": 60688
+      },
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12590944
+      }
+    },
+    {
+      "step": "shell-open-first",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "shell-open-first/report.json",
+      "widget_creation_memory": {
+        "before": {
+          "phase": "shell-home-widgets-before",
+          "log_ms": 234529,
+          "internal_free": 47531,
+          "internal_min": 33468,
+          "dma_largest": 25600,
+          "psram_free": 12590636
+        },
+        "after": {
+          "phase": "shell-home-widgets-after",
+          "log_ms": 234549,
+          "internal_free": 47531,
+          "internal_min": 33468,
+          "dma_largest": 25600,
+          "psram_free": 12588704
+        }
+      },
+      "action": "shell-open",
+      "initial_application": "idle",
+      "visit": "created",
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-47728916509e4a71bf8fb43e7e275c46",
+        "page": "SHELL",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 234341394,
+        "page_us": 234369319,
+        "first_us": 234425299,
+        "frame_us": 234653981,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 27925,
+        "first_delay_us": 83905,
+        "frame_delay_us": 312587,
+        "render_us": 234391207,
+        "convert_us": 234418614,
+        "submit_us": 234420502,
+        "render_queue_us": 21888,
+        "first_draw_us": 27407,
+        "swap_total_us": 11432,
+        "lcd_total_us": 28745
+      },
+      "memory_floor": {
+        "internal_free": 47531,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12588704
+      }
+    },
+    {
+      "step": "shell-live-first",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "shell-live-first/report.json",
+      "widget_creation_memory": {
+        "before": {
+          "phase": "shell-live-widgets-before",
+          "log_ms": 244679,
+          "internal_free": 47027,
+          "internal_min": 33468,
+          "dma_largest": 25600,
+          "psram_free": 12588696
+        },
+        "after": {
+          "phase": "shell-live-widgets-after",
+          "log_ms": 244699,
+          "internal_free": 47027,
+          "internal_min": 33468,
+          "dma_largest": 25600,
+          "psram_free": 12585484
+        }
+      },
+      "action": "shell-live",
+      "initial_application": "idle",
+      "visit": "created",
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-fface65841d44273ae4280a01eab3f4f",
+        "page": "SHELL_LIVE",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 244497467,
+        "page_us": 244520572,
+        "first_us": 244575008,
+        "frame_us": 244787800,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 23105,
+        "first_delay_us": 77541,
+        "frame_delay_us": 290333,
+        "render_us": 244526371,
+        "convert_us": 244552494,
+        "submit_us": 244554245,
+        "render_queue_us": 5799,
+        "first_draw_us": 26123,
+        "swap_total_us": 10988,
+        "lcd_total_us": 61358
+      },
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12585428
+      }
+    },
+    {
+      "step": "shell-archive-first",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "shell-archive-first/report.json",
+      "widget_creation_memory": {
+        "before": {
+          "phase": "shell-archive-widgets-before",
+          "log_ms": 254609,
+          "internal_free": 47027,
+          "internal_min": 33468,
+          "dma_largest": 25600,
+          "psram_free": 12585420
+        },
+        "after": {
+          "phase": "shell-archive-widgets-after",
+          "log_ms": 254639,
+          "internal_free": 47543,
+          "internal_min": 33468,
+          "dma_largest": 25600,
+          "psram_free": 12580456
+        }
+      },
+      "action": "shell-archive",
+      "initial_application": "idle",
+      "visit": "created",
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-ccd1a01199b54c15a71c8c2f17395fc2",
+        "page": "SHELL_ARCHIVE",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 254427329,
+        "page_us": 254454682,
+        "first_us": 254514026,
+        "frame_us": 254726155,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 27353,
+        "first_delay_us": 86697,
+        "frame_delay_us": 298826,
+        "render_us": 254463658,
+        "convert_us": 254507371,
+        "submit_us": 254509184,
+        "render_queue_us": 8976,
+        "first_draw_us": 43713,
+        "swap_total_us": 11186,
+        "lcd_total_us": 44998
+      },
+      "memory_floor": {
+        "internal_free": 47483,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580436
+      }
+    },
+    {
+      "step": "shell-to-live-first",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "shell-to-live-first/report.json",
+      "action": "shell-to-live",
+      "initial_application": "idle",
+      "visit": "first",
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-7d9dd2efa97b49f6a93f9a9cf53e4cf1",
+        "page": "SHELL_LIVE",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 264537487,
+        "page_us": 264538348,
+        "first_us": 264573587,
+        "frame_us": 264803419,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 861,
+        "first_delay_us": 36100,
+        "frame_delay_us": 265932,
+        "render_us": 264539064,
+        "convert_us": 264566951,
+        "submit_us": 264568800,
+        "render_queue_us": 716,
+        "first_draw_us": 27887,
+        "swap_total_us": 11465,
+        "lcd_total_us": 28859
+      },
+      "memory_floor": {
+        "internal_free": 44843,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12576648
+      }
+    },
+    {
+      "step": "shell-to-home-first",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "shell-to-home-first/report.json",
+      "action": "shell-to-home",
+      "initial_application": "idle",
+      "visit": "first",
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-481865d4395a4faf9a950e55f09e2f73",
+        "page": "SHELL",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 274587457,
+        "page_us": 274588338,
+        "first_us": 274623332,
+        "frame_us": 274852425,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 881,
+        "first_delay_us": 35875,
+        "frame_delay_us": 264968,
+        "render_us": 274589063,
+        "convert_us": 274616610,
+        "submit_us": 274618504,
+        "render_queue_us": 725,
+        "first_draw_us": 27547,
+        "swap_total_us": 11529,
+        "lcd_total_us": 45071
+      },
+      "memory_floor": {
+        "internal_free": 47543,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      }
+    },
+    {
+      "step": "shell-back-first",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "shell-back-first/report.json",
+      "action": "shell-back",
+      "initial_application": "idle",
+      "visit": "first",
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-b8c3ad32f6a64a7abee9f00f25f8e1b1",
+        "page": "POMODORO",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 284661381,
+        "page_us": 284665364,
+        "first_us": 284721169,
+        "frame_us": 284970357,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 3983,
+        "first_delay_us": 59788,
+        "frame_delay_us": 308976,
+        "render_us": 284665922,
+        "convert_us": 284714578,
+        "submit_us": 284716374,
+        "render_queue_us": 558,
+        "first_draw_us": 48656,
+        "swap_total_us": 11065,
+        "lcd_total_us": 28804
+      },
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      }
+    },
+    {
+      "step": "shell-open-repeat",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "shell-open-repeat/report.json",
+      "widget_creation_memory": {},
+      "action": "shell-open",
+      "initial_application": "idle",
+      "visit": "reused",
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-83d9aecbdeeb4a058c89e137515c4bc0",
+        "page": "SHELL",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 294651382,
+        "page_us": 294655427,
+        "first_us": 294706519,
+        "frame_us": 294934758,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 4045,
+        "first_delay_us": 55137,
+        "frame_delay_us": 283376,
+        "render_us": 294656042,
+        "convert_us": 294699934,
+        "submit_us": 294701731,
+        "render_queue_us": 615,
+        "first_draw_us": 43892,
+        "swap_total_us": 28440,
+        "lcd_total_us": 28913
+      },
+      "memory_floor": {
+        "internal_free": 45339,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12576632
+      }
+    },
+    {
+      "step": "shell-live-repeat",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "shell-live-repeat/report.json",
+      "widget_creation_memory": {},
+      "action": "shell-live",
+      "initial_application": "idle",
+      "visit": "reused",
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-5f04e88a71ba4d3594ea5aab8d92b5ea",
+        "page": "SHELL_LIVE",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 304602435,
+        "page_us": 304603462,
+        "first_us": 304637727,
+        "frame_us": 304865984,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 1027,
+        "first_delay_us": 35292,
+        "frame_delay_us": 263549,
+        "render_us": 304604139,
+        "convert_us": 304630930,
+        "submit_us": 304632863,
+        "render_queue_us": 677,
+        "first_draw_us": 26791,
+        "swap_total_us": 11346,
+        "lcd_total_us": 28903
+      },
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      }
+    },
+    {
+      "step": "shell-archive-repeat",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "shell-archive-repeat/report.json",
+      "widget_creation_memory": {},
+      "action": "shell-archive",
+      "initial_application": "idle",
+      "visit": "reused",
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-2ddd0ae4c45842618abb92524f0cf15a",
+        "page": "SHELL_ARCHIVE",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 314731472,
+        "page_us": 314732327,
+        "first_us": 314781717,
+        "frame_us": 314996986,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 855,
+        "first_delay_us": 50245,
+        "frame_delay_us": 265514,
+        "render_us": 314732843,
+        "convert_us": 314775053,
+        "submit_us": 314776916,
+        "render_queue_us": 516,
+        "first_draw_us": 42210,
+        "swap_total_us": 27310,
+        "lcd_total_us": 28946
+      },
+      "memory_floor": {
+        "internal_free": 47543,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      }
+    },
+    {
+      "step": "shell-to-live-repeat",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "shell-to-live-repeat/report.json",
+      "action": "shell-to-live",
+      "initial_application": "idle",
+      "visit": "repeat",
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-1c3ef08953f84bfabb00ad1cca37bdcb",
+        "page": "SHELL_LIVE",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 324801385,
+        "page_us": 324802181,
+        "first_us": 324853851,
+        "frame_us": 325081066,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 796,
+        "first_delay_us": 52466,
+        "frame_delay_us": 279681,
+        "render_us": 324802797,
+        "convert_us": 324847314,
+        "submit_us": 324849064,
+        "render_queue_us": 616,
+        "first_draw_us": 44517,
+        "swap_total_us": 28604,
+        "lcd_total_us": 44861
+      },
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      }
+    },
+    {
+      "step": "shell-to-home-repeat",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "shell-to-home-repeat/report.json",
+      "action": "shell-to-home",
+      "initial_application": "idle",
+      "visit": "repeat",
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-82b8f072037b49e3bdcdad9c8e5b3b3a",
+        "page": "SHELL",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 334812446,
+        "page_us": 334813286,
+        "first_us": 334848110,
+        "frame_us": 335077410,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 840,
+        "first_delay_us": 35664,
+        "frame_delay_us": 264964,
+        "render_us": 334813999,
+        "convert_us": 334841498,
+        "submit_us": 334843323,
+        "render_queue_us": 713,
+        "first_draw_us": 27499,
+        "swap_total_us": 11405,
+        "lcd_total_us": 45065
+      },
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      }
+    },
+    {
+      "step": "shell-back-repeat",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "shell-back-repeat/report.json",
+      "action": "shell-back",
+      "initial_application": "idle",
+      "visit": "repeat",
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-ab3efc0c6a6e483aa45e84f8a4670443",
+        "page": "POMODORO",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 344861395,
+        "page_us": 344865372,
+        "first_us": 344902407,
+        "frame_us": 345152403,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 3977,
+        "first_delay_us": 41012,
+        "frame_delay_us": 291008,
+        "render_us": 344866050,
+        "convert_us": 344895788,
+        "submit_us": 344897617,
+        "render_queue_us": 678,
+        "first_draw_us": 29738,
+        "swap_total_us": 11027,
+        "lcd_total_us": 28843
+      },
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      }
+    },
+    {
+      "step": "shell-open-repeat-2",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "shell-open-repeat-2/report.json",
+      "widget_creation_memory": {},
+      "action": "shell-open",
+      "initial_application": "idle",
+      "visit": "reused",
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-67e3bcab7d22404eaddbe3d49e753cbe",
+        "page": "SHELL",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 354897347,
+        "page_us": 354901319,
+        "first_us": 354937928,
+        "frame_us": 355166249,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 3972,
+        "first_delay_us": 40581,
+        "frame_delay_us": 268902,
+        "render_us": 354902367,
+        "convert_us": 354930811,
+        "submit_us": 354933135,
+        "render_queue_us": 1048,
+        "first_draw_us": 28444,
+        "swap_total_us": 11852,
+        "lcd_total_us": 44557
+      },
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      }
+    },
+    {
+      "step": "shell-live-repeat-2",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "shell-live-repeat-2/report.json",
+      "widget_creation_memory": {},
+      "action": "shell-live",
+      "initial_application": "idle",
+      "visit": "reused",
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-4a83bfbf34de4770b6d6310455896636",
+        "page": "SHELL_LIVE",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 364947390,
+        "page_us": 364948304,
+        "first_us": 364984235,
+        "frame_us": 365213810,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 914,
+        "first_delay_us": 36845,
+        "frame_delay_us": 266420,
+        "render_us": 364948994,
+        "convert_us": 364977689,
+        "submit_us": 364979442,
+        "render_queue_us": 690,
+        "first_draw_us": 28695,
+        "swap_total_us": 11238,
+        "lcd_total_us": 28834
+      },
+      "memory_floor": {
+        "internal_free": 45355,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12576632
+      }
+    },
+    {
+      "step": "shell-archive-repeat-2",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "shell-archive-repeat-2/report.json",
+      "widget_creation_memory": {},
+      "action": "shell-archive",
+      "initial_application": "idle",
+      "visit": "reused",
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-923b35a0502349439893157495674a62",
+        "page": "SHELL_ARCHIVE",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 374971378,
+        "page_us": 374972144,
+        "first_us": 375025357,
+        "frame_us": 375253613,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 766,
+        "first_delay_us": 53979,
+        "frame_delay_us": 282235,
+        "render_us": 374972765,
+        "convert_us": 375018845,
+        "submit_us": 375020569,
+        "render_queue_us": 621,
+        "first_draw_us": 46080,
+        "swap_total_us": 11466,
+        "lcd_total_us": 44549
+      },
+      "memory_floor": {
+        "internal_free": 47007,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12578944
+      }
+    },
+    {
+      "step": "shell-to-live-repeat-2",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "shell-to-live-repeat-2/report.json",
+      "action": "shell-to-live",
+      "initial_application": "idle",
+      "visit": "repeat",
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-e506de59cf2044b8974c40cf9301b74f",
+        "page": "SHELL_LIVE",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 385021379,
+        "page_us": 385022159,
+        "first_us": 385073550,
+        "frame_us": 385285479,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 780,
+        "first_delay_us": 52171,
+        "frame_delay_us": 264100,
+        "render_us": 385022745,
+        "convert_us": 385066908,
+        "submit_us": 385068760,
+        "render_queue_us": 586,
+        "first_draw_us": 44163,
+        "swap_total_us": 11121,
+        "lcd_total_us": 44919
+      },
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      }
+    },
+    {
+      "step": "shell-to-home-repeat-2",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "shell-to-home-repeat-2/report.json",
+      "action": "shell-to-home",
+      "initial_application": "idle",
+      "visit": "repeat",
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-2f481ee76b4c4ed49f4b9ffc71f203d4",
+        "page": "SHELL",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 395061381,
+        "page_us": 395062125,
+        "first_us": 395113399,
+        "frame_us": 395323814,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 744,
+        "first_delay_us": 52018,
+        "frame_delay_us": 262433,
+        "render_us": 395062954,
+        "convert_us": 395106549,
+        "submit_us": 395108569,
+        "render_queue_us": 829,
+        "first_draw_us": 43595,
+        "swap_total_us": 11166,
+        "lcd_total_us": 44996
+      },
+      "memory_floor": {
+        "internal_free": 44843,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12576632
+      }
+    },
+    {
+      "step": "shell-back-repeat-2",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "shell-back-repeat-2/report.json",
+      "action": "shell-back",
+      "initial_application": "idle",
+      "visit": "repeat",
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-57b2782145b3483c856f495fa405f3ff",
+        "page": "POMODORO",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 405012462,
+        "page_us": 405016418,
+        "first_us": 405054949,
+        "frame_us": 405304280,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 3956,
+        "first_delay_us": 42487,
+        "frame_delay_us": 291818,
+        "render_us": 405017195,
+        "convert_us": 405048449,
+        "submit_us": 405050155,
+        "render_queue_us": 777,
+        "first_draw_us": 31254,
+        "swap_total_us": 10876,
+        "lcd_total_us": 44857
+      },
+      "memory_floor": {
+        "internal_free": 47543,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      }
+    },
+    {
+      "step": "timer-back",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "timer-back/report.json",
+      "action": "timer-back",
+      "initial_application": "idle",
+      "visit": null,
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-29e5d23c034c43478e82659ccd312c5d",
+        "page": "SLEEP",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 415081391,
+        "page_us": 415085335,
+        "first_us": 415139137,
+        "frame_us": 415383375,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 3944,
+        "first_delay_us": 57746,
+        "frame_delay_us": 301984,
+        "render_us": 415085953,
+        "convert_us": 415132181,
+        "submit_us": 415134273,
+        "render_queue_us": 618,
+        "first_draw_us": 46228,
+        "swap_total_us": 27965,
+        "lcd_total_us": 28994
+      },
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      }
+    },
+    {
+      "step": "alarm-back",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "alarm-back/report.json",
+      "action": "alarm-back",
+      "initial_application": "idle",
+      "visit": null,
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-fa4928b02d714192ba1d6786e143dc73",
+        "page": "MEMO",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 425112362,
+        "page_us": 425118409,
+        "first_us": 425151938,
+        "frame_us": 425370651,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 6047,
+        "first_delay_us": 39576,
+        "frame_delay_us": 258289,
+        "render_us": 425119249,
+        "convert_us": 425145212,
+        "submit_us": 425147069,
+        "render_queue_us": 840,
+        "first_draw_us": 25963,
+        "swap_total_us": 11081,
+        "lcd_total_us": 45084
+      },
+      "memory_floor": {
+        "internal_free": 47543,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      }
+    },
+    {
+      "step": "memo-back",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "memo-back/report.json",
+      "action": "memo-back",
+      "initial_application": "idle",
+      "visit": null,
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-144b3dd5667946108e08f9f00f765ab6",
+        "page": "MUYU",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 435141368,
+        "page_us": 435144724,
+        "first_us": 435195507,
+        "frame_us": 435425288,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 3356,
+        "first_delay_us": 54139,
+        "frame_delay_us": 283920,
+        "render_us": 435145373,
+        "convert_us": 435188995,
+        "submit_us": 435190720,
+        "render_queue_us": 649,
+        "first_draw_us": 43622,
+        "swap_total_us": 11209,
+        "lcd_total_us": 44609
+      },
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      }
+    },
+    {
+      "step": "menu-back",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "menu-back/report.json",
+      "action": "menu-back",
+      "initial_application": "idle",
+      "visit": null,
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-2c51662aaa554cceb1ba6089b0805fbf",
+        "page": "DUMMY",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 445171382,
+        "page_us": 445174774,
+        "first_us": 445193760,
+        "frame_us": 445238023,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 3392,
+        "first_delay_us": 22378,
+        "frame_delay_us": 66641
+      },
+      "memory_floor": {
+        "internal_free": 47543,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      },
+      "resumed_frame": {
+        "completed_px": 129600,
+        "requested_px": 129600,
+        "completed_tiles": 6,
+        "requested_tiles": 6,
+        "skipped_tiles": 0
+      }
+    },
+    {
+      "step": "start-listening",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 3,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "start-listening/report.json",
+      "action": "home-tap",
+      "initial_application": "idle",
+      "visit": null,
+      "presentation_expected": false,
+      "presentation": null,
+      "memory_floor": {
+        "internal_free": 45695,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12576860
+      }
+    },
+    {
+      "step": "listening-menu-open",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "listening-menu-open/report.json",
+      "action": "menu-open",
+      "initial_application": "listening",
+      "visit": null,
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-626bec159eb34356948266271217dabc",
+        "page": "MUYU",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 465381395,
+        "page_us": 465384952,
+        "first_us": 465422684,
+        "frame_us": 465595279,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 3557,
+        "first_delay_us": 41289,
+        "frame_delay_us": 213884,
+        "render_us": 465385744,
+        "convert_us": 465415421,
+        "submit_us": 465417825,
+        "render_queue_us": 792,
+        "first_draw_us": 29677,
+        "swap_total_us": 11658,
+        "lcd_total_us": 29432
+      },
+      "memory_floor": {
+        "internal_free": 44063,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12573072
+      }
+    },
+    {
+      "step": "listening-menu-back",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "listening-menu-back/report.json",
+      "action": "menu-back",
+      "initial_application": "listening",
+      "visit": null,
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-b97fb6621a914ceab692aa42baf1863d",
+        "page": "DUMMY",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 475401419,
+        "page_us": 475404818,
+        "first_us": 475427895,
+        "frame_us": 475452811,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 3399,
+        "first_delay_us": 26476,
+        "frame_delay_us": 51392
+      },
+      "memory_floor": {
+        "internal_free": 46227,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12576348
+      }
+    },
+    {
+      "step": "return-idle",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "return-idle/report.json",
+      "action": "home-tap",
+      "initial_application": "listening",
+      "visit": null,
+      "presentation_expected": false,
+      "presentation": null,
+      "memory_floor": {
+        "internal_free": 46247,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12577244
+      }
+    },
+    {
+      "step": "timer-test",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 59,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "timer-test/report.json",
+      "first_open_memory": {
+        "before": {
+          "phase": "reminder-widgets-before",
+          "log_ms": 555629,
+          "internal_free": 46895,
+          "internal_min": 33468,
+          "dma_largest": 25600,
+          "psram_free": 12579908
+        },
+        "after": {
+          "phase": "reminder-widgets-after",
+          "log_ms": 555649,
+          "internal_free": 46895,
+          "internal_min": 33468,
+          "dma_largest": 25600,
+          "psram_free": 12576264
+        }
+      },
+      "missing_memory_phases": [],
+      "action": "timer-test",
+      "initial_application": "idle",
+      "visit": null,
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-012595d2935a40bd8724dcb7f01122cf",
+        "page": "TIME_UP",
+        "state": "completed",
+        "origin": "reminder_due",
+        "origin_us": 555448733,
+        "page_us": 555466944,
+        "first_us": 555525908,
+        "frame_us": 555738133,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 18211,
+        "first_delay_us": 77175,
+        "frame_delay_us": 289400,
+        "render_us": 555475615,
+        "convert_us": 555518894,
+        "submit_us": 555520936,
+        "render_queue_us": 8671,
+        "first_draw_us": 43279,
+        "swap_total_us": 11294,
+        "lcd_total_us": 45239
+      },
+      "memory_floor": {
+        "internal_free": 44691,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12519200
+      }
+    },
+    {
+      "step": "reminder-stop",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "reminder-stop/report.json",
+      "action": "reminder-stop",
+      "initial_application": "listening",
+      "visit": null,
+      "presentation_expected": true,
+      "presentation": {
+        "request_id": "touch-d51ca5dcaa2b4874ad8fe9bfc79f9968",
+        "page": "DUMMY",
+        "state": "completed",
+        "origin": "touch_release",
+        "origin_us": 565851407,
+        "page_us": 565861803,
+        "first_us": 565884166,
+        "frame_us": 565919461,
+        "pixels": 129600,
+        "blocks": 6,
+        "ready_delay_us": 10396,
+        "first_delay_us": 32759,
+        "frame_delay_us": 68054
+      },
+      "memory_floor": {
+        "internal_free": 44219,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12539792
+      },
+      "resumed_frame": {
+        "completed_px": 129600,
+        "requested_px": 129600,
+        "completed_tiles": 6,
+        "requested_tiles": 6,
+        "skipped_tiles": 0
+      }
+    },
+    {
+      "step": "reminder-return-idle",
+      "result": "observed",
+      "boot_id": "boot-e870b7630fa6bf9b34ef573666973305",
+      "samples": 2,
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "report": "reminder-return-idle/report.json",
+      "action": "home-tap",
+      "initial_application": "listening",
+      "visit": null,
+      "presentation_expected": false,
+      "presentation": null,
+      "memory_floor": {
+        "internal_free": 46371,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12541636
+      }
+    }
+  ],
+  "result": "passed",
+  "started_at": "2026-12-12T06:51:21+00:00",
+  "presentation_summary": [
+    {
+      "action": "menu-open",
+      "application": "idle",
+      "visit": null,
+      "attempted": 1,
+      "completed": 1,
+      "memory_floor": {
+        "internal_free": 47023,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12614180
+      },
+      "ready_delay_us": {
+        "p50": 3639,
+        "p95": 3639,
+        "max": 3639
+      },
+      "first_delay_us": {
+        "p50": 37927,
+        "p95": 37927,
+        "max": 37927
+      },
+      "frame_delay_us": {
+        "p50": 266797,
+        "p95": 266797,
+        "max": 266797
+      },
+      "render_queue_us": {
+        "p50": 325,
+        "p95": 325,
+        "max": 325
+      },
+      "first_draw_us": {
+        "p50": 27437,
+        "p95": 27437,
+        "max": 27437
+      },
+      "swap_total_us": {
+        "p50": 10900,
+        "p95": 10900,
+        "max": 10900
+      },
+      "lcd_total_us": {
+        "p50": 44921,
+        "p95": 44921,
+        "max": 44921
+      }
+    },
+    {
+      "action": "muyu-tap",
+      "application": "idle",
+      "visit": null,
+      "attempted": 1,
+      "completed": 1,
+      "memory_floor": {
+        "internal_free": 44803,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12610392
+      },
+      "ready_delay_us": {
+        "p50": 35438,
+        "p95": 35438,
+        "max": 35438
+      },
+      "first_delay_us": {
+        "p50": 108975,
+        "p95": 108975,
+        "max": 108975
+      },
+      "frame_delay_us": {
+        "p50": 155127,
+        "p95": 155127,
+        "max": 155127
+      },
+      "render_queue_us": {
+        "p50": 575,
+        "p95": 575,
+        "max": 575
+      },
+      "first_draw_us": {
+        "p50": 66523,
+        "p95": 66523,
+        "max": 66523
+      },
+      "swap_total_us": {
+        "p50": 3401,
+        "p95": 3401,
+        "max": 3401
+      },
+      "lcd_total_us": {
+        "p50": 9241,
+        "p95": 9241,
+        "max": 9241
+      }
+    },
+    {
+      "action": "memo-open",
+      "application": "idle",
+      "visit": null,
+      "attempted": 1,
+      "completed": 1,
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12604140
+      },
+      "ready_delay_us": {
+        "p50": 55298,
+        "p95": 55298,
+        "max": 55298
+      },
+      "first_delay_us": {
+        "p50": 105797,
+        "p95": 105797,
+        "max": 105797
+      },
+      "frame_delay_us": {
+        "p50": 308200,
+        "p95": 308200,
+        "max": 308200
+      },
+      "render_queue_us": {
+        "p50": 700,
+        "p95": 700,
+        "max": 700
+      },
+      "first_draw_us": {
+        "p50": 43150,
+        "p95": 43150,
+        "max": 43150
+      },
+      "swap_total_us": {
+        "p50": 11003,
+        "p95": 11003,
+        "max": 11003
+      },
+      "lcd_total_us": {
+        "p50": 45004,
+        "p95": 45004,
+        "max": 45004
+      }
+    },
+    {
+      "action": "alarm-open",
+      "application": "idle",
+      "visit": null,
+      "attempted": 1,
+      "completed": 1,
+      "memory_floor": {
+        "internal_free": 47015,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12597572
+      },
+      "ready_delay_us": {
+        "p50": 38954,
+        "p95": 38954,
+        "max": 38954
+      },
+      "first_delay_us": {
+        "p50": 98421,
+        "p95": 98421,
+        "max": 98421
+      },
+      "frame_delay_us": {
+        "p50": 341141,
+        "p95": 341141,
+        "max": 341141
+      },
+      "render_queue_us": {
+        "p50": 6091,
+        "p95": 6091,
+        "max": 6091
+      },
+      "first_draw_us": {
+        "p50": 46275,
+        "p95": 46275,
+        "max": 46275
+      },
+      "swap_total_us": {
+        "p50": 11467,
+        "p95": 11467,
+        "max": 11467
+      },
+      "lcd_total_us": {
+        "p50": 61517,
+        "p95": 61517,
+        "max": 61517
+      }
+    },
+    {
+      "action": "timer-open",
+      "application": "idle",
+      "visit": null,
+      "attempted": 1,
+      "completed": 1,
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12590944
+      },
+      "ready_delay_us": {
+        "p50": 56797,
+        "p95": 56797,
+        "max": 56797
+      },
+      "first_delay_us": {
+        "p50": 111618,
+        "p95": 111618,
+        "max": 111618
+      },
+      "frame_delay_us": {
+        "p50": 357790,
+        "p95": 357790,
+        "max": 357790
+      },
+      "render_queue_us": {
+        "p50": 566,
+        "p95": 566,
+        "max": 566
+      },
+      "first_draw_us": {
+        "p50": 47349,
+        "p95": 47349,
+        "max": 47349
+      },
+      "swap_total_us": {
+        "p50": 11420,
+        "p95": 11420,
+        "max": 11420
+      },
+      "lcd_total_us": {
+        "p50": 60688,
+        "p95": 60688,
+        "max": 60688
+      }
+    },
+    {
+      "action": "shell-open",
+      "application": "idle",
+      "visit": "created",
+      "attempted": 1,
+      "completed": 1,
+      "memory_floor": {
+        "internal_free": 47531,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12588704
+      },
+      "ready_delay_us": {
+        "p50": 27925,
+        "p95": 27925,
+        "max": 27925
+      },
+      "first_delay_us": {
+        "p50": 83905,
+        "p95": 83905,
+        "max": 83905
+      },
+      "frame_delay_us": {
+        "p50": 312587,
+        "p95": 312587,
+        "max": 312587
+      },
+      "render_queue_us": {
+        "p50": 21888,
+        "p95": 21888,
+        "max": 21888
+      },
+      "first_draw_us": {
+        "p50": 27407,
+        "p95": 27407,
+        "max": 27407
+      },
+      "swap_total_us": {
+        "p50": 11432,
+        "p95": 11432,
+        "max": 11432
+      },
+      "lcd_total_us": {
+        "p50": 28745,
+        "p95": 28745,
+        "max": 28745
+      }
+    },
+    {
+      "action": "shell-live",
+      "application": "idle",
+      "visit": "created",
+      "attempted": 1,
+      "completed": 1,
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12585428
+      },
+      "ready_delay_us": {
+        "p50": 23105,
+        "p95": 23105,
+        "max": 23105
+      },
+      "first_delay_us": {
+        "p50": 77541,
+        "p95": 77541,
+        "max": 77541
+      },
+      "frame_delay_us": {
+        "p50": 290333,
+        "p95": 290333,
+        "max": 290333
+      },
+      "render_queue_us": {
+        "p50": 5799,
+        "p95": 5799,
+        "max": 5799
+      },
+      "first_draw_us": {
+        "p50": 26123,
+        "p95": 26123,
+        "max": 26123
+      },
+      "swap_total_us": {
+        "p50": 10988,
+        "p95": 10988,
+        "max": 10988
+      },
+      "lcd_total_us": {
+        "p50": 61358,
+        "p95": 61358,
+        "max": 61358
+      }
+    },
+    {
+      "action": "shell-archive",
+      "application": "idle",
+      "visit": "created",
+      "attempted": 1,
+      "completed": 1,
+      "memory_floor": {
+        "internal_free": 47483,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580436
+      },
+      "ready_delay_us": {
+        "p50": 27353,
+        "p95": 27353,
+        "max": 27353
+      },
+      "first_delay_us": {
+        "p50": 86697,
+        "p95": 86697,
+        "max": 86697
+      },
+      "frame_delay_us": {
+        "p50": 298826,
+        "p95": 298826,
+        "max": 298826
+      },
+      "render_queue_us": {
+        "p50": 8976,
+        "p95": 8976,
+        "max": 8976
+      },
+      "first_draw_us": {
+        "p50": 43713,
+        "p95": 43713,
+        "max": 43713
+      },
+      "swap_total_us": {
+        "p50": 11186,
+        "p95": 11186,
+        "max": 11186
+      },
+      "lcd_total_us": {
+        "p50": 44998,
+        "p95": 44998,
+        "max": 44998
+      }
+    },
+    {
+      "action": "shell-to-live",
+      "application": "idle",
+      "visit": "first",
+      "attempted": 1,
+      "completed": 1,
+      "memory_floor": {
+        "internal_free": 44843,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12576648
+      },
+      "ready_delay_us": {
+        "p50": 861,
+        "p95": 861,
+        "max": 861
+      },
+      "first_delay_us": {
+        "p50": 36100,
+        "p95": 36100,
+        "max": 36100
+      },
+      "frame_delay_us": {
+        "p50": 265932,
+        "p95": 265932,
+        "max": 265932
+      },
+      "render_queue_us": {
+        "p50": 716,
+        "p95": 716,
+        "max": 716
+      },
+      "first_draw_us": {
+        "p50": 27887,
+        "p95": 27887,
+        "max": 27887
+      },
+      "swap_total_us": {
+        "p50": 11465,
+        "p95": 11465,
+        "max": 11465
+      },
+      "lcd_total_us": {
+        "p50": 28859,
+        "p95": 28859,
+        "max": 28859
+      }
+    },
+    {
+      "action": "shell-to-home",
+      "application": "idle",
+      "visit": "first",
+      "attempted": 1,
+      "completed": 1,
+      "memory_floor": {
+        "internal_free": 47543,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      },
+      "ready_delay_us": {
+        "p50": 881,
+        "p95": 881,
+        "max": 881
+      },
+      "first_delay_us": {
+        "p50": 35875,
+        "p95": 35875,
+        "max": 35875
+      },
+      "frame_delay_us": {
+        "p50": 264968,
+        "p95": 264968,
+        "max": 264968
+      },
+      "render_queue_us": {
+        "p50": 725,
+        "p95": 725,
+        "max": 725
+      },
+      "first_draw_us": {
+        "p50": 27547,
+        "p95": 27547,
+        "max": 27547
+      },
+      "swap_total_us": {
+        "p50": 11529,
+        "p95": 11529,
+        "max": 11529
+      },
+      "lcd_total_us": {
+        "p50": 45071,
+        "p95": 45071,
+        "max": 45071
+      }
+    },
+    {
+      "action": "shell-back",
+      "application": "idle",
+      "visit": "first",
+      "attempted": 1,
+      "completed": 1,
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      },
+      "ready_delay_us": {
+        "p50": 3983,
+        "p95": 3983,
+        "max": 3983
+      },
+      "first_delay_us": {
+        "p50": 59788,
+        "p95": 59788,
+        "max": 59788
+      },
+      "frame_delay_us": {
+        "p50": 308976,
+        "p95": 308976,
+        "max": 308976
+      },
+      "render_queue_us": {
+        "p50": 558,
+        "p95": 558,
+        "max": 558
+      },
+      "first_draw_us": {
+        "p50": 48656,
+        "p95": 48656,
+        "max": 48656
+      },
+      "swap_total_us": {
+        "p50": 11065,
+        "p95": 11065,
+        "max": 11065
+      },
+      "lcd_total_us": {
+        "p50": 28804,
+        "p95": 28804,
+        "max": 28804
+      }
+    },
+    {
+      "action": "shell-open",
+      "application": "idle",
+      "visit": "reused",
+      "attempted": 2,
+      "completed": 2,
+      "memory_floor": {
+        "internal_free": 45339,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12576632
+      },
+      "ready_delay_us": {
+        "p50": 3972,
+        "p95": 4045,
+        "max": 4045
+      },
+      "first_delay_us": {
+        "p50": 40581,
+        "p95": 55137,
+        "max": 55137
+      },
+      "frame_delay_us": {
+        "p50": 268902,
+        "p95": 283376,
+        "max": 283376
+      },
+      "render_queue_us": {
+        "p50": 615,
+        "p95": 1048,
+        "max": 1048
+      },
+      "first_draw_us": {
+        "p50": 28444,
+        "p95": 43892,
+        "max": 43892
+      },
+      "swap_total_us": {
+        "p50": 11852,
+        "p95": 28440,
+        "max": 28440
+      },
+      "lcd_total_us": {
+        "p50": 28913,
+        "p95": 44557,
+        "max": 44557
+      }
+    },
+    {
+      "action": "shell-live",
+      "application": "idle",
+      "visit": "reused",
+      "attempted": 2,
+      "completed": 2,
+      "memory_floor": {
+        "internal_free": 45355,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12576632
+      },
+      "ready_delay_us": {
+        "p50": 914,
+        "p95": 1027,
+        "max": 1027
+      },
+      "first_delay_us": {
+        "p50": 35292,
+        "p95": 36845,
+        "max": 36845
+      },
+      "frame_delay_us": {
+        "p50": 263549,
+        "p95": 266420,
+        "max": 266420
+      },
+      "render_queue_us": {
+        "p50": 677,
+        "p95": 690,
+        "max": 690
+      },
+      "first_draw_us": {
+        "p50": 26791,
+        "p95": 28695,
+        "max": 28695
+      },
+      "swap_total_us": {
+        "p50": 11238,
+        "p95": 11346,
+        "max": 11346
+      },
+      "lcd_total_us": {
+        "p50": 28834,
+        "p95": 28903,
+        "max": 28903
+      }
+    },
+    {
+      "action": "shell-archive",
+      "application": "idle",
+      "visit": "reused",
+      "attempted": 2,
+      "completed": 2,
+      "memory_floor": {
+        "internal_free": 47007,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12578944
+      },
+      "ready_delay_us": {
+        "p50": 766,
+        "p95": 855,
+        "max": 855
+      },
+      "first_delay_us": {
+        "p50": 50245,
+        "p95": 53979,
+        "max": 53979
+      },
+      "frame_delay_us": {
+        "p50": 265514,
+        "p95": 282235,
+        "max": 282235
+      },
+      "render_queue_us": {
+        "p50": 516,
+        "p95": 621,
+        "max": 621
+      },
+      "first_draw_us": {
+        "p50": 42210,
+        "p95": 46080,
+        "max": 46080
+      },
+      "swap_total_us": {
+        "p50": 11466,
+        "p95": 27310,
+        "max": 27310
+      },
+      "lcd_total_us": {
+        "p50": 28946,
+        "p95": 44549,
+        "max": 44549
+      }
+    },
+    {
+      "action": "shell-to-live",
+      "application": "idle",
+      "visit": "repeat",
+      "attempted": 2,
+      "completed": 2,
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      },
+      "ready_delay_us": {
+        "p50": 780,
+        "p95": 796,
+        "max": 796
+      },
+      "first_delay_us": {
+        "p50": 52171,
+        "p95": 52466,
+        "max": 52466
+      },
+      "frame_delay_us": {
+        "p50": 264100,
+        "p95": 279681,
+        "max": 279681
+      },
+      "render_queue_us": {
+        "p50": 586,
+        "p95": 616,
+        "max": 616
+      },
+      "first_draw_us": {
+        "p50": 44163,
+        "p95": 44517,
+        "max": 44517
+      },
+      "swap_total_us": {
+        "p50": 11121,
+        "p95": 28604,
+        "max": 28604
+      },
+      "lcd_total_us": {
+        "p50": 44861,
+        "p95": 44919,
+        "max": 44919
+      }
+    },
+    {
+      "action": "shell-to-home",
+      "application": "idle",
+      "visit": "repeat",
+      "attempted": 2,
+      "completed": 2,
+      "memory_floor": {
+        "internal_free": 44843,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12576632
+      },
+      "ready_delay_us": {
+        "p50": 744,
+        "p95": 840,
+        "max": 840
+      },
+      "first_delay_us": {
+        "p50": 35664,
+        "p95": 52018,
+        "max": 52018
+      },
+      "frame_delay_us": {
+        "p50": 262433,
+        "p95": 264964,
+        "max": 264964
+      },
+      "render_queue_us": {
+        "p50": 713,
+        "p95": 829,
+        "max": 829
+      },
+      "first_draw_us": {
+        "p50": 27499,
+        "p95": 43595,
+        "max": 43595
+      },
+      "swap_total_us": {
+        "p50": 11166,
+        "p95": 11405,
+        "max": 11405
+      },
+      "lcd_total_us": {
+        "p50": 44996,
+        "p95": 45065,
+        "max": 45065
+      }
+    },
+    {
+      "action": "shell-back",
+      "application": "idle",
+      "visit": "repeat",
+      "attempted": 2,
+      "completed": 2,
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      },
+      "ready_delay_us": {
+        "p50": 3956,
+        "p95": 3977,
+        "max": 3977
+      },
+      "first_delay_us": {
+        "p50": 41012,
+        "p95": 42487,
+        "max": 42487
+      },
+      "frame_delay_us": {
+        "p50": 291008,
+        "p95": 291818,
+        "max": 291818
+      },
+      "render_queue_us": {
+        "p50": 678,
+        "p95": 777,
+        "max": 777
+      },
+      "first_draw_us": {
+        "p50": 29738,
+        "p95": 31254,
+        "max": 31254
+      },
+      "swap_total_us": {
+        "p50": 10876,
+        "p95": 11027,
+        "max": 11027
+      },
+      "lcd_total_us": {
+        "p50": 28843,
+        "p95": 44857,
+        "max": 44857
+      }
+    },
+    {
+      "action": "timer-back",
+      "application": "idle",
+      "visit": null,
+      "attempted": 1,
+      "completed": 1,
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      },
+      "ready_delay_us": {
+        "p50": 3944,
+        "p95": 3944,
+        "max": 3944
+      },
+      "first_delay_us": {
+        "p50": 57746,
+        "p95": 57746,
+        "max": 57746
+      },
+      "frame_delay_us": {
+        "p50": 301984,
+        "p95": 301984,
+        "max": 301984
+      },
+      "render_queue_us": {
+        "p50": 618,
+        "p95": 618,
+        "max": 618
+      },
+      "first_draw_us": {
+        "p50": 46228,
+        "p95": 46228,
+        "max": 46228
+      },
+      "swap_total_us": {
+        "p50": 27965,
+        "p95": 27965,
+        "max": 27965
+      },
+      "lcd_total_us": {
+        "p50": 28994,
+        "p95": 28994,
+        "max": 28994
+      }
+    },
+    {
+      "action": "alarm-back",
+      "application": "idle",
+      "visit": null,
+      "attempted": 1,
+      "completed": 1,
+      "memory_floor": {
+        "internal_free": 47543,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      },
+      "ready_delay_us": {
+        "p50": 6047,
+        "p95": 6047,
+        "max": 6047
+      },
+      "first_delay_us": {
+        "p50": 39576,
+        "p95": 39576,
+        "max": 39576
+      },
+      "frame_delay_us": {
+        "p50": 258289,
+        "p95": 258289,
+        "max": 258289
+      },
+      "render_queue_us": {
+        "p50": 840,
+        "p95": 840,
+        "max": 840
+      },
+      "first_draw_us": {
+        "p50": 25963,
+        "p95": 25963,
+        "max": 25963
+      },
+      "swap_total_us": {
+        "p50": 11081,
+        "p95": 11081,
+        "max": 11081
+      },
+      "lcd_total_us": {
+        "p50": 45084,
+        "p95": 45084,
+        "max": 45084
+      }
+    },
+    {
+      "action": "memo-back",
+      "application": "idle",
+      "visit": null,
+      "attempted": 1,
+      "completed": 1,
+      "memory_floor": {
+        "internal_free": 47027,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      },
+      "ready_delay_us": {
+        "p50": 3356,
+        "p95": 3356,
+        "max": 3356
+      },
+      "first_delay_us": {
+        "p50": 54139,
+        "p95": 54139,
+        "max": 54139
+      },
+      "frame_delay_us": {
+        "p50": 283920,
+        "p95": 283920,
+        "max": 283920
+      },
+      "render_queue_us": {
+        "p50": 649,
+        "p95": 649,
+        "max": 649
+      },
+      "first_draw_us": {
+        "p50": 43622,
+        "p95": 43622,
+        "max": 43622
+      },
+      "swap_total_us": {
+        "p50": 11209,
+        "p95": 11209,
+        "max": 11209
+      },
+      "lcd_total_us": {
+        "p50": 44609,
+        "p95": 44609,
+        "max": 44609
+      }
+    },
+    {
+      "action": "menu-back",
+      "application": "idle",
+      "visit": null,
+      "attempted": 1,
+      "completed": 1,
+      "memory_floor": {
+        "internal_free": 47543,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12580420
+      },
+      "ready_delay_us": {
+        "p50": 3392,
+        "p95": 3392,
+        "max": 3392
+      },
+      "first_delay_us": {
+        "p50": 22378,
+        "p95": 22378,
+        "max": 22378
+      },
+      "frame_delay_us": {
+        "p50": 66641,
+        "p95": 66641,
+        "max": 66641
+      }
+    },
+    {
+      "action": "menu-open",
+      "application": "listening",
+      "visit": null,
+      "attempted": 1,
+      "completed": 1,
+      "memory_floor": {
+        "internal_free": 44063,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12573072
+      },
+      "ready_delay_us": {
+        "p50": 3557,
+        "p95": 3557,
+        "max": 3557
+      },
+      "first_delay_us": {
+        "p50": 41289,
+        "p95": 41289,
+        "max": 41289
+      },
+      "frame_delay_us": {
+        "p50": 213884,
+        "p95": 213884,
+        "max": 213884
+      },
+      "render_queue_us": {
+        "p50": 792,
+        "p95": 792,
+        "max": 792
+      },
+      "first_draw_us": {
+        "p50": 29677,
+        "p95": 29677,
+        "max": 29677
+      },
+      "swap_total_us": {
+        "p50": 11658,
+        "p95": 11658,
+        "max": 11658
+      },
+      "lcd_total_us": {
+        "p50": 29432,
+        "p95": 29432,
+        "max": 29432
+      }
+    },
+    {
+      "action": "menu-back",
+      "application": "listening",
+      "visit": null,
+      "attempted": 1,
+      "completed": 1,
+      "memory_floor": {
+        "internal_free": 46227,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12576348
+      },
+      "ready_delay_us": {
+        "p50": 3399,
+        "p95": 3399,
+        "max": 3399
+      },
+      "first_delay_us": {
+        "p50": 26476,
+        "p95": 26476,
+        "max": 26476
+      },
+      "frame_delay_us": {
+        "p50": 51392,
+        "p95": 51392,
+        "max": 51392
+      }
+    },
+    {
+      "action": "timer-test",
+      "application": "idle",
+      "visit": null,
+      "attempted": 1,
+      "completed": 1,
+      "memory_floor": {
+        "internal_free": 44691,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12519200
+      },
+      "ready_delay_us": {
+        "p50": 18211,
+        "p95": 18211,
+        "max": 18211
+      },
+      "first_delay_us": {
+        "p50": 77175,
+        "p95": 77175,
+        "max": 77175
+      },
+      "frame_delay_us": {
+        "p50": 289400,
+        "p95": 289400,
+        "max": 289400
+      },
+      "render_queue_us": {
+        "p50": 8671,
+        "p95": 8671,
+        "max": 8671
+      },
+      "first_draw_us": {
+        "p50": 43279,
+        "p95": 43279,
+        "max": 43279
+      },
+      "swap_total_us": {
+        "p50": 11294,
+        "p95": 11294,
+        "max": 11294
+      },
+      "lcd_total_us": {
+        "p50": 45239,
+        "p95": 45239,
+        "max": 45239
+      }
+    },
+    {
+      "action": "reminder-stop",
+      "application": "listening",
+      "visit": null,
+      "attempted": 1,
+      "completed": 1,
+      "memory_floor": {
+        "internal_free": 44219,
+        "internal_min": 33468,
+        "dma_largest": 25600,
+        "psram_free": 12539792
+      },
+      "ready_delay_us": {
+        "p50": 10396,
+        "p95": 10396,
+        "max": 10396
+      },
+      "first_delay_us": {
+        "p50": 32759,
+        "p95": 32759,
+        "max": 32759
+      },
+      "frame_delay_us": {
+        "p50": 68054,
+        "p95": 68054,
+        "max": 68054
+      }
+    }
+  ],
+  "finished_at": "2026-12-12T06:57:57+00:00"
+}

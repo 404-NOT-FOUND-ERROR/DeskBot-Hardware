@@ -1,0 +1,66 @@
+{
+  "task": "tmp/agent-development/task-runs/task-r_x3w576/manifest.json",
+  "build_report": "tmp/agent-development/build-runs/build-j6p4jcje/report.json",
+  "build": "build-j6p4jcje",
+  "app_elf_sha256": "3afba62d5fc62c25f82e93731a638f527ab7526dadbf1628956181e2ab75a71d",
+  "app_bytes": 3683168,
+  "app_headroom_bytes": 2460832,
+  "build_warnings": 9,
+  "checks": {
+    "display_host": 119,
+    "memo_host": 10,
+    "voice_host": 17,
+    "round_screen_browser": 107,
+    "memo_browser": 40
+  },
+  "compiled_udp": {
+    "path": "deskbot-display/esp_udp.cc",
+    "sha256": "b53f86000390bedd9aefb2a548d7986f24cab611274d5df835eaba6b51237d33"
+  },
+  "voice_source_diff_against_head": [],
+  "evidence": {
+    "round_screen_browser": "tmp/agent-development/shared-button-preview/browser-results.json",
+    "memo_browser": "tmp/agent-development/task-runs/task-r_x3w576/browser-check-o8pxp_wf/browser-results.json",
+    "round_screen_host": "tmp/agent-development/module-checks/display-menu-5le0_hlv/tests.log",
+    "memo_host": "tmp/agent-development/task-runs/task-r_x3w576/module-check-6hox5dea/checks.log",
+    "voice_host": "tmp/agent-development/module-checks/xiaozhi-voice-hkd_m_3h/tests.log",
+    "artifacts": "tmp/agent-development/task-runs/task-r_x3w576/artifact-check-9vk222zl/artifacts.json"
+  },
+  "previous_accepted_installation": {
+    "task": "tmp/agent-development/task-runs/task-vxziy1y5/manifest.json",
+    "manual": {
+      "screen": "passed",
+      "three_round_voice": "passed"
+    },
+    "subsequent_recovery": "tmp/e3c-live-20261220-wifi-vxziy1y5-live/recover-result-001.json",
+    "recovery_result": "original_restored"
+  },
+  "current_baseline": {
+    "record": "tmp/e3c-live-20261214-wifi-csi-layout-r3-live",
+    "installation_phase": "installed",
+    "rollback_app_elf_sha256": "1bd44a2d9688ec6c2c8e1b60ed0ce473420fd51d8b7be190a9cd989529e92dcc",
+    "live_identity": "verified",
+    "verified_install_receipt": true,
+    "edition": "csi-layout-r3",
+    "observation_log": "tmp/agent-development/task-runs/task-r_x3w576/baseline-observation-fwvii71u/identity.log",
+    "boot_id": "boot-994e2fb1f0645f670d8a84829854f864",
+    "role": "immediate_rollback"
+  },
+  "candidate_installation": {
+    "result": "candidate_installed",
+    "readback": "passed",
+    "reconnect": "passed",
+    "screen": "pending",
+    "three_round_voice": "pending",
+    "plan": "tmp/agent-development/task-runs/task-r_x3w576/device-plan-hmb1901z/report.json",
+    "nvs_equal": true,
+    "static_outside_app_equal": true,
+    "automatic_observation": "passed",
+    "port": "COM4",
+    "boot_id": "boot-aa84a39cd3fc95471e92a052e052a303",
+    "plan_id": "2568ff05a07359713dfd35fcf6084c06d37bb51e037a9b0e8250a59d25ebaab0",
+    "installation_receipt": "tmp/e3c-live-20261220-wifi-r-x3w576-live/install-result.json",
+    "reconnect_report": "tmp/agent-development/task-runs/task-r_x3w576/device-reconnect-zvdtd4fj/report.json",
+    "regression_report": "tmp/agent-development/task-runs/task-r_x3w576/device-regression-tti6zggg/observation/report.json"
+  }
+}

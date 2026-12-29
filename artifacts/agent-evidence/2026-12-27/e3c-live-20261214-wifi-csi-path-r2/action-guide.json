@@ -1,0 +1,53 @@
+{
+  "app_elf_sha256": "1bd44a2d9688ec6c2c8e1b60ed0ce473420fd51d8b7be190a9cd989529e92dcc",
+  "boot_id": "boot-a853a241f58d5abb509cd2d484005888",
+  "phase": "done",
+  "cue_s": [
+    6,
+    11
+  ],
+  "attempts": [
+    {
+      "round": 1,
+      "condition": "quiet",
+      "status": "completed",
+      "confirmed": true,
+      "report": "tmp/agent-development/sensor-observations/csi-quiet-_2gdhggq/report.json"
+    },
+    {
+      "round": 2,
+      "condition": "pass",
+      "status": "completed",
+      "confirmed": true,
+      "report": "tmp/agent-development/sensor-observations/csi-pass-8iq4rjxr/report.json"
+    },
+    {
+      "round": 3,
+      "condition": "quiet",
+      "status": "completed",
+      "confirmed": true,
+      "report": "tmp/agent-development/sensor-observations/csi-quiet-xfkto9ms/report.json"
+    },
+    {
+      "round": 4,
+      "condition": "pass",
+      "status": "completed",
+      "confirmed": true,
+      "report": "tmp/agent-development/sensor-observations/csi-pass-uqv7vog3/report.json"
+    },
+    {
+      "round": 5,
+      "condition": "quiet",
+      "status": "completed",
+      "confirmed": true,
+      "report": "tmp/agent-development/sensor-observations/csi-quiet-q5ld6mj_/report.json"
+    },
+    {
+      "round": 6,
+      "condition": "pass",
+      "status": "completed",
+      "confirmed": true,
+      "report": "tmp/agent-development/sensor-observations/csi-pass-0tqvd_46/report.json"
+    }
+  ]
+}

@@ -1,0 +1,1799 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40041a7c
+SPIWP:0xee
+Octal Flash Mode Enabled
+For OPI Flash, Use Default Flash Boot Mode
+mode:SLOW_RD, clock div:1
+load:0x3fce2820,len:0x498
+load:0x403c8700,len:0xc14
+load:0x403cb700,len:0x2b8c
+entry 0x403c8918
+I (59) octal_psram: vendor id    : 0x0d (AP)
+I (59) octal_psram: dev id       : 0x03 (generation 4)
+I (59) octal_psram: density      : 0x05 (128 Mbit)
+I (61) octal_psram: good-die     : 0x01 (Pass)
+I (65) octal_psram: Latency      : 0x01 (Fixed)
+I (70) octal_psram: VCC          : 0x00 (1.8V)
+I (74) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (79) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (83) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (88) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (93) octal_psram: DriveStrength: 0x00 (1/1)
+I (97) MSPI Timing: Enter psram timing tuning
+I (102) esp_psram: Found 16MB PSRAM device
+I (105) esp_psram: Speed: 80MHz
+I (108) cpu_start: Multicore app
+I (122) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (122) cpu_start: Pro cpu start user code
+I (123) cpu_start: cpu freq: 240000000 Hz
+I (124) app_init: Application information:
+I (128) app_init: Project name:     xiaozhi
+I (132) app_init: App version:      2.0.5
+I (136) app_init: ELF file SHA256:  064c3aaf5...
+I (140) app_init: ESP-IDF:          v5.5.5-dirty
+I (144) efuse_init: Min chip rev:     v0.0
+I (148) efuse_init: Max chip rev:     v0.99
+I (152) efuse_init: Chip rev:         v0.2
+I (156) heap_init: Initializing. RAM available for dynamic allocation:
+I (162) heap_init: At 3FCB6CB8 len 00032A58 (202 KiB): RAM
+I (168) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (173) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (178) heap_init: At 600FE000 len 00001FD8 (7 KiB): RTCRAM
+I (183) esp_psram: Adding pool of 16366K of PSRAM memory to heap allocator
+I (190) spi_flash: detected chip: mxic (opi)
+I (194) spi_flash: flash io: opi_str
+W (197) legacy_touch_driver: legacy touch driver is deprecated, please migrate to use driver/touch_sens.h
+I (207) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (213) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (220) main_task: Started on CPU0
+I (220) esp_psram: Reserving pool of 64K of internal memory for DMA/internal allocations
+I (230) main_task: Calling app_main()
+I (270) Board: UUID=dc1ea60f-922f-48bb-9daf-da2262b9dcb4 SKU=esp_vocat
+I (270) button: IoT Button Version: 4.1.7
+I (270) esp_vocat: EchoEar PCB Version: 2
+I (370) temperature_sensor: Range [-10°C ~ 80°C], error < 1°C
+I (370) lcd_panel.io.spi: Internal DMA buffer ready for LCD short writes
+I (370) st77916: LCD panel create success, version: 1.0.1
+I (620) gfx_timer: Timer manager initialized with FPS: 30 (period: 33 ms)
+I (620) gfx_render: DeskBot LCD pipeline ready
+I (620) Expression_init: Create default objects: label: [0x3fcee7a4]
+I (620) esp_vocat: Use 2MB of PSRAM for image cache
+I (630) esp_vocat: Initializing LVGL adapter, width:360, height:360
+I (630) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (640) esp_vocat: Starting LVGL adapter
+I (650) esp_lvgl:adapter: LVGL task started successfully
+I (650) ui_bridge: Cached emote display pointer: 0x3fcee040
+I (650) DisplayLab: memory phase=menu-before internal_free=212583 internal_min=147852 dma_largest=106496 psram_free=16565084
+I (1350) ToolFace: startup backgrounds: 5/5, 1296000 PSRAM bytes, 682716 us
+I (1350) DisplayLab: memory phase=menu-after internal_free=212439 internal_min=147708 dma_largest=106496 psram_free=15240576
+I (1350) ui_bridge: LVGL display bridge initialized for 360x360
+I (1370) Backlight: Set brightness to 100
+I (1370) Cst816s: Initializing CST816S touch controller
+I (1470) CST816S: Read ID disabled
+I (1470) Cst816s: CST816S touch controller initialized successfully
+I (1470) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: enabled)
+I (1470) ui_bridge: Attaching gesture handler to input device: 0x3c4d7444
+I (1480) esp_vocat: Touch registered successfully
+I (1480) Touch: touch channel num: 2
+
+I (1490) touch_lowlevel: Touch sensor lowlevel (v0.9.1) configured with 2 channels
+I (1490) touch_lowlevel: Using default sample period: 11 ms (channels <= 8: 11ms, channels > 8: 17ms)
+I (1500) Touch: Touch button 1 channel: 7
+I (1510) button_touch: Touch Button Version: 0.1.0
+touch_fsm: Creating FSM with configuration:
+touch_fsm:   Mode: 1
+touch_fsm:   Channel num: 1
+touch_fsm:   User data: 0x3fccf470
+touch_fsm:   Channels:
+touch_fsm:     Channel 0: 7
+touch_fsm:       Threshold P: 0.010
+touch_fsm:       Noise P: 0.002
+touch_fsm:       Noise N: 0.002
+touch_fsm:   Smooth coef: 0.400
+touch_fsm:   Baseline coef: 0.100
+touch_fsm:   Gold baseline coef: 0.010000
+touch_fsm:   Max P: 0.020
+touch_fsm:   Min N: 0.020
+touch_fsm:   Hysteresis active: 0.100
+touch_fsm:   Hysteresis inactive: 0.100
+touch_fsm:   Debounce active: 1
+touch_fsm:   Debounce inactive: 2
+touch_fsm:   Reset cover: 1000
+touch_fsm:   Reset calibration: 3
+touch_fsm:   Raw buf size: 10
+touch_fsm:   Scale factor: 100
+touch_fsm:   Active low: 0
+touch_fsm:   Calibration times: 20
+touch_fsm:   Reset cover: 1000
+touch_fsm:   Reset calibration: 3
+touch_fsm:   Scale factor: 100
+touch_fsm:   Mode: 1
+touch_fsm:   Polling callback: 0
+touch_fsm:   State callback: 0x420d5210
+touch_fsm:   User data: 0x3fccf470
+touch_fsm: Control command 0
+I (1600) Touch: Touch button 2 channel: 6
+I (1610) button_touch: Touch Button Version: 0.1.0
+touch_fsm: Creating FSM with configuration:
+touch_fsm:   Mode: 1
+touch_fsm:   Channel num: 1
+touch_fsm:   User data: 0x3fccf960
+touch_fsm:   Channels:
+touch_fsm:     Channel 0: 6
+touch_fsm:       Threshold P: 0.010
+touch_fsm:       Noise P: 0.002
+touch_fsm:       Noise N: 0.002
+touch_fsm:   Smooth coef: 0.400
+touch_fsm:   Baseline coef: 0.100
+touch_fsm:   Gold baseline coef: 0.010000
+touch_fsm:   Max P: 0.020
+touch_fsm:   Min N: 0.020
+touch_fsm:   Hysteresis active: 0.100
+touch_fsm:   Hysteresis inactive: 0.100
+touch_fsm:   Debounce active: 1
+touch_fsm:   Debounce inactive: 2
+touch_fsm:   Reset cover: 1000
+touch_fsm:   Reset calibration: 3
+touch_fsm:   Raw buf size: 10
+touch_fsm:   Scale factor: 100
+touch_fsm:   Active low: 0
+touch_fsm:   Calibration times: 20
+touch_fsm:   Reset cover: 1000
+touch_fsm:   Reset calibration: 3
+touch_fsm:   Scale factor: 100
+touch_fsm:   Mode: 1
+touch_fsm:   Polling callback: 0
+touch_fsm:   State callback: 0x420d5210
+touch_fsm:   User data: 0x3fccf960
+touch_fsm: Control command 0
+I (1700) touch_lowlevel: Touch sensor lowlevel started
+I (1710) Touch: Registering button event callbacks for handle: 0x3fccf8dc
+I (1710) TouchProbe: ready period_ms=500 threshold_percent=1 gesture=original
+touch_fsm: Creating FSM with configuration:
+touch_fsm:   Mode: 1
+touch_fsm:   Channel num: 2
+touch_fsm:   User data: 0x3fcd0bc0
+touch_fsm:   Channels:
+touch_fsm:     Channel 0: 7
+touch_fsm:       Threshold P: 0.015
+touch_fsm:       Noise P: 0.004
+touch_fsm:       Noise N: 0.004
+touch_fsm:     Channel 1: 6
+touch_fsm:       Threshold P: 0.015
+touch_fsm:       Noise P: 0.004
+touch_fsm:       Noise N: 0.004
+touch_fsm:   Smooth coef: 0.200
+touch_fsm:   Baseline coef: 0.100
+touch_fsm:   Gold baseline coef: 0.010000
+touch_fsm:   Max P: 0.022
+touch_fsm:   Min N: 0.022
+touch_fsm:   Hysteresis active: 0.100
+touch_fsm:   Hysteresis inactive: 0.100
+touch_fsm:   Debounce active: 1
+touch_fsm:   Debounce inactive: 3
+touch_fsm:   Reset cover: 300
+touch_fsm:   Reset calibration: 3
+touch_fsm:   Raw buf size: 20
+touch_fsm:   Scale factor: 100
+touch_fsm:   Active low: 0
+touch_fsm:   Calibration times: 20
+touch_fsm:   Reset cover: 300
+touch_fsm:   Reset calibration: 3
+touch_fsm:   Scale factor: 100
+touch_fsm:   Mode: 1
+touch_fsm:   Polling callback: 0
+touch_fsm:   State callback: 0x421dfd10
+touch_fsm:   User data: 0x3fcd0bc0
+touch_fsm: Control command 0
+I (1820) Touch: Touch slider control task started
+I (1830) Touch: Touch slider control initialized successfully
+I (1830) esp_vocat: Touch sensor initialized successfully
+I (1840) uart: ESP_INTR_FLAG_IRAM flag not set while CONFIG_UART_ISR_IN_IRAM is enabled, flag updated
+I (1850) uart: queue free spaces: 20
+I (1850) EchoBase: Echo base control initialized: UART1, TX=5, RX=4, Baud=115200
+I (1860) BEAT_DETECTION: Bass frequency range: 200-300 Hz, bins: 6-10
+I (1860) AudioAnalysis: Beat detection initialized successfully (channels: 2)
+Handle: cmd=06, 01 FF A8 FF 12 FF 7E
+I (1870) BaseControl: Perception mode response, data_len=7
+I (1920) DOA_TRACKER: DOA tracker initialized
+I (1920) DOA_TRACKER: DOA tracker enabled
+I (1920) audio_doa_app: audio_doa_app_create success
+I (1920) AudioAnalysis: Audio DOA app created successfully
+touch_fsm: Channel 6: Baseline found: 13635
+touch_fsm: Channel 7: Baseline found: 13708
+I (1930) MCP: Add tool: self.memo.add
+I (1930) MCP: Add tool: self.memo.list
+I (1940) DeskBotSession: USB input ready: /dev/secondary
+I (1940) DeskBotBodyWifi: ready
+I (1950) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-7b929d96599cd2978b114827e0ea522f","sequence":0,"uptime_ms":1762,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"064c3aaf59d6479bc9aac087f75cdb91f28df4aa93d8d5fec70f3df58c0d3125"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+Handle: cmd=06, 01 FF AE FF 0C FF 7E
+I (2000) BaseControl: Perception mode response, data_len=7
+I (1940) MCP: Add tool: self.get_flash_capacity
+I (2010) MCP: Add tool: self.probe_flash_addressing
+I (2020) MCP: Add tool: self.echo_base.set_action
+I (2020) MCP: Add tool: self.echo_base.events
+I (2020) MCP: Add tool: self.shell.identify
+I (2030) MCP: Add tool: self.shell.list
+Handle: cmd=00, 00 01
+I (2030) BaseControl: Echo base connected (reinserted)
+I (2040) EmoteDisplay: SetEmotion: insert
+E (2040) Expression_op: emote_set_emoji_animation(271): Not found:"insert"
+W (2050) EmoteDisplay: Expression layout submission failed: ESP_ERR_NOT_FOUND
+Handle: cmd=05, 00 02
+I (2060) BaseControl: Unknown command: 0x05
+touch_fsm: Channel 7: Baseline found: 13702
+touch_fsm: Channel 6: Baseline found: 13628
+I (2070) MCP: Add tool: self.expression.observation
+I (2070) MCP: Add tool: self.expression.observation.clear
+Handle: cmd=06, 01 FF AC FF 14 FF 7C
+I (2080) BaseControl: Perception mode response, data_len=7
+I (2090) MCP: Add tool: self.echo_base.set_audio_mode
+I (2090) MCP: Add tool: self.pomodoro.start
+I (2100) MCP: Add tool: self.pomodoro.control
+I (2100) MCP: Add tool: self.alarm.list
+I (2100) MCP: Add tool: self.alarm.cancel
+I (2110) MCP: Add tool: self.sleep.start
+I (2110) Application: STATE: starting
+I (2120) EmoteDisplay: SetChatMessage: system, esp_vocat/2.0.5
+E (2120) Expression_op: emote_set_icon_image(164): Not found:"icon_speaker"
+I (2130) BoxAudioCodec: input_reference: 0, input_channels: 2
+I (2130) BoxAudioCodec: input_sample_rate: 16000, output_sample_rate: 16000
+I (2140) BoxAudioCodec: Duplex channels created
+I (2150) ES8311: Work in Slave mode
+I (2160) ES7210: Work in Slave mode
+I (2160) ES7210: Enable ES7210_INPUT_MIC1
+I (2170) ES7210: Enable ES7210_INPUT_MIC2
+I (2170) ES7210: Enable ES7210_INPUT_MIC3
+I (2170) ES7210: Enable ES7210_INPUT_MIC4
+I (2180) ES7210: Enable TDM mode
+Handle: cmd=06, 01 FF AD FF 14 FF 80
+I (2180) BaseControl: Perception mode response, data_len=7
+I (2180) BoxAudioCodec: BoxAudioDevice initialized
+I (2190) I2S_IF: channel mode 2 bits:16/16 channel:2 mask:3
+I (2190) I2S_IF: TDM Mode 0 bits:16/16 channel:2 sample_rate:16000 mask:3
+I (2200) I2S_IF: channel mode 0 bits:16/16 channel:2 mask:3
+I (2200) I2S_IF: STD Mode 1 bits:16/16 channel:2 sample_rate:16000 mask:3
+I (2210) ES7210: Bits 16
+I (2220) ES7210: Enable ES7210_INPUT_MIC1
+I (2220) ES7210: Enable ES7210_INPUT_MIC2
+I (2220) ES7210: Enable ES7210_INPUT_MIC3
+I (2230) ES7210: Enable ES7210_INPUT_MIC4
+I (2230) ES7210: Enable TDM mode
+I (2240) ES7210: Unmuted
+I (2240) Adev_Codec: Open codec device OK
+I (2240) AudioCodec: Set input enable to true
+I (2240) I2S_IF: channel mode 0 bits:16/16 channel:2 mask:1
+I (2240) I2S_IF: STD Mode 1 bits:16/16 channel:2 sample_rate:16000 mask:1
+I (2270) Adev_Codec: Open codec device OK
+I (2270) AudioCodec: Set output enable to true
+I (2270) AudioCodec: Audio codec started
+I (2270) AudioService: Opus task stack in PSRAM
+I (2270) DisplayLab: memory phase=wifi-before internal_free=109755 internal_min=44472 dma_largest=63488 psram_free=15017608
+Handle: cmd=06, 01 FF A9 FF 0E FF 7C
+I (2280) BaseControl: Perception mode response, data_len=7
+I (2290) pp: pp rom version: e7ae62f
+I (2290) net80211: net80211 rom version: e7ae62f
+I (2310) wifi:wifi driver task: 3fce914c, prio:23, stack:6144, core=0
+I (2310) wifi:wifi firmware version: b9f67df
+I (2310) wifi:wifi certification version: v7.0
+I (2310) wifi:config NVS flash: disabled
+I (2320) wifi:config nano formatting: enabled
+I (2320) wifi:Init data frame dynamic rx buffer num: 6
+I (2320) wifi:Init dynamic rx mgmt buffer num: 5
+I (2330) wifi:Init management short buffer num: 32
+I (2330) wifi:Init dynamic tx buffer num: 32
+I (2340) wifi:Init static tx FG buffer num: 2
+I (2340) wifi:Init static rx buffer size: 1600
+I (2350) wifi:Init static rx buffer num: 3
+I (2350) wifi:Init dynamic rx buffer num: 6
+I (2350) wifi_init: rx ba win: 3
+I (2360) wifi_init: accept mbox: 6
+I (2360) wifi_init: tcpip mbox: 16
+I (2360) wifi_init: udp mbox: 6
+I (2360) wifi_init: tcp mbox: 6
+I (2370) wifi_init: tcp tx win: 5760
+I (2370) wifi_init: tcp rx win: 5760
+I (2370) wifi_init: tcp mss: 1440
+I (2380) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+Handle: cmd=06, 01 FF A8 FF 13 FF 7C
+I (2390) BaseControl: Perception mode response, data_len=7
+I (2430) wifi:mode : sta (<private-mac>)
+I (2430) wifi:enable tsf
+I (2430) EmoteDisplay: ShowNotification: 扫描 Wi-Fi...
+E (2430) Expression_op: emote_set_icon_image(164): Not found:"icon_tips"
+Handle: cmd=06, 01 FF AD FF 15 FF 81
+I (2480) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (2530) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AA FF 09 FF 80
+I (2580) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AF FF 12 FF 7C
+I (2680) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 13 FF 7F
+I (2780) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 11 FF 82
+I (2880) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 12 FF 80
+I (2990) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (3030) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AA FF 08 FF 7F
+I (3090) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 14 FF 7B
+I (3190) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 0B FF 7B
+I (3290) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AD FF 09 FF 7F
+I (3390) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 14 FF 80
+I (3490) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (3530) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AA FF 15 FF 7D
+I (3590) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 11 FF 7D
+I (3690) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A8 FF 12 FF 7F
+I (3790) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 0C FF 7A
+I (3890) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 13 FF 7B
+I (4000) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (4040) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AA FF 12 FF 7E
+I (4100) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF B1 FF 14 FF 7F
+I (4200) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 09 FF 7B
+I (4300) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 15 FF 7A
+I (4400) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 13 FF 7B
+I (4500) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (4540) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AB FF 13 FF 7B
+I (4600) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 07 FF 7E
+I (4700) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 12 FF 82
+I (4800) BaseControl: Perception mode response, data_len=7
+I (4830) WifiStation: Found AP: <private-network>, BSSID: <private-mac>, RSSI: -34, Channel: 11, Authmode: 3
+I (4830) EmoteDisplay: ShowNotification: 连接 <private-network>...
+E (4840) Expression_op: emote_set_icon_image(164): Not found:"icon_tips"
+W (4850) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
+Handle: cmd=06, 01 FF AA FF 11 FF 80
+I (4900) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 13 FF 7D
+I (5010) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (5040) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AA FF 0C FF 7D
+I (5110) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 0D FF 7D
+I (5210) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 12 FF 7F
+I (5310) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 0C FF 7F
+I (5410) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 14 FF 7B
+I (5510) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (5540) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AD FF 10 FF 81
+I (5610) BaseControl: Perception mode response, data_len=7
+I (5630) FaceTiming: mode=other n/mean/p50/p95/max_us gfx=4/12446/6000/30852/30852 submit=4/7681/4000/24700/24700 wait=4/2950/2000/4891/4891 lcd_interval=3/1395009/2430007/2430007/2430007 lcd_px=162000/162000 lcd_tiles=9/9 skipped_tiles=0 incomplete=0
+Handle: cmd=06, 01 FF AE FF 0B FF 7F
+I (5710) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 13 FF 81
+I (5810) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A7 FF 12 FF 7C
+I (5910) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A8 FF 09 FF 81
+I (6020) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (6040) BaseControl: Unknown command: 0x05
+I (6110) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0
+I (6110) wifi:state: init -> auth (0xb0)
+Handle: cmd=06, 01 FF A8 FF 12 FF 7F
+I (6120) BaseControl: Perception mode response, data_len=7
+I (6210) wifi:state: auth -> assoc (0x0)
+Handle: cmd=06, 01 FF AB FF 11 FF 7D
+I (6220) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 12 FF 7A
+I (6320) BaseControl: Perception mode response, data_len=7
+I (6420) wifi:state: assoc -> run (0x10)
+Handle: cmd=06, 01 FF AA FF 13 FF 7F
+I (6420) BaseControl: Perception mode response, data_len=7
+I (6450) wifi:connected with <private-network>, aid = 1, channel 11, BW20, bssid = <private-mac>
+I (6450) wifi:security: WPA2-PSK, phy: bgn, rssi: -35, cipher(pairwise:0x3, group:0x3), pmf:0
+I (6450) wifi:pm start, type: 1
+
+I (6460) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+I (6470) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+I (6500) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us
+I (6500) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (6510) wifi:<ba-add>idx:0 (ifx:0, <private-mac>), tid:0, ssn:1, winSize:64
+Handle: cmd=06, 01 FF AC FF 13 FF 7C
+I (6520) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (6540) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A9 FF 13 FF 7E
+I (6620) BaseControl: Perception mode response, data_len=7
+I (6710) TouchProbe: pad=7 raw=13731 down=0 up=0 held=0 err=0
+I (6710) TouchProbe: pad=6 raw=13618 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AA FF 13 FF 81
+I (6720) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A8 FF 12 FF 80
+I (6820) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 14 FF 7F
+I (6920) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 0A FF 7D
+I (7030) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (7040) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A9 FF 13 FF 7D
+I (7130) BaseControl: Perception mode response, data_len=7
+I (7210) TouchProbe: pad=7 raw=13710 down=0 up=0 held=0 err=0
+I (7210) TouchProbe: pad=6 raw=13618 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AE FF 0C FF 7C
+I (7230) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 12 FF 81
+I (7330) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 14 FF 7F
+I (7430) BaseControl: Perception mode response, data_len=7
+I (7510) esp_netif_handlers: sta ip: <private-ip>, mask: <private-ip>, gw: <private-ip>
+I (7510) WifiStation: Got IP: <private-ip>
+I (7510) EmoteDisplay: ShowNotification: 已连接 <private-network>
+E (7510) Expression_op: emote_set_icon_image(164): Not found:"icon_tips"
+I (7520) DisplayLab: memory phase=wifi-after internal_free=85431 internal_min=39812 dma_largest=45056 psram_free=15011564
+I (7530) Expression_load: Loading assets from partition: label=assets
+Handle: cmd=06, 01 FF AA FF 0E FF 7B
+I (7540) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (7550) BaseControl: Unknown command: 0x05
+touch_fsm: Channel 7: Baseline found: 13731
+Handle: cmd=06, 01 FF AB FF 10 FF 7B
+I (7630) BaseControl: Perception mode response, data_len=7
+I (7710) TouchProbe: pad=7 raw=13694 down=0 up=0 held=0 err=0
+I (7710) TouchProbe: pad=6 raw=13621 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AA FF 0E FF 7E
+I (7730) BaseControl: Perception mode response, data_len=7
+I (7760) mmap_assets: Partition 'assets' successfully created, version: 1.4.0
+I (7760) Expression_load: Found file: 0, base_off.bin
+I (7760) Expression_load: Found file: 1, battery_bg.bin
+I (7770) Expression_load: Found file: 2, battery_charge.bin
+I (7770) Expression_load: Found file: 3, font_puhui_common_20_4.bin
+I (7780) Expression_load: Found file: 4, icon_WiFi_fail.bin
+I (7780) Expression_load: Found file: 5, icon_mic.bin
+I (7790) Expression_load: Found file: 6, icon_speaker.bin
+I (7790) Expression_load: Found file: 7, icon_tips.bin
+I (7800) Expression_load: Found file: 8, icon_wifi_ok.bin
+I (7800) Expression_load: Found file: 9, srmodels.bin
+I (7810) Expression_load: Found file: 10, face-motion.dfm
+I (7810) Expression_load: Found file: 11, face_idle.eaf
+I (7820) Expression_load: Found file: 12, listen.eaf
+I (7820) Expression_load: Found file: 13, deskbot-layout.json
+I (7830) Expression_load: Found file: 14, deskbot-roles.json
+Handle: cmd=06, 01 FF AB FF 0D FF 82
+I (7840) BaseControl: Perception mode response, data_len=7
+I (7840) Expression_load: Found file: 15, index.json
+create static modelsI (7850) MODEL_LOADER: Successfully load srmodels
+I (7850) AudioService: AFE data processed callback registered in AfeWakeWord
+I (7860) AudioService: VAD state change callback registered in AfeAudioProcessor
+I (7870) AudioService: VAD state change callback registered in AfeWakeWord
+I (7870) AudioService: Audio data processed callback registered
+I (7880) Expression_load: Found index.json, size: 6751
+I (7890) Expression_load: Found 28 emoji items
+I (7890) Expression_load: Found 9 icon items
+I (7890) Expression_load: Found 10 layout items
+I (7900) Expression_load: Foundfont: font_puhui_common_20_4.bin
+I (7900) Expression_setup: Created custom object 'img_base' of type 'image'
+I (7910) EmoteDisplay: img_base overlay created
+E (7930) Expression_load: Asset file not found: eat.eaf
+I (7930) AssetLayout: Layout manifest applied: 1 resources
+Handle: cmd=06, 01 FF AB FF 08 FF 7D
+I (7930) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AD FF 0E FF 7D
+I (8040) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (8040) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AE FF 11 FF 7E
+I (8140) BaseControl: Perception mode response, data_len=7
+I (8210) TouchProbe: pad=7 raw=13699 down=0 up=0 held=0 err=0
+I (8210) TouchProbe: pad=6 raw=13614 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF A9 FF 13 FF 7C
+I (8240) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 10 FF 7D
+I (8340) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 12 FF 7F
+I (8440) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 13 FF 7E
+I (8540) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (8540) BaseControl: Unknown command: 0x05
+touch_fsm: Channel 7: Baseline found: 13703
+Handle: cmd=06, 01 FF AD FF 14 FF 7E
+I (8640) BaseControl: Perception mode response, data_len=7
+I (8700) DeskBotCatalog: directory ready; build_ms=765; snapshot_bytes=68296
+I (8710) TouchProbe: pad=7 raw=13687 down=0 up=0 held=0 err=0
+I (8710) TouchProbe: pad=6 raw=13622 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF A9 FF 13 FF 81
+I (8740) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 14 FF 84
+I (8840) BaseControl: Perception mode response, data_len=7
+I (8930) LayeredFace: background raster ready pixels=259200
+I (8930) LayeredFace: 360x360 25fps pack=2218897 workspace=2133536
+I (8930) LayeredFace: surface attached owners=0 visible=0
+I (8940) EmoteDisplay: SetChatMessage: system,
+I (8940) EmoteDisplay: SetEmotion: microchip_ai
+Handle: cmd=06, 01 FF AA FF 12 FF 7D
+I (8950) BaseControl: Perception mode response, data_len=7
+I (8950) Application: STATE: activating
+I (8960) EmoteDisplay: SetStatus: 检查新版本...
+I (8960) Ota: Current version: 2.0.5
+I (9010) FaceTiming: resumed lcd_px=129600/129600 lcd_tiles=6/6 skipped_tiles=0
+I (9020) LayeredFace: frames=2 draw_avg_us=6707 draw_max_frame_us=13415 tick_avg_us=39000 internal_free=76567 psram_free=12243276
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (9050) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AA FF 0E FF 7F
+I (9050) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 11 FF 7C
+I (9150) BaseControl: Perception mode response, data_len=7
+I (9210) TouchProbe: pad=7 raw=13716 down=0 up=0 held=0 err=0
+I (9210) TouchProbe: pad=6 raw=13604 down=0 up=0 held=0 err=0
+I (9210) esp-x509-crt-bundle: Certificate validated
+Handle: cmd=06, 01 FF AA FF 12 FF 7B
+I (9250) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 08 FF 7D
+I (9350) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AE FF 0C FF 82
+I (9450) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (9550) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AF FF 13 FF 7C
+I (9550) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AE FF 10 FF 7F
+I (9650) BaseControl: Perception mode response, data_len=7
+I (9710) TouchProbe: pad=7 raw=13667 down=0 up=0 held=0 err=0
+I (9710) TouchProbe: pad=6 raw=13618 down=0 up=0 held=0 err=0
+I (9740) HttpClient: Established new connection to api.tenclass.net:443
+Handle: cmd=06, 01 FF AE FF 12 FF 7E
+I (9750) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AD FF 14 FF 7D
+I (9850) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A8 FF 11 FF 7F
+I (9960) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (10050) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AE FF 13 FF 7D
+I (10060) BaseControl: Perception mode response, data_len=7
+I (10110) HttpClient: HTTP connection closed
+I (10130) Ota: Current is the latest version
+I (10130) Ota: Running partition: ota_0
+I (10130) EmoteDisplay: SetStatus: 登录服务器...
+I (10130) MCP: Add tool: self.get_device_status
+I (10130) MCP: Add tool: self.audio_speaker.set_volume
+I (10140) MCP: Add tool: self.screen.set_brightness
+I (10140) MCP: Add tool: self.get_system_info [user]
+I (10150) MCP: Add tool: self.reboot [user]
+I (10150) MCP: Add tool: self.upgrade_firmware [user]
+I (10160) MCP: Add tool: self.assets.set_download_url [user]
+Handle: cmd=06, 01 FF AA FF 0F FF 7D
+I (10160) BaseControl: Perception mode response, data_len=7
+I (10180) DisplayLab: memory phase=mqtt-start internal_free=75935 internal_min=39812 dma_largest=31744 psram_free=12246964
+I (10190) MQTT: Connecting to endpoint api.tenclass.net
+I (10210) TouchProbe: pad=7 raw=13677 down=0 up=0 held=0 err=0
+I (10210) TouchProbe: pad=6 raw=13617 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AE FF 0C FF 7C
+I (10260) BaseControl: Perception mode response, data_len=7
+I (10350) esp-x509-crt-bundle: Certificate validated
+Handle: cmd=06, 01 FF AA FF 12 FF 81
+I (10360) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 12 FF 7E
+I (10460) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (10550) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AF FF 10 FF 7C
+I (10560) BaseControl: Perception mode response, data_len=7
+I (10660) FaceTiming: mode=other n/mean/p50/p95/max_us tick=32/52184/50000/70000/199168 advance=33/213/344/344/344 compose=33/3475/4000/6000/13415 gfx=36/19230/25000/25000/39668 submit=36/6254/8000/8000/25106 wait=36/6353/8000/9582/9582 lcd_interval=35/135132/45000/2654148/2654148 lcd_px=1293156/1293156 lcd_tiles=139/139 skipped_tiles=0 incomplete=0
+Handle: cmd=06, 01 FF AA FF 09 FF 81
+I (10680) BaseControl: Perception mode response, data_len=7
+I (10710) TouchProbe: pad=7 raw=13677 down=0 up=0 held=0 err=0
+I (10710) TouchProbe: pad=6 raw=13618 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AB FF 12 FF 7F
+I (10760) BaseControl: Perception mode response, data_len=7
+touch_fsm: Channel 7: Baseline found: 13693
+Handle: cmd=06, 01 FF AB FF 10 FF 7D
+I (10860) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 15 FF 7F
+I (10970) BaseControl: Perception mode response, data_len=7
+I (11000) DisplayLab: memory phase=mqtt-connected internal_free=66743 internal_min=39812 dma_largest=31744 psram_free=12236744
+I (11010) MQTT: Connected to endpoint
+I (11010) SystemInfo: free sram: 66971 minimal sram: 39812
+I (11010) Application: STATE: idle
+I (11020) EmoteDisplay: SetStatus: 待命
+I (11030) EmoteDisplay: SetEmotion: neutral
+I (11030) DisplayLab: memory phase=wake-word-before internal_free=66971 internal_min=39812 dma_largest=31744 psram_free=12235932
+I (11030) AfeWakeWord: Model 0: wn9_nihaomiaoban_tts2
+I (11040) AfeWakeWord: input_format: MM
+I (11040) AFE_CONFIG: Set WakeNet Model: wn9_nihaomiaoban_tts2
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (11050) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A8 FF 14 FF 7C
+I (11070) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A8 FF 13 FF 7E
+I (11170) BaseControl: Perception mode response, data_len=7
+MC Quantized wakenet9: wakenet9_tts2h12_你好喵伴_3_0.632_0.637, tigger:v4, mode:4, p:0, (Nov 11 2025 10:37:06)
+I (11180) AFE: AFE Version: (2MIC_V250113)
+I (11180) AFE: Input PCM Config: total 2 channels(2 microphone, 0 playback), sample rate:16000
+I (11190) AFE: AFE Pipeline: [input] -> |SE(BSS)| -> |VAD(WebRTC)| -> |WakeNet(wn9_nihaomiaoban_tts2,)|SE(BSS)| -> [output]
+
+/********** General AFE (Audio Front End) Parameter **********/
+pcm_config.total_ch_num: 2
+pcm_config.mic_num: 2: [ I (11210) TouchProbe: pad=7 raw=13697 down=0 up=0 held=0 err=0
+I (11220) TouchProbe: pad=6 raw=13614 down=0 up=0 held=0 err=0
+ch0, ch1 ]
+pcm_config.ref_num: 0: [  ]
+pcm_config.sample_rate: 16000
+afe_type: SR
+afe_mode: HIGH PERF
+afe_perferred_core: 1
+afe_perferred_priority: 1
+afe_ringbuf_size: 50
+memory_alloc_mode: 3
+afe_linear_gain: 1.0
+debug_init: false
+fixed_first_channel: false
+
+/********** AEC (Acoustic Echo Cancellation) **********/
+aec_init: false
+aec mode: SR_HIGH_PERF
+aec_filter_length: 4
+
+/********** SE (Speech Enhancement, Microphone Array Processing) **********/
+se_init: true, model: BSS
+
+/********** NS (Noise Suppression) **********/
+Handle: cmd=06, 01 FF A9 FF 09 FF 83
+I (11280) BaseControl: Perception mode response, data_len=7
+I (11280) LayeredFace: paused owners=2 overlay=0
+ns_init: false
+ns model name: WEBRTC
+
+/********** VAD (Voice Activity Detection) **********/
+vad_init: true
+vad_mode: 3
+vad_model_name: NULL
+vad_min_speech_ms: 128
+vad_min_noise_ms: 64
+vad_delay_ms: 128
+vad_mute_playback: false
+vad_enable_channel_trigger: false
+
+/********** WakeNet (Wake Word Engine) **********/
+wakenet_init: true
+wakenet_model_name: wn9_nihaomiaoban_tts2
+wakenet_model_name_2: NULL
+wakenet_mode: 0
+
+/********** AGC (Automatic Gain Control) **********/
+agc_init: false
+agc_mode: WAKENET
+agc_compression_gain_db: 9
+agc_target_level_dbfs: 9
+
+/**************************************************/
+I (11340) AfeWakeWord: Audio detection task started, feed size: 1024 fetch size: 512
+I (11350) DisplayLab: memory phase=wake-word-after internal_free=44351 internal_min=33468 dma_largest=25600 psram_free=11454588
+I (11360) EmoteDisplay: ShowNotification: 版本 2.0.5
+I (11360) EmoteDisplay: SetChatMessage: system,
+I (11370) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+Handle: cmd=06, 01 FF AE FF 0A FF 7D
+I (11380) BaseControl: Perception mode response, data_len=7
+I (11390) main_task: Returned from app_main()
+Handle: cmd=06, 01 FF AB FF 0E FF 82
+I (11470) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (11550) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A7 FF 12 FF 7F
+I (11570) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 14 FF 7D
+I (11670) BaseControl: Perception mode response, data_len=7
+I (11720) TouchProbe: pad=7 raw=13711 down=0 up=0 held=0 err=0
+I (11720) TouchProbe: pad=6 raw=13612 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AB FF 13 FF 81
+I (11770) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 13 FF 7B
+I (11870) BaseControl: Perception mode response, data_len=7
+I (11890) AudioAnalysis: Estimated direction: 43.33
+I (11890) EchoBase: Set echo base angle: 43
+Output: AA 55 00 03 01 00 2B 2C
+Handle: cmd=06, 01 FF AE FF 0F FF 7D
+I (11980) BaseControl: Perception mode response, data_len=7
+I (12000) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-7b929d96599cd2978b114827e0ea522f","sequence":1,"uptime_ms":11816,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"064c3aaf59d6479bc9aac087f75cdb91f28df4aa93d8d5fec70f3df58c0d3125"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (12050) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A9 FF 16 FF 7E
+I (12080) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AD FF 08 FF 7D
+I (12180) BaseControl: Perception mode response, data_len=7
+I (12220) TouchProbe: pad=7 raw=13730 down=0 up=0 held=0 err=0
+I (12220) TouchProbe: pad=6 raw=13609 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AA FF 15 FF 7A
+I (12280) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 12 FF 7F
+I (12380) BaseControl: Perception mode response, data_len=7
+I (12410) FaceTiming: resumed lcd_px=129600/129600 lcd_tiles=6/6 skipped_tiles=0
+Handle: cmd=06, 01 FF AA FF 14 FF 7E
+I (12480) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (12550) BaseControl: Unknown command: 0x05
+I (12560) LayeredFace: frames=50 draw_avg_us=4275 draw_max_frame_us=38386 tick_avg_us=51360 internal_free=53083 psram_free=11399248
+I (12560) LayeredFace: raster_avg_us=23046
+Handle: cmd=06, 01 FF AB FF 14 FF 7D
+I (12580) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 12 FF 7C
+I (12680) BaseControl: Perception mode response, data_len=7
+I (12720) TouchProbe: pad=7 raw=13716 down=0 up=0 held=0 err=0
+I (12720) TouchProbe: pad=6 raw=13615 down=0 up=0 held=0 err=0
+touch_fsm: Channel 7: Baseline found: 13701
+Handle: cmd=06, 01 FF A9 FF 13 FF 7D
+I (12780) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A8 FF 13 FF 81
+I (12880) BaseControl: Perception mode response, data_len=7
+I (12900) AudioAnalysis: Estimated direction: 75.00
+I (12900) EchoBase: Set echo base angle: 75
+Output: AA 55 00 03 01 00 4B 4C
+Handle: cmd=06, 01 FF AA FF 07 FF 7D
+I (12990) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (13050) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A9 FF 16 FF 7E
+I (13090) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 13 FF 7E
+I (13190) BaseControl: Perception mode response, data_len=7
+I (13220) TouchProbe: pad=7 raw=13721 down=0 up=0 held=0 err=0
+I (13220) TouchProbe: pad=6 raw=13620 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AA FF 14 FF 7C
+I (13290) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 12 FF 80
+I (13390) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 12 FF 80
+I (13490) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (13550) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AD FF 15 FF 83
+I (13590) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 13 FF 7D
+I (13690) BaseControl: Perception mode response, data_len=7
+I (13720) TouchProbe: pad=7 raw=13731 down=0 up=0 held=0 err=0
+I (13720) TouchProbe: pad=6 raw=13612 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF A8 FF 0C FF 7C
+I (13790) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 0A FF 7F
+I (13890) BaseControl: Perception mode response, data_len=7
+I (13920) AudioAnalysis: Estimated direction: 110.00
+I (13920) EchoBase: Set echo base angle: 110
+Output: AA 55 00 03 01 00 6E 6F
+Handle: cmd=06, 01 FF AA FF 10 FF 81
+I (14000) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (14060) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AA FF 08 FF 7F
+I (14100) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 12 FF 80
+I (14200) BaseControl: Perception mode response, data_len=7
+I (14220) TouchProbe: pad=7 raw=13710 down=0 up=0 held=0 err=0
+I (14220) TouchProbe: pad=6 raw=13608 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AB FF 0B FF 78
+I (14300) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 15 FF 7D
+I (14400) BaseControl: Perception mode response, data_len=7
+E (14460) esp-tls: [sock=55] select() timeout
+E (14460) esp-tls: Failed to open new connection
+E (14460) transport_base: Failed to open a new connection
+E (14460) HTTP_CLIENT: Connection failed, sock < 0
+Handle: cmd=06, 01 FF AA FF 15 FF 7C
+I (14500) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (14560) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AA FF 0A FF 83
+I (14600) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 12 FF 7F
+I (14700) BaseControl: Perception mode response, data_len=7
+I (14720) TouchProbe: pad=7 raw=13705 down=0 up=0 held=0 err=0
+I (14720) TouchProbe: pad=6 raw=13607 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF A8 FF 16 FF 7B
+I (14800) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 13 FF 81
+I (14900) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 14 FF 7B
+I (15010) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (15060) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AC FF 12 FF 84
+I (15110) BaseControl: Perception mode response, data_len=7
+I (15140) LayeredFace: frames=100 draw_avg_us=3524 draw_max_frame_us=38386 tick_avg_us=51280 internal_free=54691 psram_free=11374252
+Handle: cmd=06, 01 FF A9 FF 15 FF 7F
+I (15210) BaseControl: Perception mode response, data_len=7
+I (15220) TouchProbe: pad=7 raw=13708 down=0 up=0 held=0 err=0
+I (15220) TouchProbe: pad=6 raw=13611 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AD FF 13 FF 80
+I (15310) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A8 FF 12 FF 7F
+I (15410) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 0B FF 7D
+I (15510) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (15560) BaseControl: Unknown command: 0x05
+I (15580) AudioAnalysis: Estimated direction: 126.25
+I (15580) EchoBase: Set echo base angle: 126
+Output: AA 55 00 03 01 00 7E 7F
+Handle: cmd=06, 01 FF AC FF 0B FF 7F
+I (15610) BaseControl: Perception mode response, data_len=7
+touch_fsm: Channel 7: Baseline found: 13725
+I (15690) FaceTiming: mode=other n/mean/p50/p95/max_us tick=7/50009/50000/60015/60015 advance=7/197/330/330/330 compose=7/2960/4000/4184/4184 gfx=7/18044/20000/21420/21420 submit=7/5295/6225/6225/6225 wait=7/6087/7692/7692/7692 lcd_interval=7/52873/45000/85001/85001 lcd_px=225234/225234 lcd_tiles=26/26 skipped_tiles=0 incomplete=0
+Handle: cmd=06, 01 FF AB FF 15 FF 7D
+I (15710) BaseControl: Perception mode response, data_len=7
+I (15730) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=69/51445/55000/70000/70865 advance=70/531/500/500/10282 compose=67/3787/4000/6000/38386 gfx=67/25575/20000/50000/59665 submit=67/7112/8000/15000/46377 wait=67/11883/10000/32550/32550 lcd_interval=65/69951/60000/90000/949482 lcd_px=2484499/2484499 lcd_tiles=268/268 skipped_tiles=0 incomplete=0
+I (15740) TouchProbe: pad=7 raw=13725 down=0 up=0 held=0 err=0
+I (15750) TouchProbe: pad=6 raw=13605 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AA FF 11 FF 7E
+I (15810) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 13 FF 80
+I (15910) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 16 FF 7D
+I (16020) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (16060) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AC FF 13 FF 7C
+I (16120) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 14 FF 7E
+I (16220) BaseControl: Perception mode response, data_len=7
+I (16260) TouchProbe: pad=7 raw=13696 down=0 up=0 held=0 err=0
+I (16260) TouchProbe: pad=6 raw=13606 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF B0 FF 0F FF 7D
+I (16320) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AE FF 15 FF 81
+I (16420) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 14 FF 7E
+I (16520) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (16560) BaseControl: Unknown command: 0x05
+I (16620) AudioAnalysis: Estimated direction: 110.00
+I (16620) EchoBase: Set echo base angle: 110
+Output: AA 55 00 03 01 00 6E 6F
+Handle: cmd=06, 01 FF AA FF 0D FF 81
+I (16620) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 12 FF 7F
+I (16720) BaseControl: Perception mode response, data_len=7
+I (16760) TouchProbe: pad=7 raw=13736 down=0 up=0 held=0 err=0
+I (16760) TouchProbe: pad=6 raw=13606 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AA FF 13 FF 80
+I (16820) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A8 FF 16 FF 84
+I (16920) BaseControl: Perception mode response, data_len=7
+I (16930) AudioAnalysis: Estimated direction: 70.00
+I (16930) EchoBase: Set echo base angle: 70
+Output: AA 55 00 03 01 00 46 47
+Handle: cmd=06, 01 FF AF FF 16 FF 7E
+I (17030) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (17060) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF B0 FF 0B FF 7B
+I (17130) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 0E FF 84
+I (17230) BaseControl: Perception mode response, data_len=7
+I (17260) TouchProbe: pad=7 raw=13725 down=0 up=0 held=0 err=0
+I (17260) TouchProbe: pad=6 raw=13593 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF B4 FF 10 FF 80
+I (17330) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF B0 FF 0C FF 81
+I (17430) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 09 FF 82
+I (17530) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (17560) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A9 FF 08 FF 7E
+I (17630) BaseControl: Perception mode response, data_len=7
+I (17730) LayeredFace: frames=150 draw_avg_us=3323 draw_max_frame_us=38386 tick_avg_us=51273 internal_free=54691 psram_free=11374252
+Handle: cmd=06, 01 FF A8 FF 12 FF 7F
+I (17730) BaseControl: Perception mode response, data_len=7
+I (17760) TouchProbe: pad=7 raw=13719 down=0 up=0 held=0 err=0
+I (17760) TouchProbe: pad=6 raw=13616 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AB FF 0D FF 7D
+I (17830) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 0B FF 7F
+I (17930) BaseControl: Perception mode response, data_len=7
+I (17940) AudioAnalysis: Estimated direction: 97.50
+I (17940) EchoBase: Set echo base angle: 97
+Output: AA 55 00 03 01 00 61 62
+Handle: cmd=06, 01 FF AB FF 0B FF 7E
+I (18040) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (18060) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AA FF 0B FF 7D
+I (18140) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 13 FF 7F
+I (18240) BaseControl: Perception mode response, data_len=7
+I (18260) TouchProbe: pad=7 raw=13753 down=0 up=0 held=0 err=0
+I (18260) TouchProbe: pad=6 raw=13613 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AE FF 15 FF 7C
+I (18340) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AE FF 16 FF 7C
+I (18440) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 14 FF 7C
+I (18540) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (18560) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AB FF 14 FF 81
+I (18640) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 14 FF 81
+I (18740) BaseControl: Perception mode response, data_len=7
+I (18760) TouchProbe: pad=7 raw=13716 down=0 up=0 held=0 err=0
+I (18760) TouchProbe: pad=6 raw=13615 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AA FF 08 FF 7C
+I (18840) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 07 FF 80
+I (18940) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 10 FF 7C
+I (19050) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (19070) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AB FF 13 FF 80
+I (19150) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 14 FF 7F
+I (19250) BaseControl: Perception mode response, data_len=7
+I (19260) TouchProbe: pad=7 raw=13718 down=0 up=0 held=0 err=0
+I (19260) TouchProbe: pad=6 raw=13615 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF A9 FF 11 FF 82
+I (19350) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 0F FF 7C
+I (19450) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 13 FF 7E
+I (19550) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (19570) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AC FF 08 FF 7F
+I (19650) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 09 FF 7C
+I (19750) BaseControl: Perception mode response, data_len=7
+I (19760) TouchProbe: pad=7 raw=13719 down=0 up=0 held=0 err=0
+I (19770) TouchProbe: pad=6 raw=13621 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AC FF 14 FF 80
+I (19850) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 14 FF 7F
+I (19950) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 0A FF 82
+I (20060) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (20070) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AB FF 14 FF 7C
+I (20160) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 14 FF 80
+I (20260) BaseControl: Perception mode response, data_len=7
+I (20270) SystemInfo: free sram: 54691 minimal sram: 33468
+I (20270) TouchProbe: pad=7 raw=13719 down=0 up=0 held=0 err=0
+I (20270) TouchProbe: pad=6 raw=13623 down=0 up=0 held=0 err=0
+I (20330) LayeredFace: frames=200 draw_avg_us=3210 draw_max_frame_us=38386 tick_avg_us=51360 internal_free=54691 psram_free=11374252
+Handle: cmd=06, 01 FF AA FF 14 FF 82
+I (20360) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 15 FF 7E
+I (20460) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 14 FF 7D
+I (20560) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (20570) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AA FF 14 FF 7F
+I (20660) BaseControl: Perception mode response, data_len=7
+I (20760) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=98/52040/55000/80000/119992 advance=98/416/500/500/10367 compose=86/3170/4000/4000/6636 gfx=86/22281/20000/45000/49953 submit=86/6028/8000/8000/29760 wait=86/10700/10000/32574/32574 lcd_interval=86/58892/60000/90000/128369 lcd_px=2891352/2891352 lcd_tiles=332/332 skipped_tiles=0 incomplete=0
+Handle: cmd=06, 01 FF AC FF 10 FF 7E
+I (20780) BaseControl: Perception mode response, data_len=7
+I (20780) TouchProbe: pad=7 raw=13748 down=0 up=0 held=0 err=0
+I (20790) TouchProbe: pad=6 raw=13621 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF A8 FF 13 FF 7F
+I (20860) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 12 FF 80
+I (20960) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 12 FF 81
+I (21070) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (21070) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AA FF 14 FF 7C
+I (21170) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 0B FF 81
+I (21270) BaseControl: Perception mode response, data_len=7
+I (21290) TouchProbe: pad=7 raw=13698 down=0 up=0 held=0 err=0
+I (21290) TouchProbe: pad=6 raw=13590 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AA FF 16 FF 78
+I (21370) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 0A FF 7C
+I (21470) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (21570) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AB FF 13 FF 7E
+I (21570) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 0D FF 7D
+I (21670) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 0C FF 7F
+I (21770) BaseControl: Perception mode response, data_len=7
+I (21790) TouchProbe: pad=7 raw=13746 down=0 up=0 held=0 err=0
+I (21790) TouchProbe: pad=6 raw=13603 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AE FF 13 FF 7F
+I (21870) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 14 FF 7F
+I (21980) BaseControl: Perception mode response, data_len=7
+touch_fsm: Channel 7: Baseline found: 13729
+I (22040) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-7b929d96599cd2978b114827e0ea522f","sequence":2,"uptime_ms":21851,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"064c3aaf59d6479bc9aac087f75cdb91f28df4aa93d8d5fec70f3df58c0d3125"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+I (22050) AudioAnalysis: Estimated direction: 82.50
+Handle: cmd=00, I (22080) EchoBase: Set echo base angle: 82
+00 01 Output: AA 55 00 03 01 00 52 53
+
+Handle: cmd=05, 00 02
+I (22100) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A9 FF 14 FF 7C
+I (22100) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 0E FF 7D
+I (22180) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 14 FF 7F
+I (22280) BaseControl: Perception mode response, data_len=7
+I (22290) TouchProbe: pad=7 raw=13737 down=0 up=0 held=0 err=0
+I (22290) TouchProbe: pad=6 raw=13609 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF A8 FF 12 FF 81
+I (22380) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AF FF 12 FF 7E
+I (22480) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (22570) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A9 FF 10 FF 81
+I (22580) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AE FF 10 FF 81
+I (22680) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AD FF 0E FF 80
+I (22780) BaseControl: Perception mode response, data_len=7
+I (22790) TouchProbe: pad=7 raw=13720 down=0 up=0 held=0 err=0
+I (22790) TouchProbe: pad=6 raw=13600 down=0 up=0 held=0 err=0
+I (22860) LayeredFace: frames=250 draw_avg_us=3125 draw_max_frame_us=38386 tick_avg_us=51080 internal_free=54691 psram_free=11374252
+I (22860) LayeredFace: raster_avg_us=23645
+Handle: cmd=06, 01 FF A9 FF 08 FF 7E
+I (22880) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 14 FF 7D
+I (22990) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (23070) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AB FF 0E FF 81
+I (23090) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 16 FF 7C
+I (23190) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 09 FF 7C
+I (23290) BaseControl: Perception mode response, data_len=7
+I (23290) TouchProbe: pad=7 raw=13706 down=0 up=0 held=0 err=0
+I (23290) TouchProbe: pad=6 raw=13620 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF B0 FF 0C FF 7D
+I (23390) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 14 FF 81
+I (23490) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (23570) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AB FF 0F FF 7E
+I (23590) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 14 FF 77
+I (23690) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 0C FF 7B
+I (23790) BaseControl: Perception mode response, data_len=7
+I (23800) TouchProbe: pad=7 raw=13706 down=0 up=0 held=0 err=0
+I (23800) TouchProbe: pad=6 raw=13609 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AE FF 11 FF 7C
+I (23890) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 14 FF 81
+I (24000) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (24080) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A8 FF 13 FF 7F
+I (24100) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 10 FF 7C
+I (24200) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 0A FF 7F
+I (24300) BaseControl: Perception mode response, data_len=7
+I (24300) TouchProbe: pad=7 raw=13723 down=0 up=0 held=0 err=0
+I (24300) TouchProbe: pad=6 raw=13611 down=0 up=0 held=0 err=0
+I (24360) AudioAnalysis: Estimated direction: 62.50
+I (24360) EchoBase: Set echo base angle: 62
+Output: AA 55 00 03 01 00 3E 3F
+Handle: cmd=06, 01 FF AB FF 12 FF 79
+I (24400) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 15 FF 7C
+I (24500) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (24580) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A8 FF 09 FF 7D
+I (24600) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 12 FF 7A
+I (24700) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 13 FF 7E
+I (24800) BaseControl: Perception mode response, data_len=7
+I (24820) TouchProbe: pad=7 raw=13715 down=0 up=0 held=0 err=0
+I (24820) TouchProbe: pad=6 raw=13600 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF A9 FF 12 FF 7C
+I (24900) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 15 FF 82
+I (25010) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (25080) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AA FF 0D FF 7E
+I (25110) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A8 FF 09 FF 84
+I (25210) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 12 FF 7A
+I (25310) BaseControl: Perception mode response, data_len=7
+I (25330) TouchProbe: pad=7 raw=13718 down=0 up=0 held=0 err=0
+I (25330) TouchProbe: pad=6 raw=13618 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AE FF 14 FF 80
+I (25410) BaseControl: Perception mode response, data_len=7
+I (25430) AudioAnalysis: Estimated direction: 85.00
+I (25430) EchoBase: Set echo base angle: 85
+Output: AA 55 00 03 01 00 55 56
+Handle: cmd=06, 01 FF AB FF 13 FF 81
+I (25510) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (25580) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AB FF 12 FF 7F
+I (25610) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 11 FF 80
+I (25710) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 13 FF 7F
+I (25810) BaseControl: Perception mode response, data_len=7
+I (25830) TouchProbe: pad=7 raw=13705 down=0 up=0 held=0 err=0
+I (25830) TouchProbe: pad=6 raw=13605 down=0 up=0 held=0 err=0
+I (25850) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=101/50197/55000/70000/82551 advance=101/202/298/298/298 compose=87/3384/4000/6000/27826 gfx=87/23451/20000/45000/45560 submit=87/5942/8000/8000/12074 wait=87/11037/10000/30000/35621 lcd_interval=87/58573/60000/109995/109995 lcd_px=2975452/2975452 lcd_tiles=340/340 skipped_tiles=0 incomplete=0
+Handle: cmd=06, 01 FF AB FF 15 FF 78
+I (25910) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 13 FF 7E
+I (26020) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (26080) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A8 FF 07 FF 7D
+I (26120) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 15 FF 7C
+I (26220) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 10 FF 7D
+I (26320) BaseControl: Perception mode response, data_len=7
+I (26350) TouchProbe: pad=7 raw=13716 down=0 up=0 held=0 err=0
+I (26360) TouchProbe: pad=6 raw=13614 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF A9 FF 13 FF 7F
+I (26420) BaseControl: Perception mode response, data_len=7
+I (26470) AudioAnalysis: Estimated direction: 110.00
+I (26470) EchoBase: Set echo base angle: 110
+Output: AA 55 00 03 01 00 6E 6F
+Handle: cmd=06, 01 FF AF FF 0C FF 82
+I (26520) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (26580) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A9 FF 10 FF 7F
+I (26620) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 14 FF 79
+I (26720) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A8 FF 0A FF 7C
+I (26820) BaseControl: Perception mode response, data_len=7
+I (26860) TouchProbe: pad=7 raw=13730 down=0 up=0 held=0 err=0
+I (26860) TouchProbe: pad=6 raw=13610 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AB FF 12 FF 7F
+I (26920) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 15 FF 7E
+I (27030) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (27080) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A9 FF 14 FF 7F
+I (27130) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 14 FF 7B
+I (27230) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AE FF 15 FF 7F
+I (27330) BaseControl: Perception mode response, data_len=7
+touch_fsm: Channel 7: Baseline found: 13728
+I (27370) TouchProbe: pad=7 raw=13718 down=0 up=0 held=0 err=0
+I (27370) TouchProbe: pad=6 raw=13605 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AA FF 12 FF 7D
+I (27430) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 12 FF 7F
+I (27530) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (27580) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AE FF 0B FF 7D
+I (27630) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 0F FF 7B
+I (27730) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 11 FF 7B
+I (27830) BaseControl: Perception mode response, data_len=7
+I (27870) TouchProbe: pad=7 raw=13741 down=0 up=0 held=0 err=0
+I (27870) TouchProbe: pad=6 raw=13617 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AA FF 14 FF 7C
+I (27930) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 0F FF 83
+I (28040) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (28080) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AB FF 15 FF 7A
+I (28140) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF B4 FF 12 FF 81
+I (28240) BaseControl: Perception mode response, data_len=7
+I (28270) I2S_IF: Pending out channel for in channel running
+I (28270) AudioCodec: Set output enable to false
+Handle: cmd=06, 01 FF AE FF 11 FF 84
+I (28340) BaseControl: Perception mode response, data_len=7
+I (28370) TouchProbe: pad=7 raw=13734 down=0 up=0 held=0 err=0
+I (28370) TouchProbe: pad=6 raw=13628 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AC FF 14 FF 7E
+I (28440) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF B2 FF 16 FF 82
+I (28540) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (28580) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A8 FF 16 FF 7B
+I (28640) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AE FF 0C FF 80
+I (28740) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 0F FF 7C
+I (28840) BaseControl: Perception mode response, data_len=7
+I (28870) TouchProbe: pad=7 raw=13727 down=0 up=0 held=0 err=0
+I (28870) TouchProbe: pad=6 raw=13628 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF A8 FF 12 FF 7D
+I (28940) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 13 FF 7D
+I (29050) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (29090) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AC FF 0A FF 7C
+I (29150) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 15 FF 7F
+I (29250) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 0A FF 7B
+I (29350) BaseControl: Perception mode response, data_len=7
+I (29370) TouchProbe: pad=7 raw=13728 down=0 up=0 held=0 err=0
+I (29370) TouchProbe: pad=6 raw=13618 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AA FF 15 FF 80
+I (29450) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AD FF 0C FF 7D
+I (29550) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (29590) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AE FF 10 FF 83
+I (29650) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 13 FF 7F
+I (29750) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 12 FF 7E
+I (29850) BaseControl: Perception mode response, data_len=7
+I (29870) TouchProbe: pad=7 raw=13732 down=0 up=0 held=0 err=0
+I (29870) TouchProbe: pad=6 raw=13631 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AC FF 15 FF 7F
+I (29950) BaseControl: Perception mode response, data_len=7
+E (29980) esp-tls: [sock=55] select() timeout
+E (29980) esp-tls: Failed to open new connection
+E (29980) transport_base: Failed to open a new connection
+E (29980) HTTP_CLIENT: Connection failed, sock < 0
+Handle: cmd=06, 01 FF A9 FF 14 FF 7F
+I (30060) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (30090) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AC FF 12 FF 7F
+I (30160) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AD FF 0F FF 7F
+I (30260) BaseControl: Perception mode response, data_len=7
+I (30270) SystemInfo: free sram: 54175 minimal sram: 33468
+Handle: cmd=06, 01 FF AD FF 12 FF 7D
+I (30360) BaseControl: Perception mode response, data_len=7
+I (30380) TouchProbe: pad=7 raw=13724 down=0 up=0 held=0 err=0
+I (30380) TouchProbe: pad=6 raw=13623 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AE FF 12 FF 7C
+I (30460) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AE FF 0B FF 84
+I (30560) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (30590) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AE FF 12 FF 80
+I (30660) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A8 FF 12 FF 84
+I (30760) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 15 FF 81
+I (30860) BaseControl: Perception mode response, data_len=7
+I (30890) TouchProbe: pad=7 raw=13716 down=0 up=0 held=0 err=0
+I (30890) TouchProbe: pad=6 raw=13621 down=0 up=0 held=0 err=0
+I (30900) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=98/51633/55000/70000/81360 advance=98/412/500/500/10272 compose=86/3150/4000/5387/5387 gfx=86/20235/20000/40000/45756 submit=86/5684/7019/7019/7019 wait=86/9779/10000/25000/31078 lcd_interval=86/58713/60000/80000/80009 lcd_px=2840504/2840504 lcd_tiles=328/328 skipped_tiles=0 incomplete=0
+Handle: cmd=06, 01 FF A9 FF 14 FF 7F
+I (30960) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 15 FF 7C
+I (31070) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (31090) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AA FF 16 FF 7C
+I (31170) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 0F FF 7D
+I (31270) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 13 FF 7B
+I (31370) BaseControl: Perception mode response, data_len=7
+I (31400) TouchProbe: pad=7 raw=13717 down=0 up=0 held=0 err=0
+I (31400) TouchProbe: pad=6 raw=13628 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF A9 FF 13 FF 81
+I (31470) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A8 FF 14 FF 81
+I (31570) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (31590) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AB FF 13 FF 81
+I (31670) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AF FF 07 FF 7E
+I (31770) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AE FF 12 FF 7D
+I (31870) BaseControl: Perception mode response, data_len=7
+I (31900) TouchProbe: pad=7 raw=13738 down=0 up=0 held=0 err=0
+I (31900) TouchProbe: pad=6 raw=13632 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AA FF 09 FF 7A
+I (31970) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 08 FF 7E
+I (32080) BaseControl: Perception mode response, data_len=7
+I (32080) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-7b929d96599cd2978b114827e0ea522f","sequence":3,"uptime_ms":31891,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"064c3aaf59d6479bc9aac087f75cdb91f28df4aa93d8d5fec70f3df58c0d3125"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (32130) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AB FF 16 FF 7E
+I (32180) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 15 FF 7F
+I (32280) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AD FF 13 FF 7D
+I (32380) BaseControl: Perception mode response, data_len=7
+I (32400) TouchProbe: pad=7 raw=13720 down=0 up=0 held=0 err=0
+I (32400) TouchProbe: pad=6 raw=13627 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AC FF 13 FF 80
+I (32480) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF B0 FF 08 FF 7D
+I (32580) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (32590) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A9 FF 12 FF 80
+I (32680) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 11 FF 7E
+I (32780) BaseControl: Perception mode response, data_len=7
+I (32790) AudioAnalysis: Estimated direction: 70.00
+I (32790) EchoBase: Set echo base angle: 70
+Output: AA 55 00 03 01 00 46 47
+Handle: cmd=06, 01 FF B0 FF 09 FF 7D
+I (32880) BaseControl: Perception mode response, data_len=7
+I (32900) TouchProbe: pad=7 raw=13716 down=0 up=0 held=0 err=0
+I (32900) TouchProbe: pad=6 raw=13630 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF B3 FF 08 FF 7F
+I (32980) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 14 FF 7E
+I (33090) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (33090) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AB FF 14 FF 7E
+I (33190) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 16 FF 79
+I (33290) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 12 FF 7D
+I (33390) BaseControl: Perception mode response, data_len=7
+I (33400) TouchProbe: pad=7 raw=13732 down=0 up=0 held=0 err=0
+I (33400) TouchProbe: pad=6 raw=13631 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AF FF 0F FF 7E
+I (33490) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 0E FF 7C
+I (33590) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (33590) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AB FF 13 FF 7D
+I (33690) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 13 FF 84
+I (33790) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AD FF 12 FF 7A
+I (33890) BaseControl: Perception mode response, data_len=7
+I (33900) TouchProbe: pad=7 raw=13735 down=0 up=0 held=0 err=0
+I (33900) TouchProbe: pad=6 raw=13627 down=0 up=0 held=0 err=0
+I (33950) AudioAnalysis: Estimated direction: 110.00
+I (33950) EchoBase: Set echo base angle: 110
+Output: AA 55 00 03 01 00 6E 6F
+Handle: cmd=06, 01 FF AA FF 15 FF 7B
+I (33990) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (34100) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AC FF 0F FF 80
+I (34100) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 16 FF 7C
+I (34200) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF B1 FF 13 FF 7C
+I (34300) BaseControl: Perception mode response, data_len=7
+I (34400) TouchProbe: pad=7 raw=13733 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AC FF 15 FF 7E
+I (34400) BaseControl: Perception mode response, data_len=7
+I (34420) TouchProbe: pad=6 raw=13625 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AE FF 0A FF 7C
+I (34500) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (34600) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A9 FF 14 FF 7F
+I (34600) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A7 FF 14 FF 7D
+I (34700) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 15 FF 7A
+I (34800) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 13 FF 7C
+I (34900) BaseControl: Perception mode response, data_len=7
+I (34930) TouchProbe: pad=7 raw=13722 down=0 up=0 held=0 err=0
+I (34930) TouchProbe: pad=6 raw=13628 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AC FF 0C FF 7F
+I (35010) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (35100) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A9 FF 13 FF 84
+I (35110) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 14 FF 7D
+I (35210) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 0B FF 7C
+I (35310) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 13 FF 7F
+I (35410) BaseControl: Perception mode response, data_len=7
+I (35430) TouchProbe: pad=7 raw=13716 down=0 up=0 held=0 err=0
+I (35430) TouchProbe: pad=6 raw=13621 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF A8 FF 07 FF 78
+I (35510) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (35600) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AA FF 16 FF 7D
+I (35610) BaseControl: Perception mode response, data_len=7
+I (35660) LayeredFace: frames=500 draw_avg_us=3002 draw_max_frame_us=38386 tick_avg_us=50908 internal_free=54175 psram_free=11374252
+I (35660) LayeredFace: raster_avg_us=23615
+Handle: cmd=06, 01 FF AB FF 14 FF 7B
+I (35710) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 0B FF 80
+I (35810) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 12 FF 7B
+I (35910) BaseControl: Perception mode response, data_len=7
+I (35930) TouchProbe: pad=7 raw=13729 down=0 up=0 held=0 err=0
+I (35930) TouchProbe: pad=6 raw=13626 down=0 up=0 held=0 err=0
+I (35970) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=99/51301/55000/75000/80089 advance=99/313/500/500/10196 compose=91/3223/4000/4000/6440 gfx=91/24063/20000/45000/49932 submit=91/5950/8000/8000/12121 wait=91/11745/10000/30000/36006 lcd_interval=91/55657/55000/90000/125204 lcd_px=3121994/3121994 lcd_tiles=356/356 skipped_tiles=0 incomplete=0
+Handle: cmd=06, 01 FF A7 FF 0A FF 7B
+I (36020) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (36100) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AD FF 15 FF 7D
+I (36120) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AF FF 09 FF 81
+I (36220) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 14 FF 7E
+I (36320) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 14 FF 7F
+I (36420) BaseControl: Perception mode response, data_len=7
+I (36430) TouchProbe: pad=7 raw=13736 down=0 up=0 held=0 err=0
+I (36430) TouchProbe: pad=6 raw=13631 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AD FF 13 FF 7E
+I (36520) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (36600) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A9 FF 0D FF 7D
+I (36620) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A8 FF 08 FF 81
+I (36720) BaseControl: Perception mode response, data_len=7
+I (36780) AudioAnalysis: Estimated direction: 95.00
+I (36780) EchoBase: Set echo base angle: 95
+Output: AA 55 00 03 01 00 5F 60
+Handle: cmd=06, 01 FF AA FF 14 FF 7C
+I (36820) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A8 FF 0B FF 7C
+I (36920) BaseControl: Perception mode response, data_len=7
+I (36930) TouchProbe: pad=7 raw=13724 down=0 up=0 held=0 err=0
+I (36930) TouchProbe: pad=6 raw=13623 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF A9 FF 0B FF 7F
+I (37030) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (37100) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF B4 FF 07 FF 7F
+I (37130) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF B2 FF 12 FF 7D
+I (37230) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AD FF 15 FF 7D
+I (37330) BaseControl: Perception mode response, data_len=7
+I (37430) TouchProbe: pad=7 raw=13724 down=0 up=0 held=0 err=0
+I (37430) TouchProbe: pad=6 raw=13630 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF B2 FF 14 FF 7F
+I (37430) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 15 FF 81
+I (37530) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (37600) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AB FF 13 FF 7F
+I (37630) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 12 FF 7E
+I (37730) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 0F FF 7C
+I (37830) BaseControl: Perception mode response, data_len=7
+I (37910) AudioAnalysis: Estimated direction: 110.00
+I (37910) EchoBase: Set echo base angle: 110
+Output: AA 55 00 03 01 00 6E 6F
+I (37930) TouchProbe: pad=7 raw=13731 down=0 up=0 held=0 err=0
+I (37930) TouchProbe: pad=6 raw=13631 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AA FF 14 FF 7F
+I (37930) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 14 FF 7F
+I (38040) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (38100) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AE FF 0F FF 7C
+I (38140) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 0B FF 81
+I (38240) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF B2 FF 0F FF 7D
+I (38340) BaseControl: Perception mode response, data_len=7
+I (38430) TouchProbe: pad=7 raw=13737 down=0 up=0 held=0 err=0
+I (38430) TouchProbe: pad=6 raw=13634 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AB FF 12 FF 84
+I (38440) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AE FF 12 FF 7D
+I (38540) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (38600) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A9 FF 13 FF 80
+I (38640) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 14 FF 7F
+I (38740) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 12 FF 7E
+I (38840) BaseControl: Perception mode response, data_len=7
+I (38930) TouchProbe: pad=7 raw=13736 down=0 up=0 held=0 err=0
+I (38930) TouchProbe: pad=6 raw=13636 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AD FF 09 FF 7B
+I (38940) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 13 FF 7D
+I (39050) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (39110) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AC FF 06 FF 7F
+I (39150) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 12 FF 7C
+I (39250) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 09 FF 7F
+I (39350) BaseControl: Perception mode response, data_len=7
+I (39430) TouchProbe: pad=7 raw=13724 down=0 up=0 held=0 err=0
+I (39430) TouchProbe: pad=6 raw=13621 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF A8 FF 10 FF 7C
+I (39450) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 13 FF 7D
+I (39550) BaseControl: Perception mode response, data_len=7
+I (39570) AudioAnalysis: Estimated direction: 95.00
+I (39570) EchoBase: Set echo base angle: 95
+Output: AA 55 00 03 01 00 5F 60
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (39610) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AD FF 0C FF 7E
+I (39650) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 10 FF 7F
+I (39750) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A8 FF 12 FF 7D
+I (39850) BaseControl: Perception mode response, data_len=7
+I (39930) TouchProbe: pad=7 raw=13719 down=0 up=0 held=0 err=0
+I (39930) TouchProbe: pad=6 raw=13622 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AB FF 10 FF 81
+I (39950) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 12 FF 7F
+I (40060) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (40110) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AC FF 12 FF 81
+I (40160) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AD FF 0D FF 81
+I (40260) BaseControl: Perception mode response, data_len=7
+I (40270) SystemInfo: free sram: 54175 minimal sram: 33468
+Handle: cmd=06, 01 FF AA FF 13 FF 80
+I (40360) BaseControl: Perception mode response, data_len=7
+I (40430) TouchProbe: pad=7 raw=13720 down=0 up=0 held=0 err=0
+I (40430) TouchProbe: pad=6 raw=13624 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AA FF 10 FF 81
+I (40460) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 12 FF 7C
+I (40560) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (40610) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AF FF 12 FF 7D
+I (40660) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AF FF 07 FF 7F
+I (40760) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AE FF 0F FF 7F
+I (40860) BaseControl: Perception mode response, data_len=7
+I (40940) TouchProbe: pad=7 raw=13714 down=0 up=0 held=0 err=0
+I (40940) TouchProbe: pad=6 raw=13612 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AF FF 11 FF 7A
+I (40960) BaseControl: Perception mode response, data_len=7
+I (41010) FaceTiming: mode=idle n/mean/p50/p95/max_us tick=101/50027/55000/70000/79956 advance=101/304/500/500/10290 compose=92/3055/4000/4541/4541 gfx=92/22479/20000/45000/45449 submit=92/5842/8000/8000/22191 wait=92/11651/10000/35000/35291 lcd_interval=92/54302/60000/87081/87081 lcd_px=3039898/3039898 lcd_tiles=350/350 skipped_tiles=0 incomplete=0
+Handle: cmd=06, 01 FF AC FF 13 FF 7D
+I (41070) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (41110) BaseControl: Unknown command: 0x05
+I (41130) AudioAnalysis: Estimated direction: 110.00
+I (41130) EchoBase: Set echo base angle: 110
+Output: AA 55 00 03 01 00 6E 6F
+Handle: cmd=06, 01 FF AB FF 14 FF 7E
+I (41170) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 12 FF 7F
+I (41270) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 15 FF 7B
+I (41370) BaseControl: Perception mode response, data_len=7
+I (41440) TouchProbe: pad=7 raw=13726 down=0 up=0 held=0 err=0
+I (41440) TouchProbe: pad=6 raw=13628 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF A8 FF 10 FF 7E
+I (41470) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 13 FF 82
+I (41570) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (41610) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AA FF 09 FF 7F
+I (41670) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 12 FF 7D
+I (41770) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 13 FF 7D
+I (41870) BaseControl: Perception mode response, data_len=7
+I (41940) TouchProbe: pad=7 raw=13720 down=0 up=0 held=0 err=0
+I (41940) TouchProbe: pad=6 raw=13620 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AB FF 12 FF 7F
+I (41970) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 16 FF 7C
+I (42080) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (42110) BaseControl: Unknown command: 0x05
+I (42130) DeskBotLink: {"schema":"deskbot.device_link/v1","message_type":"hello","device_id":"device-redacted","boot_id":"boot-7b929d96599cd2978b114827e0ea522f","sequence":4,"uptime_ms":41944,"firmware":{"edition":"E3b","version":"2.0.5","app_elf_sha256":"064c3aaf59d6479bc9aac087f75cdb91f28df4aa93d8d5fec70f3df58c0d3125"},"hardware":{"chip":"esp32s3","board":"esp_vocat","flash_bytes":33554432,"psram_bytes":16777216},"capabilities":["device_identity"],"transport":"usb_console","controls_available":false,"catalog_id":null,"limits":{"max_frame_bytes":2048,"hello_interval_ms":10000}}
+Handle: cmd=06, 01 FF AE FF 13 FF 7A
+I (42180) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 14 FF 84
+I (42280) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AF FF 14 FF 7D
+I (42380) BaseControl: Perception mode response, data_len=7
+I (42440) TouchProbe: pad=7 raw=13714 down=0 up=0 held=0 err=0
+I (42440) TouchProbe: pad=6 raw=13634 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AE FF 11 FF 7F
+I (42480) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF B0 FF 09 FF 81
+I (42580) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (42610) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A8 FF 13 FF 7D
+I (42680) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 13 FF 82
+I (42780) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 15 FF 7F
+I (42880) BaseControl: Perception mode response, data_len=7
+I (42940) TouchProbe: pad=7 raw=13724 down=0 up=0 held=0 err=0
+I (42940) TouchProbe: pad=6 raw=13622 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AA FF 09 FF 82
+I (42980) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AD FF 14 FF 7D
+I (43090) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (43110) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AA FF 07 FF 7F
+I (43190) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 13 FF 7E
+I (43290) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A8 FF 0C FF 7E
+I (43390) BaseControl: Perception mode response, data_len=7
+I (43440) TouchProbe: pad=7 raw=13729 down=0 up=0 held=0 err=0
+I (43440) TouchProbe: pad=6 raw=13625 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AA FF 16 FF 7E
+I (43490) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AF FF 03 FF 80
+I (43590) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (43610) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AC FF 17 FF 7E
+I (43690) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A9 FF 14 FF 7E
+I (43790) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF A8 FF 16 FF 7D
+I (43890) BaseControl: Perception mode response, data_len=7
+I (43940) TouchProbe: pad=7 raw=13722 down=0 up=0 held=0 err=0
+I (43940) TouchProbe: pad=6 raw=13627 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF A8 FF 09 FF 7D
+I (43990) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AB FF 08 FF 7F
+I (44100) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (44120) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF AE FF 15 FF 7D
+I (44200) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 12 FF 7F
+I (44300) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 13 FF 7B
+I (44400) BaseControl: Perception mode response, data_len=7
+I (44440) TouchProbe: pad=7 raw=13731 down=0 up=0 held=0 err=0
+I (44440) TouchProbe: pad=6 raw=13623 down=0 up=0 held=0 err=0
+Handle: cmd=06, 01 FF AC FF 14 FF 82
+I (44500) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AC FF 10 FF 79
+I (44600) BaseControl: Perception mode response, data_len=7
+Handle: cmd=00, 00 01
+Handle: cmd=05, 00 02
+I (44620) BaseControl: Unknown command: 0x05
+Handle: cmd=06, 01 FF A8 FF 14 FF 81
+I (44700) BaseControl: Perception mode response, data_len=7
+Handle: cmd=06, 01 FF AA FF 13 FF 77
+<local-path-log-line-redacted>

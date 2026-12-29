@@ -1,0 +1,23 @@
+{
+  "schema": "deskbot.nvs_comparison/v1",
+  "captures": {
+    "before": "005-current-prefix-00000000-00010000.bin",
+    "after": "075-prefix-readback-00000000-00010000.bin"
+  },
+  "active_entry_count": 97,
+  "added_keys": [],
+  "removed_keys": [],
+  "changed_keys": [
+    [
+      "deskbot_muyu",
+      "strikes"
+    ],
+    [
+      "websocket",
+      "token"
+    ]
+  ],
+  "alarm_records_equal": true,
+  "memo_records_equal": true,
+  "values_exported": false
+}

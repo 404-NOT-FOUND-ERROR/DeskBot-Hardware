@@ -1,0 +1,119 @@
+{
+  "schema": "deskbot.agent_task/v1",
+  "scope": "firmware",
+  "module_id": "realtime-face",
+  "module_name": "全实时表情",
+  "build_profile": "body-n32r16",
+  "scenario_id": null,
+  "scenario": null,
+  "sources": {
+    "motion_poses": "assets/procedural-face/motion.json",
+    "motion_generator": "scripts/build-procedural-face.py",
+    "role_vocabulary": "firmware/body/main/boards/esp_vocat/studio_role_graph.h",
+    "emotion_actions": "firmware/body/main/display/emote_display.cc",
+    "generated_motion_table": "firmware/body/main/boards/esp_vocat/studio_procedural_motion.h",
+    "renderer": "firmware/body/main/boards/esp_vocat/studio_procedural_face.inc",
+    "display_handoff": "firmware/body/main/boards/esp_vocat/studio_layered_runtime.inc",
+    "frame_scheduler_patch": "protocol/frame_timing_patch.py",
+    "native_rendering_tests": "tests/cpp/procedural_face_test.cc"
+  },
+  "interfaces": {
+    "renderer_api": "firmware/body/main/boards/esp_vocat/studio_procedural_face.h",
+    "player_api": "firmware/body/main/boards/esp_vocat/studio_role_player.h",
+    "n32r16_build_adapter": "firmware/body/cmake/deskbot_n32r16.cmake"
+  },
+  "references": {
+    "mainline_handoff": "docs/mainline-handoff-20261217.md",
+    "device_observation": "docs/display-menu-device.md"
+  },
+  "preview": null,
+  "checks": [
+    "tests/test_procedural_face.py",
+    "tests/test_layered_face.py::LayeredFaceTests.test_gaze_uses_fresh_direction_and_matching_presentation"
+  ],
+  "check_inputs": [],
+  "browser_check": null,
+  "input_digest": "72b52bd514aa91692bf3eb69b5718253921f82306beee8f2cbf3e1e220f62a6b",
+  "stages": [
+    {
+      "id": "module-check",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-27T09:56:14+00:00",
+          "log": "tmp/agent-development/task-runs/task-0qk5zhwj/module-check-q2ob2819/checks.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-27T09:56:29+00:00",
+          "diagnostic": null
+        }
+      ]
+    },
+    {
+      "id": "doctor",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-27T09:56:30+00:00",
+          "log": "tmp/agent-development/task-runs/task-0qk5zhwj/doctor-7kl_0fa8/checks.log",
+          "build_run": "doctor-35tbmze3",
+          "build_report": "tmp/agent-development/build-runs/doctor-35tbmze3/report.json",
+          "build_report_sha256": "1eb89725ff620537bcfc40ceeb39de831bca9a49c2357586a3d468e9086e4dc9",
+          "diagnostic": null,
+          "exit_code": 0,
+          "finished_at": "2026-12-27T09:56:45+00:00"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-27T09:56:45+00:00",
+          "log": "tmp/agent-development/task-runs/task-0qk5zhwj/build-2pc2v253/checks.log",
+          "build_run": "build-4lxnknmu",
+          "build_report": "tmp/agent-development/build-runs/build-4lxnknmu/report.json",
+          "build_report_sha256": "985a1f0743b97dc86fa8939651a6871c0b692c8be0d90d9c20106f18b497ed9f",
+          "diagnostic": null,
+          "exit_code": 0,
+          "finished_at": "2026-12-27T10:13:58+00:00"
+        }
+      ]
+    },
+    {
+      "id": "artifact-check",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-27T10:13:59+00:00",
+          "log": "tmp/agent-development/task-runs/task-0qk5zhwj/artifact-check-n1k3ghv8/checks.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-27T10:14:00+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-0qk5zhwj/artifact-check-n1k3ghv8/artifacts.json"
+        }
+      ]
+    }
+  ],
+  "recipe": {
+    "id": "offline-ci",
+    "name": "CI 回环构建",
+    "description": "编译诊断功能和喝水计数样板，使用回环配对核对固件产物。",
+    "profile": "body-n32r16",
+    "pairing": "loopback",
+    "features": {
+      "sample_pages": true,
+      "procedural_face": true,
+      "frame_deadline": true,
+      "display_lab": true,
+      "memo_first_open": false
+    }
+  },
+  "wifi_profile": null,
+  "run_id": "task-0qk5zhwj",
+  "created_at": "2026-12-27T09:56:13+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "deskbot.csi_fixed_path_layout/v1",
+  "user_confirmed": true,
+  "confirmation": "已放好，可以从两者之间走过",
+  "requested_distance_m": [
+    1.5,
+    2.0
+  ],
+  "distance_measurement": "not_measured",
+  "conditions": [
+    "quiet",
+    "pass",
+    "quiet",
+    "pass",
+    "quiet",
+    "pass"
+  ],
+  "cue_s": [
+    6,
+    11
+  ],
+  "quiet_instruction": "站在路线起点，整轮保持原位",
+  "pass_instruction": "第6秒从桌宠和热点之间穿过一次，到另一侧停稳",
+  "devices_fixed": [
+    "head",
+    "base",
+    "hotspot"
+  ],
+  "computer": "route_side",
+  "source": "user_confirmation",
+  "confirmation_scope": "user_confirmed_before_gated_restart"
+}

@@ -2,6 +2,12 @@
 
 当前模块、依赖和任务接续见[开发手册](../DEVELOPMENT.md#任务预检与接续)。下方各日期的固定环境、测试数量和设备记录供对应版本复现。主线测试选择以[模块登记](../contracts/dev-modules.v1.json)与[CI 定义](../.github/workflows/host-checks.yml)为准。
 
+## 当前回归与历史来源
+
+当前模块结果说明现有实现是否通过本轮回归。历史来源审查说明较早报告引用的源码后来怎样演进，两者并列记录，结论各自对应自己的版本。更新当前来源使用 `python scripts/build-publication-20261227.py`，复核使用 `python scripts/build-publication-20261227.py --check`。旧文档所引用的实机回执归档在 `artifacts/agent-evidence/2026-12-27/`，执行 `python scripts/publish-local-evidence.py --check` 校验。副本清除设备唯一标识、本机路径和网络地址，manifest 分别记录来源文件与公开副本摘要。CI 运行 `python scripts/check-publication.py` 完整检查来源、历史记录、文档链接、JSON 和公开文件。11 月 29 日及更早的验收报告保持原样。
+
+完整主线检查按模块登记和 CI 作业运行。全量离线总数用于观察覆盖面，故障按当前模块、历史产物复现和来源锚点归类；历史归档的问题不会混入设备行为结论。GitHub CI 在干净检出中校验已提交的证据副本，不依赖本机 `/tmp` 来源。需要重建副本时，回到保留这些来源文件的原工作区运行 `python scripts/publish-local-evidence.py --refresh`。
+
 ## 工作台统一视觉与动效 · 2026-11-16
 
 先用 Offline Python 运行 `scripts/build-deskbot-shell-workbench.py`，再用固定 Node/Playwright 运行 `tests/workbench-visual-browser.cjs`。160 项检查覆盖 9 个页面、深浅主题、1440/390/320px、非线性中间帧、快速导航、折叠反向、键盘焦点、草稿与画布、减少动画及零设备命令；包含有数据的采样项目与按钮悬停。结果在 `tmp/workbench-visual-qa/`。

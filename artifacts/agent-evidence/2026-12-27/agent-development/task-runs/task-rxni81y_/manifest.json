@@ -1,0 +1,1049 @@
+{
+  "schema": "deskbot.agent_task/v1",
+  "scope": "device",
+  "module_id": "realtime-face",
+  "module_name": "全实时表情",
+  "build_profile": "body-n32r16",
+  "scenario_id": null,
+  "scenario": null,
+  "sources": {
+    "motion_poses": "assets/procedural-face/motion.json",
+    "motion_generator": "scripts/build-procedural-face.py",
+    "role_vocabulary": "firmware/body/main/boards/esp_vocat/studio_role_graph.h",
+    "emotion_actions": "firmware/body/main/display/emote_display.cc",
+    "generated_motion_table": "firmware/body/main/boards/esp_vocat/studio_procedural_motion.h",
+    "renderer": "firmware/body/main/boards/esp_vocat/studio_procedural_face.inc",
+    "display_handoff": "firmware/body/main/boards/esp_vocat/studio_layered_runtime.inc",
+    "frame_scheduler_patch": "protocol/frame_timing_patch.py",
+    "native_rendering_tests": "tests/cpp/procedural_face_test.cc"
+  },
+  "interfaces": {
+    "renderer_api": "firmware/body/main/boards/esp_vocat/studio_procedural_face.h",
+    "player_api": "firmware/body/main/boards/esp_vocat/studio_role_player.h",
+    "n32r16_build_adapter": "firmware/body/cmake/deskbot_n32r16.cmake"
+  },
+  "references": {
+    "mainline_handoff": "docs/mainline-handoff-20261217.md",
+    "device_observation": "docs/display-menu-device.md"
+  },
+  "preview": null,
+  "checks": [
+    "tests/test_procedural_face.py",
+    "tests/test_layered_face.py::LayeredFaceTests.test_gaze_uses_fresh_direction_and_matching_presentation"
+  ],
+  "check_inputs": [],
+  "browser_check": null,
+  "input_digest": "98133eddbdc88bb3e5b0a661d5a103d63d25e5232337b5d1fbbb17a4eec43b68",
+  "stages": [
+    {
+      "id": "module-check",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-24T02:24:34+00:00",
+          "log": "tmp/agent-development/task-runs/task-rxni81y_/module-check-0eq32emg/checks.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-24T02:24:53+00:00",
+          "diagnostic": null
+        }
+      ]
+    },
+    {
+      "id": "doctor",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-24T02:24:54+00:00",
+          "log": "tmp/agent-development/task-runs/task-rxni81y_/doctor-x48qqvbz/checks.log",
+          "build_run": "doctor-y_n73r_e",
+          "build_report": "tmp/agent-development/build-runs/doctor-y_n73r_e/report.json",
+          "build_report_sha256": "a8612d5d6809405c120337725cf12f1ca5e5580358e030b9ae90d5ca4e19010e",
+          "diagnostic": null,
+          "exit_code": 0,
+          "finished_at": "2026-12-24T02:25:12+00:00"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-24T02:25:13+00:00",
+          "log": "tmp/agent-development/task-runs/task-rxni81y_/build-eqmgl1ub/checks.log",
+          "build_run": "build-ef17oq_6",
+          "build_report": "tmp/agent-development/build-runs/build-ef17oq_6/report.json",
+          "build_report_sha256": "ffdc55a69e18f92e8c3f92724a799389368169f5f3cc34d0b6011c32878b0a26",
+          "diagnostic": null,
+          "exit_code": 0,
+          "finished_at": "2026-12-24T02:30:00+00:00"
+        }
+      ]
+    },
+    {
+      "id": "artifact-check",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-24T02:30:00+00:00",
+          "log": "tmp/agent-development/task-runs/task-rxni81y_/artifact-check-kvtxl1gh/checks.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-24T02:30:01+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-rxni81y_/artifact-check-kvtxl1gh/artifacts.json"
+        }
+      ]
+    },
+    {
+      "id": "device-plan",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-24T02:31:05+00:00",
+          "log": "tmp/agent-development/task-runs/task-rxni81y_/device-plan-nzhpkvzr/checks.log",
+          "tool_sha256": "a94edd8078867c772c05ef796122e4e6ee0781146e128fd78143d683a90c05e4",
+          "exit_code": 0,
+          "finished_at": "2026-12-24T02:31:07+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-rxni81y_/device-plan-nzhpkvzr/report.json"
+        }
+      ]
+    },
+    {
+      "id": "device-preflight",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-24T02:31:08+00:00",
+          "log": "tmp/agent-development/task-runs/task-rxni81y_/device-preflight-m6rta5b4/checks.log",
+          "tool_sha256": "a94edd8078867c772c05ef796122e4e6ee0781146e128fd78143d683a90c05e4",
+          "exit_code": 0,
+          "finished_at": "2026-12-24T02:31:17+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-rxni81y_/device-preflight-m6rta5b4/report.json"
+        }
+      ]
+    },
+    {
+      "id": "device-install",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-24T02:31:48+00:00",
+          "log": "tmp/agent-development/task-runs/task-rxni81y_/device-install-fqubzipc/checks.log",
+          "tool_sha256": "a94edd8078867c772c05ef796122e4e6ee0781146e128fd78143d683a90c05e4",
+          "exit_code": 0,
+          "finished_at": "2026-12-24T02:43:24+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-rxni81y_/device-install-fqubzipc/report.json"
+        }
+      ]
+    },
+    {
+      "id": "device-reconnect",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-24T02:43:25+00:00",
+          "log": "tmp/agent-development/task-runs/task-rxni81y_/device-reconnect-cms0f2js/checks.log",
+          "tool_sha256": "a94edd8078867c772c05ef796122e4e6ee0781146e128fd78143d683a90c05e4",
+          "exit_code": 0,
+          "finished_at": "2026-12-24T02:43:31+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-rxni81y_/device-reconnect-cms0f2js/report.json"
+        },
+        {
+          "state": "passed",
+          "started_at": "2026-12-25T14:16:47+00:00",
+          "log": "tmp/agent-development/task-runs/task-rxni81y_/device-reconnect-dfkz1nos/checks.log",
+          "tool_sha256": "76b6dba98ce36c9c5afab521b956a786061233256bfbe707c78027e54835c0b7",
+          "exit_code": 0,
+          "finished_at": "2026-12-25T14:16:57+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-rxni81y_/device-reconnect-dfkz1nos/report.json"
+        }
+      ]
+    },
+    {
+      "id": "device-regression",
+      "state": "passed",
+      "attempts": [
+        {
+          "state": "passed",
+          "started_at": "2026-12-24T02:43:32+00:00",
+          "log": "tmp/agent-development/task-runs/task-rxni81y_/device-regression-5zjeeb0o/checks.log",
+          "tool_sha256": "a94edd8078867c772c05ef796122e4e6ee0781146e128fd78143d683a90c05e4",
+          "exit_code": 0,
+          "finished_at": "2026-12-24T02:45:21+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-rxni81y_/device-regression-5zjeeb0o/report.json"
+        },
+        {
+          "state": "passed",
+          "started_at": "2026-12-25T14:16:57+00:00",
+          "log": "tmp/agent-development/task-runs/task-rxni81y_/device-regression-dvo51jod/checks.log",
+          "tool_sha256": "76b6dba98ce36c9c5afab521b956a786061233256bfbe707c78027e54835c0b7",
+          "exit_code": 0,
+          "finished_at": "2026-12-25T14:18:30+00:00",
+          "diagnostic": null,
+          "report": "tmp/agent-development/task-runs/task-rxni81y_/device-regression-dvo51jod/report.json"
+        }
+      ]
+    }
+  ],
+  "recipe": {
+    "id": "diagnostic",
+    "name": "设备诊断固件",
+    "description": "在日常功能上启用 USB 固定触控和送屏观测，使用本机配对配置。",
+    "profile": "body-n32r16",
+    "pairing": "local",
+    "features": {
+      "procedural_face": true,
+      "frame_deadline": true,
+      "display_lab": true,
+      "memo_first_open": false
+    }
+  },
+  "wifi_profile": {
+    "path": "tmp/agent-development/build-runs/build-jb9zw_oc/wifi",
+    "sha256": "ab820f9be7bf9dc9341036c5a3f12d2d7b66e2573975a5e6d5f400bf80a0b7e5"
+  },
+  "run_id": "task-rxni81y_",
+  "created_at": "2026-12-24T02:24:33+00:00",
+  "device": {
+    "port": "COM4",
+    "baseline_run": "tmp/e3c-live-20261222-wifi-mbrn0j5r-live",
+    "rollback_edition": "build-jb9zw_oc",
+    "device_id": "device-redacted",
+    "identity_sha256": "1232890adbc14b7a1b677968e67e0eab8df37784762209cc69987d1c98e938e2",
+    "baseline_app_elf_sha256": "c0c5776b81164642cd980e08ab9d5e9605d8c2c035a5d75f292a52a18a3610f9",
+    "candidate_app_elf_sha256": "d36e1b9134d3df47c5522a8701763d9135876388c55d68b64e1ec618f30f8e6e",
+    "build_report": "tmp/agent-development/build-runs/build-ef17oq_6/report.json",
+    "build_report_sha256": "ffdc55a69e18f92e8c3f92724a799389368169f5f3cc34d0b6011c32878b0a26",
+    "profile": "tmp/agent-development/build-runs/build-ef17oq_6/wifi/expression",
+    "graph_sha256": "d0be9242911015557b1269b6b362b7e66a38e0a09f8550ef68511f36e4d0225e",
+    "workbench": null,
+    "plan_run": "tmp/e3c-live-20261224-wifi-rxni81y--plan",
+    "candidate_build_report_sha256": "b9753c0f988e5d5df7423573554516d8962cd55298957b1611cd17b5af3ea906",
+    "usb_key": "017717f9d5ae71eb7e8bd6ebf22ecfa3ab878a1690f8d0c578551bfc34ce2db4",
+    "preflight_boot_id": "boot-0f66db77fa542a919e1d938deabdc76f",
+    "live_run": "tmp/e3c-live-20261224-wifi-rxni81y--live",
+    "installation": {
+      "plan_id": "be013c97ce45271f0adb7508901ae2928c426c5831cfcb4c67e77c7ab8e780d8",
+      "boot_id": "boot-f394668edf396ecc2b610749ce351687",
+      "readback": {
+        "app_byte_equal": true,
+        "app_bytes": 3694592,
+        "app_sha256": "a7a013893f1c431f7fbf2886307103fa5f1d1a8d5ef5bcb3018bd8fe4d49db4a",
+        "method": "app_byte_readback_and_outside_app_device_md5",
+        "nvs_equal": true,
+        "static_outside_app_equal": true,
+        "verified_ranges": [
+          {
+            "bytes": 65536,
+            "offset": 0,
+            "reference_sha256": "4625a0355102a7a07eea28ba6f34e43b52993748fca82ebd6c4874a7db506533"
+          },
+          {
+            "bytes": 29794304,
+            "offset": 3760128,
+            "reference_sha256": "57ab116223c3939d4462dcc7e900f6f552a1b01967abcd3ac08a66f6558623b1"
+          }
+        ]
+      }
+    },
+    "comparison_baseline": {
+      "report": "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/report.json",
+      "observations": [
+        "tmp/agent-development/device-observations/display-menu-vxzc1zqt/report.json"
+      ]
+    },
+    "verification_history": [
+      "tmp/agent-development/task-runs/task-rxni81y_/verification-x46a3qaf/report.json",
+      "tmp/agent-development/task-runs/task-rxni81y_/verification-i_1v8vp_/report.json",
+      "tmp/agent-development/task-runs/task-rxni81y_/verification-fb248713/report.json",
+      "tmp/agent-development/task-runs/task-rxni81y_/verification-63q8pid5/report.json",
+      "tmp/agent-development/task-runs/task-rxni81y_/verification-jn_9qd5l/report.json"
+    ],
+    "previous_checks": [
+      {
+        "observed_boot_id": "boot-f394668edf396ecc2b610749ce351687",
+        "regression_report": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-wrh7itaf/report.json",
+        "regression_report_sha256": "21b231db028cf003825235d5cdb40dd7852f8e325fe8693f139f528fca2cae1c",
+        "automatic_result": "passed",
+        "verification": {
+          "identity": {
+            "port": "COM4",
+            "device_id": "device-redacted",
+            "app_elf_sha256": "d36e1b9134d3df47c5522a8701763d9135876388c55d68b64e1ec618f30f8e6e",
+            "boot_id": "boot-f394668edf396ecc2b610749ce351687",
+            "plan_id": "be013c97ce45271f0adb7508901ae2928c426c5831cfcb4c67e77c7ab8e780d8"
+          },
+          "basic": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-wrh7itaf/report.json",
+          "tools": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/report.json",
+          "replies": 0,
+          "required": 3,
+          "observations": [],
+          "baseline": {
+            "report": "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/report.json",
+            "observations": [
+              "tmp/agent-development/device-observations/display-menu-vxzc1zqt/report.json"
+            ]
+          },
+          "budget": {
+            "status": "pending",
+            "counts": {
+              "passed": 29,
+              "pending": 19
+            },
+            "first_issue": {
+              "group": "memory",
+              "metric": "speaking.internal_free",
+              "label": "说话时 · 内部 SRAM 空闲",
+              "baseline": 26479,
+              "candidate": null,
+              "limit": 20480,
+              "operator": ">=",
+              "unit": "B",
+              "samples": 0,
+              "required": 1,
+              "status": "pending",
+              "reason": "补采候选",
+              "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/report.json"
+            }
+          },
+          "policy_sha256": "de39dd5a99940fb84eacd30602ab2e75ed570e6f5b51511e51f40bb46d66d0dd",
+          "retest": {
+            "schema": "deskbot.performance_retest/v1",
+            "actions": [
+              {
+                "id": "voice",
+                "title": "听小智回答",
+                "status": "pending",
+                "tip": "点脸连问两句，结束对话再开聊，问第三句。留出聆听和说话的时间，观察字幕、声音首尾和续听。",
+                "method": "voice",
+                "metrics": [
+                  {
+                    "group": "memory",
+                    "metric": "speaking.internal_free",
+                    "label": "说话时 · 内部 SRAM 空闲",
+                    "status": "pending",
+                    "unit": "B",
+                    "limit": 20480,
+                    "operator": ">=",
+                    "samples": 0,
+                    "required": 1,
+                    "reason": "补采候选",
+                    "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/report.json",
+                    "baseline": 26479,
+                    "candidate": null,
+                    "previous": null,
+                    "delta": null,
+                    "baseline_delta": null,
+                    "missing": 1
+                  },
+                  {
+                    "group": "memory",
+                    "metric": "speaking.internal_min",
+                    "label": "说话时 · 内部 SRAM 低水位",
+                    "status": "pending",
+                    "unit": "B",
+                    "limit": 12288,
+                    "operator": ">=",
+                    "samples": 0,
+                    "required": 1,
+                    "reason": "补采候选",
+                    "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/report.json",
+                    "baseline": 16116,
+                    "candidate": null,
+                    "previous": null,
+                    "delta": null,
+                    "baseline_delta": null,
+                    "missing": 1
+                  },
+                  {
+                    "group": "memory",
+                    "metric": "speaking.dma_largest",
+                    "label": "说话时 · 连续 DMA 余量",
+                    "status": "pending",
+                    "unit": "B",
+                    "limit": 4096,
+                    "operator": ">=",
+                    "samples": 0,
+                    "required": 1,
+                    "reason": "补采候选",
+                    "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/report.json",
+                    "baseline": 4352,
+                    "candidate": null,
+                    "previous": null,
+                    "delta": null,
+                    "baseline_delta": null,
+                    "missing": 1
+                  },
+                  {
+                    "group": "memory",
+                    "metric": "speaking.psram_free",
+                    "label": "说话时 · PSRAM 空闲",
+                    "status": "pending",
+                    "unit": "B",
+                    "limit": 12582912,
+                    "operator": ">=",
+                    "samples": 0,
+                    "required": 1,
+                    "reason": "补采候选",
+                    "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/report.json",
+                    "baseline": 13382652,
+                    "candidate": null,
+                    "previous": null,
+                    "delta": null,
+                    "baseline_delta": null,
+                    "missing": 1
+                  },
+                  {
+                    "group": "face",
+                    "metric": "listening",
+                    "label": "聆听 · 送屏间隔",
+                    "status": "pending",
+                    "unit": "us",
+                    "limit": 100000,
+                    "operator": "<=",
+                    "samples": 0,
+                    "required": 1,
+                    "reason": "补采候选",
+                    "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/report.json",
+                    "baseline": 60000,
+                    "candidate": null,
+                    "previous": null,
+                    "delta": null,
+                    "baseline_delta": null,
+                    "missing": 1
+                  },
+                  {
+                    "group": "face",
+                    "metric": "speaking",
+                    "label": "说话 · 送屏间隔",
+                    "status": "pending",
+                    "unit": "us",
+                    "limit": 100000,
+                    "operator": "<=",
+                    "samples": 0,
+                    "required": 1,
+                    "reason": "补采候选",
+                    "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/report.json",
+                    "baseline": 76818,
+                    "candidate": null,
+                    "previous": null,
+                    "delta": null,
+                    "baseline_delta": null,
+                    "missing": 1
+                  },
+                  {
+                    "group": "voice",
+                    "metric": "first_write_ms",
+                    "label": "回复首段写入",
+                    "status": "pending",
+                    "unit": "ms",
+                    "limit": 3500,
+                    "operator": "<=",
+                    "samples": 0,
+                    "required": 3,
+                    "reason": "补采候选三轮问答",
+                    "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/report.json",
+                    "baseline": 2905,
+                    "candidate": null,
+                    "previous": null,
+                    "delta": null,
+                    "baseline_delta": null,
+                    "missing": 3
+                  },
+                  {
+                    "group": "voice",
+                    "metric": "max_receive_gap_ms",
+                    "label": "收包间隔",
+                    "status": "pending",
+                    "unit": "ms",
+                    "limit": 350,
+                    "operator": "<=",
+                    "samples": 0,
+                    "required": 3,
+                    "reason": "补采候选三轮问答",
+                    "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/report.json",
+                    "baseline": 184,
+                    "candidate": null,
+                    "previous": null,
+                    "delta": null,
+                    "baseline_delta": null,
+                    "missing": 3
+                  },
+                  {
+                    "group": "voice",
+                    "metric": "max_write_gap_ms",
+                    "label": "播放写入间隔",
+                    "status": "pending",
+                    "unit": "ms",
+                    "limit": 120,
+                    "operator": "<=",
+                    "samples": 0,
+                    "required": 3,
+                    "reason": "补采候选三轮问答",
+                    "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/report.json",
+                    "baseline": 3,
+                    "candidate": null,
+                    "previous": null,
+                    "delta": null,
+                    "baseline_delta": null,
+                    "missing": 3
+                  },
+                  {
+                    "group": "voice",
+                    "metric": "decode_errors",
+                    "label": "解码错误",
+                    "status": "pending",
+                    "unit": "次",
+                    "limit": 0,
+                    "operator": "<=",
+                    "samples": 0,
+                    "required": 3,
+                    "reason": "补采候选三轮问答",
+                    "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/report.json",
+                    "baseline": 0,
+                    "candidate": null,
+                    "previous": null,
+                    "delta": null,
+                    "baseline_delta": null,
+                    "missing": 3
+                  },
+                  {
+                    "group": "voice",
+                    "metric": "missing_frames",
+                    "label": "缺帧",
+                    "status": "pending",
+                    "unit": "次",
+                    "limit": 0,
+                    "operator": "<=",
+                    "samples": 0,
+                    "required": 3,
+                    "reason": "补采候选三轮问答",
+                    "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/report.json",
+                    "baseline": 1,
+                    "candidate": null,
+                    "previous": null,
+                    "delta": null,
+                    "baseline_delta": null,
+                    "missing": 3
+                  },
+                  {
+                    "group": "voice",
+                    "metric": "concealed_frames",
+                    "label": "补帧",
+                    "status": "pending",
+                    "unit": "次",
+                    "limit": 0,
+                    "operator": "<=",
+                    "samples": 0,
+                    "required": 3,
+                    "reason": "补采候选三轮问答",
+                    "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/report.json",
+                    "baseline": 1,
+                    "candidate": null,
+                    "previous": null,
+                    "delta": null,
+                    "baseline_delta": null,
+                    "missing": 3
+                  },
+                  {
+                    "group": "voice",
+                    "metric": "rejected",
+                    "label": "拒收帧",
+                    "status": "pending",
+                    "unit": "次",
+                    "limit": 0,
+                    "operator": "<=",
+                    "samples": 0,
+                    "required": 3,
+                    "reason": "补采候选三轮问答",
+                    "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/report.json",
+                    "baseline": 0,
+                    "candidate": null,
+                    "previous": null,
+                    "delta": null,
+                    "baseline_delta": null,
+                    "missing": 3
+                  },
+                  {
+                    "group": "voice",
+                    "metric": "empty_pcm_with_input",
+                    "label": "有输入时播放队列见底",
+                    "status": "pending",
+                    "unit": "次",
+                    "limit": 0,
+                    "operator": "<=",
+                    "samples": 0,
+                    "required": 3,
+                    "reason": "补采候选三轮问答",
+                    "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/report.json",
+                    "baseline": 0,
+                    "candidate": null,
+                    "previous": null,
+                    "delta": null,
+                    "baseline_delta": null,
+                    "missing": 3
+                  },
+                  {
+                    "group": "voice",
+                    "metric": "written",
+                    "label": "每段写出帧数",
+                    "status": "pending",
+                    "unit": "帧",
+                    "limit": 1,
+                    "operator": ">=",
+                    "samples": 0,
+                    "required": 3,
+                    "reason": "补采候选三轮问答",
+                    "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/report.json",
+                    "baseline": 75,
+                    "candidate": null,
+                    "previous": null,
+                    "delta": null,
+                    "baseline_delta": null,
+                    "missing": 3
+                  }
+                ]
+              },
+              {
+                "id": "listening-menu-back",
+                "title": "对话中回主页",
+                "status": "pending",
+                "tip": "从主页开聊，进入木鱼页。看到提示后说一句话。小智进入说话状态后，Agent 执行「对话中回主页」，最后回到待机。",
+                "method": "listening-menu-back",
+                "metrics": [
+                  {
+                    "group": "page",
+                    "metric": "listening-menu-back.first_delay_us",
+                    "label": "对话中回主页 · 首块",
+                    "status": "pending",
+                    "unit": "us",
+                    "limit": 120000,
+                    "operator": "<=",
+                    "samples": 1,
+                    "required": 1,
+                    "reason": "补采相同状态和触发方式",
+                    "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/listening-menu-back/report.json",
+                    "baseline": 24194,
+                    "candidate": 27122,
+                    "previous": null,
+                    "delta": null,
+                    "baseline_delta": null,
+                    "missing": 1
+                  },
+                  {
+                    "group": "page",
+                    "metric": "listening-menu-back.frame_delay_us",
+                    "label": "对话中回主页 · 整屏",
+                    "status": "pending",
+                    "unit": "us",
+                    "limit": 200000,
+                    "operator": "<=",
+                    "samples": 1,
+                    "required": 1,
+                    "reason": "补采相同状态和触发方式",
+                    "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/listening-menu-back/report.json",
+                    "baseline": 49651,
+                    "candidate": 49369,
+                    "previous": null,
+                    "delta": null,
+                    "baseline_delta": null,
+                    "missing": 1
+                  }
+                ],
+                "target": "说话 · 触摸松开",
+                "current": "聆听 · 触摸松开",
+                "trigger": "menu-back",
+                "mismatch": "基线在说话，本版在聆听。"
+              },
+              {
+                "id": "reminder-stop",
+                "title": "停止提醒",
+                "status": "pending",
+                "tip": "从主页启动一分钟测试计时，等到时页出现。小智进入说话状态后，Agent 执行「停止提醒」，最后回到待机。",
+                "method": "reminder-stop",
+                "metrics": [
+                  {
+                    "group": "page",
+                    "metric": "reminder-stop.first_delay_us",
+                    "label": "停止提醒 · 首块",
+                    "status": "pending",
+                    "unit": "us",
+                    "limit": 120000,
+                    "operator": "<=",
+                    "samples": 1,
+                    "required": 1,
+                    "reason": "补采相同状态和触发方式",
+                    "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/reminder-stop/report.json",
+                    "baseline": 57160,
+                    "candidate": 29990,
+                    "previous": null,
+                    "delta": null,
+                    "baseline_delta": null,
+                    "missing": 1
+                  },
+                  {
+                    "group": "page",
+                    "metric": "reminder-stop.frame_delay_us",
+                    "label": "停止提醒 · 整屏",
+                    "status": "pending",
+                    "unit": "us",
+                    "limit": 200000,
+                    "operator": "<=",
+                    "samples": 1,
+                    "required": 1,
+                    "reason": "补采相同状态和触发方式",
+                    "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/reminder-stop/report.json",
+                    "baseline": 107131,
+                    "candidate": 60000,
+                    "previous": null,
+                    "delta": null,
+                    "baseline_delta": null,
+                    "missing": 1
+                  }
+                ],
+                "target": "说话 · 触摸松开",
+                "current": "聆听 · 触摸松开",
+                "trigger": "reminder-stop",
+                "mismatch": "基线在说话，本版在聆听。"
+              }
+            ]
+          },
+          "next": "voice",
+          "files": {
+            "tmp/agent-development/device-observations/display-menu-vxzc1zqt/report.json": "a5bc16f0b257c4292714bff318328be273cd300127777e62a334d02db2ae613c",
+            "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/alarm-back/report.json": "3356cbf0e18d60249aec66607ac1086c91d51837b51e49511c0e7c075bf8b2ef",
+            "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/alarm-open/report.json": "2167de49634fc662b7020fdc5d0fa2e4b6f5ebccf4a6a97b03289ea61e2f66a7",
+            "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/listening-menu-back/report.json": "b4c16c8385aca73abce4df738cea8aa2a46e2ab286c551d32de6406ce63451a0",
+            "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/listening-menu-open/report.json": "e1ac00a4648c71579635daff6a99fd1f47d11e7bfce4c96b485ba66cd80ad71d",
+            "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/memo-back/report.json": "b8df521a9c48cb798a767d54e132a582c7ad6ac8ad86358fed6e31a0777b525c",
+            "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/memo-open/report.json": "0df2bcde21c5581e269e05b8dd5f3519453d818b03d3c293340047bd8d7daddb",
+            "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/menu-back/report.json": "99b2f29e94c1661a1520b72c81623ac9702dfa91969af088655e667698ae6064",
+            "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/menu-open/report.json": "e9996a521c265acce8366fd0c976b7a5f85cc0cb451e8bc898ccb566dc9cee1a",
+            "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/muyu-tap/report.json": "549ea07f875ab55365ba211d4def12a489752e16520e424734f910e8d67ba60e",
+            "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/reminder-return-idle/report.json": "9bc2b9895d615f1b9fb79aa8b09ebc71ad4994ed975436471c8dc5fe0c23ed95",
+            "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/reminder-stop/report.json": "e042a12d5b7000a6e3407f51016ddc044b0650792db70a48a7c1459a283f6345",
+            "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/report.json": "97e941c1d272295db6c48c1c0d560dd4db35d5ec1afda77107b664d0d14c953b",
+            "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/return-idle/report.json": "7e3f79e8716640b2bf85e58361ff11d369e76eb49179b6ed1b91982eb7a92a0f",
+            "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/start-listening/report.json": "8ad39e711625f63f6d0475b302a4e81f5b7f1015933bfa5761ade48bb61765e7",
+            "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/timer-back/report.json": "420c2b08ff58beba145f3a9ffb413422cc2b1760c6fcaffd9148a47e28d5f95b",
+            "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/timer-open/report.json": "10810760bb817923ac9dbe1962bfeec3d3473083b6f43ffa622a0b7344466dc8",
+            "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/timer-test/report.json": "5552ee5057e1fc5d595e918140a3e49d325ba1df9831d8905c9c86168eeef42e",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/alarm-back/report.json": "06d24b98f0cf6a26bcf29cdee22f54b73b5039c81be5e0b65c901f87dfa7427f",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/alarm-open/report.json": "aa4343eb357383583a27e0d2a1e06f33affc075e3c05e06b337ba2b5d9539a68",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/listening-menu-back/report.json": "306c2d5d5a5f3b9a96acd4293d4d180e8f8bc366fa739cc60c3dd14dc508a144",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/listening-menu-open/report.json": "225f3218df51e4e66e69a471b0890e33f18b7c189a8bd3550203e246d8d77ea1",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/memo-back/report.json": "4ff609750af8b3a2c2eabea7be4c696c64566054d7674db89afd1518f65ef5d0",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/memo-open/report.json": "6be6d6c883e442e4a179b2d0529b9c6ea24d8fc12ef4c9dfd93c5c0c5566d8d9",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/menu-back/report.json": "cb2324c627ae3f7d3cfd4844b09f93d80a3de411d28b002001dd85fb0194490f",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/menu-open/report.json": "c24e5a8590469ccec742b1d3fe3fd0debba4fdcc0273482d21e56497ecda91a6",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/muyu-tap/report.json": "e7fce439b108e3e2bc73a8c81043f7ae33bb3db970f092c8483efbbf9590e17b",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/reminder-return-idle/report.json": "3f8d2425fc1e0bb8547dcc390818d934eac54a644f19d37649a89455d83bc813",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/reminder-stop/report.json": "9c718cb825a8edf2181fc81900f3688daac7877719f47e8cce1bf466e81d841a",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/report.json": "4405b241c527319c3ea3df979484f55d94bd082a5a841ddc62ec60853d235e39",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/return-idle/report.json": "6eafa26964c66425284428004daf23f0e6011f707baad2818c2c42132e62412a",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/start-listening/report.json": "846da473876405843497030a1286996ebb16c5e77df2acebf2df2be4c72be85e",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/timer-back/report.json": "b8fbdeef1dca0de2b69b335afb855f12cd507b35f5f252cbd0f0fe4dc70b9e4d",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/timer-open/report.json": "469f849aab8b14667d89c40f6175839abda300ee6a956b6f849e77d4da6a143a",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-gx4bvco9/timer-test/report.json": "4623e6acf788ad0d280b270707f86fff481e573f63257a024154ffe1ffca5bc6",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-wrh7itaf/menu-back/report.json": "2693dead14bab582274e7559b53643920a53380790f23ff06bdf9f53b349d049",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-wrh7itaf/menu-open/report.json": "1e780673d02c65df92e8c03bed4f663e10e5ff9fb917d1eb0ea5453cff5533f0",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-wrh7itaf/muyu-tap/report.json": "5f49cd9408b900b7e69fba1e4292c9ef01f6a4dbffcc52326191ebe846419276",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-wrh7itaf/report.json": "21b231db028cf003825235d5cdb40dd7852f8e325fe8693f139f528fca2cae1c",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-wrh7itaf/return-idle/report.json": "e5a467d901381b7f89b2a0a6d1d08e05cadf9ea6daa9547be77c4ba8118f24c1",
+            "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-wrh7itaf/start-listening/report.json": "e727f100cb5d313fecb1e3e5f889971468ba6d8973db13cfbf5e91ab2f7f42a7"
+          },
+          "summary": "tmp/agent-development/task-runs/task-rxni81y_/verification-icxfhntd/performance-summary.json",
+          "comparison": "tmp/agent-development/task-runs/task-rxni81y_/verification-icxfhntd/performance-comparison.json",
+          "outputs": {
+            "tmp/agent-development/task-runs/task-rxni81y_/verification-icxfhntd/performance-summary.json": "7cfbaff7b8186830d3d3dc0caae3d0d39ab980af4331a4d5667191e2d01335e3",
+            "tmp/agent-development/task-runs/task-rxni81y_/verification-icxfhntd/performance-comparison.json": "83df1bcf5bf2cb523f9d829d8626e7d451eab90fba39ec0e62d723167e906730"
+          },
+          "report": "tmp/agent-development/task-runs/task-rxni81y_/verification-icxfhntd/report.json"
+        },
+        "manual_acceptance": {
+          "screen": "passed",
+          "three_round_voice": "passed"
+        },
+        "accepted_at": "2026-12-25T02:53:26+00:00"
+      }
+    ],
+    "manual_acceptance": {
+      "screen": "passed",
+      "three_round_voice": "passed"
+    },
+    "observed_boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+    "regression_report": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-9afjsqf0/report.json",
+    "regression_report_sha256": "ac4a64b863841bc6d1dcfb628ed39ff3ad84357ac39953aed66a0fef645fe5d1",
+    "automatic_result": "passed",
+    "verification": {
+      "identity": {
+        "port": "COM4",
+        "device_id": "device-redacted",
+        "app_elf_sha256": "d36e1b9134d3df47c5522a8701763d9135876388c55d68b64e1ec618f30f8e6e",
+        "boot_id": "boot-d2f72752016ebc87e6abd62808d46e9f",
+        "plan_id": "be013c97ce45271f0adb7508901ae2928c426c5831cfcb4c67e77c7ab8e780d8"
+      },
+      "basic": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-9afjsqf0/report.json",
+      "tools": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/report.json",
+      "replies": 4,
+      "required": 3,
+      "observations": [
+        "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-b8kpoa7p/report.json",
+        "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json"
+      ],
+      "baseline": {
+        "report": "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/report.json",
+        "observations": [
+          "tmp/agent-development/device-observations/display-menu-vxzc1zqt/report.json"
+        ]
+      },
+      "budget": {
+        "status": "warning",
+        "counts": {
+          "passed": 45,
+          "warning": 3
+        },
+        "first_issue": {
+          "group": "page",
+          "metric": "menu-open.frame_delay_us",
+          "label": "打开木鱼 · 整屏",
+          "baseline": 86788,
+          "candidate": 110356,
+          "limit": 200000,
+          "operator": "<=",
+          "unit": "us",
+          "samples": 1,
+          "required": 1,
+          "status": "warning",
+          "reason": "耗时增加，建议复测",
+          "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/menu-open/report.json"
+        }
+      },
+      "policy_sha256": "de39dd5a99940fb84eacd30602ab2e75ed570e6f5b51511e51f40bb46d66d0dd",
+      "focused": {
+        "reminder-stop": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-0rzrqmzf/report.json"
+      },
+      "prior_comparison": {
+        "path": "tmp/agent-development/task-runs/task-rxni81y_/verification-jn_9qd5l/performance-comparison.json",
+        "sha256": "cd901d55f9d7792bb1a8985abc2dcce7f2750dfb3c988a2d78cdef003785934d"
+      },
+      "retest": {
+        "schema": "deskbot.performance_retest/v1",
+        "actions": [
+          {
+            "id": "menu-open",
+            "title": "打开木鱼",
+            "status": "warning",
+            "tip": "从新一次开机的主页开始，完整采集工具路线，核对各步内存和画面。",
+            "method": "tools",
+            "metrics": [
+              {
+                "group": "page",
+                "metric": "menu-open.frame_delay_us",
+                "label": "打开木鱼 · 整屏",
+                "status": "warning",
+                "unit": "us",
+                "limit": 200000,
+                "operator": "<=",
+                "samples": 1,
+                "required": 1,
+                "reason": "耗时增加，建议复测",
+                "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/menu-open/report.json",
+                "baseline": 86788,
+                "candidate": 110356,
+                "previous": 110356,
+                "delta": null,
+                "baseline_delta": 23568,
+                "missing": 0,
+                "previous_source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/menu-open/report.json",
+                "note": "沿用或累计样本"
+              }
+            ],
+            "target": "待机 · 触摸松开",
+            "current": "待机 · 触摸松开",
+            "trigger": "menu-open",
+            "prior_state": "待机 · 触摸松开"
+          },
+          {
+            "id": "voice",
+            "title": "听小智回答",
+            "status": "warning",
+            "tip": "点脸连问两句，结束对话再开聊，问第三句。留出聆听和说话的时间，观察字幕、声音首尾和续听。",
+            "method": "voice",
+            "metrics": [
+              {
+                "group": "voice",
+                "metric": "missing_frames",
+                "label": "缺帧",
+                "status": "warning",
+                "unit": "次",
+                "limit": 0,
+                "operator": "<=",
+                "samples": 4,
+                "required": 3,
+                "reason": "超过上限",
+                "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json",
+                "baseline": 1,
+                "candidate": 2,
+                "previous": 2,
+                "delta": null,
+                "baseline_delta": 1,
+                "missing": 0,
+                "previous_source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json",
+                "note": "沿用或累计样本"
+              },
+              {
+                "group": "voice",
+                "metric": "concealed_frames",
+                "label": "补帧",
+                "status": "warning",
+                "unit": "次",
+                "limit": 0,
+                "operator": "<=",
+                "samples": 4,
+                "required": 3,
+                "reason": "超过上限",
+                "source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json",
+                "baseline": 1,
+                "candidate": 2,
+                "previous": 2,
+                "delta": null,
+                "baseline_delta": 1,
+                "missing": 0,
+                "previous_source": "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json",
+                "note": "沿用或累计样本"
+              }
+            ]
+          },
+          {
+            "id": "reminder-stop",
+            "title": "停止提醒",
+            "status": "passed",
+            "tip": "从主页启动一分钟测试计时，等到时页出现。小智进入说话状态后，Agent 执行「停止提醒」，最后回到待机。",
+            "method": "reminder-stop",
+            "metrics": [
+              {
+                "group": "page",
+                "metric": "reminder-stop.first_delay_us",
+                "label": "停止提醒 · 首块",
+                "status": "passed",
+                "unit": "us",
+                "limit": 120000,
+                "operator": "<=",
+                "samples": 1,
+                "required": 1,
+                "reason": "预算内",
+                "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-0rzrqmzf/reminder-stop/report.json",
+                "baseline": 57160,
+                "candidate": 33506,
+                "previous": 57294,
+                "delta": null,
+                "baseline_delta": -23654,
+                "missing": 0,
+                "previous_source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/reminder-stop/report.json",
+                "note": "前后场景不同"
+              },
+              {
+                "group": "page",
+                "metric": "reminder-stop.frame_delay_us",
+                "label": "停止提醒 · 整屏",
+                "status": "passed",
+                "unit": "us",
+                "limit": 200000,
+                "operator": "<=",
+                "samples": 1,
+                "required": 1,
+                "reason": "预算内",
+                "source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-0rzrqmzf/reminder-stop/report.json",
+                "baseline": 107131,
+                "candidate": 67722,
+                "previous": 86627,
+                "delta": null,
+                "baseline_delta": -39409,
+                "missing": 0,
+                "previous_source": "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/reminder-stop/report.json",
+                "note": "前后场景不同"
+              }
+            ],
+            "target": "说话 · 触摸松开",
+            "current": "说话 · 触摸松开",
+            "trigger": "reminder-stop",
+            "prior_state": "聆听 · 触摸松开"
+          }
+        ]
+      },
+      "next": "review",
+      "files": {
+        "tmp/agent-development/device-observations/display-menu-vxzc1zqt/report.json": "a5bc16f0b257c4292714bff318328be273cd300127777e62a334d02db2ae613c",
+        "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-8mjyltm9/report.json": "8ffa5c1608c758c4d0ecb87f9cf8664728182ea63f4c3831641d0242ef10f7c1",
+        "tmp/agent-development/task-runs/task-rxni81y_/verify-voice-b8kpoa7p/report.json": "4a6a564ae9697a1951170159a7281a314752b07cd1ccb838853a1752067b1cea",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/alarm-back/report.json": "3356cbf0e18d60249aec66607ac1086c91d51837b51e49511c0e7c075bf8b2ef",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/alarm-open/report.json": "2167de49634fc662b7020fdc5d0fa2e4b6f5ebccf4a6a97b03289ea61e2f66a7",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/listening-menu-back/report.json": "b4c16c8385aca73abce4df738cea8aa2a46e2ab286c551d32de6406ce63451a0",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/listening-menu-open/report.json": "e1ac00a4648c71579635daff6a99fd1f47d11e7bfce4c96b485ba66cd80ad71d",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/memo-back/report.json": "b8df521a9c48cb798a767d54e132a582c7ad6ac8ad86358fed6e31a0777b525c",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/memo-open/report.json": "0df2bcde21c5581e269e05b8dd5f3519453d818b03d3c293340047bd8d7daddb",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/menu-back/report.json": "99b2f29e94c1661a1520b72c81623ac9702dfa91969af088655e667698ae6064",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/menu-open/report.json": "e9996a521c265acce8366fd0c976b7a5f85cc0cb451e8bc898ccb566dc9cee1a",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/muyu-tap/report.json": "549ea07f875ab55365ba211d4def12a489752e16520e424734f910e8d67ba60e",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/reminder-return-idle/report.json": "9bc2b9895d615f1b9fb79aa8b09ebc71ad4994ed975436471c8dc5fe0c23ed95",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/reminder-stop/report.json": "e042a12d5b7000a6e3407f51016ddc044b0650792db70a48a7c1459a283f6345",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/report.json": "97e941c1d272295db6c48c1c0d560dd4db35d5ec1afda77107b664d0d14c953b",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/return-idle/report.json": "7e3f79e8716640b2bf85e58361ff11d369e76eb49179b6ed1b91982eb7a92a0f",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/start-listening/report.json": "8ad39e711625f63f6d0475b302a4e81f5b7f1015933bfa5761ade48bb61765e7",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/timer-back/report.json": "420c2b08ff58beba145f3a9ffb413422cc2b1760c6fcaffd9148a47e28d5f95b",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/timer-open/report.json": "10810760bb817923ac9dbe1962bfeec3d3473083b6f43ffa622a0b7344466dc8",
+        "tmp/e3c-live-20261218-wifi-raster-store-live/display-regression/run-xvunh4st/timer-test/report.json": "5552ee5057e1fc5d595e918140a3e49d325ba1df9831d8905c9c86168eeef42e",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-0rzrqmzf/reminder-return-idle/report.json": "0ee2d37cf5169e2677245c1573a1e55b4d219f020d0f00709b2617ae69e81d98",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-0rzrqmzf/reminder-stop/report.json": "4c916a88be8d0f59d65df71fd3ab6484196f661e741d9d60fbc2e86d58d56ab3",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-0rzrqmzf/report.json": "43b5eecb0fbebe0ed38025ef3f829ff55c6a64361ab6cb998af711a517727390",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-0rzrqmzf/timer-test/report.json": "833f62b39debbbf87b660ad05142b9a089bf91e7312b0280d5f85283639ed0be",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-9afjsqf0/menu-back/report.json": "fe7138ed67d8a40e12e4cd4af3f81339f08895ce50d6ef9809961b116901002c",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-9afjsqf0/menu-open/report.json": "4e0e24eb7710f1a76aec7e00854685629f89ea2e76d43e9ab3380ea1cafb4624",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-9afjsqf0/muyu-tap/report.json": "985aa8b08e581c60c301e2bffb29d8b2af27157c74fd3cc08673e6b7fd69056d",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-9afjsqf0/report.json": "ac4a64b863841bc6d1dcfb628ed39ff3ad84357ac39953aed66a0fef645fe5d1",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-9afjsqf0/return-idle/report.json": "2851cef42e5caf70acd3d7a52ec3aa9cfa68831cca9b5f5d0d55892be1e9110f",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-9afjsqf0/start-listening/report.json": "497ebed44bae1827845cc5a07faf3de7680b596b197824cd8c3e5b186d895809",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/alarm-back/report.json": "ab8938fd396d0aa82ee4bbe60b32466389f2c5dd102628505f7aac4f0be497fb",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/alarm-open/report.json": "3ed0420fb61b062fab76ffdd729822e180337e713261076477ddb2a722fcd0c2",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/listening-menu-back/report.json": "d105ddabacbde9d103708742d0e3819cc87b8622dc7ef62cd93e9051417d29b6",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/listening-menu-open/report.json": "94f5dcd3dcff8c68552248ec472a3da6fe5a81cdb57a429ea3b1fa11d65a003f",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/memo-back/report.json": "a3c993b68c72627f04f594e87c9b69f0c16df7e1e3ec70163aa2fcd74c1e9c24",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/memo-open/report.json": "eb615c382340c828418191983b2e6ab9c977a74d3f527d53342794116b023322",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/menu-back/report.json": "c8a96dbb09754caaca171e9ee9b4562e4f22aa8668572660b247276ee9243a36",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/menu-open/report.json": "743ae44b792868f45b7a54d2d5a8ea126fe195d974ac3abced245ebc97b7dd09",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/muyu-tap/report.json": "6d32aca412c76902829c7b2a30181c6ee6c374869543adb6d0e910b8d62b1b64",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/reminder-return-idle/report.json": "0ee2d37cf5169e2677245c1573a1e55b4d219f020d0f00709b2617ae69e81d98",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/reminder-stop/report.json": "c472de4a60da47a311122a8841ed337ba5e1708d88f9204ed908de5aa61627b3",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/report.json": "015c747567079c5d4dc9eadd9facb2c8ae200cd4ad0d0df1621f56d66ca275cd",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/return-idle/report.json": "575cad8f91613c5864d9c88d2b4262758e7fda7d4044e5b28f6ad1093e2682ec",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/start-listening/report.json": "19b367fc9ed215254f87f6ca9bec8ebe642efce60323e402b8d3f60c15732882",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/timer-back/report.json": "8306573e8eb99b59618da0481b42f6224c43f6d3e937bb7b387b8473afda9ef1",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/timer-open/report.json": "df4723c2f4d3d5dfd3820dea328c539bd684e2b52841951b24348a8d470aa5ec",
+        "tmp/e3c-live-20261224-wifi-rxni81y--live/display-regression/run-resume-tools-15c6e1bb/timer-test/report.json": "9c3ed93d63733bc748c4fb016db47f1ebaaa05e46d466b2e98e0495c19f435f0"
+      },
+      "summary": "tmp/agent-development/task-runs/task-rxni81y_/verification-s1fkv0nt/performance-summary.json",
+      "comparison": "tmp/agent-development/task-runs/task-rxni81y_/verification-s1fkv0nt/performance-comparison.json",
+      "outputs": {
+        "tmp/agent-development/task-runs/task-rxni81y_/verification-s1fkv0nt/performance-summary.json": "7f3a6bd97ac046deada304910e66322d6be082d419520faaa386b08fd311d745",
+        "tmp/agent-development/task-runs/task-rxni81y_/verification-s1fkv0nt/performance-comparison.json": "eb944a09bc5c4c50127ccf145044d87caf31e4b8a58a18d3a8193c7af8d44739"
+      },
+      "report": "tmp/agent-development/task-runs/task-rxni81y_/verification-s1fkv0nt/report.json"
+    },
+    "accepted_at": "2026-12-25T15:16:03+00:00"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "app_elf_sha256": "78a7e693a12a84fbd5861c821338ee82e1c0aaeeb35633fc3e844b7f23bdf8a1",
+  "boot_id": "boot-1a2e1707cdcd14f1143b7c41d35cc99c",
+  "rounds_with_reply": 3,
+  "observations": [
+    {
+      "round": 1,
+      "result": "observed",
+      "boot_id": "boot-1a2e1707cdcd14f1143b7c41d35cc99c",
+      "states": [
+        "idle",
+        "listening",
+        "speaking",
+        "listening"
+      ],
+      "audio": [
+        {
+          "written": 169,
+          "decode_errors": 0,
+          "empty_pcm_with_input": 0
+        }
+      ],
+      "notes": [],
+      "connection_error": null
+    },
+    {
+      "round": 2,
+      "result": "observed",
+      "boot_id": "boot-1a2e1707cdcd14f1143b7c41d35cc99c",
+      "states": [
+        "idle",
+        "listening",
+        "speaking",
+        "listening"
+      ],
+      "audio": [
+        {
+          "written": 59,
+          "decode_errors": 0,
+          "empty_pcm_with_input": 0
+        }
+      ],
+      "notes": [],
+      "connection_error": null
+    },
+    {
+      "round": 3,
+      "result": "observed",
+      "boot_id": "boot-1a2e1707cdcd14f1143b7c41d35cc99c",
+      "states": [
+        "idle",
+        "listening",
+        "speaking",
+        "listening"
+      ],
+      "audio": [
+        {
+          "written": 63,
+          "decode_errors": 0,
+          "empty_pcm_with_input": 0
+        }
+      ],
+      "notes": [],
+      "connection_error": null
+    }
+  ],
+  "voice_turns": [],
+  "faults": [],
+  "same_boot": true,
+  "audio_errors": 0,
+  "result": "needs_review"
+}

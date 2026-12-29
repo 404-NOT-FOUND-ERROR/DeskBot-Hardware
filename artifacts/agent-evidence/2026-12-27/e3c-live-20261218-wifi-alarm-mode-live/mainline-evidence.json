@@ -1,0 +1,176 @@
+{
+  "schema": "deskbot.mainline_evidence/v1",
+  "created_at": "2026-12-18T11:18:24.410898+00:00",
+  "result": "passed",
+  "acceptance": "passed",
+  "candidate": {
+    "build_run": "build-hy0nqf7j",
+    "build_report": "tmp/agent-development/build-runs/build-hy0nqf7j/report.json",
+    "profile": "body-n32r16",
+    "board": "esp_vocat",
+    "app_sha256": "5d5d838015e18ccfe002da11aa744b4647a2d878d582d26853c89839d48d0faa",
+    "app_bytes": 3685808,
+    "app_elf_sha256": "157efefc9cc8e65b1564c408beee4d4fca2e2733172eed6c04bb1b70672ff137",
+    "archived_build_report_sha256": "bc6fde3d58fe041852d0761668353289dcdd9c66fda4f886d64746e99f309f99",
+    "source_sha256": "49e14cccf9b7a1db922f67e29538a155c8794037f3108d015dab942b0509d3d1",
+    "options": {
+      "procedural_face": true,
+      "display_lab": true,
+      "frame_deadline": true
+    },
+    "effective_config": {
+      "config/sdkconfig.json": "8e5b25f336b22f7eca2c71dc176ab0fe911f638cca8687e49098c13b47f95491",
+      "bootloader/config/sdkconfig.json": "982fe217577032645300cf300634d82dd500af515f80670b5b872ead5195ce60"
+    },
+    "lock_sha256": "83ae931f2698e2fab52b3dc0297bbcbe1a6b90d7caeb119d8d0b494f1855fb87",
+    "compiled_replacements": {
+      "esp_udp.cc": {
+        "path": "deskbot-display/esp_udp.cc",
+        "sha256": "b53f86000390bedd9aefb2a548d7986f24cab611274d5df835eaba6b51237d33"
+      },
+      "lv_mem_core_clib.c": {
+        "path": "deskbot-display/lv_mem_core_clib.c",
+        "sha256": "9cf81048483f7394fde4281ed459022193a609918c25029bdc2175cf1f45ea7b"
+      },
+      "lvgl_bridge_v9.c": {
+        "path": "deskbot-display/lvgl_bridge_v9.c",
+        "sha256": "149ceda09d7d90780d35f9a6860b08557efcdb488a7084854fdbafa155fa52bb"
+      }
+    },
+    "layout": {
+      "scene_sha256": "5fc3d89a6c83f1e86ceccae7a3976a370c588ecf08aa932c151790b3ade67320",
+      "header_sha256": "260dd0ca18d91ef804e5ff05923e635620d67c732941dbd06f21ad89c4caf6fc"
+    },
+    "resources": {
+      "path": "artifacts/layered-face-20261124-r8/assets-8m.bin",
+      "image_sha256": "a787e600172c173313110ea191bf57c2af771dc496ef4b7876484ba7760a1638",
+      "graph_sha256": "d0be9242911015557b1269b6b362b7e66a38e0a09f8550ef68511f36e4d0225e",
+      "bytes": 8388608
+    },
+    "procedural_face_generation": {
+      "schema": "deskbot.procedural_face_generation/v1",
+      "performances": 19,
+      "sparse_poses": 148,
+      "aliases": 10,
+      "input": {
+        "path": "assets/procedural-face/motion.json",
+        "bytes": 53576,
+        "sha256": "d60f04f3a917177f6ecd531f6a2931b4f749a03aeb61cd85a6ed72d356cfb419"
+      },
+      "generator": {
+        "path": "scripts/build-procedural-face.py",
+        "sha256": "8ac2916dd10e2e6c5cb1476ccd246680309211f9779e67ba15aa230f8967fe28"
+      },
+      "output": {
+        "path": "tmp/agent-development/build-runs/build-hy0nqf7j/studio_procedural_motion.h",
+        "bytes": 32285,
+        "sha256": "f01c4d288408042b1a813128ed624c827957d56e41c15318bf421760e2ff1050"
+      },
+      "summary_path": "tmp/agent-development/build-runs/build-hy0nqf7j/procedural-face-generation.json"
+    },
+    "compiled_procedural_face_motion_sha256": "f01c4d288408042b1a813128ed624c827957d56e41c15318bf421760e2ff1050"
+  },
+  "installation": {
+    "run": "tmp/e3c-live-20261218-wifi-alarm-mode-live",
+    "edition": "E3f-9d.7-network-settings",
+    "plan_id": "ed5d507a2a7674c6619579d42daf6eb10beb9051390f8c69c8369a2c07fcbd81",
+    "pinned_build_report_sha256": "bc6fde3d58fe041852d0761668353289dcdd9c66fda4f886d64746e99f309f99",
+    "device_id": "device-redacted",
+    "boot_id": "boot-aeb708274d1c0a846dd948af42b5562b",
+    "readback": {
+      "app_byte_equal": true,
+      "app_bytes": 3686400,
+      "app_sha256": "aac87b459434bb11989eb4df051d984ea9c9d3a2c6a4a546d888f5196eae4996",
+      "method": "app_byte_readback_and_outside_app_device_md5",
+      "nvs_equal": true,
+      "static_outside_app_equal": true,
+      "verified_ranges": [
+        {
+          "bytes": 65536,
+          "offset": 0,
+          "reference_sha256": "cc20de1766908c3424886cffb4021f4823ae5bc32ce0b0badd76e6f15cd41492"
+        },
+        {
+          "bytes": 29802496,
+          "offset": 3751936,
+          "reference_sha256": "1a0e7581dec52ac185c6fc5bc0ab36417d97a413f283ec1d7b75da6ef30cbda8"
+        }
+      ]
+    },
+    "rollback": {
+      "edition": "build-gc1s636_",
+      "app_sha256": "380b58be402774c7d434b313a4006f1f3c0d4eb79d81d28a02898b0053d0f33c",
+      "app_elf_sha256": "9b97c0ea92f4556b6d263e9738fcc66aeed0e7549cab8538ca13bbe74cd941b7",
+      "backup_file": "tmp/e3c-live-20261218-wifi-alarm-mode-live/rollback-app-union.bin",
+      "backup_sha256": "4806437665fa4ab541f580f5e00a4d3e7a8620118da214d5512a0ff81061b7c9",
+      "same_app_as_candidate": false
+    }
+  },
+  "automatic_checks": {
+    "result": "passed",
+    "boot_id": "boot-ba82384eb30fa636a5fbf4e9718c4c81",
+    "checks": [
+      {
+        "name": "build_completed",
+        "result": "passed",
+        "detail": "build-hy0nqf7j · exit 0 · verification"
+      },
+      {
+        "name": "build_artifacts_match_report",
+        "result": "passed",
+        "detail": "App and ELF files match the archived build report"
+      },
+      {
+        "name": "procedural_face_generation_binding",
+        "result": "passed",
+        "detail": "Generation summary and retained header match the archived build"
+      },
+      {
+        "name": "installation_pins_match_build_artifacts",
+        "result": "passed",
+        "detail": "Installation App and ELF fingerprints match the candidate"
+      },
+      {
+        "name": "build_report_binding",
+        "result": "passed",
+        "detail": "Installation transaction pins this exact archived build report"
+      },
+      {
+        "name": "installation_readback_and_boot",
+        "result": "passed",
+        "detail": "App, protected Flash, NVS, board, and boot identity passed readback"
+      },
+      {
+        "name": "installation_transaction_matches",
+        "result": "passed",
+        "detail": "Plan ed5d507a2a7674c6619579d42daf6eb10beb9051390f8c69c8369a2c07fcbd81 · boot boot-aeb708274d1c0a846dd948af42b5562b"
+      },
+      {
+        "name": "display_regression_matches",
+        "result": "passed",
+        "detail": "tools · 16 steps · same device, installation and observed boot"
+      },
+      {
+        "name": "face_sequence_matches",
+        "result": "passed",
+        "detail": "12/12 requests · same device and observed boot"
+      },
+      {
+        "name": "rollback_reference_retained",
+        "result": "passed",
+        "detail": "build-gc1s636_ · backup 4806437665fa4ab541f580f5e00a4d3e7a8620118da214d5512a0ff81061b7c9"
+      }
+    ]
+  },
+  "manual_acceptance": {
+    "screen": "passed",
+    "three_round_voice": "passed",
+    "alarm_management": "passed"
+  },
+  "evidence": {
+    "install_result": "tmp/e3c-live-20261218-wifi-alarm-mode-live/install-result.json",
+    "display_regression": "tmp/e3c-live-20261218-wifi-alarm-mode-live/display-regression/run-zpcreowu/report.json",
+    "face_sequence": "tmp/e3c-live-20261218-wifi-alarm-mode-live/face-sequence-20261218-185742/result.json",
+    "face_dispatches": "tmp/e3c-live-20261218-wifi-alarm-mode-live/face-sequence-20261218-185742/events.jsonl"
+  }
+}

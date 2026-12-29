@@ -1,0 +1,32 @@
+{
+  "hello": {
+    "boot_id": "boot-cb7e954698b0ee940214e412f5f3befa",
+    "capabilities": [
+      "device_identity"
+    ],
+    "catalog_id": null,
+    "controls_available": false,
+    "device_id": "device-redacted",
+    "firmware": {
+      "app_elf_sha256": "79d893d6e0aa3be328417734942371fdb079d3338a2c5e84051114970b543734",
+      "edition": "E3b",
+      "version": "2.0.5"
+    },
+    "hardware": {
+      "board": "esp_vocat",
+      "chip": "esp32s3",
+      "flash_bytes": 33554432,
+      "psram_bytes": 16777216
+    },
+    "limits": {
+      "hello_interval_ms": 10000,
+      "max_frame_bytes": 2048
+    },
+    "message_type": "hello",
+    "schema": "deskbot.device_link/v1",
+    "sequence": 2,
+    "transport": "usb_console",
+    "uptime_ms": 21846
+  },
+  "result": "home_idle"
+}

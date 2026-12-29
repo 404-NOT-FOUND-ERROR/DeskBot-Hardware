@@ -74,25 +74,25 @@ python scripts/deploy-wifi-trial.py verify-display --run $deskbotInstallRun --su
 
 换页完成需覆盖 129,600 像素，木鱼敲击按局部刷新核对。主机兼容早期回执，带分段字段的版本另核对 `page ≤ render ≤ convert ≤ submit ≤ first ≤ frame`。报告增加渲染排队、首块绘制、转换累计和提交至完成累计。并行阶段的累计耗时与整页时长分别保存。 [解析与汇总](../scripts/display_menu_observation.py)
 
-初版串口日志受 Newlib Nano 格式化影响，64 位微秒值输出成 `ld`。修复后沿用 USB 会话的 `Decimal64` 输出。同版 34 步回归取得 31 条完整送屏记录。 [修复前报告](../tmp/e3c-live-20261212-wifi-latency-live/display-regression/run-cj_vmlde/report.json) · [实测汇总](firmware-performance-architecture.md#2026-12-12--圆屏交互时延实测)
+初版串口日志受 Newlib Nano 格式化影响，64 位微秒值输出成 `ld`。修复后沿用 USB 会话的 `Decimal64` 输出。同版 34 步回归取得 31 条完整送屏记录。 [修复前报告](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-latency-live/display-regression/run-cj_vmlde/report.json) · [实测汇总](firmware-performance-architecture.md#2026-12-12--圆屏交互时延实测)
 
 #### 工具场景与启动预生成验证
 
-`build-85znzbpb` 已安装到 COM4，配套 r8，App、NVS、范围外 Flash 与启动身份核对通过。同次开机完成 34 步，包含形象子页首次创建和三轮往返、聆听中切页、计时到时及停止。126 份状态样本、31 条完整送屏回执中，显示错误及未完成 LCD 块均为 0，最后回到主页待机。 [安装回执](../tmp/e3c-live-20261212-wifi-scenes3-live/install-result.json) · [34 步报告](../tmp/e3c-live-20261212-wifi-scenes3-live/display-regression/run-7z2d24pm/report.json)
+`build-85znzbpb` 已安装到 COM4，配套 r8，App、NVS、范围外 Flash 与启动身份核对通过。同次开机完成 34 步，包含形象子页首次创建和三轮往返、聆听中切页、计时到时及停止。126 份状态样本、31 条完整送屏回执中，显示错误及未完成 LCD 块均为 0，最后回到主页待机。 [安装回执](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-scenes3-live/install-result.json) · [34 步报告](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-scenes3-live/display-regression/run-7z2d24pm/report.json)
 
-固件和 USB 按钮动作共用场景矩形，预览同样读取求值后的坐标。实机发现旧按钮工厂的中心对齐会叠加绝对坐标，导致形象识别按钮未触达。修正工厂定位后，首次创建和复用动作全部通过。首开备忘录、闹钟、番茄钟及形象主页的完整刷新为 101.6–165.2 ms，形象子页重复进入为 85.8–127.4 ms。五张背景预生成耗时 0.683 s，菜单初始化比对照增加约 0.54 s。 [故障原报告](../tmp/e3c-live-20261212-wifi-scenes2-live/display-regression/run-5a714zfo/report.json) · [逐动作对照](firmware-performance-architecture.md#2026-12-12--工具场景与背景预生成实测)
+固件和 USB 按钮动作共用场景矩形，预览同样读取求值后的坐标。实机发现旧按钮工厂的中心对齐会叠加绝对坐标，导致形象识别按钮未触达。修正工厂定位后，首次创建和复用动作全部通过。首开备忘录、闹钟、番茄钟及形象主页的完整刷新为 101.6–165.2 ms，形象子页重复进入为 85.8–127.4 ms。五张背景预生成耗时 0.683 s，菜单初始化比对照增加约 0.54 s。 [故障原报告](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-scenes2-live/display-regression/run-5a714zfo/report.json) · [逐动作对照](firmware-performance-architecture.md#2026-12-12--工具场景与背景预生成实测)
 
-本轮最低内部空闲 44,007 B，内部低水位合计 33,468 B，最大连续内部 DMA 块最小值 25,600 B，PSRAM 最低空闲 11,205,152 B。安装后的五步基础检查在最后返回待机时因小智会话状态变化而未满足触摸前提，后续 34 步已覆盖并通过该动作。实屏、闹钟拖动和三轮有声问答待人工验收，恢复已验证性能基线需顺序执行两轮恢复。 [基础检查原记录](../tmp/e3c-live-20261212-wifi-scenes3-live/display-regression/run-5fxxznsb/report.json) · [同版语音与回退](voice-handoff.md#工具场景与背景预生成)
+本轮最低内部空闲 44,007 B，内部低水位合计 33,468 B，最大连续内部 DMA 块最小值 25,600 B，PSRAM 最低空闲 11,205,152 B。安装后的五步基础检查在最后返回待机时因小智会话状态变化而未满足触摸前提，后续 34 步已覆盖并通过该动作。实屏、闹钟拖动和三轮有声问答待人工验收，恢复已验证性能基线需顺序执行两轮恢复。 [基础检查原记录](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-scenes3-live/display-regression/run-5fxxznsb/report.json) · [同版语音与回退](voice-handoff.md#工具场景与背景预生成)
 
 #### 条带与背景缓存验证
 
-`build-3ys6cchx` 已安装到 COM4，App、NVS、范围外 Flash 与启动身份核对通过。同一次开机通过 5 步基础和 34 步时延回归，31 条完整送屏回执、126 份状态样本中，显示错误和未完成块均为 0。随后用现有单动作观察入口做 18 步复用检查，每步核对相同 App、开机、触控回执与完整送屏，最后回到主页待机。 [安装回执](../tmp/e3c-live-20261212-wifi-bgcache2-live/install-result.json) · [34 步报告](../tmp/e3c-live-20261212-wifi-bgcache2-live/display-regression/run-ra9c_rdf/report.json) · [18 步报告](../tmp/e3c-live-20261212-wifi-bgcache2-live/display-regression/warm-620fkfx3/report.json)
+`build-3ys6cchx` 已安装到 COM4，App、NVS、范围外 Flash 与启动身份核对通过。同一次开机通过 5 步基础和 34 步时延回归，31 条完整送屏回执、126 份状态样本中，显示错误和未完成块均为 0。随后用现有单动作观察入口做 18 步复用检查，每步核对相同 App、开机、触控回执与完整送屏，最后回到主页待机。 [安装回执](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-bgcache2-live/install-result.json) · [34 步报告](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-bgcache2-live/display-regression/run-ra9c_rdf/report.json) · [18 步报告](../artifacts/agent-evidence/2026-12-27/e3c-live-20261212-wifi-bgcache2-live/display-regression/warm-620fkfx3/report.json)
 
 首开检查使用 `latency` 的创建前后内存记录。相同开机再次执行时，已创建页面会因缺少新的创建记录而停止。复用检查单独保存两轮数据。木鱼整页 92.0 ms，形象子页重复进入 83.2–107.0 ms；备忘录与表盘首次生成缓存仍为 332.7–365.9 ms。PSRAM 两轮复用的最低空闲均为 11,230,556 B，最大连续 DMA 块最小值为 25,600 B。 [三版数据及后续管线](firmware-performance-architecture.md#2026-12-12--条带与背景缓存实测) · [同版语音验收](voice-handoff.md#条带与背景缓存版)
 
 #### 2026-12-12 工具回归实测
 
-圆屏 2.1 已验收版重跑五步检查通过。兼容检查覆盖旧版缺少工具动作和新版首次进页缺采样。扩展检查在 COM4 单次开机上通过 16 步，收集 96 份状态样本，显示错误和未完成送屏块均为 0。从木鱼和到时页返回时，首帧分别完成 129,600 像素、6 个 LCD 送屏块。[旧版五步报告](../tmp/e3c-live-20261211-wifi-clock-psram-live/display-regression/run-50aedkv1/report.json) · [扩展报告](../tmp/e3c-live-20261211-wifi-display-tools2-live/display-regression/run-tlsnvp2a/report.json)
+圆屏 2.1 已验收版重跑五步检查通过。兼容检查覆盖旧版缺少工具动作和新版首次进页缺采样。扩展检查在 COM4 单次开机上通过 16 步，收集 96 份状态样本，显示错误和未完成送屏块均为 0。从木鱼和到时页返回时，首帧分别完成 129,600 像素、6 个 LCD 送屏块。[旧版五步报告](../artifacts/agent-evidence/2026-12-27/e3c-live-20261211-wifi-clock-psram-live/display-regression/run-50aedkv1/report.json) · [扩展报告](../artifacts/agent-evidence/2026-12-27/e3c-live-20261211-wifi-display-tools2-live/display-regression/run-tlsnvp2a/report.json)
 
 | 首次创建 | 内部空闲 B | 最大连续 DMA B | PSRAM 空闲 B |
 | --- | ---: | ---: | ---: |
@@ -103,11 +103,11 @@ python scripts/deploy-wifi-trial.py verify-display --run $deskbotInstallRun --su
 
 前三页轮巡时最大连续 DMA 块为 6,912 B。进入到时页前采到 2,816 B，建页后仍为 2,816 B。后续复测可按同一顺序对照聆听与播报期间的内存。
 
-首轮复测确认 LCD 后续窗口正常送屏，首帧标记在动画计时与渲染分开执行时丢失。标记现在保留到实际渲染并随 LCD 回执输出。退出对话时，若设备在点击前转入说话并取消动作，工具回归会等到再次确认聆听、主页稳定后重试一次，记录第一次取消的回执。[首帧取证失败记录](../tmp/e3c-live-20261211-wifi-display-tools-live/display-regression/run-i8edjopn/report.json) · [语音中取消点击记录](../tmp/e3c-live-20261211-wifi-display-tools2-live/display-regression/run-ap2h62p7/return-idle/report.json)
+首轮复测确认 LCD 后续窗口正常送屏，首帧标记在动画计时与渲染分开执行时丢失。标记现在保留到实际渲染并随 LCD 回执输出。退出对话时，若设备在点击前转入说话并取消动作，工具回归会等到再次确认聆听、主页稳定后重试一次，记录第一次取消的回执。[首帧取证失败记录](../artifacts/agent-evidence/2026-12-27/e3c-live-20261211-wifi-display-tools-live/display-regression/run-i8edjopn/report.json) · [语音中取消点击记录](../artifacts/agent-evidence/2026-12-27/e3c-live-20261211-wifi-display-tools2-live/display-regression/run-ap2h62p7/return-idle/report.json)
 
 ## 内存阶段对照
 
-圆屏设计 2.1 实机检查中，聆听期间依次打开备忘录和闹钟，闹钟首次创建后内部空闲降至 23 B，最大连续 DMA 块降至 0 B。N32R16 的 LVGL 通用堆优先使用 PSRAM，保留 SDK 默认分配作为回退。送屏缓冲仍由显示适配器按硬件能力分配。修复候选首次进入聆听时内部空闲 20,483 B，最大连续 DMA 块 2,944 B。用户已确认表盘、备忘录和小智正常；观察器曾遇到一次 USB 写超时，重连后在同一开机下取得 565 份样本，显示错误和未完成送屏块均为 0。三个页面首次创建的前后值待补采。[观察报告](../tmp/agent-development/device-observations/display-menu-zi4t2lqs/report.json)[同版验收](display-menu-layout.md#圆屏-21-psram-修复候选)
+圆屏设计 2.1 实机检查中，聆听期间依次打开备忘录和闹钟，闹钟首次创建后内部空闲降至 23 B，最大连续 DMA 块降至 0 B。N32R16 的 LVGL 通用堆优先使用 PSRAM，保留 SDK 默认分配作为回退。送屏缓冲仍由显示适配器按硬件能力分配。修复候选首次进入聆听时内部空闲 20,483 B，最大连续 DMA 块 2,944 B。用户已确认表盘、备忘录和小智正常；观察器曾遇到一次 USB 写超时，重连后在同一开机下取得 565 份样本，显示错误和未完成送屏块均为 0。三个页面首次创建的前后值待补采。[观察报告](../artifacts/agent-evidence/2026-12-27/agent-development/device-observations/display-menu-zi4t2lqs/report.json)[同版验收](display-menu-layout.md#圆屏-21-psram-修复候选)
 
 诊断版在菜单和备忘录控件创建、Wi-Fi 启动、MQTT 连接及重连、唤醒和首次语音处理初始化前后记录 `DisplayLab: memory phase=…`。启动前段采自安装器的开机日志，USB 观察确认 App 和开机身份后才归入实时阶段样本。阶段前后的空闲量包含并行任务的分配。内部低水位是各内部堆区域自开机以来最低空闲量之和，各区域可能在不同时刻触底。
 

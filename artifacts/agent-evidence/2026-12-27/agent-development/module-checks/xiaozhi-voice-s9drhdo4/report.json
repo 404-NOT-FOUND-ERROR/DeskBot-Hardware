@@ -1,0 +1,15 @@
+{
+  "schema": "deskbot.dev_module_check/v1",
+  "module": "xiaozhi-voice",
+  "exit_code": 0,
+  "tests": [
+    "tests/test_daily_interaction.py",
+    "tests/test_afe_memory_lifecycle.py",
+    "tests/test_printf_portability_guard.py::PrintfPortabilityTests.test_voice_turn_logging_uses_nano_safe_arguments",
+    "tests/test_device_memo.py::DeviceMemoTests.test_speech_progress_watchdog_deadline_and_reset",
+    "tests/test_display_menu_observation.py::DisplayMenuObservationTests.test_reply_audio_telemetry_is_correlated_to_the_verified_device",
+    "tests/test_display_menu_observation.py::DisplayMenuObservationTests.test_malformed_reply_audio_telemetry_is_ignored"
+  ],
+  "log": "<local-path-redacted>",
+  "diagnostic": null
+}

@@ -1,0 +1,2430 @@
+{
+  "schema": "deskbot.csi_dma_pressure/v1",
+  "status": "passed",
+  "started_at": "2026-12-21T08:15:09.285258+00:00",
+  "planned_rounds": 12,
+  "purpose": "repeated CSI and display resource coexistence",
+  "physical_conditions": "unlabelled",
+  "port": "COM4",
+  "device_id": "device-redacted",
+  "boot_id": "boot-21e841d5cb9e4959d203b9fe4a6bac3f",
+  "app_elf_sha256": "01dc1eca83ce196b72606cb3900ff6f86cf7c21fdd4c751885bb4462870f4a7e",
+  "build_report": "tmp/agent-development/build-runs/build-ervj7by2/report.json",
+  "lcd_color_dma": {
+    "reserved_at_startup": true,
+    "bytes_per_slot": 2048,
+    "queue_depth": 2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "completed",
+      "report": "tmp/agent-development/sensor-observations/csi-dma-stress-br6vcva8/report.json",
+      "report_sha256": "5cce9edfd48a36f45b71d425fc51e4646818b3fe60558f2aab35a36c65536287",
+      "samples": 180,
+      "begin": {
+        "duration_ms": 18000,
+        "internal_free": 29927,
+        "dma_largest": 12800,
+        "log_ms": 204990
+      },
+      "end": {
+        "samples": 180,
+        "errors": 0,
+        "dropped": 0,
+        "internal_free": 29107,
+        "dma_largest": 12800,
+        "log_ms": 226690,
+        "reason": "completed"
+      },
+      "memory_floor": {
+        "internal_free": 24971,
+        "internal_min": 18800,
+        "dma_largest": 9728,
+        "psram_free": 13431668
+      },
+      "transfer": {
+        "numbered": true,
+        "live_rows": 180,
+        "replay_rows": 180,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "timing_windows": [
+        {
+          "log_ms": 206040,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 114,
+              "mean_us": 12975,
+              "p50_us": 15000,
+              "p95_us": 35000,
+              "max_us": 35493
+            },
+            "ready_queue": {
+              "count": 114,
+              "mean_us": 11534,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 28260
+            },
+            "active_lcd_interval": {
+              "count": 62,
+              "mean_us": 45908,
+              "p50_us": 55000,
+              "p95_us": 70000,
+              "max_us": 90023
+            }
+          },
+          "quiet": 51,
+          "first_frame": 3499,
+          "last_frame": 3612,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 211030,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 111,
+              "mean_us": 11248,
+              "p50_us": 10000,
+              "p95_us": 35000,
+              "max_us": 39841
+            },
+            "ready_queue": {
+              "count": 111,
+              "mean_us": 12484,
+              "p50_us": 15000,
+              "p95_us": 30000,
+              "max_us": 93905
+            },
+            "active_lcd_interval": {
+              "count": 54,
+              "mean_us": 48599,
+              "p50_us": 55000,
+              "p95_us": 75000,
+              "max_us": 119375
+            }
+          },
+          "quiet": 55,
+          "first_frame": 3613,
+          "last_frame": 3723,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 216040,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 116,
+              "mean_us": 8997,
+              "p50_us": 500,
+              "p95_us": 30000,
+              "max_us": 39827
+            },
+            "ready_queue": {
+              "count": 116,
+              "mean_us": 11584,
+              "p50_us": 10000,
+              "p95_us": 25000,
+              "max_us": 28828
+            },
+            "active_lcd_interval": {
+              "count": 46,
+              "mean_us": 47070,
+              "p50_us": 55000,
+              "p95_us": 72593,
+              "max_us": 72593
+            }
+          },
+          "quiet": 68,
+          "first_frame": 3724,
+          "last_frame": 3839,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 221060,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 112,
+              "mean_us": 12407,
+              "p50_us": 10000,
+              "p95_us": 35000,
+              "max_us": 39389
+            },
+            "ready_queue": {
+              "count": 112,
+              "mean_us": 12444,
+              "p50_us": 15000,
+              "p95_us": 30000,
+              "max_us": 48844
+            },
+            "active_lcd_interval": {
+              "count": 61,
+              "mean_us": 45739,
+              "p50_us": 50000,
+              "p95_us": 70000,
+              "max_us": 72008
+            }
+          },
+          "quiet": 47,
+          "first_frame": 3840,
+          "last_frame": 3951,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 226110,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 117,
+              "mean_us": 10666,
+              "p50_us": 500,
+              "p95_us": 35000,
+              "max_us": 37242
+            },
+            "ready_queue": {
+              "count": 117,
+              "mean_us": 12376,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 31311
+            },
+            "active_lcd_interval": {
+              "count": 52,
+              "mean_us": 44774,
+              "p50_us": 50000,
+              "p95_us": 70000,
+              "max_us": 79882
+            }
+          },
+          "quiet": 63,
+          "first_frame": 3952,
+          "last_frame": 4068,
+          "stack_min": 3324,
+          "stack_max": 4592
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "status": "completed",
+      "report": "tmp/agent-development/sensor-observations/csi-dma-stress-15wkyaqv/report.json",
+      "report_sha256": "ecdf6c2b9adbfe19b411da520fc5100e53a5ae1bbc97912aaec67f15ee3b8933",
+      "samples": 180,
+      "begin": {
+        "duration_ms": 18000,
+        "internal_free": 29375,
+        "dma_largest": 12800,
+        "log_ms": 235180
+      },
+      "end": {
+        "samples": 180,
+        "errors": 0,
+        "dropped": 0,
+        "internal_free": 29639,
+        "dma_largest": 12800,
+        "log_ms": 257070,
+        "reason": "completed"
+      },
+      "memory_floor": {
+        "internal_free": 25079,
+        "internal_min": 18800,
+        "dma_largest": 9728,
+        "psram_free": 13431668
+      },
+      "transfer": {
+        "numbered": true,
+        "live_rows": 180,
+        "replay_rows": 180,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "timing_windows": [
+        {
+          "log_ms": 236130,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 113,
+              "mean_us": 10580,
+              "p50_us": 10000,
+              "p95_us": 35000,
+              "max_us": 38806
+            },
+            "ready_queue": {
+              "count": 113,
+              "mean_us": 12800,
+              "p50_us": 15000,
+              "p95_us": 30000,
+              "max_us": 30753
+            },
+            "active_lcd_interval": {
+              "count": 54,
+              "mean_us": 47028,
+              "p50_us": 55000,
+              "p95_us": 69345,
+              "max_us": 69345
+            }
+          },
+          "quiet": 57,
+          "first_frame": 4184,
+          "last_frame": 4296,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 241120,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 116,
+              "mean_us": 10848,
+              "p50_us": 10000,
+              "p95_us": 30000,
+              "max_us": 34866
+            },
+            "ready_queue": {
+              "count": 116,
+              "mean_us": 10699,
+              "p50_us": 8000,
+              "p95_us": 25000,
+              "max_us": 29600
+            },
+            "active_lcd_interval": {
+              "count": 52,
+              "mean_us": 48091,
+              "p50_us": 55000,
+              "p95_us": 75000,
+              "max_us": 84501
+            }
+          },
+          "quiet": 60,
+          "first_frame": 4297,
+          "last_frame": 4412,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 246140,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 115,
+              "mean_us": 10218,
+              "p50_us": 500,
+              "p95_us": 35000,
+              "max_us": 36919
+            },
+            "ready_queue": {
+              "count": 115,
+              "mean_us": 12296,
+              "p50_us": 15000,
+              "p95_us": 30000,
+              "max_us": 30139
+            },
+            "active_lcd_interval": {
+              "count": 51,
+              "mean_us": 45764,
+              "p50_us": 55000,
+              "p95_us": 80000,
+              "max_us": 87570
+            }
+          },
+          "quiet": 61,
+          "first_frame": 4413,
+          "last_frame": 4527,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 251130,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 114,
+              "mean_us": 12365,
+              "p50_us": 10000,
+              "p95_us": 30000,
+              "max_us": 36837
+            },
+            "ready_queue": {
+              "count": 114,
+              "mean_us": 11395,
+              "p50_us": 10000,
+              "p95_us": 25000,
+              "max_us": 69745
+            },
+            "active_lcd_interval": {
+              "count": 60,
+              "mean_us": 47296,
+              "p50_us": 55000,
+              "p95_us": 70000,
+              "max_us": 129267
+            }
+          },
+          "quiet": 51,
+          "first_frame": 4528,
+          "last_frame": 4641,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 256140,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 114,
+              "mean_us": 10666,
+              "p50_us": 500,
+              "p95_us": 35000,
+              "max_us": 41229
+            },
+            "ready_queue": {
+              "count": 114,
+              "mean_us": 12559,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 31311
+            },
+            "active_lcd_interval": {
+              "count": 51,
+              "mean_us": 47663,
+              "p50_us": 55000,
+              "p95_us": 70000,
+              "max_us": 81357
+            }
+          },
+          "quiet": 62,
+          "first_frame": 4642,
+          "last_frame": 4755,
+          "stack_min": 3324,
+          "stack_max": 4592
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "status": "completed",
+      "report": "tmp/agent-development/sensor-observations/csi-dma-stress-3g25k4to/report.json",
+      "report_sha256": "ff627379b1ca5e7b806c447569ea9d31b7732ceb6e16f1233ed7358607a9796c",
+      "samples": 170,
+      "begin": {
+        "duration_ms": 18000,
+        "internal_free": 29919,
+        "dma_largest": 12800,
+        "log_ms": 265400
+      },
+      "end": {
+        "samples": 170,
+        "errors": 0,
+        "dropped": 0,
+        "internal_free": 29659,
+        "dma_largest": 12800,
+        "log_ms": 287040,
+        "reason": "completed"
+      },
+      "memory_floor": {
+        "internal_free": 24891,
+        "internal_min": 18800,
+        "dma_largest": 9728,
+        "psram_free": 13431668
+      },
+      "transfer": {
+        "numbered": true,
+        "live_rows": 170,
+        "replay_rows": 170,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "timing_windows": [
+        {
+          "log_ms": 266170,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 116,
+              "mean_us": 12731,
+              "p50_us": 15000,
+              "p95_us": 35000,
+              "max_us": 35179
+            },
+            "ready_queue": {
+              "count": 116,
+              "mean_us": 13003,
+              "p50_us": 15000,
+              "p95_us": 26486,
+              "max_us": 26486
+            },
+            "active_lcd_interval": {
+              "count": 67,
+              "mean_us": 46480,
+              "p50_us": 55000,
+              "p95_us": 70000,
+              "max_us": 90032
+            }
+          },
+          "quiet": 47,
+          "first_frame": 4872,
+          "last_frame": 4987,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 271190,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 117,
+              "mean_us": 8784,
+              "p50_us": 500,
+              "p95_us": 30000,
+              "max_us": 39007
+            },
+            "ready_queue": {
+              "count": 117,
+              "mean_us": 10744,
+              "p50_us": 10000,
+              "p95_us": 25000,
+              "max_us": 30963
+            },
+            "active_lcd_interval": {
+              "count": 43,
+              "mean_us": 46220,
+              "p50_us": 50000,
+              "p95_us": 75000,
+              "max_us": 75089
+            }
+          },
+          "quiet": 71,
+          "first_frame": 4988,
+          "last_frame": 5104,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 276200,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 113,
+              "mean_us": 12111,
+              "p50_us": 10000,
+              "p95_us": 33433,
+              "max_us": 33433
+            },
+            "ready_queue": {
+              "count": 113,
+              "mean_us": 13674,
+              "p50_us": 15000,
+              "p95_us": 29403,
+              "max_us": 29403
+            },
+            "active_lcd_interval": {
+              "count": 57,
+              "mean_us": 48152,
+              "p50_us": 55000,
+              "p95_us": 75000,
+              "max_us": 79277
+            }
+          },
+          "quiet": 53,
+          "first_frame": 5105,
+          "last_frame": 5217,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 281190,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 112,
+              "mean_us": 11681,
+              "p50_us": 10000,
+              "p95_us": 35000,
+              "max_us": 39228
+            },
+            "ready_queue": {
+              "count": 112,
+              "mean_us": 13154,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 86224
+            },
+            "active_lcd_interval": {
+              "count": 60,
+              "mean_us": 44188,
+              "p50_us": 50000,
+              "p95_us": 65000,
+              "max_us": 79371
+            }
+          },
+          "quiet": 52,
+          "first_frame": 5218,
+          "last_frame": 5329,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 286220,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 115,
+              "mean_us": 10228,
+              "p50_us": 500,
+              "p95_us": 30000,
+              "max_us": 35877
+            },
+            "ready_queue": {
+              "count": 115,
+              "mean_us": 12034,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 32946
+            },
+            "active_lcd_interval": {
+              "count": 50,
+              "mean_us": 45267,
+              "p50_us": 50000,
+              "p95_us": 70000,
+              "max_us": 70007
+            }
+          },
+          "quiet": 64,
+          "first_frame": 5330,
+          "last_frame": 5444,
+          "stack_min": 3324,
+          "stack_max": 4592
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "status": "completed",
+      "report": "tmp/agent-development/sensor-observations/csi-dma-stress-r6sfg7zv/report.json",
+      "report_sha256": "882c4136894f3c733268d5a08a19580e31157980742e1a195eb20e4d6cb82b6e",
+      "samples": 180,
+      "begin": {
+        "duration_ms": 18000,
+        "internal_free": 27215,
+        "dma_largest": 12800,
+        "log_ms": 295490
+      },
+      "end": {
+        "samples": 180,
+        "errors": 0,
+        "dropped": 0,
+        "internal_free": 29123,
+        "dma_largest": 12800,
+        "log_ms": 317250,
+        "reason": "completed"
+      },
+      "memory_floor": {
+        "internal_free": 22923,
+        "internal_min": 18800,
+        "dma_largest": 9728,
+        "psram_free": 13427880
+      },
+      "transfer": {
+        "numbered": true,
+        "live_rows": 180,
+        "replay_rows": 180,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "timing_windows": [
+        {
+          "log_ms": 296210,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 115,
+              "mean_us": 11523,
+              "p50_us": 10000,
+              "p95_us": 30000,
+              "max_us": 35020
+            },
+            "ready_queue": {
+              "count": 115,
+              "mean_us": 12354,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 25907
+            },
+            "active_lcd_interval": {
+              "count": 59,
+              "mean_us": 45710,
+              "p50_us": 50000,
+              "p95_us": 70000,
+              "max_us": 82735
+            }
+          },
+          "quiet": 55,
+          "first_frame": 5559,
+          "last_frame": 5673,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 301230,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 115,
+              "mean_us": 11120,
+              "p50_us": 6000,
+              "p95_us": 30000,
+              "max_us": 36553
+            },
+            "ready_queue": {
+              "count": 115,
+              "mean_us": 10567,
+              "p50_us": 8000,
+              "p95_us": 25000,
+              "max_us": 56679
+            },
+            "active_lcd_interval": {
+              "count": 54,
+              "mean_us": 46228,
+              "p50_us": 45000,
+              "p95_us": 70000,
+              "max_us": 95348
+            }
+          },
+          "quiet": 59,
+          "first_frame": 5674,
+          "last_frame": 5788,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 306320,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 113,
+              "mean_us": 11583,
+              "p50_us": 10000,
+              "p95_us": 30000,
+              "max_us": 40017
+            },
+            "ready_queue": {
+              "count": 113,
+              "mean_us": 12761,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 32160
+            },
+            "active_lcd_interval": {
+              "count": 53,
+              "mean_us": 47676,
+              "p50_us": 60000,
+              "p95_us": 75000,
+              "max_us": 106642
+            }
+          },
+          "quiet": 58,
+          "first_frame": 5789,
+          "last_frame": 5901,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 311270,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 118,
+              "mean_us": 12054,
+              "p50_us": 10000,
+              "p95_us": 35000,
+              "max_us": 35340
+            },
+            "ready_queue": {
+              "count": 118,
+              "mean_us": 12329,
+              "p50_us": 15000,
+              "p95_us": 30000,
+              "max_us": 83004
+            },
+            "active_lcd_interval": {
+              "count": 62,
+              "mean_us": 43082,
+              "p50_us": 50000,
+              "p95_us": 70000,
+              "max_us": 81341
+            }
+          },
+          "quiet": 54,
+          "first_frame": 5902,
+          "last_frame": 6019,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 316260,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 117,
+              "mean_us": 8772,
+              "p50_us": 500,
+              "p95_us": 30000,
+              "max_us": 39035
+            },
+            "ready_queue": {
+              "count": 117,
+              "mean_us": 10443,
+              "p50_us": 8000,
+              "p95_us": 25000,
+              "max_us": 27525
+            },
+            "active_lcd_interval": {
+              "count": 45,
+              "mean_us": 43439,
+              "p50_us": 50000,
+              "p95_us": 70000,
+              "max_us": 73457
+            }
+          },
+          "quiet": 69,
+          "first_frame": 6020,
+          "last_frame": 6136,
+          "stack_min": 3324,
+          "stack_max": 4592
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "status": "completed",
+      "report": "tmp/agent-development/sensor-observations/csi-dma-stress-ziak7tf8/report.json",
+      "report_sha256": "0de6a2fd27bb8864eaed7a89941fe868958cd0e6021c98471b8ee88f51a80076",
+      "samples": 180,
+      "begin": {
+        "duration_ms": 18000,
+        "internal_free": 29919,
+        "dma_largest": 12800,
+        "log_ms": 325650
+      },
+      "end": {
+        "samples": 180,
+        "errors": 0,
+        "dropped": 0,
+        "internal_free": 29143,
+        "dma_largest": 12800,
+        "log_ms": 347740,
+        "reason": "completed"
+      },
+      "memory_floor": {
+        "internal_free": 22939,
+        "internal_min": 18800,
+        "dma_largest": 9728,
+        "psram_free": 13427880
+      },
+      "transfer": {
+        "numbered": true,
+        "live_rows": 180,
+        "replay_rows": 180,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "timing_windows": [
+        {
+          "log_ms": 326300,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 116,
+              "mean_us": 10744,
+              "p50_us": 10000,
+              "p95_us": 30000,
+              "max_us": 34264
+            },
+            "ready_queue": {
+              "count": 116,
+              "mean_us": 11059,
+              "p50_us": 10000,
+              "p95_us": 25000,
+              "max_us": 31499
+            },
+            "active_lcd_interval": {
+              "count": 58,
+              "mean_us": 45353,
+              "p50_us": 50000,
+              "p95_us": 75000,
+              "max_us": 82728
+            }
+          },
+          "quiet": 57,
+          "first_frame": 6249,
+          "last_frame": 6364,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 331300,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 116,
+              "mean_us": 9456,
+              "p50_us": 500,
+              "p95_us": 30000,
+              "max_us": 35000
+            },
+            "ready_queue": {
+              "count": 116,
+              "mean_us": 10792,
+              "p50_us": 15000,
+              "p95_us": 27877,
+              "max_us": 27877
+            },
+            "active_lcd_interval": {
+              "count": 47,
+              "mean_us": 47198,
+              "p50_us": 50000,
+              "p95_us": 70000,
+              "max_us": 86629
+            }
+          },
+          "quiet": 67,
+          "first_frame": 6365,
+          "last_frame": 6480,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 336420,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 118,
+              "mean_us": 12490,
+              "p50_us": 10000,
+              "p95_us": 30000,
+              "max_us": 33782
+            },
+            "ready_queue": {
+              "count": 118,
+              "mean_us": 10649,
+              "p50_us": 10000,
+              "p95_us": 25000,
+              "max_us": 27049
+            },
+            "active_lcd_interval": {
+              "count": 65,
+              "mean_us": 44018,
+              "p50_us": 50000,
+              "p95_us": 70000,
+              "max_us": 72961
+            }
+          },
+          "quiet": 49,
+          "first_frame": 6481,
+          "last_frame": 6598,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 341350,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 118,
+              "mean_us": 10332,
+              "p50_us": 500,
+              "p95_us": 30000,
+              "max_us": 40889
+            },
+            "ready_queue": {
+              "count": 118,
+              "mean_us": 12175,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 31686
+            },
+            "active_lcd_interval": {
+              "count": 49,
+              "mean_us": 45204,
+              "p50_us": 55000,
+              "p95_us": 70000,
+              "max_us": 74762
+            }
+          },
+          "quiet": 65,
+          "first_frame": 6599,
+          "last_frame": 6716,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 346370,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 111,
+              "mean_us": 12756,
+              "p50_us": 15000,
+              "p95_us": 35000,
+              "max_us": 38881
+            },
+            "ready_queue": {
+              "count": 111,
+              "mean_us": 12391,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 102683
+            },
+            "active_lcd_interval": {
+              "count": 59,
+              "mean_us": 47049,
+              "p50_us": 55000,
+              "p95_us": 75000,
+              "max_us": 129989
+            }
+          },
+          "quiet": 51,
+          "first_frame": 6717,
+          "last_frame": 6827,
+          "stack_min": 3324,
+          "stack_max": 4592
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "status": "completed",
+      "report": "tmp/agent-development/sensor-observations/csi-dma-stress-1vt9w3k6/report.json",
+      "report_sha256": "74fb42075b919882ffd9204bc68e1305112abc1e4f03c4fbe14f74aeed337413",
+      "samples": 180,
+      "begin": {
+        "duration_ms": 18000,
+        "internal_free": 29403,
+        "dma_largest": 12800,
+        "log_ms": 355800
+      },
+      "end": {
+        "samples": 180,
+        "errors": 0,
+        "dropped": 0,
+        "internal_free": 29143,
+        "dma_largest": 12800,
+        "log_ms": 377550,
+        "reason": "completed"
+      },
+      "memory_floor": {
+        "internal_free": 22935,
+        "internal_min": 18800,
+        "dma_largest": 9728,
+        "psram_free": 13427880
+      },
+      "transfer": {
+        "numbered": true,
+        "live_rows": 180,
+        "replay_rows": 180,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "timing_windows": [
+        {
+          "log_ms": 356380,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 118,
+              "mean_us": 10939,
+              "p50_us": 10000,
+              "p95_us": 35000,
+              "max_us": 35101
+            },
+            "ready_queue": {
+              "count": 118,
+              "mean_us": 11690,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 26531
+            },
+            "active_lcd_interval": {
+              "count": 53,
+              "mean_us": 46166,
+              "p50_us": 55000,
+              "p95_us": 70000,
+              "max_us": 73847
+            }
+          },
+          "quiet": 62,
+          "first_frame": 6943,
+          "last_frame": 7060,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 361410,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 113,
+              "mean_us": 10060,
+              "p50_us": 500,
+              "p95_us": 35000,
+              "max_us": 35527
+            },
+            "ready_queue": {
+              "count": 113,
+              "mean_us": 11798,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 45092
+            },
+            "active_lcd_interval": {
+              "count": 52,
+              "mean_us": 46342,
+              "p50_us": 50000,
+              "p95_us": 75000,
+              "max_us": 106638
+            }
+          },
+          "quiet": 60,
+          "first_frame": 7061,
+          "last_frame": 7173,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 366390,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 113,
+              "mean_us": 13069,
+              "p50_us": 10000,
+              "p95_us": 35000,
+              "max_us": 37063
+            },
+            "ready_queue": {
+              "count": 113,
+              "mean_us": 12027,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 42631
+            },
+            "active_lcd_interval": {
+              "count": 62,
+              "mean_us": 45823,
+              "p50_us": 55000,
+              "p95_us": 70000,
+              "max_us": 83222
+            }
+          },
+          "quiet": 50,
+          "first_frame": 7174,
+          "last_frame": 7286,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 371400,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 114,
+              "mean_us": 10745,
+              "p50_us": 500,
+              "p95_us": 30000,
+              "max_us": 38340
+            },
+            "ready_queue": {
+              "count": 114,
+              "mean_us": 12037,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 43818
+            },
+            "active_lcd_interval": {
+              "count": 51,
+              "mean_us": 46269,
+              "p50_us": 60000,
+              "p95_us": 74895,
+              "max_us": 74895
+            }
+          },
+          "quiet": 62,
+          "first_frame": 7287,
+          "last_frame": 7400,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 376440,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 114,
+              "mean_us": 10295,
+              "p50_us": 500,
+              "p95_us": 30000,
+              "max_us": 34069
+            },
+            "ready_queue": {
+              "count": 114,
+              "mean_us": 10777,
+              "p50_us": 10000,
+              "p95_us": 25000,
+              "max_us": 31860
+            },
+            "active_lcd_interval": {
+              "count": 50,
+              "mean_us": 45978,
+              "p50_us": 55000,
+              "p95_us": 73739,
+              "max_us": 73739
+            }
+          },
+          "quiet": 61,
+          "first_frame": 7401,
+          "last_frame": 7514,
+          "stack_min": 3324,
+          "stack_max": 4592
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "status": "completed",
+      "report": "tmp/agent-development/sensor-observations/csi-dma-stress-kg4q5csu/report.json",
+      "report_sha256": "2bc390c664bffecc5acf49f99d10176857eedc3aecdedfba764250e98e89f6ac",
+      "samples": 180,
+      "begin": {
+        "duration_ms": 18000,
+        "internal_free": 29403,
+        "dma_largest": 12800,
+        "log_ms": 385990
+      },
+      "end": {
+        "samples": 180,
+        "errors": 0,
+        "dropped": 0,
+        "internal_free": 29659,
+        "dma_largest": 12800,
+        "log_ms": 407780,
+        "reason": "completed"
+      },
+      "memory_floor": {
+        "internal_free": 22939,
+        "internal_min": 18800,
+        "dma_largest": 9728,
+        "psram_free": 13427880
+      },
+      "transfer": {
+        "numbered": true,
+        "live_rows": 180,
+        "replay_rows": 180,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "timing_windows": [
+        {
+          "log_ms": 386450,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 119,
+              "mean_us": 8445,
+              "p50_us": 500,
+              "p95_us": 30000,
+              "max_us": 34341
+            },
+            "ready_queue": {
+              "count": 119,
+              "mean_us": 11845,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 30199
+            },
+            "active_lcd_interval": {
+              "count": 44,
+              "mean_us": 44189,
+              "p50_us": 45000,
+              "p95_us": 70000,
+              "max_us": 77717
+            }
+          },
+          "quiet": 73,
+          "first_frame": 7630,
+          "last_frame": 7748,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 391470,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 111,
+              "mean_us": 13063,
+              "p50_us": 15000,
+              "p95_us": 35000,
+              "max_us": 36165
+            },
+            "ready_queue": {
+              "count": 111,
+              "mean_us": 11858,
+              "p50_us": 15000,
+              "p95_us": 30000,
+              "max_us": 55528
+            },
+            "active_lcd_interval": {
+              "count": 59,
+              "mean_us": 46592,
+              "p50_us": 55000,
+              "p95_us": 80000,
+              "max_us": 88797
+            }
+          },
+          "quiet": 51,
+          "first_frame": 7749,
+          "last_frame": 7859,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 396470,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 113,
+              "mean_us": 11887,
+              "p50_us": 10000,
+              "p95_us": 30000,
+              "max_us": 34979
+            },
+            "ready_queue": {
+              "count": 113,
+              "mean_us": 12341,
+              "p50_us": 15000,
+              "p95_us": 26883,
+              "max_us": 26883
+            },
+            "active_lcd_interval": {
+              "count": 62,
+              "mean_us": 46493,
+              "p50_us": 55000,
+              "p95_us": 70000,
+              "max_us": 73902
+            }
+          },
+          "quiet": 51,
+          "first_frame": 7860,
+          "last_frame": 7972,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 401470,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 116,
+              "mean_us": 9281,
+              "p50_us": 500,
+              "p95_us": 30000,
+              "max_us": 37301
+            },
+            "ready_queue": {
+              "count": 116,
+              "mean_us": 12191,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 35222
+            },
+            "active_lcd_interval": {
+              "count": 45,
+              "mean_us": 47216,
+              "p50_us": 55000,
+              "p95_us": 70000,
+              "max_us": 71421
+            }
+          },
+          "quiet": 68,
+          "first_frame": 7973,
+          "last_frame": 8088,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 406520,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 114,
+              "mean_us": 11527,
+              "p50_us": 10000,
+              "p95_us": 35000,
+              "max_us": 38983
+            },
+            "ready_queue": {
+              "count": 114,
+              "mean_us": 13360,
+              "p50_us": 15000,
+              "p95_us": 30000,
+              "max_us": 61584
+            },
+            "active_lcd_interval": {
+              "count": 57,
+              "mean_us": 46691,
+              "p50_us": 55000,
+              "p95_us": 75000,
+              "max_us": 101052
+            }
+          },
+          "quiet": 54,
+          "first_frame": 8089,
+          "last_frame": 8202,
+          "stack_min": 3324,
+          "stack_max": 4592
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "status": "completed",
+      "report": "tmp/agent-development/sensor-observations/csi-dma-stress-i3ixxl60/report.json",
+      "report_sha256": "40c90b9cd5977304f023a2daea76070efbdf941e9d5a4f5ba821191bb2501706",
+      "samples": 180,
+      "begin": {
+        "duration_ms": 18000,
+        "internal_free": 29407,
+        "dma_largest": 12800,
+        "log_ms": 416150
+      },
+      "end": {
+        "samples": 180,
+        "errors": 0,
+        "dropped": 0,
+        "internal_free": 29135,
+        "dma_largest": 12800,
+        "log_ms": 437920,
+        "reason": "completed"
+      },
+      "memory_floor": {
+        "internal_free": 22987,
+        "internal_min": 18800,
+        "dma_largest": 9728,
+        "psram_free": 13427880
+      },
+      "transfer": {
+        "numbered": true,
+        "live_rows": 180,
+        "replay_rows": 180,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "timing_windows": [
+        {
+          "log_ms": 416510,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 112,
+              "mean_us": 11155,
+              "p50_us": 8000,
+              "p95_us": 35000,
+              "max_us": 35159
+            },
+            "ready_queue": {
+              "count": 112,
+              "mean_us": 13490,
+              "p50_us": 15000,
+              "p95_us": 30000,
+              "max_us": 97019
+            },
+            "active_lcd_interval": {
+              "count": 53,
+              "mean_us": 49098,
+              "p50_us": 60000,
+              "p95_us": 70000,
+              "max_us": 130908
+            }
+          },
+          "quiet": 56,
+          "first_frame": 8319,
+          "last_frame": 8430,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 421600,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 117,
+              "mean_us": 11076,
+              "p50_us": 10000,
+              "p95_us": 30000,
+              "max_us": 34845
+            },
+            "ready_queue": {
+              "count": 117,
+              "mean_us": 11382,
+              "p50_us": 10000,
+              "p95_us": 25000,
+              "max_us": 32709
+            },
+            "active_lcd_interval": {
+              "count": 55,
+              "mean_us": 46756,
+              "p50_us": 55000,
+              "p95_us": 72992,
+              "max_us": 72992
+            }
+          },
+          "quiet": 60,
+          "first_frame": 8431,
+          "last_frame": 8547,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 426540,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 112,
+              "mean_us": 11802,
+              "p50_us": 10000,
+              "p95_us": 30000,
+              "max_us": 35754
+            },
+            "ready_queue": {
+              "count": 112,
+              "mean_us": 13649,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 67866
+            },
+            "active_lcd_interval": {
+              "count": 58,
+              "mean_us": 46502,
+              "p50_us": 50000,
+              "p95_us": 75000,
+              "max_us": 137763
+            }
+          },
+          "quiet": 53,
+          "first_frame": 8548,
+          "last_frame": 8659,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 431540,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 118,
+              "mean_us": 9215,
+              "p50_us": 500,
+              "p95_us": 34649,
+              "max_us": 34649
+            },
+            "ready_queue": {
+              "count": 118,
+              "mean_us": 12188,
+              "p50_us": 15000,
+              "p95_us": 26766,
+              "max_us": 26766
+            },
+            "active_lcd_interval": {
+              "count": 47,
+              "mean_us": 44035,
+              "p50_us": 50000,
+              "p95_us": 70000,
+              "max_us": 85015
+            }
+          },
+          "quiet": 68,
+          "first_frame": 8660,
+          "last_frame": 8777,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 436550,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 112,
+              "mean_us": 13083,
+              "p50_us": 20000,
+              "p95_us": 35000,
+              "max_us": 35799
+            },
+            "ready_queue": {
+              "count": 112,
+              "mean_us": 13293,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 28669
+            },
+            "active_lcd_interval": {
+              "count": 61,
+              "mean_us": 46438,
+              "p50_us": 55000,
+              "p95_us": 70000,
+              "max_us": 103333
+            }
+          },
+          "quiet": 50,
+          "first_frame": 8778,
+          "last_frame": 8889,
+          "stack_min": 3324,
+          "stack_max": 4592
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "status": "completed",
+      "report": "tmp/agent-development/sensor-observations/csi-dma-stress-5z7gyeqb/report.json",
+      "report_sha256": "6cc3fb3bcf31fe26cb1caf6ea0e8ddee11dac19b575143e8914d0038cd08f840",
+      "samples": 180,
+      "begin": {
+        "duration_ms": 18000,
+        "internal_free": 29403,
+        "dma_largest": 12800,
+        "log_ms": 446190
+      },
+      "end": {
+        "samples": 180,
+        "errors": 0,
+        "dropped": 0,
+        "internal_free": 29659,
+        "dma_largest": 12800,
+        "log_ms": 468170,
+        "reason": "completed"
+      },
+      "memory_floor": {
+        "internal_free": 23467,
+        "internal_min": 18800,
+        "dma_largest": 9728,
+        "psram_free": 13427880
+      },
+      "transfer": {
+        "numbered": true,
+        "live_rows": 180,
+        "replay_rows": 180,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "timing_windows": [
+        {
+          "log_ms": 446570,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 117,
+              "mean_us": 9339,
+              "p50_us": 500,
+              "p95_us": 30000,
+              "max_us": 33919
+            },
+            "ready_queue": {
+              "count": 117,
+              "mean_us": 11591,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 27841
+            },
+            "active_lcd_interval": {
+              "count": 47,
+              "mean_us": 45378,
+              "p50_us": 50000,
+              "p95_us": 73370,
+              "max_us": 73370
+            }
+          },
+          "quiet": 66,
+          "first_frame": 9006,
+          "last_frame": 9122,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 451630,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 116,
+              "mean_us": 12850,
+              "p50_us": 10000,
+              "p95_us": 34410,
+              "max_us": 34410
+            },
+            "ready_queue": {
+              "count": 116,
+              "mean_us": 11904,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 32582
+            },
+            "active_lcd_interval": {
+              "count": 65,
+              "mean_us": 44616,
+              "p50_us": 50000,
+              "p95_us": 75000,
+              "max_us": 79976
+            }
+          },
+          "quiet": 49,
+          "first_frame": 9123,
+          "last_frame": 9238,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 456580,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 114,
+              "mean_us": 9375,
+              "p50_us": 500,
+              "p95_us": 35000,
+              "max_us": 39934
+            },
+            "ready_queue": {
+              "count": 114,
+              "mean_us": 13517,
+              "p50_us": 15000,
+              "p95_us": 30000,
+              "max_us": 33103
+            },
+            "active_lcd_interval": {
+              "count": 45,
+              "mean_us": 48633,
+              "p50_us": 55000,
+              "p95_us": 70000,
+              "max_us": 70515
+            }
+          },
+          "quiet": 68,
+          "first_frame": 9239,
+          "last_frame": 9352,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 461600,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 115,
+              "mean_us": 12123,
+              "p50_us": 15000,
+              "p95_us": 30000,
+              "max_us": 35471
+            },
+            "ready_queue": {
+              "count": 115,
+              "mean_us": 12219,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 29749
+            },
+            "active_lcd_interval": {
+              "count": 60,
+              "mean_us": 45882,
+              "p50_us": 55000,
+              "p95_us": 70000,
+              "max_us": 90213
+            }
+          },
+          "quiet": 54,
+          "first_frame": 9353,
+          "last_frame": 9467,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 466630,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 112,
+              "mean_us": 11310,
+              "p50_us": 10000,
+              "p95_us": 30000,
+              "max_us": 35416
+            },
+            "ready_queue": {
+              "count": 112,
+              "mean_us": 11889,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 26796
+            },
+            "active_lcd_interval": {
+              "count": 55,
+              "mean_us": 47990,
+              "p50_us": 55000,
+              "p95_us": 75000,
+              "max_us": 92954
+            }
+          },
+          "quiet": 54,
+          "first_frame": 9468,
+          "last_frame": 9579,
+          "stack_min": 3324,
+          "stack_max": 4592
+        }
+      ]
+    },
+    {
+      "round": 10,
+      "status": "completed",
+      "report": "tmp/agent-development/sensor-observations/csi-dma-stress-k8doqrf9/report.json",
+      "report_sha256": "703c5e7041e5eb76c4816bb61e7f71966f2142124c9efca97c7ab22aa345532a",
+      "samples": 153,
+      "begin": {
+        "duration_ms": 18000,
+        "internal_free": 29923,
+        "dma_largest": 12800,
+        "log_ms": 476240
+      },
+      "end": {
+        "samples": 153,
+        "errors": 0,
+        "dropped": 0,
+        "internal_free": 26955,
+        "dma_largest": 12800,
+        "log_ms": 497470,
+        "reason": "completed"
+      },
+      "memory_floor": {
+        "internal_free": 25075,
+        "internal_min": 18800,
+        "dma_largest": 9728,
+        "psram_free": 13427880
+      },
+      "transfer": {
+        "numbered": true,
+        "live_rows": 153,
+        "replay_rows": 153,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "timing_windows": [
+        {
+          "log_ms": 476640,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 114,
+              "mean_us": 9837,
+              "p50_us": 500,
+              "p95_us": 30000,
+              "max_us": 34702
+            },
+            "ready_queue": {
+              "count": 114,
+              "mean_us": 12228,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 28577
+            },
+            "active_lcd_interval": {
+              "count": 50,
+              "mean_us": 47072,
+              "p50_us": 50000,
+              "p95_us": 75000,
+              "max_us": 83344
+            }
+          },
+          "quiet": 60,
+          "first_frame": 9696,
+          "last_frame": 9809,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 481720,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 115,
+              "mean_us": 12627,
+              "p50_us": 10000,
+              "p95_us": 35000,
+              "max_us": 40155
+            },
+            "ready_queue": {
+              "count": 115,
+              "mean_us": 11533,
+              "p50_us": 15000,
+              "p95_us": 30000,
+              "max_us": 41856
+            },
+            "active_lcd_interval": {
+              "count": 61,
+              "mean_us": 44553,
+              "p50_us": 50000,
+              "p95_us": 70000,
+              "max_us": 78633
+            }
+          },
+          "quiet": 52,
+          "first_frame": 9810,
+          "last_frame": 9924,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 486660,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 115,
+              "mean_us": 10736,
+              "p50_us": 500,
+              "p95_us": 35000,
+              "max_us": 35953
+            },
+            "ready_queue": {
+              "count": 115,
+              "mean_us": 12680,
+              "p50_us": 15000,
+              "p95_us": 30000,
+              "max_us": 32714
+            },
+            "active_lcd_interval": {
+              "count": 51,
+              "mean_us": 48671,
+              "p50_us": 55000,
+              "p95_us": 79993,
+              "max_us": 79993
+            }
+          },
+          "quiet": 63,
+          "first_frame": 9925,
+          "last_frame": 10039,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 491710,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 114,
+              "mean_us": 10888,
+              "p50_us": 10000,
+              "p95_us": 34753,
+              "max_us": 34753
+            },
+            "ready_queue": {
+              "count": 114,
+              "mean_us": 12663,
+              "p50_us": 15000,
+              "p95_us": 30000,
+              "max_us": 35438
+            },
+            "active_lcd_interval": {
+              "count": 53,
+              "mean_us": 46209,
+              "p50_us": 55000,
+              "p95_us": 70000,
+              "max_us": 73354
+            }
+          },
+          "quiet": 59,
+          "first_frame": 10040,
+          "last_frame": 10153,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 496700,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 113,
+              "mean_us": 12660,
+              "p50_us": 15000,
+              "p95_us": 35000,
+              "max_us": 35200
+            },
+            "ready_queue": {
+              "count": 113,
+              "mean_us": 11589,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 27770
+            },
+            "active_lcd_interval": {
+              "count": 62,
+              "mean_us": 46669,
+              "p50_us": 55000,
+              "p95_us": 69950,
+              "max_us": 69950
+            }
+          },
+          "quiet": 48,
+          "first_frame": 10154,
+          "last_frame": 10266,
+          "stack_min": 3324,
+          "stack_max": 4592
+        }
+      ]
+    },
+    {
+      "round": 11,
+      "status": "completed",
+      "report": "tmp/agent-development/sensor-observations/csi-dma-stress-hetzgnuv/report.json",
+      "report_sha256": "77684cfd5d018da4530fd1cba81714506f7b76b17c8c5d255a605175a3562aa4",
+      "samples": 180,
+      "begin": {
+        "duration_ms": 18000,
+        "internal_free": 29399,
+        "dma_largest": 12800,
+        "log_ms": 506510
+      },
+      "end": {
+        "samples": 180,
+        "errors": 0,
+        "dropped": 0,
+        "internal_free": 29143,
+        "dma_largest": 12800,
+        "log_ms": 528250,
+        "reason": "completed"
+      },
+      "memory_floor": {
+        "internal_free": 25099,
+        "internal_min": 18800,
+        "dma_largest": 9728,
+        "psram_free": 13431668
+      },
+      "transfer": {
+        "numbered": true,
+        "live_rows": 180,
+        "replay_rows": 180,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "timing_windows": [
+        {
+          "log_ms": 506690,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 112,
+              "mean_us": 13027,
+              "p50_us": 15000,
+              "p95_us": 35000,
+              "max_us": 35042
+            },
+            "ready_queue": {
+              "count": 112,
+              "mean_us": 12464,
+              "p50_us": 15000,
+              "p95_us": 30000,
+              "max_us": 35986
+            },
+            "active_lcd_interval": {
+              "count": 59,
+              "mean_us": 47693,
+              "p50_us": 55000,
+              "p95_us": 70000,
+              "max_us": 77755
+            }
+          },
+          "quiet": 50,
+          "first_frame": 10386,
+          "last_frame": 10497,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 511700,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 113,
+              "mean_us": 12259,
+              "p50_us": 10000,
+              "p95_us": 30000,
+              "max_us": 37802
+            },
+            "ready_queue": {
+              "count": 113,
+              "mean_us": 12106,
+              "p50_us": 15000,
+              "p95_us": 30000,
+              "max_us": 36575
+            },
+            "active_lcd_interval": {
+              "count": 62,
+              "mean_us": 45027,
+              "p50_us": 55000,
+              "p95_us": 70000,
+              "max_us": 70001
+            }
+          },
+          "quiet": 51,
+          "first_frame": 10498,
+          "last_frame": 10610,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 516690,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 117,
+              "mean_us": 9106,
+              "p50_us": 500,
+              "p95_us": 30000,
+              "max_us": 38625
+            },
+            "ready_queue": {
+              "count": 117,
+              "mean_us": 11634,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 25303
+            },
+            "active_lcd_interval": {
+              "count": 45,
+              "mean_us": 47190,
+              "p50_us": 55000,
+              "p95_us": 70000,
+              "max_us": 91063
+            }
+          },
+          "quiet": 69,
+          "first_frame": 10611,
+          "last_frame": 10727,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 521720,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 114,
+              "mean_us": 11696,
+              "p50_us": 10000,
+              "p95_us": 30000,
+              "max_us": 34900
+            },
+            "ready_queue": {
+              "count": 114,
+              "mean_us": 11737,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 37903
+            },
+            "active_lcd_interval": {
+              "count": 60,
+              "mean_us": 45607,
+              "p50_us": 50000,
+              "p95_us": 75000,
+              "max_us": 84722
+            }
+          },
+          "quiet": 52,
+          "first_frame": 10728,
+          "last_frame": 10841,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 526760,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 117,
+              "mean_us": 11703,
+              "p50_us": 10000,
+              "p95_us": 35000,
+              "max_us": 35612
+            },
+            "ready_queue": {
+              "count": 117,
+              "mean_us": 11967,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 50833
+            },
+            "active_lcd_interval": {
+              "count": 57,
+              "mean_us": 44098,
+              "p50_us": 50000,
+              "p95_us": 80000,
+              "max_us": 83029
+            }
+          },
+          "quiet": 59,
+          "first_frame": 10842,
+          "last_frame": 10958,
+          "stack_min": 3324,
+          "stack_max": 4592
+        }
+      ]
+    },
+    {
+      "round": 12,
+      "status": "completed",
+      "report": "tmp/agent-development/sensor-observations/csi-dma-stress-32m6r22g/report.json",
+      "report_sha256": "77817ef774c3a3424b2ef6a63352f96a4abb7a41192bc1762fccf6145c8d6195",
+      "samples": 180,
+      "begin": {
+        "duration_ms": 18000,
+        "internal_free": 29915,
+        "dma_largest": 12800,
+        "log_ms": 536680
+      },
+      "end": {
+        "samples": 180,
+        "errors": 0,
+        "dropped": 0,
+        "internal_free": 29659,
+        "dma_largest": 12800,
+        "log_ms": 558520,
+        "reason": "completed"
+      },
+      "memory_floor": {
+        "internal_free": 24767,
+        "internal_min": 18800,
+        "dma_largest": 9728,
+        "psram_free": 13430640
+      },
+      "transfer": {
+        "numbered": true,
+        "live_rows": 180,
+        "replay_rows": 180,
+        "recovered_rows": 0,
+        "missing_sequences": [],
+        "dropped_console_lines": 0
+      },
+      "display_errors": 0,
+      "uncompleted_tiles": 0,
+      "timing_windows": [
+        {
+          "log_ms": 536750,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 115,
+              "mean_us": 11069,
+              "p50_us": 10000,
+              "p95_us": 30000,
+              "max_us": 34508
+            },
+            "ready_queue": {
+              "count": 115,
+              "mean_us": 11375,
+              "p50_us": 10000,
+              "p95_us": 25000,
+              "max_us": 29017
+            },
+            "active_lcd_interval": {
+              "count": 55,
+              "mean_us": 45705,
+              "p50_us": 55000,
+              "p95_us": 68637,
+              "max_us": 68637
+            }
+          },
+          "quiet": 58,
+          "first_frame": 11073,
+          "last_frame": 11187,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 541760,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 116,
+              "mean_us": 11677,
+              "p50_us": 10000,
+              "p95_us": 30000,
+              "max_us": 37311
+            },
+            "ready_queue": {
+              "count": 116,
+              "mean_us": 12910,
+              "p50_us": 15000,
+              "p95_us": 28479,
+              "max_us": 28479
+            },
+            "active_lcd_interval": {
+              "count": 58,
+              "mean_us": 45887,
+              "p50_us": 50000,
+              "p95_us": 75000,
+              "max_us": 79277
+            }
+          },
+          "quiet": 56,
+          "first_frame": 11188,
+          "last_frame": 11303,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 546790,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 117,
+              "mean_us": 9767,
+              "p50_us": 500,
+              "p95_us": 34797,
+              "max_us": 34797
+            },
+            "ready_queue": {
+              "count": 117,
+              "mean_us": 10803,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 27901
+            },
+            "active_lcd_interval": {
+              "count": 49,
+              "mean_us": 44358,
+              "p50_us": 50000,
+              "p95_us": 70000,
+              "max_us": 71477
+            }
+          },
+          "quiet": 64,
+          "first_frame": 11304,
+          "last_frame": 11420,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 551790,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 113,
+              "mean_us": 13325,
+              "p50_us": 20000,
+              "p95_us": 35000,
+              "max_us": 38347
+            },
+            "ready_queue": {
+              "count": 113,
+              "mean_us": 12421,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 36379
+            },
+            "active_lcd_interval": {
+              "count": 63,
+              "mean_us": 46264,
+              "p50_us": 55000,
+              "p95_us": 70000,
+              "max_us": 72664
+            }
+          },
+          "quiet": 49,
+          "first_frame": 11421,
+          "last_frame": 11533,
+          "stack_min": 3324,
+          "stack_max": 4592
+        },
+        {
+          "log_ms": 556820,
+          "mode": "idle",
+          "metrics": {
+            "raster": {
+              "count": 113,
+              "mean_us": 10874,
+              "p50_us": 8000,
+              "p95_us": 30000,
+              "max_us": 35166
+            },
+            "ready_queue": {
+              "count": 113,
+              "mean_us": 12169,
+              "p50_us": 15000,
+              "p95_us": 25000,
+              "max_us": 35571
+            },
+            "active_lcd_interval": {
+              "count": 55,
+              "mean_us": 46577,
+              "p50_us": 55000,
+              "p95_us": 70000,
+              "max_us": 75242
+            }
+          },
+          "quiet": 58,
+          "first_frame": 11534,
+          "last_frame": 11646,
+          "stack_min": 3324,
+          "stack_max": 4592
+        }
+      ]
+    }
+  ],
+  "finished_at": "2026-12-21T08:21:15.410929+00:00",
+  "total_samples": 2123,
+  "display_errors": 0,
+  "uncompleted_tiles": 0,
+  "memory_floor": {
+    "internal_free": 22923,
+    "internal_min": 18800,
+    "dma_largest": 9728,
+    "psram_free": 13427880
+  }
+}

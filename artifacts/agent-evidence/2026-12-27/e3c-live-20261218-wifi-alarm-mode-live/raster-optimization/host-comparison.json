@@ -1,0 +1,133 @@
+{
+  "baseline_source_sha256": "71289b4af9c761251108b832694a20f1ba0bc142977029af7596b67afa177876",
+  "candidate_source_sha256": "0669fb4b30de5d34066330fda83c753380eba76031fbb6a87778cf0e2949ac05",
+  "compiler": "Zig C++ -Os",
+  "samples": [
+    {
+      "version": "baseline",
+      "config": {
+        "semantics": 29,
+        "rounds": 12,
+        "frames_per_action": 16
+      },
+      "raster": {
+        "sample": "damage_and_draw",
+        "count": 5568,
+        "mean_us": 355,
+        "p50_us": 346,
+        "p95_us": 563,
+        "p99_us": 658,
+        "max_us": 1134,
+        "full_background_count": 2508,
+        "full_background_mean_us": 421,
+        "full_background_p95_us": 597,
+        "full_background_max_us": 1021
+      }
+    },
+    {
+      "version": "candidate",
+      "config": {
+        "semantics": 29,
+        "rounds": 12,
+        "frames_per_action": 16
+      },
+      "raster": {
+        "sample": "damage_and_draw",
+        "count": 5568,
+        "mean_us": 286,
+        "p50_us": 284,
+        "p95_us": 488,
+        "p99_us": 565,
+        "max_us": 2572,
+        "full_background_count": 2508,
+        "full_background_mean_us": 305,
+        "full_background_p95_us": 488,
+        "full_background_max_us": 2572
+      }
+    },
+    {
+      "version": "candidate",
+      "config": {
+        "semantics": 29,
+        "rounds": 12,
+        "frames_per_action": 16
+      },
+      "raster": {
+        "sample": "damage_and_draw",
+        "count": 5568,
+        "mean_us": 296,
+        "p50_us": 286,
+        "p95_us": 496,
+        "p99_us": 640,
+        "max_us": 1035,
+        "full_background_count": 2508,
+        "full_background_mean_us": 314,
+        "full_background_p95_us": 495,
+        "full_background_max_us": 947
+      }
+    },
+    {
+      "version": "baseline",
+      "config": {
+        "semantics": 29,
+        "rounds": 12,
+        "frames_per_action": 16
+      },
+      "raster": {
+        "sample": "damage_and_draw",
+        "count": 5568,
+        "mean_us": 346,
+        "p50_us": 337,
+        "p95_us": 552,
+        "p99_us": 610,
+        "max_us": 1013,
+        "full_background_count": 2508,
+        "full_background_mean_us": 410,
+        "full_background_p95_us": 581,
+        "full_background_max_us": 1013
+      }
+    },
+    {
+      "version": "baseline",
+      "config": {
+        "semantics": 29,
+        "rounds": 12,
+        "frames_per_action": 16
+      },
+      "raster": {
+        "sample": "damage_and_draw",
+        "count": 5568,
+        "mean_us": 347,
+        "p50_us": 337,
+        "p95_us": 557,
+        "p99_us": 624,
+        "max_us": 1235,
+        "full_background_count": 2508,
+        "full_background_mean_us": 409,
+        "full_background_p95_us": 586,
+        "full_background_max_us": 1235
+      }
+    },
+    {
+      "version": "candidate",
+      "config": {
+        "semantics": 29,
+        "rounds": 12,
+        "frames_per_action": 16
+      },
+      "raster": {
+        "sample": "damage_and_draw",
+        "count": 5568,
+        "mean_us": 282,
+        "p50_us": 282,
+        "p95_us": 482,
+        "p99_us": 549,
+        "max_us": 902,
+        "full_background_count": 2508,
+        "full_background_mean_us": 301,
+        "full_background_p95_us": 481,
+        "full_background_max_us": 902
+      }
+    }
+  ]
+}

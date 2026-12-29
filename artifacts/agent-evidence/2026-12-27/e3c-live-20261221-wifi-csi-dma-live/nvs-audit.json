@@ -1,0 +1,48 @@
+{
+  "schema": "deskbot.csi_dma_trial_nvs_audit/v1",
+  "values_exported": false,
+  "snapshots": {
+    "before_install": {
+      "source_capture": "tmp/e3c-live-20261221-wifi-csi-dma-live/captures/005-current-prefix-00000000-00010000.bin",
+      "slice_offset": 36864,
+      "slice_bytes": 16384,
+      "sha256": "b353df912479559bdfaddb013454d4dd2909926d825a376dd70aebd800a5a10d",
+      "logical_keys": 79,
+      "page_and_written_entry_crc_passed": true
+    },
+    "after_install_before_regression": {
+      "source_capture": "tmp/e3c-live-20261221-wifi-csi-dma-live/captures/045-prefix-readback-00000000-00010000.bin",
+      "slice_offset": 36864,
+      "slice_bytes": 16384,
+      "sha256": "b353df912479559bdfaddb013454d4dd2909926d825a376dd70aebd800a5a10d",
+      "logical_keys": 79,
+      "page_and_written_entry_crc_passed": true
+    },
+    "after_regression_before_recovery": {
+      "source_capture": "tmp/e3c-live-20261221-wifi-csi-dma-live/captures/075-prefix-readback-00000000-00010000.bin",
+      "slice_offset": 36864,
+      "slice_bytes": 16384,
+      "sha256": "8ab36dc2ec9c9047d4ca3e7880dca18084cbbc149d86a48aa629e11f7b3af609",
+      "logical_keys": 79,
+      "page_and_written_entry_crc_passed": true
+    }
+  },
+  "install_nvs_equal": true,
+  "recovery_write_scope": "app_only",
+  "pre_recovery_regression_changes": [
+    "deskbot_muyu:strikes",
+    "websocket:token"
+  ],
+  "protected_persistent_records_unchanged_before_recovery": true,
+  "protected_persistent_records": [
+    "deskbot_alarm:clock_records",
+    "deskbot_alarm:enabled",
+    "deskbot_alarm:minute",
+    "deskbot_alarm:schema",
+    "deskbot_memo:notes",
+    "deskbot_net:credentials",
+    "deskbot_net:profile",
+    "mag_shell:profiles"
+  ],
+  "post_recovery_nvs_capture": "not_taken"
+}

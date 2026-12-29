@@ -8,7 +8,7 @@
 
 2026-12-21，Agent 工作环境按任务目标选择调查与验证路径。相关改动可以一起推进，电脑端任务可连续检查，构建复用工具链解释器。 [规则与迁移记录](agent-environment-review.md) · [执行演示](../artifacts/esp-design/index.html#execution)
 
-COM4 最近完成验收的是 **`build-7v_17elq`**。同一任务串起专项、构建、归档、设备身份、安装回读、重连与自动观察，主人确认圆屏及三轮有声问答正常。 [同版状态](baseline-status.md#12-月-20-日任务闭环日常版) · [任务记录](../tmp/agent-development/task-runs/task-vxziy1y5/manifest.json)
+COM4 最近完成验收的是 **`build-7v_17elq`**。同一任务串起专项、构建、归档、设备身份、安装回读、重连与自动观察，主人确认圆屏及三轮有声问答正常。 [同版状态](baseline-status.md#12-月-20-日任务闭环日常版) · [任务记录](../artifacts/agent-evidence/2026-12-27/agent-development/task-runs/task-vxziy1y5/manifest.json)
 
 Agent 标准化已接入共享控件与场景契约查询。备忘录、番茄钟、闹钟、到时页和形象工作台的按钮统一读取组件与场景参数，固件与浏览器分别使用共用绘制入口。Agent 可按对象读取矩形、状态、事件和共用位置，用户可在 ESPDesign 中查询相同结果并复制命令。配套候选的构建和验收状态随运行记录更新。 [控件契约](../artifacts/esp-design/index.html#scene-contract) · [共享按钮](display-menu-layout.md#共享按钮组件) · [后续顺序](agent-standardization-roadmap.md#接下来的开发顺序)
 

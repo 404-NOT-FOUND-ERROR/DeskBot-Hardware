@@ -1,0 +1,40 @@
+{
+  "schema": "deskbot.voice_gaze_turn_report/v1",
+  "result": "pending",
+  "first_missing_step": "lateral_direction",
+  "reason": "no_direction_event",
+  "identity": {
+    "device_id": "device-redacted",
+    "boot_id": "boot-1a2e1707cdcd14f1143b7c41d35cc99c",
+    "app_elf_sha256": "78a7e693a12a84fbd5861c821338ee82e1c0aaeeb35633fc3e844b7f23bdf8a1"
+  },
+  "speaker_side": null,
+  "direction": {
+    "status": "no_direction_event",
+    "tracker_outputs": []
+  },
+  "eye_and_angle_api": {
+    "turns": [],
+    "angle_calls": [],
+    "matching_angle_call": false
+  },
+  "base": {
+    "status": "not_provided"
+  },
+  "physical_observation": {
+    "status": "pending",
+    "note": ""
+  },
+  "unscoped_events": 0,
+  "dropped_lines": 0,
+  "expected_app_elf_sha256": "78a7e693a12a84fbd5861c821338ee82e1c0aaeeb35633fc3e844b7f23bdf8a1",
+  "evidence": {
+    "body_log": "<local-path-redacted>",
+    "base_log": null
+  },
+  "capture_mode": "replay",
+  "port": null,
+  "started_at": "2026-12-19T12:17:53+00:00",
+  "finished_at": "2026-12-19T12:17:54+00:00",
+  "observation_error": null
+}

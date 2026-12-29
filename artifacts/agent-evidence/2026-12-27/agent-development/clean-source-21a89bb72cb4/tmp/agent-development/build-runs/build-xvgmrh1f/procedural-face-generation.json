@@ -1,0 +1,20 @@
+{
+  "schema": "deskbot.procedural_face_generation/v1",
+  "performances": 19,
+  "sparse_poses": 148,
+  "aliases": 10,
+  "input": {
+    "path": "assets/procedural-face/motion.json",
+    "bytes": 53576,
+    "sha256": "d60f04f3a917177f6ecd531f6a2931b4f749a03aeb61cd85a6ed72d356cfb419"
+  },
+  "generator": {
+    "path": "scripts/build-procedural-face.py",
+    "sha256": "8ac2916dd10e2e6c5cb1476ccd246680309211f9779e67ba15aa230f8967fe28"
+  },
+  "output": {
+    "path": "tmp/agent-development/build-runs/build-xvgmrh1f/studio_procedural_motion.h",
+    "bytes": 32285,
+    "sha256": "f01c4d288408042b1a813128ed624c827957d56e41c15318bf421760e2ff1050"
+  }
+}

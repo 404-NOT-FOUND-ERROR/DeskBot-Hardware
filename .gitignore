@@ -125,3 +125,8 @@ desktop.ini
 /artifacts/alarm-management-20261126/size-inventory.json
 /artifacts/alarm-management-20261126/cleanup.ps1
 /artifacts/alarm-management-20261126/verification.json
+
+# Sanitized, hash-indexed Agent run evidence referenced by public documentation.
+!/artifacts/agent-evidence/
+!/artifacts/agent-evidence/2026-12-27/
+!/artifacts/agent-evidence/2026-12-27/**
