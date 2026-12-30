@@ -503,6 +503,18 @@ async function main() {
     assert.match(await page.locator("#recipe-command").innerText(), /--recipe diagnostic --wifi-profile/);
     await page.locator("#build-query").fill("sample_time");
     assert.match(await page.locator("#build-matches").innerText(), /sample_time/);
+    await page.locator("#ci-diagnose").click();
+    assert.equal(await page.locator('[data-log-case="dependency"]').getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator("#build-query").inputValue(), "");
+    assert.ok(await page.locator("#build-matches").isHidden());
+    assert.match(await page.locator("#build-excerpt .hit").innerText(), /requirements are not satisfied/);
+    assert.match(await page.locator("#build-action a").getAttribute("href"), /requirements-firmware-build\.txt$/);
+    await page.locator("#build-query").fill("ESPTOOL");
+    assert.match(await page.locator("#build-matches").innerText(), /esptool~=4\.14/);
+    await page.locator('[data-log-case="compiler"]').click();
+    assert.match(await page.locator("#build-excerpt .hit").innerText(), /sample_time/);
+    assert.equal(await page.locator("#build-action a").count(), 0);
+    assert.ok(await page.locator("#build-matches").isHidden());
     assert.equal(await page.locator("#task-demo").isHidden(), true);
     await page.locator('[data-phase="device"]').click();
     assert.equal(await page.locator("#task-demo").isHidden(), false);

@@ -98,6 +98,18 @@ class DiagnosticTests(unittest.TestCase):
             with self.subTest(category=category):
                 self.assertEqual(build_log.diagnose([text])["category"], category)
 
+    def test_idf_requirement_precedes_powershell_wrapper(self):
+        diagnostic = build_log.diagnose([
+            "Exception: scripts/preflight-deskbot-toolchain.ps1:41",
+            "   | Command failed (1): python.exe idf.py --version",
+            "   | The following Python requirements are not satisfied:",
+            "   | Requirement 'esptool~=4.14' was not met. Installed version: 4.12.0",
+            "Preflight error: failed to start build",
+        ])
+        self.assertEqual(diagnostic["category"], "dependency")
+        self.assertEqual(diagnostic["line"], 3)
+        self.assertIn("esptool~=4.14", "\n".join(diagnostic["lines"]))
+
     def test_partition_warning_does_not_hide_the_compile_error(self):
         diagnostic = build_log.diagnose([
             "Warning: 1/2 app partitions are too small for binary xiaozhi.bin size 0x610000:",

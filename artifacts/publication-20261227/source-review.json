@@ -83,7 +83,7 @@
         {
           "path": "scripts/preflight-deskbot-toolchain.ps1",
           "before_sha256": "f919d787395e713273f4155f20a5d4d8718964e4fdaa7632f8509665e9f1c73f",
-          "after_sha256": "43af4ee870fb53d32b9cf44291fe6e95373969de475e778d6dbb2a6764562144",
+          "after_sha256": "49dc90a81205bf4cd7ac53b67b40fd3394eae6895b970d07528ddc2bd2fb35a2",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -1377,6 +1377,12 @@
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
+          "path": "tests/test-expression-e1-20-mapping.py",
+          "before_sha256": "a96e9c4c7cd2826bcb1012d371d4e2c34a5f10929c2b044fe31b9da17a26100b",
+          "after_sha256": "66da3b69e042d32a5bd1d5fd9f4efb4a6b3c78ddeca657286a20cf94ca36f7d6",
+          "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
+        },
+        {
           "path": "tests/test-expression-e1-26-audit.py",
           "before_sha256": "761fd9d1952e8711a1543815c3cddaf4eebbae5d1673e41071865965d0e0cd33",
           "after_sha256": "0691d55237885bb7c8b7607d70f26267d6b9b895080790e27dde78726aa7f8b1",
@@ -1541,7 +1547,7 @@
         {
           "path": ".github/workflows/host-checks.yml",
           "before_sha256": "28df51108ccd43f59ca05a23e05f41fa55461d70064a7e77a9de2b15e4297890",
-          "after_sha256": "fcecfb5b78d923073c960ebed0edcded4586d6cd697eaaa17e43d9af399a4f0c",
+          "after_sha256": "e05e8faafbffcc823e6942fa6774a811fc7533af370c99c6a6ee24ee766f9ebe",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -1805,7 +1811,7 @@
         {
           "path": ".github/workflows/host-checks.yml",
           "before_sha256": "28df51108ccd43f59ca05a23e05f41fa55461d70064a7e77a9de2b15e4297890",
-          "after_sha256": "fcecfb5b78d923073c960ebed0edcded4586d6cd697eaaa17e43d9af399a4f0c",
+          "after_sha256": "e05e8faafbffcc823e6942fa6774a811fc7533af370c99c6a6ee24ee766f9ebe",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -2111,7 +2117,7 @@
         {
           "path": ".github/workflows/host-checks.yml",
           "before_sha256": "c44827a80f820af0ac37f1d83c6f0b467737e83681557012f12156a711943c43",
-          "after_sha256": "fcecfb5b78d923073c960ebed0edcded4586d6cd697eaaa17e43d9af399a4f0c",
+          "after_sha256": "e05e8faafbffcc823e6942fa6774a811fc7533af370c99c6a6ee24ee766f9ebe",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -2441,7 +2447,7 @@
         {
           "path": ".github/workflows/host-checks.yml",
           "before_sha256": "0d9a0139b0ba0bfdee71e221d19703c3cf90bc096f1df48dbf63f60f68c86a7f",
-          "after_sha256": "fcecfb5b78d923073c960ebed0edcded4586d6cd697eaaa17e43d9af399a4f0c",
+          "after_sha256": "e05e8faafbffcc823e6942fa6774a811fc7533af370c99c6a6ee24ee766f9ebe",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -3047,7 +3053,7 @@
         {
           "path": "scripts/preflight-deskbot-toolchain.ps1",
           "before_sha256": "f919d787395e713273f4155f20a5d4d8718964e4fdaa7632f8509665e9f1c73f",
-          "after_sha256": "43af4ee870fb53d32b9cf44291fe6e95373969de475e778d6dbb2a6764562144",
+          "after_sha256": "49dc90a81205bf4cd7ac53b67b40fd3394eae6895b970d07528ddc2bd2fb35a2",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -3153,6 +3159,12 @@
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
+          "path": "tests/test-expression-e1-20-mapping.py",
+          "before_sha256": "a96e9c4c7cd2826bcb1012d371d4e2c34a5f10929c2b044fe31b9da17a26100b",
+          "after_sha256": "66da3b69e042d32a5bd1d5fd9f4efb4a6b3c78ddeca657286a20cf94ca36f7d6",
+          "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
+        },
+        {
           "path": "tests/test-expression-e1-26-audit.py",
           "before_sha256": "761fd9d1952e8711a1543815c3cddaf4eebbae5d1673e41071865965d0e0cd33",
           "after_sha256": "0691d55237885bb7c8b7607d70f26267d6b9b895080790e27dde78726aa7f8b1",
@@ -3203,7 +3215,7 @@
         {
           "path": "tests/test_layered_face.py",
           "before_sha256": "203f3281ab4c681daf2a4a2ba199b17bf883f9e7915b7b692a88fcb0d4f0dc92",
-          "after_sha256": "e5cd369cb0bee1a61494af5098dd2a330c1f8471dfcc155b7f3f65dfb7286a18",
+          "after_sha256": "3b3fd7ee8356f4b3f64678c0b725f3e7627909b20e9bcef4b905b7dd72cc2218",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -3287,7 +3299,7 @@
         {
           "path": ".github/workflows/host-checks.yml",
           "before_sha256": "84ac92d679dea0f07f41fe3b7ca866369d8c2ebf85e0c33805f5f2babe928d41",
-          "after_sha256": "fcecfb5b78d923073c960ebed0edcded4586d6cd697eaaa17e43d9af399a4f0c",
+          "after_sha256": "e05e8faafbffcc823e6942fa6774a811fc7533af370c99c6a6ee24ee766f9ebe",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -3863,7 +3875,7 @@
         {
           "path": "scripts/preflight-deskbot-toolchain.ps1",
           "before_sha256": "f919d787395e713273f4155f20a5d4d8718964e4fdaa7632f8509665e9f1c73f",
-          "after_sha256": "43af4ee870fb53d32b9cf44291fe6e95373969de475e778d6dbb2a6764562144",
+          "after_sha256": "49dc90a81205bf4cd7ac53b67b40fd3394eae6895b970d07528ddc2bd2fb35a2",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -3957,6 +3969,12 @@
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
+          "path": "tests/test-expression-e1-20-mapping.py",
+          "before_sha256": "a96e9c4c7cd2826bcb1012d371d4e2c34a5f10929c2b044fe31b9da17a26100b",
+          "after_sha256": "66da3b69e042d32a5bd1d5fd9f4efb4a6b3c78ddeca657286a20cf94ca36f7d6",
+          "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
+        },
+        {
           "path": "tests/test-expression-e1-26-audit.py",
           "before_sha256": "761fd9d1952e8711a1543815c3cddaf4eebbae5d1673e41071865965d0e0cd33",
           "after_sha256": "0691d55237885bb7c8b7607d70f26267d6b9b895080790e27dde78726aa7f8b1",
@@ -4019,7 +4037,7 @@
         {
           "path": "tests/test_layered_face.py",
           "before_sha256": "3b45108d7950fd8c0d992793742e71163d1c3e302ad89969ac892bc326083212",
-          "after_sha256": "e5cd369cb0bee1a61494af5098dd2a330c1f8471dfcc155b7f3f65dfb7286a18",
+          "after_sha256": "3b3fd7ee8356f4b3f64678c0b725f3e7627909b20e9bcef4b905b7dd72cc2218",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -4103,7 +4121,7 @@
         {
           "path": ".github/workflows/host-checks.yml",
           "before_sha256": "ad50f2dc52cabf605a219a4d88379b7dbc13b15b38caf088a9b3684aa3762062",
-          "after_sha256": "fcecfb5b78d923073c960ebed0edcded4586d6cd697eaaa17e43d9af399a4f0c",
+          "after_sha256": "e05e8faafbffcc823e6942fa6774a811fc7533af370c99c6a6ee24ee766f9ebe",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -4157,7 +4175,7 @@
         {
           "path": "artifacts/publication-20261129/regeneration.json",
           "before_sha256": "11cbb88597d0b229c8430ed8b90b0e351088c55776afb9798b78ccc3b2c8abbb",
-          "after_sha256": "0c3dde4ce6dd3e43467ce253de7dcb030f07dbf3d2041f28c042a8144258f374",
+          "after_sha256": "02b28eba6c585258f7e06950355195939bae03af5dfe4026fa51cad0f4cdb967",
           "reason": "当前可视化与资源记录随已完成能力演进；此处只登记来源变化，不改写历史验收内容。"
         },
         {
@@ -4673,7 +4691,7 @@
         {
           "path": "scripts/preflight-deskbot-toolchain.ps1",
           "before_sha256": "f919d787395e713273f4155f20a5d4d8718964e4fdaa7632f8509665e9f1c73f",
-          "after_sha256": "43af4ee870fb53d32b9cf44291fe6e95373969de475e778d6dbb2a6764562144",
+          "after_sha256": "49dc90a81205bf4cd7ac53b67b40fd3394eae6895b970d07528ddc2bd2fb35a2",
           "reason": "当前开发工具链随模块和构建流程演进；本记录标明可复核的当前脚本来源。"
         },
         {
@@ -4767,6 +4785,12 @@
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
+          "path": "tests/test-expression-e1-20-mapping.py",
+          "before_sha256": "a96e9c4c7cd2826bcb1012d371d4e2c34a5f10929c2b044fe31b9da17a26100b",
+          "after_sha256": "66da3b69e042d32a5bd1d5fd9f4efb4a6b3c78ddeca657286a20cf94ca36f7d6",
+          "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
+        },
+        {
           "path": "tests/test-expression-e1-28-semantic-review.py",
           "before_sha256": "fe3a5e8b39396582a46e85ed78e2343f8ce0c255891f566d60b211f55bb512b7",
           "after_sha256": "ffb69c401b5e0c4940a0c29bb74c41134fef510636c824976bd2042b3fe75575",
@@ -4817,7 +4841,7 @@
         {
           "path": "tests/test_layered_face.py",
           "before_sha256": "3b45108d7950fd8c0d992793742e71163d1c3e302ad89969ac892bc326083212",
-          "after_sha256": "e5cd369cb0bee1a61494af5098dd2a330c1f8471dfcc155b7f3f65dfb7286a18",
+          "after_sha256": "3b3fd7ee8356f4b3f64678c0b725f3e7627909b20e9bcef4b905b7dd72cc2218",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {

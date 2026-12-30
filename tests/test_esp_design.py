@@ -429,6 +429,12 @@ class ESPDesignTests(unittest.TestCase):
         self.assertEqual(summary["category"], "compiler")
         self.assertLess(len(summary["lines"]), len(example["log"]))
         self.assertIn("audio_analysis.cc:124:9: error:", example["log"][summary["line"] - 1])
+        dependency = example["dependency"]
+        self.assertEqual(dependency["diagnostic"]["category"], "dependency")
+        self.assertEqual(dependency["source"], "tests/requirements-firmware-build.txt")
+        pins = (ROOT / dependency["source"]).read_text(encoding="utf-8").splitlines()
+        self.assertIn("esptool==" + dependency["pin"], pins)
+        self.assertIn(dependency["pin"], dependency["action"])
 
     def test_build_recipe_preview_reads_the_shared_catalog(self):
         html, data = self.read_guide()

@@ -17,16 +17,24 @@ REPORT = ROOT / "artifacts/expression-e1-20-mapping-audit-20261025/report.json"
 
 
 class ExpressionE120Tests(unittest.TestCase):
-    def run_audit(self, draft: Path = DRAFT, output: Path = REPORT) -> subprocess.CompletedProcess[str]:
+    def setUp(self):
+        (ROOT / "tmp").mkdir(exist_ok=True)
+
+    def run_audit(self, draft: Path, output: Path) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
             [sys.executable, str(SCRIPT), "--draft", str(draft), "--output", str(output)],
             cwd=ROOT, text=True, encoding="utf-8", errors="replace", capture_output=True, check=False,
         )
 
     def test_report_is_reproducible_and_safe(self):
-        result = self.run_audit()
-        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
-        report = json.loads(REPORT.read_text(encoding="utf-8"))
+        archived = REPORT.read_bytes()
+        with tempfile.TemporaryDirectory(dir=ROOT / "tmp") as directory:
+            output = Path(directory) / "report.json"
+            result = self.run_audit(DRAFT, output)
+            self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+            report = json.loads(output.read_bytes())
+        self.assertEqual(report, json.loads(archived))
+        self.assertEqual(REPORT.read_bytes(), archived)
         self.assertEqual(report["schema"], "deskbot.expression_mapping_audit/v1")
         self.assertEqual(report["edition"], "E1.20")
         self.assertEqual(report["result"], "offline_mapping_audit_passed")

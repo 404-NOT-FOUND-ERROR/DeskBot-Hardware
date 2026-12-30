@@ -112,6 +112,9 @@ jobs:
           python scripts/archived_products.py --check
           python scripts/run-offline-checks.py
           python scripts/check-workbenches.py
+      - name: Verify historical reports stayed byte-identical
+        if: ${{ !cancelled() && steps.host-dependencies.outcome == 'success' }}
+        run: git diff --exit-code --stat HEAD -- artifacts/
       - name: Current expressions, credentials and alarms
         run: >-
           python -m unittest tests.test_archived_products tests.test_layered_face
@@ -226,9 +229,16 @@ jobs:
           $taskRun = ($taskResult | ConvertFrom-Json).run_id
           $taskResult = & $idfPython -B scripts/dev-task.py check $taskRun --batch
           $taskExit = $LASTEXITCODE
-          $taskResult
-          if ($taskExit) { exit $taskExit }
           $taskState = $taskResult | ConvertFrom-Json
+          $taskState.stages | ForEach-Object {
+            Write-Output ("{0} / {1} / {2}" -f $taskRun, $_.id, $_.state)
+            if ($_.state -eq 'failed') {
+              $_.last_attempt.diagnostic.lines
+              Write-Output $_.last_attempt.log
+            }
+          }
+          if ($taskState.input_error) { Write-Output $taskState.input_error }
+          if ($taskExit) { exit $taskExit }
           if ($taskState.result -ne 'passed') { throw "Task ended with $($taskState.result)" }
           & $idfPython -B scripts/release_candidate.py build --task $taskRun
           if ($LASTEXITCODE) { exit $LASTEXITCODE }

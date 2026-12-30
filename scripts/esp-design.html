@@ -123,6 +123,13 @@
     .build-demo { min-width: 0; border-radius: var(--radius); padding: 13px; color: #f4effc; background: var(--night); }
     .build-head { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 4px; }
     .build-head small { color: #dfd4fd; }
+    .build-cases { margin-bottom: 12px; gap: 6px; }
+    .build-cases .button { font-size: .85rem; color: inherit; background: transparent; border-color: #79748c; }
+    .build-cases .button[aria-pressed="true"] { color: var(--night); background: var(--mint); border-color: var(--mint); }
+    .build-cases .button:hover { border-color: var(--mint); }
+    .build-cases .button:focus-visible { outline-color: var(--mint); }
+    #build-action { font-size: .9rem; margin: 10px 0 5px; }
+    #build-action a { color: var(--mint); }
     .log { font-size: .81rem; line-height: 1.52; }
     .log .hit { color: #ffe0e8; background: #50394e; }
     .log span { display: block; padding: 2px 6px; }
@@ -1098,11 +1105,16 @@
             <div class="links"><a data-path="contracts/build-recipes.v1.json" href="../../contracts/build-recipes.v1.json">构建配置表</a></div>
           </div>
           <div class="build-demo" id="build-demo" hidden>
+            <div class="actions build-cases" role="group" aria-label="选择排查示例">
+              <button class="button" type="button" data-log-case="compiler" aria-pressed="true">编译出错</button>
+              <button class="button" type="button" data-log-case="dependency" aria-pressed="false">预检遇到版本冲突</button>
+            </div>
             <div class="build-head">
               <b>首个可定位错误</b>
               <small id="build-count"></small>
             </div>
             <pre class="log" id="build-excerpt" aria-label="构建摘要"></pre>
+            <p id="build-action" aria-live="polite"></p>
             <label class="build-search">按关键词查看示例日志
               <input id="build-query" type="search" placeholder="例如 audio_analysis" spellcheck="false">
             </label>
@@ -1464,9 +1476,13 @@
         <div class="panel module-detail">
           <div class="module-detail-head">
             <h3>GitHub Actions</h3>
-            <p class="quiet">模块专项、浏览器预览和证据检查共用仓库里的入口。</p>
+            <p class="quiet">同一份提交分三路检查。展开每张卡片，可以看到 GitHub 实际执行的步骤。</p>
           </div>
           <div class="ci-grid" id="ci-jobs"></div>
+          <div class="links">
+            <a href="#workflow" data-show-phase="build" id="ci-diagnose">试着排查一次预检失败</a>
+            <a data-path="docs/agent-development.md#n32r16-独立构建记录">查看构建记录</a>
+          </div>
           <p class="reference quiet"><a data-path=".github/workflows/host-checks.yml" href="../../.github/workflows/host-checks.yml">打开 CI 配置</a> · <a data-path="scripts/check-esp-design.py" href="../../scripts/check-esp-design.py">ESPDesign 契约检查</a></p>
         </div>
         <article class="panel evidence-panel" id="release-evidence">
@@ -1932,16 +1948,21 @@
     }
 
     function renderCiJobs() {
+      const paths = {
+        'display-menu': '从一次点按出发，核对圆屏触区、表情、语音与底座的回应。',
+        'host-checks': '在 Linux 重放交互与表情。历史报告在临时目录生成，再和原件核对。',
+        'firmware-build': '在 Windows 核对工具版本，用回环配对编译，再查 App、ELF 和分区表。',
+      };
       byId('ci-jobs').replaceChildren(...guide.ci_jobs.map(job => {
         const card = document.createElement('article');
         card.className = 'ci-card';
         const title = document.createElement('h3');
         title.textContent = job.name;
         const summary = document.createElement('p');
-        summary.textContent = job.steps.length + ' 项工作流步骤';
+        summary.textContent = paths[job.id] || job.id;
         const details = document.createElement('details');
         const more = document.createElement('summary');
-        more.textContent = '查看命名步骤';
+        more.textContent = '查看 ' + job.steps.length + ' 个命名步骤';
         const allChecks = document.createElement('ul');
         allChecks.append(...job.steps.map(name => {
           const item = document.createElement('li');
@@ -2052,19 +2073,38 @@
     }
 
     function renderBuildDemo() {
-      const {diagnostic, log} = guide.build;
-      byId('build-count').textContent = '模拟日志 · 第 ' + diagnostic.line + ' 行';
-      byId('build-excerpt').replaceChildren(...diagnostic.lines.map((line, index) => {
-        const entry = document.createElement('span');
-        const number = diagnostic.start + index;
-        entry.textContent = String(number).padStart(2) + '  ' + line;
-        entry.classList.toggle('hit', number === diagnostic.line);
-        return entry;
-      }));
-      byId('build-log').textContent = log.map((line, index) => (index + 1) + '  ' + line).join('\n');
-      byId('build-query').addEventListener('input', event => {
+      const input = byId('build-query');
+      const result = byId('build-matches');
+      let log;
+      function showLog(kind) {
+        const dependency = kind === 'dependency';
+        const sample = dependency ? guide.build.dependency : guide.build;
+        const {diagnostic} = sample;
+        log = sample.log;
+        selectButtons('log-case', kind);
+        input.value = '';
+        input.placeholder = '例如 ' + sample.keyword;
+        result.hidden = true;
+        result.textContent = '';
+        byId('build-count').textContent = (dependency ? '预检回放' : '模拟日志') + ' · 第 ' + diagnostic.line + ' 行';
+        byId('build-action').textContent = sample.action;
+        if (sample.source) byId('build-action').append(' ', sourceLink('查看版本清单', sample.source));
+        byId('build-excerpt').replaceChildren(...diagnostic.lines.map((line, index) => {
+          const entry = document.createElement('span');
+          const number = diagnostic.start + index;
+          entry.textContent = String(number).padStart(2) + '  ' + line;
+          entry.classList.toggle('hit', number === diagnostic.line);
+          return entry;
+        }));
+        byId('build-log').textContent = log.map((line, index) => (index + 1) + '  ' + line).join('\n');
+      }
+      for (const button of document.querySelectorAll('[data-log-case]')) {
+        button.addEventListener('click', () => showLog(button.dataset.logCase));
+      }
+      byId('ci-diagnose').addEventListener('click', () => showLog('dependency'));
+      showLog('compiler');
+      input.addEventListener('input', event => {
         const query = event.target.value.trim().toLowerCase();
-        const result = byId('build-matches');
         result.hidden = query.length === 0;
         if (!query) return;
         const matches = log.flatMap((line, index) => line.toLowerCase().includes(query) ? [index] : []).slice(0, 3);

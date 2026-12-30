@@ -1,5 +1,6 @@
-# Keep the image generator, Kconfig and component resolver aligned with the local builder.
-esptool==4.12.0
+# Fresh ESP-IDF 5.5 builds use the current image generator. Keep the
+# original 4.12.0 device environment separate for legacy serial adapters.
+esptool==4.14.0
 esp-idf-kconfig==2.5.4
 idf-component-manager==2.5.0
 PyYAML==6.0.2

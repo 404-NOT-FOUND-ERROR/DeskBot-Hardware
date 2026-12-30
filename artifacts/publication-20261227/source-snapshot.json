@@ -30,7 +30,7 @@
     },
     {
       "path": ".github/workflows/host-checks.yml",
-      "sha256": "fcecfb5b78d923073c960ebed0edcded4586d6cd697eaaa17e43d9af399a4f0c"
+      "sha256": "e05e8faafbffcc823e6942fa6774a811fc7533af370c99c6a6ee24ee766f9ebe"
     },
     {
       "path": ".gitignore",
@@ -54,7 +54,7 @@
     },
     {
       "path": "ESPDesign.md",
-      "sha256": "a2bc7c23c050fad54393ea55ac483aaf8595787f298f567358ea4fbdb3478f1d"
+      "sha256": "18ac8010498dee206085dcc1ce294214948e0e422c47601ba943b472b3b70219"
     },
     {
       "path": "LICENSE",
@@ -2910,7 +2910,7 @@
     },
     {
       "path": "artifacts/esp-design/index.html",
-      "sha256": "0350126ba71d848c5829e3244d9fb36cb1697bf2140a19e758e7bc335a48bbc6"
+      "sha256": "e5c62b8ee9818316a505c1e483485bd0f6b7773c8aea7bdf94c03a313e730abf"
     },
     {
       "path": "artifacts/expression-addressing-e1-38-20261030/README.txt",
@@ -4354,7 +4354,7 @@
     },
     {
       "path": "artifacts/publication-20261129/regeneration.json",
-      "sha256": "0c3dde4ce6dd3e43467ce253de7dcb030f07dbf3d2041f28c042a8144258f374"
+      "sha256": "02b28eba6c585258f7e06950355195939bae03af5dfe4026fa51cad0f4cdb967"
     },
     {
       "path": "artifacts/publication-20261129/review.md",
@@ -6222,7 +6222,7 @@
     },
     {
       "path": "docs/agent-development.md",
-      "sha256": "f8dc7594fc53eb2a2c97e7c9504945bd035193497bb18c20d442e1e6d2b2c8d1"
+      "sha256": "f5c45d93c18edcbde3823242152a3510671069b264165c707caa877ce6192a48"
     },
     {
       "path": "docs/agent-environment-review.md",
@@ -6230,7 +6230,7 @@
     },
     {
       "path": "docs/agent-standardization-roadmap.md",
-      "sha256": "fcef2faecee891f9fb44ea4272e8bc1096cc9bd3e2f04248ecb705616f4363b1"
+      "sha256": "00666121d6a62e10f9289a7d30e9b86978d68bb81c5374114978aa82d4959f24"
     },
     {
       "path": "docs/airboat-role-migration.md",
@@ -13290,7 +13290,7 @@
     },
     {
       "path": "scripts/build-esp-design.py",
-      "sha256": "98ff6b09d30146766d3da1e52492ad91615461d00f23d46cf7d1c5c07c5a3280"
+      "sha256": "d0569a0e5bfdf39b68f4b1c874c598afc3d8d689f04a339ddde84a1696e54d1e"
     },
     {
       "path": "scripts/build-expression-binding-decision-e1-14.py",
@@ -13518,7 +13518,7 @@
     },
     {
       "path": "scripts/build_log.py",
-      "sha256": "993c478610e010315ffa90b2457ca965f11e156548f93dc93bc1567dce0ae196"
+      "sha256": "fb9b5ada5795dc2b7be0fa769b0bfc1efa2e44314bdaeb76d185e5782bd5caeb"
     },
     {
       "path": "scripts/build_recipes.py",
@@ -14006,7 +14006,7 @@
     },
     {
       "path": "scripts/esp-design.html",
-      "sha256": "6b4501c3379fa2d76e2c019217a92b253fea22ee964b99ddebfc07d732e1310e"
+      "sha256": "87a5526f8fd57842aef73f3abae0ee24101b046d73aedd48731b8083ed57f641"
     },
     {
       "path": "scripts/evaluate-shell-repeatability.py",
@@ -14266,7 +14266,7 @@
     },
     {
       "path": "scripts/preflight-deskbot-toolchain.ps1",
-      "sha256": "43af4ee870fb53d32b9cf44291fe6e95373969de475e778d6dbb2a6764562144"
+      "sha256": "49dc90a81205bf4cd7ac53b67b40fd3394eae6895b970d07528ddc2bd2fb35a2"
     },
     {
       "path": "scripts/preflight-magnetic-capture.ps1",
@@ -15170,7 +15170,7 @@
     },
     {
       "path": "tests/esp-design-browser.cjs",
-      "sha256": "43325b3773f5241a98365a17a40f9f578179abc323dd2a3e68df9c8b9def4fe3"
+      "sha256": "79af3bc42ee2199f1fa1f307ae4c7ef6ab88c1384429d54d6c3321e9ad76096d"
     },
     {
       "path": "tests/esp-design-face-browser.cjs",
@@ -15295,6 +15295,10 @@
     {
       "path": "tests/fixtures/layered-face-pixels-v1.json",
       "sha256": "670b5b3c7a17de3e3237c52466509f327943f1110a4bc7ea6c26d42f3afe32e2"
+    },
+    {
+      "path": "tests/fixtures/layered-face-pixels-v2.json",
+      "sha256": "aceea415eec33a42fd53324bf43ecea2761f56ae63ee73cd8136c4d7f8ab1e59"
     },
     {
       "path": "tests/fixtures/legacy-role-v1/Happy.eaf",
@@ -15438,7 +15442,7 @@
     },
     {
       "path": "tests/requirements-firmware-build.txt",
-      "sha256": "8a44286f694834f9ad8d86a42e36a2463dc93ce244cf3a91c00082b3fc282ea8"
+      "sha256": "ebc650360f1ae502c96d65da0d3a8159e9ed55aae7698f808fad6e2f6b5dff36"
     },
     {
       "path": "tests/role-expression-audit-e1-32-browser.cjs",
@@ -15634,7 +15638,7 @@
     },
     {
       "path": "tests/test-expression-e1-20-mapping.py",
-      "sha256": "a96e9c4c7cd2826bcb1012d371d4e2c34a5f10929c2b044fe31b9da17a26100b"
+      "sha256": "66da3b69e042d32a5bd1d5fd9f4efb4a6b3c78ddeca657286a20cf94ca36f7d6"
     },
     {
       "path": "tests/test-expression-e1-21-package-player.py",
@@ -15722,7 +15726,7 @@
     },
     {
       "path": "tests/test_agent_development.py",
-      "sha256": "c10b8e5e0b3405bcdc377e9c7cd4e668643eadd695c883b835d481f48f40b35a"
+      "sha256": "6978fcf5e5ace29c2c00b9d862701a1407ece97b305f9f11bb935d73f5389e9d"
     },
     {
       "path": "tests/test_airboat_host_adoption.py",
@@ -16018,7 +16022,7 @@
     },
     {
       "path": "tests/test_esp_design.py",
-      "sha256": "9090deb396d02ab6ffd0dd1a2cf16ed205bf8abfeeb9f9fe2886e70d5c2f841a"
+      "sha256": "a6724baa0f9f602d15e1d72462315db31223d690ebf7e6fa48adbf1c39c25a87"
     },
     {
       "path": "tests/test_expression_control.py",
@@ -16094,7 +16098,7 @@
     },
     {
       "path": "tests/test_layered_face.py",
-      "sha256": "e5cd369cb0bee1a61494af5098dd2a330c1f8471dfcc155b7f3f65dfb7286a18"
+      "sha256": "3b3fd7ee8356f4b3f64678c0b725f3e7627909b20e9bcef4b905b7dd72cc2218"
     },
     {
       "path": "tests/test_layered_face_continuity.py",
@@ -16784,7 +16788,7 @@
     },
     {
       "path": "artifacts/publication-20261129/regeneration.json",
-      "sha256": "0c3dde4ce6dd3e43467ce253de7dcb030f07dbf3d2041f28c042a8144258f374"
+      "sha256": "02b28eba6c585258f7e06950355195939bae03af5dfe4026fa51cad0f4cdb967"
     },
     {
       "path": "artifacts/publication-20261129/review.md",

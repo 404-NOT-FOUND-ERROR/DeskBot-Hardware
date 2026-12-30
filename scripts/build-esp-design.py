@@ -127,7 +127,30 @@ def build_example() -> dict:
         "[53/96] Building CXX object main/audio_codecs.cc.obj",
         "ninja: build stopped: subcommand failed.",
     ]
-    return {"log": log, "diagnostic": diagnose(log)}
+    # Shortened from run 52497907246. Keep the historical versions in the
+    # example and derive the current build pin from the actual requirements.
+    requirements = "tests/requirements-firmware-build.txt"
+    pins = re.findall(r"^esptool==(\d+\.\d+\.\d+)$",
+                      (ROOT / requirements).read_text(encoding="utf-8"), re.MULTILINE)
+    if len(pins) != 1:
+        raise ValueError("Expected a single esptool build pin")
+    preflight = [
+        "=== Windows toolchain ===",
+        "Exception: scripts/preflight-deskbot-toolchain.ps1:41",
+        "  | Command failed (1): python.exe idf.py --version",
+        "  | The following Python requirements are not satisfied:",
+        "  | Requirement 'esptool~=4.14' was not met. Installed version: 4.12.0",
+        "Preflight error: idf.py --version",
+    ]
+    return {
+        "log": log, "diagnostic": diagnose(log), "keyword": "audio_analysis",
+        "action": "从报错行找到 sample_time，检查它在哪个作用域声明，再重跑编译。",
+        "dependency": {
+            "log": preflight, "diagnostic": diagnose(preflight), "keyword": "esptool",
+            "pin": pins[0], "source": requirements,
+            "action": f"这次预检发现 esptool 版本冲突。新构建环境按清单安装 {pins[0]}，再运行 doctor 核对 ESP-IDF 依赖。",
+        },
+    }
 
 
 def task_guide(modules: list[dict]) -> dict:

@@ -107,7 +107,9 @@ python scripts/idf-build.py verify --run <构建编号>
 
 `doctor` 核对工具链、芯片和依赖，`build` 记录本次编译的输入和产物，`inspect` 从首个可定位的错误及前后文开始。上下文不足时按本轮编号和关键词检索，原始日志留在运行目录。并行构建和交付时使用本轮编号。
 
-干净检出与本机沿用同一份构建依赖。`tests/requirements-agent-toolchain.txt` 固定 C++ 与 WebAssembly 检查使用的 Zig 版本。GitHub 的 Windows 作业把 ESP-IDF 与工具放在独立运行目录，通过 `offline-ci` 回环配对执行预检、构建和产物核对；不会连接或写入桌宠。构建日志、任务阶段、App、ELF 与分区表一起归档，便于 Agent 从本轮输入继续排查。
+新建环境时，[Agent 依赖](tests/requirements-agent-toolchain.txt)固定 Zig，[固件依赖](tests/requirements-firmware-build.txt)固定镜像工具。预检同时核对当前 ESP-IDF 的版本要求。出现 `dependency` 时，先查该任务的 Python 路径、所需版本和已安装版本。保留原有串口环境，独立配置新构建环境。[试一次预检排查](artifacts/esp-design/index.html#quality-and-proof)
+
+GitHub 的 Windows 作业在独立目录用 `offline-ci` 回环配对。按任务编号查看阶段、首个可定位错误与日志路径，再从归档核对 App、ELF 和分区表。Linux 测试在临时目录重放历史报告，核对报告内容和原件字节。表情转场按资源摘要、动作和时间点对照逐像素参考与优化输出。
 
 ```mermaid
 flowchart LR

@@ -133,12 +133,22 @@ class LayeredFaceTests(unittest.TestCase):
                             self.run_native('replay:idle,t:760',missing_eye)['hash'])
 
     def test_optimized_scanlines_preserve_reference_pixels(self):
-        # Captured from the first independent per-pixel compositor before the
-        # row/region optimization: all 28 actions plus interrupt/cancel poses.
-        reference=json.loads((ROOT/'tests/fixtures/layered-face-pixels-v1.json').read_bytes())
-        for commands,expected in reference.items():
+        # v2 pins the RGB background and eye velocity on retarget. Keep all
+        # original poses and compare the optimized path to direct sampling too.
+        reference=json.loads((ROOT/'tests/fixtures/layered-face-pixels-v2.json').read_bytes())
+        self.assertEqual(reference['schema'],'deskbot.layered_face.pixel_reference.v2')
+        legacy=json.loads((ROOT/'tests/fixtures/layered-face-pixels-v1.json').read_bytes())
+        self.assertEqual(reference['frames'].keys(), legacy.keys())
+        self.assertEqual(len(legacy), 87)
+        self.assertEqual(reference['asset']['path'], 'artifacts/layered-face-20261122')
+        pinned = ASSET.resolve() == (ROOT / reference['asset']['path']).resolve()
+        if pinned:
+            self.assertEqual(reference['asset']['sha256'],sha(self.raw))
+        for commands,expected in reference['frames'].items():
             with self.subTest(commands=commands):
-                oracle=self.run_native(commands,reference=True)['hash'] if self.report.get('flags',0) else expected
+                oracle=self.run_native(commands,reference=True)['hash']
+                if pinned:
+                    self.assertEqual(oracle, expected)
                 self.assertEqual(self.run_native(commands)['hash'],oracle)
 
     def test_solid_spans_equal_direct_sampling(self):

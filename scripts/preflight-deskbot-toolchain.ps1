@@ -69,8 +69,22 @@ if ($Mode -eq 'Offline') {
     if ($idfPythonVersion -notmatch '^Python 3\.11\.') { throw "Unexpected IDF Python: $idfPythonVersion" }
     $result.idf_python.path = $idfPython
     $result.idf_python.version = $idfPythonVersion
+    $firmwareRequirements = Join-Path $repoRoot 'tests\requirements-firmware-build.txt'
+    Require-File $firmwareRequirements 'firmware build requirements'
+    $esptoolPins = @(Get-Content -LiteralPath $firmwareRequirements | Where-Object { $_ -match '^esptool==\d+\.\d+\.\d+$' })
+    if ($esptoolPins.Count -ne 1) {
+        throw "Expected one exact esptool pin in $firmwareRequirements"
+    }
+    $buildEsptool = $esptoolPins[0] -replace '^esptool==', ''
+    # Legacy device adapters validate the exact 4.12.0 identity transcript.
+    # Build also runs idf.py below, which enforces the installed IDF constraints.
+    $allowedEsptool = @('4.12.0')
+    if ($Mode -eq 'Build') { $allowedEsptool += $buildEsptool }
     $esptoolVersion = Run-Text $idfPython @('-m', 'esptool', 'version')
-    if ($esptoolVersion -notmatch '4\.12\.0') { throw "Unexpected esptool version: $esptoolVersion" }
+    $installedEsptool = ($esptoolVersion -split "\r?\n")[-1].Trim()
+    if ($installedEsptool -notin $allowedEsptool) {
+        throw "Unexpected esptool for $Mode. Expected $($allowedEsptool -join ' or '), found $installedEsptool"
+    }
     $result.idf_python.esptool = $esptoolVersion
     $serialVersion = Run-Text $idfPython @('-c', 'import serial; print(serial.__version__)')
     $result.idf_python.serial = "serial=$serialVersion"

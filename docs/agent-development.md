@@ -244,7 +244,21 @@ python scripts/dev-module.py daily-interaction trace `
 
 2026-12-07 的源码副本通过 13 项检查，记录为 `daily-interaction-_g8kyay1`。同轮复跑圆屏菜单 69 项及表情工作台 48 项和 Chromium 全流程，均通过。独立复核核对了触摸、底座和小智回调的装机来源。CI 配置通过本机检查，托管运行随下次推送。[CI 工作流](../.github/workflows/host-checks.yml)
 
+## 构建与历史回放排查
+
+打开 [ESPDesign 的 CI 与验收](../artifacts/esp-design/index.html#quality-and-proof)，沿 [12 月 29 日的运行](https://github.com/404-NOT-FOUND-ERROR/DeskBot-Hardware/actions/runs/52497907246)试一次排查。每项检查先确认输入，再定位第一个有差异的结果。
+
+| 现象 | 先查什么 | 如何复测 |
+| --- | --- | --- |
+| `doctor` 报 `dependency` | 从日志找到实际 Python 和 ESP-IDF 约束。那次新环境要求 `esptool~=4.14`，安装项目依赖时又降到了 4.12.0。 | 独立构建环境按[固件清单](../tests/requirements-firmware-build.txt)安装，运行 `python scripts/idf-build.py doctor --recipe offline-ci`。原有 4.12.0 环境按本机 IDF 约束预检，历史串口工具保留原版本。 |
+| Linux 重放后报告摘要变化 | E1.20 原件保留 CRLF。新生成的报告放在临时目录，核对 JSON 内容，再核对原件字节。 | 运行 `python tests/test-expression-e1-20-mapping.py`。干净检出再用 `git diff --exit-code --stat HEAD -- artifacts/` 核对归档。 |
+| 分层表情只有部分转场不同 | 固定 DFM、动作序列和时刻。沿用旧背景插值后，27 处差异中有 26 处恢复一致。再移除眼部速度延续，取消后 120 ms 的最后一处也恢复一致。 | 运行 `python -m unittest tests.test_layered_face`。保留 [v1](../tests/fixtures/layered-face-pixels-v1.json) 的 87 个采样点，用 [v2](../tests/fixtures/layered-face-pixels-v2.json) 核对现有 RGB 转场。r8 直接对照逐像素参考。 |
+
+更新开发工具后，若历史工作台报告引用了改动的文件，先核对 `python scripts/archived_products.py --check`。确认差异只涉及来源后，在保有原始输入的工作区复现生成记录，逐项检查原件摘要。最后运行 `python scripts/build-publication-20261227.py --check` 和 `python scripts/check-publication.py` 验证当前源码与归档。
+
 ## N32R16 独立构建记录
+
+- 2026-12-30，本机回环任务 `task-x1loa68m` 以 `esptool 4.12.0` 完成增量构建 `build-gsu5v9ye` 和八项产物核对。App 3,694,416 B，分区余 2,449,584 B。六项保护产物与基线一致，实际编译的 `esp_udp.cc` 摘要为 `b53f8600…37d33`。小智语音专项 21 项通过。候选处于电脑构建阶段，托管运行按[提交记录](https://github.com/404-NOT-FOUND-ERROR/DeskBot-Hardware/actions/workflows/host-checks.yml)查询。
 
 - 2026-12-27，干净任务 `task-0qk5zhwj` 按 `offline-ci` 完成模块检查、工具链预检、全量回环构建和产物检查。构建 `build-4lxnknmu` 的 App 分区余量为 2,449,584 B，记录 9 条编译警告；候选 `candidate-build-4lxnknmu-25b39d74cd` 已生成并复核，设备写入为 0。CI 固定依赖集中在 `tests/requirements-agent-toolchain.txt`。USB 维护和 Wi-Fi 部署的 19 项测试通过；Agent 任务、发布候选、指南和传感器模块 166 项测试通过，ESPDesign 与实时表情两个浏览器流程通过。全量 1,355 项离线套件仍有 9 项历史工作台产物复现失败、3 项旧源码边界测试失败和 5 项历史锚点错误。阶段 3.1 已为 11 月 29 日之后的来源变化建立独立审查，历史报告保持原样。[阶段 3.0 / 3.1 复核](agent-standardization-roadmap.md) · [当前 CI 来源检查](../scripts/check-publication.py)
 - 阶段 3.1 为 11 月 29 日之后的主线建立了新来源快照与审查记录，按每份历史报告保存旧摘要、当前摘要和变更说明。另将 275 条回执链接收拢为 210 份仓库内证据副本，公开副本清除了设备唯一标识、本机路径和网络地址，并以双摘要记录来源和副本完整性。15 项来源审查与归档专项通过，完整发布扫描核对了 4,188 个文件，链接、JSON、源码摘要和离线页面均通过。[来源生成器](../scripts/build-publication-20261227.py) · [回执归档工具](../scripts/publish-local-evidence.py) · [来源审查](../artifacts/publication-20261227/source-review.json) · [证据清单](../artifacts/agent-evidence/2026-12-27/manifest.json)

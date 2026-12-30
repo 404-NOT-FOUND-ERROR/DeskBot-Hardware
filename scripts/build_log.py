@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "tmp/agent-development"
 ANSI = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(?:\x07|\x1b\\))")
 CAUSES = [
+    ("dependency", r"\bRequirement\s+'.+?'\s+was not met\.\s+Installed version:|"
+                   r"\bUnexpected esptool for (?:Build|Flash)\b|"
+                   r"\bThe following Python requirements are not satisfied:"),
     ("partition", r"^(?!\s*warning:).*\b(?:partitions?(?: \([^)]*\))? (?:is|are) too small for binary|"
                   r"(?:partition|app binary).*does not fit|too large for .*partition|exceeds .*partition)\b"),
     ("compiler", r"^.+?:\d+(?::\d+)?:\s+(?:fatal\s+)?error:\s"),
