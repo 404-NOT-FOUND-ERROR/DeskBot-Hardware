@@ -137,6 +137,9 @@ void Start(const char* device_hex, const char* boot_hex) {
 #if CONFIG_DESKBOT_STUDIO_DISPLAY_QUERY_ENABLE
     endpoint.SetDisplayProvider(deskbot_studio_runtime::ReadDisplay);
 #endif
+#if DESKBOT_N32R16_PROFILE && CONFIG_DESKBOT_STUDIO_COMMON_REQUEST_ENABLE && CONFIG_DESKBOT_ROLE_PLAYER_ENABLE
+    endpoint.SetFocusProvider(deskbot_focus::Handle);
+#endif
 #if CONFIG_DESKBOT_STUDIO_EXPRESSION_REQUEST_ENABLE
     endpoint.SetExpressionHooks(deskbot_studio_expression::AdapterHooks());
 #endif

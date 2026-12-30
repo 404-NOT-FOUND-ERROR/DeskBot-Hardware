@@ -10,6 +10,14 @@
 #include "clock_state.h"
 #include "settings.h"
 #include "system_info.h"
+#if DESKBOT_N32R16_PROFILE && CONFIG_DESKBOT_STUDIO_COMMON_REQUEST_ENABLE && CONFIG_DESKBOT_ROLE_PLAYER_ENABLE && CONFIG_DESKBOT_STUDIO_USB_DIAGNOSTIC_ENABLE
+#include "../studio_focus.h"
+#include "../studio_role_player.h"
+#include "../studio_runtime_state.h"
+#include "application.h"
+#include "board.h"
+#include "display/emote_display.h"
+#endif
 
 namespace {
 namespace face = deskbot_clock_face;
@@ -263,3 +271,69 @@ void alarm_pomodoro_pause() {
     Update(now);
     esp_lv_adapter_unlock();
 }
+
+#if DESKBOT_N32R16_PROFILE && CONFIG_DESKBOT_STUDIO_COMMON_REQUEST_ENABLE && CONFIG_DESKBOT_ROLE_PLAYER_ENABLE && CONFIG_DESKBOT_STUDIO_USB_DIAGNOSTIC_ENABLE
+namespace deskbot_focus {
+namespace {
+Receipt last;
+bool Available() {
+    const auto state = deskbot_studio_runtime::ReadDisplay();
+    const auto& app = state.runtime.application;
+    return state.player.value == deskbot_studio_display::Player::Initialized
+        && app.value == kDeviceStateIdle && !deskbot_role::ReadOwners(state.runtime).blocked;
+}
+
+// Only the application task touches the player. A late cue must not interrupt
+// a conversation, a page change or another round.
+void Present(uint32_t revision, int minutes) {
+    if (esp_lv_adapter_lock(60) != ESP_OK) return;
+    const bool current = countdown.revision == revision && countdown.phase == Phase::Running;
+    esp_lv_adapter_unlock();
+    bool shown = false;
+    if (current && Available()) {
+        auto* display = dynamic_cast<emote::EmoteDisplay*>(Board::GetInstance().GetDisplay());
+        const auto handle = display ? display->GetEmoteHandle() : nullptr;
+        esp_err_t result = ESP_FAIL;
+        if (handle && deskbot_role::Replay(handle, "happy", result) && result == ESP_OK && Available()) {
+            char text[64];
+            std::snprintf(text, sizeof(text), "一起专注 %d 分钟", minutes);
+            display->ShowNotification(text, 2600);
+            shown = true;
+        }
+    }
+    if (esp_lv_adapter_lock(60) == ESP_OK) {
+        if (countdown.revision == revision) last.feedback = shown ? Feedback::Presented : Feedback::Skipped;
+        esp_lv_adapter_unlock();
+    }
+}
+} // namespace
+
+bool Handle(const Command& cmd, Reply& reply) {
+    const bool available = cmd.action != Action::Start || Available();
+    if (esp_lv_adapter_lock(60) != ESP_OK) return false;
+    if (!page) {
+        esp_lv_adapter_unlock();
+        return false;
+    }
+    const auto now = lv_tick_get();
+    const bool due = countdown.FinishIfDue(now);
+    if (due) alarm_time_up_queue_timer();
+    reply.result = Apply(countdown, cmd, now, last, available && !due && !has_draft, preset[mode]);
+    const bool changed = !std::strcmp(reply.result, "applied");
+    if (changed) {
+        if (cmd.action == Action::Start) mode = 0;
+        has_draft = false;
+        adjust.Cancel();
+    }
+    if (due || changed) Update(now);
+    Snapshot(countdown, last, now, reply);
+    esp_lv_adapter_unlock();
+    if (changed && cmd.action == Action::Start) {
+        Application::GetInstance().Schedule([revision = reply.revision, minutes = cmd.minutes]() {
+            Present(revision, minutes);
+        });
+    }
+    return true;
+}
+} // namespace deskbot_focus
+#endif

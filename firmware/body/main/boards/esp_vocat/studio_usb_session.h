@@ -5,6 +5,7 @@
 #endif
 #include "studio_request_framer.h"
 #include "studio_device_link.h"
+#include "studio_focus.h"
 #include "body_network_config.h"
 #include "body_network_credentials.h"
 #include <cstddef>
@@ -165,6 +166,7 @@ private:
 class Session {
 public:
     void SetNetworkProvider(deskbot_body_network::Provider provider) { network_ = provider; }
+    void SetFocusProvider(deskbot_focus::Provider provider) { focus_ = provider; }
     void SetCredentialsProvider(deskbot_body_credentials::Provider provider) { credentials_ = provider; }
 #if CONFIG_DESKBOT_ROLE_ACTIVATION_ENABLE
     void SetRoleHooks(deskbot_role_activation::Hooks hooks) { roles_ = hooks; }
@@ -252,6 +254,7 @@ public:
             }
         } else if (!std::strcmp(request.operation, "ping") || !std::strcmp(request.operation, "close")
                    || deskbot_body_network::Operation(request.operation)
+                   || deskbot_focus::Operation(request.operation)
                    || deskbot_body_credentials::Operation(request.operation)
 #ifdef DESKBOT_SENSOR_LAB_ENABLE
                    || !std::strcmp(request.operation, deskbot_sensor_lab::kStartOperation)
@@ -312,6 +315,17 @@ public:
                 state = "ready"; reason = "sensor_stopping";
             }
 #endif
+            else if (deskbot_focus::Operation(request.operation)) {
+                deskbot_focus::Command cmd;
+                deskbot_focus::Reply row;
+                if (!deskbot_focus::Parse(request.operation, cmd)) reason = "invalid_focus";
+                else if (capacity < 640 || !focus_ || !focus_(cmd, row)) reason = "focus_unavailable";
+                else {
+                    last_activity_ = now;
+                    return deskbot_focus::Format(row, request.request_id, target_, boot_, session_,
+                        ++sequence_, output, capacity);
+                }
+            }
             else if (deskbot_body_network::Operation(request.operation)) {
                 deskbot_body_network::Reply row;
                 if (!network_ || !network_(request.operation, row)) reason = "network_settings_unavailable";
@@ -405,6 +419,7 @@ public:
     }
 private:
     deskbot_body_network::Provider network_ = nullptr;
+    deskbot_focus::Provider focus_ = nullptr;
     deskbot_body_credentials::Provider credentials_ = nullptr;
 #if CONFIG_DESKBOT_ROLE_ACTIVATION_ENABLE
     deskbot_role_activation::Hooks roles_{};
@@ -430,6 +445,7 @@ private:
 class Endpoint {
 public:
     void SetNetworkProvider(deskbot_body_network::Provider provider) { session_.SetNetworkProvider(provider); }
+    void SetFocusProvider(deskbot_focus::Provider provider) { session_.SetFocusProvider(provider); }
     void SetCredentialsProvider(deskbot_body_credentials::Provider provider) { session_.SetCredentialsProvider(provider); }
 #if CONFIG_DESKBOT_ROLE_ACTIVATION_ENABLE
     void SetRoleHooks(deskbot_role_activation::Hooks hooks) { session_.SetRoleHooks(hooks); }

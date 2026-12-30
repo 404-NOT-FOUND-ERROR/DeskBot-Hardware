@@ -33,6 +33,12 @@ flowchart LR
 | [当前主线](docs/project-mainline.md) | 当前固件、客户端、表情和实机证据正在推进什么 |
 | [开发规范 ESPDesign.md](ESPDesign.md) | Agent 查询模块、复用状态所有者、构建、安装和验证的统一规则 |
 
+### 和 Ulemii 一起专注
+
+在手机上说「帮我做一个 25 分钟的阅读专注钟」。桌上的 Ulemii 笑了，圆屏亮起一行小字。接电话时，在圆屏上按暂停。等你回来，电脑还停在刚才那一秒。
+
+[试试三端接续](artifacts/esp-design/index.html#ulemii-focus) · [怎样接入](docs/ulemii-focus.md) · [愿景与开发进度](docs/ulemii-roadmap.md)
+
 ### 试一双新眼睛
 
 在 ESPDesign 的实时表情工作台里，从「开心」切到「惊讶」，再切到「聆听」，看同一个播放器怎样处理进入、动作主体、途中换情绪和收尾。调整后的动作会写入同一份声明，电脑预览与固件构建读取同一条资源链路。

@@ -12,26 +12,39 @@ enum class Phase { Ready, Running, Paused, Done };
 class Countdown {
 public:
     Phase phase = Phase::Ready;
+    // Every source (touch, voice, USB) mutates this one clock under the display lock.
+    uint32_t revision = 0;
+    uint32_t round = 0;
+    uint32_t completed = 0;
+    uint32_t duration = 0;
     uint32_t Remaining(uint32_t now) const {
         if (phase != Phase::Running) return remaining_;
         return remaining_ - std::min(remaining_, now - started_);
     }
     void Prepare(int minutes) {
+        ++revision;
         remaining_ = uint32_t(minutes) * 60000;
         phase = Phase::Ready;
     }
     void Start(uint32_t now) {
         if (phase == Phase::Running || !remaining_) return;
+        if (phase != Phase::Paused) {
+            ++round;
+            duration = remaining_;
+        }
+        ++revision;
         started_ = now;
         phase = Phase::Running;
     }
     void Pause(uint32_t now) {
         if (phase != Phase::Running) return;
+        ++revision;
         remaining_ = Remaining(now);
         phase = Phase::Paused;
     }
     bool FinishIfDue(uint32_t now) {
         if (phase != Phase::Running || Remaining(now)) return false;
+        completed = round;
         Clear();
         return true;
     }
@@ -48,6 +61,7 @@ public:
         return false;
     }
     void Clear() {
+        ++revision;
         remaining_ = 0;
         phase = Phase::Done;
     }

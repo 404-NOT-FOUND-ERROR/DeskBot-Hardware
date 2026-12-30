@@ -133,6 +133,14 @@ jobs:
         run: |
           node tests/esp-design-face-browser.cjs
           node tests/esp-design-browser.cjs
+          node tests/esp-design-ulemii.cjs
+      - name: Ulemii clock and Studio USB peer
+        run: |
+          board=firmware/body/main/boards/esp_vocat
+          c++ -std=c++17 -I"$board" tests/ulemii_focus.cc -o "$RUNNER_TEMP/focus"
+          "$RUNNER_TEMP/focus"
+          c++ -std=c++17 -I"$board" tests/ulemii_transport.cc -o "$RUNNER_TEMP/peer"
+          "$RUNNER_TEMP/peer" </dev/null
       - name: Expression workbench syntax
         run: node --check scripts/expression-pipeline.js
       - name: CSI replay browser
