@@ -39,6 +39,12 @@ In the ESPDesign expression workbench, switch from Happy to Surprised and then L
 
 [![ESPDesign live expression workbench](docs/images/espdesign-motion.png)](artifacts/esp-design/index.html#motion-workbench)
 
+**Two character studies** · [Explore the project](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace) · [Download the offline demo](https://raw.githubusercontent.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/main/artifacts/round-face-v2/characters.html)
+
+When Crimson Night gets angry, he shows the tips of his fangs. Dust Trail gives himself away with a twitch of one whisker. Turn on **Simulate speech** to see how each reacts to the same rhythm. The [firmware skill](.agents/skills/deskbot-firmware-face/SKILL.md) covers motion formats, speech, partial redraws and device checks.
+
+[![Crimson Night and Dust Trail reacting side by side](https://raw.githubusercontent.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/main/artifacts/round-face-v2/duet-en.gif)](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace)
+
 ### Follow the path from asset to device
 
 ![DeskBot expression authoring, character editing, device connection and release path](docs/images/expression-pipeline.svg)

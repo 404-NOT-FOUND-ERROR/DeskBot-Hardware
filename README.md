@@ -39,6 +39,12 @@ flowchart LR
 
 [![ESPDesign 实时表情工作台](docs/images/espdesign-motion.png)](artifacts/esp-design/index.html#motion-workbench)
 
+**双角色实验** · [打开项目](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/blob/main/README.zh-CN.md) · [下载离线预览](https://raw.githubusercontent.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/main/artifacts/round-face-v2/characters.html)
+
+同样是生气，绯夜露出一点獠牙，流金沙丘只让一侧胡梢抽动。打开「模拟说话」，能看到同一句话如何带动不同部位。把角色接入本体时，按[固件表情技能](.agents/skills/deskbot-firmware-face/SKILL.md)核对动作表版本、口型、局部刷新和语音。
+
+[![绯夜与流金沙丘的双角色动态对照](https://raw.githubusercontent.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/main/artifacts/round-face-v2/duet.gif)](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/blob/main/README.zh-CN.md)
+
 ### 看见从素材到设备的链路
 
 ![DeskBot 表情制作、角色编辑、设备连接与发布链路](docs/images/expression-pipeline.svg)

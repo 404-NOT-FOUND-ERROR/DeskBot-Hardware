@@ -7,9 +7,10 @@ description: 将实时姿态或分层表情接入 DeskBot 当前固件，诊断�
 
 从当前 Git 工作树、`docs/baseline-status.md` 和构建记录选择底稿。需要操作设备时，再核对现场 HELLO、安装回执及授权。
 
+- 跨版本移植先读[角色能力核对](references/procedural-realtime.md#角色能力核对)，确认目标树支持的动作格式、语音和绘制路径。
 - 实时姿态查[生成与接入](references/procedural-realtime.md)。JSON 与生成器共同定义表演和别名，按本次编译清单核对语义和生命周期。
 - DFM1 素材查[分层交接](references/device-handoff.md)。保留母版、圆屏派生、资源图和 App 的对应关系。
-- 性能和显示问题查[渲染诊断](references/rendering-performance.md)。按帧关联生产路径，先确定等待或失败所在阶段。
+- 新造型、口型联动和道具接入时按[局部刷新](references/rendering-performance.md#新角色的局部刷新)核对独立轮廓和两帧边界。实机卡顿按[性能复验](references/rendering-performance.md#性能复验)拆分绘制、接管、送屏和音频。
 
 沿已登记的触发、循环、收尾、途中换情绪和取消行为完成适用验证。预览读取实际候选。跨显示与会话修改包含语音并发和菜单返回。
 
