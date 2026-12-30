@@ -112,9 +112,6 @@ jobs:
           python scripts/archived_products.py --check
           python scripts/run-offline-checks.py
           python scripts/check-workbenches.py
-      - name: Verify historical reports stayed byte-identical
-        if: ${{ !cancelled() && steps.host-dependencies.outcome == 'success' }}
-        run: git diff --exit-code --stat HEAD -- artifacts/
       - name: Current expressions, credentials and alarms
         run: >-
           python -m unittest tests.test_archived_products tests.test_layered_face
@@ -167,6 +164,9 @@ jobs:
         run: node tests/studio-role-overview-browser.cjs
       - name: Patch whitespace
         run: git diff HEAD^ HEAD --check
+      - name: Verify historical reports stayed byte-identical
+        if: ${{ !cancelled() && steps.host-dependencies.outcome == 'success' }}
+        run: git diff --exit-code --stat HEAD -- artifacts/
       - name: Verify archived local evidence
         if: ${{ !cancelled() && steps.host-python.outcome == 'success' }}
         run: python scripts/publish-local-evidence.py --check

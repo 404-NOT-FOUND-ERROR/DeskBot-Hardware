@@ -435,6 +435,13 @@ class ESPDesignTests(unittest.TestCase):
         pins = (ROOT / dependency["source"]).read_text(encoding="utf-8").splitlines()
         self.assertIn("esptool==" + dependency["pin"], pins)
         self.assertIn(dependency["pin"], dependency["action"])
+        verification = example["verification"]
+        self.assertEqual(verification["diagnostic"]["category"], "verification")
+        self.assertTrue((ROOT / verification["source"]).is_file())
+        reference = json.loads((ROOT / verification["reference"]).read_bytes())
+        boot = reference["artifacts"]["bootloader/bootloader.bin"]
+        self.assertIn(boot["sha256"], "\n".join(verification["log"]))
+        self.assertIn(format(boot["bytes"], ","), verification["action"])
 
     def test_build_recipe_preview_reads_the_shared_catalog(self):
         html, data = self.read_guide()

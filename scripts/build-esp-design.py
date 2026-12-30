@@ -14,7 +14,7 @@ import sys
 from urllib.parse import quote
 
 from build_log import ROOT, diagnose
-from build_recipes import load_recipes
+from build_recipes import BOOT_COMPONENT, BOOT_IMAGE, DAILY_REFERENCE, PROTECTED, load_recipes
 
 sys.path.insert(0, str(ROOT))
 from scripts.display_menu_contract import build_contract
@@ -142,6 +142,16 @@ def build_example() -> dict:
         "  | Requirement 'esptool~=4.14' was not met. Installed version: 4.12.0",
         "Preflight error: idf.py --version",
     ]
+    # The first clean Windows build reached verification in run 52685295063.
+    # Show its failing output alongside the retained reference, not a live run.
+    baseline = json.loads(DAILY_REFERENCE.read_bytes())["artifacts"][BOOT_IMAGE]
+    verification = [
+        "ESP-IDF v5.5.5",
+        "Build complete",
+        f"Reference: {BOOT_IMAGE} · {baseline['bytes']} B",
+        f"Reference SHA-256: {baseline['sha256']}",
+        "Verification error: protected build outputs differ from the accepted baseline: " + BOOT_IMAGE,
+    ]
     return {
         "log": log, "diagnostic": diagnose(log), "keyword": "audio_analysis",
         "action": "从报错行找到 sample_time，检查它在哪个作用域声明，再重跑编译。",
@@ -149,6 +159,12 @@ def build_example() -> dict:
             "log": preflight, "diagnostic": diagnose(preflight), "keyword": "esptool",
             "pin": pins[0], "source": requirements,
             "action": f"这次预检发现 esptool 版本冲突。新构建环境按清单安装 {pins[0]}，再运行 doctor 核对 ESP-IDF 依赖。",
+        },
+        "verification": {
+            "log": verification, "diagnostic": diagnose(verification), "keyword": "bootloader",
+            "source": "firmware/releases/esp_vocat_n32r16/" + BOOT_COMPONENT,
+            "reference": DAILY_REFERENCE.relative_to(ROOT).as_posix(),
+            "action": f"编译结束了，{len(PROTECTED)} 项保护产物里只有启动程序的摘要变了。对照版本字段，再用原版标签重编，逐字节核对 {baseline['bytes']:,} B。",
         },
     }
 

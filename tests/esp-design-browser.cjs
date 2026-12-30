@@ -511,6 +511,13 @@ async function main() {
     assert.match(await page.locator("#build-action a").getAttribute("href"), /requirements-firmware-build\.txt$/);
     await page.locator("#build-query").fill("ESPTOOL");
     assert.match(await page.locator("#build-matches").innerText(), /esptool~=4\.14/);
+    await page.locator('[data-log-case="verification"]').click();
+    assert.match(await page.locator("#build-excerpt .hit").innerText(), /bootloader\/bootloader\.bin/);
+    assert.match(await page.locator("#build-action a").first().getAttribute("href"), /deskbot_release\/CMakeLists\.txt$/);
+    assert.match(await page.locator("#build-action a").last().getAttribute("href"), /firmware-build-report\.json$/);
+    assert.equal(await page.locator("#build-query").inputValue(), "");
+    await page.locator("#build-query").fill("sha-256");
+    assert.match(await page.locator("#build-matches").innerText(), /1b21ce72/);
     await page.locator('[data-log-case="compiler"]').click();
     assert.match(await page.locator("#build-excerpt .hit").innerText(), /sample_time/);
     assert.equal(await page.locator("#build-action a").count(), 0);

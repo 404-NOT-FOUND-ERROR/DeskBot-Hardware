@@ -111,6 +111,8 @@ python scripts/idf-build.py verify --run <构建编号>
 
 GitHub 的 Windows 作业在独立目录用 `offline-ci` 回环配对。按任务编号查看阶段、首个可定位错误与日志路径，再从归档核对 App、ELF 和分区表。Linux 测试在临时目录重放历史报告，核对报告内容和原件字节。表情转场按资源摘要、动作和时间点对照逐像素参考与优化输出。
 
+遇到 `verification`，先读 `protected_equal` 和 `protected_sha256`，按文件对照[六项保护产物](artifacts/display-clock-e3f9d3/firmware-build-report.json)。N32R16 [启动程序描述](firmware/releases/esp_vocat_n32r16/bootloader_components/deskbot_release/CMakeLists.txt)沿用已验收的版本标签，报告用 `bootloader_idf_label` 记录镜像字段，用 `toolchain.idf.version` 和 `idf_revision` 记录实际编译环境。App 保留实际 SDK 版本。
+
 ```mermaid
 flowchart LR
     A[干净检出] --> B[固定构建依赖]

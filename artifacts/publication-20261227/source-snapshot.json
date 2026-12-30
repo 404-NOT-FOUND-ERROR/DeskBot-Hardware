@@ -30,7 +30,7 @@
     },
     {
       "path": ".github/workflows/host-checks.yml",
-      "sha256": "e05e8faafbffcc823e6942fa6774a811fc7533af370c99c6a6ee24ee766f9ebe"
+      "sha256": "2f704b5745567bce7be90924f24e8a44ac7a09336989bf85213f7ad291fd4900"
     },
     {
       "path": ".gitignore",
@@ -54,7 +54,7 @@
     },
     {
       "path": "ESPDesign.md",
-      "sha256": "18ac8010498dee206085dcc1ce294214948e0e422c47601ba943b472b3b70219"
+      "sha256": "178d969f78457570b90107b995fbe5a60c08952e399631fa39e761ae225c241f"
     },
     {
       "path": "LICENSE",
@@ -2910,7 +2910,7 @@
     },
     {
       "path": "artifacts/esp-design/index.html",
-      "sha256": "e5c62b8ee9818316a505c1e483485bd0f6b7773c8aea7bdf94c03a313e730abf"
+      "sha256": "011994ab94c70b91028ce496142c5742f59f9fdf37043c2e528943c38c169374"
     },
     {
       "path": "artifacts/expression-addressing-e1-38-20261030/README.txt",
@@ -4354,7 +4354,7 @@
     },
     {
       "path": "artifacts/publication-20261129/regeneration.json",
-      "sha256": "02b28eba6c585258f7e06950355195939bae03af5dfe4026fa51cad0f4cdb967"
+      "sha256": "0570ab69616d66c89263192d7fbacd791dc8171cb5a28a4be024d46af7126672"
     },
     {
       "path": "artifacts/publication-20261129/review.md",
@@ -6222,7 +6222,7 @@
     },
     {
       "path": "docs/agent-development.md",
-      "sha256": "f5c45d93c18edcbde3823242152a3510671069b264165c707caa877ce6192a48"
+      "sha256": "0ecdcaa5f88454c4508df6c105a1dbf92276f7c0c60fe28e778be296a2d1c3c0"
     },
     {
       "path": "docs/agent-environment-review.md",
@@ -6230,7 +6230,7 @@
     },
     {
       "path": "docs/agent-standardization-roadmap.md",
-      "sha256": "00666121d6a62e10f9289a7d30e9b86978d68bb81c5374114978aa82d4959f24"
+      "sha256": "7423226db98ba40c60ad806bd360ae8ee716bbd2ebb440301c396feede2c5aba"
     },
     {
       "path": "docs/airboat-role-migration.md",
@@ -11865,6 +11865,10 @@
       "sha256": "7836be493da120c1e6c18695eedf991c7f2d72a1fe29cce10b584bebe88ae1cd"
     },
     {
+      "path": "firmware/releases/esp_vocat_n32r16/bootloader_components/deskbot_release/CMakeLists.txt",
+      "sha256": "2e1b999ec2a5fb5478c0af4421a2ae1d630d7cae31555b68e6644e62ae2217c2"
+    },
+    {
       "path": "firmware/releases/esp_vocat_n32r16/partitions.csv",
       "sha256": "ae03fb3c0aef2201b3abd75e81e5a7f1d77a0795c8ee03ac35e7add52555b7e1"
     },
@@ -13290,7 +13294,7 @@
     },
     {
       "path": "scripts/build-esp-design.py",
-      "sha256": "d0569a0e5bfdf39b68f4b1c874c598afc3d8d689f04a339ddde84a1696e54d1e"
+      "sha256": "c38daa67c41d016fe1161631e9eae7ebf4ed4bde43437252d4edbf004f54fcdd"
     },
     {
       "path": "scripts/build-expression-binding-decision-e1-14.py",
@@ -13522,7 +13526,7 @@
     },
     {
       "path": "scripts/build_recipes.py",
-      "sha256": "98a54d3fe49fb6e2b12deb68c1f26cb887b28622bff1a9dd2fa4162efdadef90"
+      "sha256": "6aa09c24b770d3ebf000c99088d409ad4527cf4fd74fa99a41ccedb40a9ff5a0"
     },
     {
       "path": "scripts/capture-advisor-evidence-20261028.cjs",
@@ -14006,7 +14010,7 @@
     },
     {
       "path": "scripts/esp-design.html",
-      "sha256": "87a5526f8fd57842aef73f3abae0ee24101b046d73aedd48731b8083ed57f641"
+      "sha256": "514785c95ba09253357426aac506a8a0bdecfcd757b5428ab253141b5de3868e"
     },
     {
       "path": "scripts/evaluate-shell-repeatability.py",
@@ -14194,7 +14198,7 @@
     },
     {
       "path": "scripts/idf-build.py",
-      "sha256": "65e54968f9aa75a9af62005d42a91d103a9e493ff470454fac7d5a052e84d0c0"
+      "sha256": "7e64b1ab7c6693ef80a3abe72ca54b6184b272bcbad449842877d9aa9c1d5e78"
     },
     {
       "path": "scripts/inspect-body-facts-replay.py",
@@ -15170,7 +15174,7 @@
     },
     {
       "path": "tests/esp-design-browser.cjs",
-      "sha256": "79af3bc42ee2199f1fa1f307ae4c7ef6ab88c1384429d54d6c3321e9ad76096d"
+      "sha256": "767b9c1e2e92fbf0c9355bb2e50df0da2b40b6b23e223bbb05873379b88d931f"
     },
     {
       "path": "tests/esp-design-face-browser.cjs",
@@ -15790,7 +15794,7 @@
     },
     {
       "path": "tests/test_build_recipes.py",
-      "sha256": "599f53aa7931d05da269ba90878fb1aa08452f36f8690878b0af1e8832e10e17"
+      "sha256": "df2860d7401c646ca3483e3fe81a8c2663b55830b2c5d78f7f2a8a5d20a8fbd3"
     },
     {
       "path": "tests/test_capacity_query.py",
@@ -16022,7 +16026,7 @@
     },
     {
       "path": "tests/test_esp_design.py",
-      "sha256": "a6724baa0f9f602d15e1d72462315db31223d690ebf7e6fa48adbf1c39c25a87"
+      "sha256": "91bc7b6fd53e910d0abeb09607935ee239e301de0046c6ddd940fe0488e932a9"
     },
     {
       "path": "tests/test_expression_control.py",
@@ -16110,7 +16114,7 @@
     },
     {
       "path": "tests/test_listen_overlay.py",
-      "sha256": "cc5a9768b70473e84ae6a08508ae5a6fe03cb7c7e75dd9589798ceb40e97bf6e"
+      "sha256": "8d1e1bd0dc39c607d699691193acf39b8537d234083f7554d4875e2c4d1b04ef"
     },
     {
       "path": "tests/test_magnetic_recognition.py",
@@ -16788,7 +16792,7 @@
     },
     {
       "path": "artifacts/publication-20261129/regeneration.json",
-      "sha256": "02b28eba6c585258f7e06950355195939bae03af5dfe4026fa51cad0f4cdb967"
+      "sha256": "0570ab69616d66c89263192d7fbacd791dc8171cb5a28a4be024d46af7126672"
     },
     {
       "path": "artifacts/publication-20261129/review.md",

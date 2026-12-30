@@ -11,6 +11,13 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "contracts/build-recipes.v1.json"
+DAILY_REFERENCE = ROOT / "artifacts/display-clock-e3f9d3/firmware-build-report.json"
+BOOT_COMPONENT = "bootloader_components/deskbot_release/CMakeLists.txt"
+BOOT_IMAGE = "bootloader/bootloader.bin"
+TABLE = "partition_table/partition-table.bin"
+BOOT_CONFIG = "bootloader/config/sdkconfig.json"
+PROTECTED = (BOOT_IMAGE, TABLE, "srmodels/srmodels.bin", "ota_data_initial.bin",
+             "flasher_args.json", BOOT_CONFIG)
 FEATURES = {"procedural_face", "frame_deadline", "display_lab", "memo_first_open"}
 BUILD_INPUTS = (
     "contracts/build-recipes.v1.json", "scripts/build_recipes.py", "scripts/idf-build.py",
@@ -150,6 +157,15 @@ def verify_build_report(path, *, recipe=None, task_run_id=None):
         verified[name] = candidate
     if report["profile"] == "body-n32r16":
         target = report["release_target"]
+        # Older reports predate the descriptor pin and contain only the flags.
+        component = f"firmware/releases/esp_vocat_n32r16/{BOOT_COMPONENT}"
+        if "protected_sha256" in report or component in report.get("release_inputs", {}):
+            reference = json.loads(DAILY_REFERENCE.read_bytes())["artifacts"]
+            expected = {name: reference[name]["sha256"] for name in PROTECTED}
+            if (report.get("protected_sha256") != expected
+                    or report.get("protected_equal") != dict.fromkeys(PROTECTED, True)
+                    or report.get("bootloader_idf_label") != "v5.5.5-dirty"):
+                raise ValueError("protected N32R16 artifacts differ from the release reference")
         replacements = report.get("compiled_replacements", {})
         expected_replacements = {"esp_udp.cc", "lv_mem_core_clib.c", "lvgl_bridge_v9.c"}
         if "lcd_color_dma" in report:
@@ -158,7 +174,7 @@ def verify_build_report(path, *, recipe=None, task_run_id=None):
             if report["lcd_color_dma"] != {"reserved_at_startup": reserved,
                                            "bytes_per_slot": 2048 if reserved else None, "queue_depth": 2}:
                 raise ValueError("LCD DMA policy differs from the selected build mode")
-        table = artifacts.get("partition_table/partition-table.bin", {})
+        table = artifacts.get(TABLE, {})
         app = artifacts.get("xiaozhi.bin", {})
         elf = artifacts.get("xiaozhi.elf", {})
         if (report["app_headroom_bytes"] < target["minimum_app_headroom_bytes"]

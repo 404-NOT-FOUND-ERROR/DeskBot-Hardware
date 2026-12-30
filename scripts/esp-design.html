@@ -1108,6 +1108,7 @@
             <div class="actions build-cases" role="group" aria-label="选择排查示例">
               <button class="button" type="button" data-log-case="compiler" aria-pressed="true">编译出错</button>
               <button class="button" type="button" data-log-case="dependency" aria-pressed="false">预检遇到版本冲突</button>
+              <button class="button" type="button" data-log-case="verification" aria-pressed="false">启动程序有差异</button>
             </div>
             <div class="build-head">
               <b>首个可定位错误</b>
@@ -2077,8 +2078,8 @@
       const result = byId('build-matches');
       let log;
       function showLog(kind) {
-        const dependency = kind === 'dependency';
-        const sample = dependency ? guide.build.dependency : guide.build;
+        const sample = kind === 'compiler' ? guide.build : guide.build[kind];
+        const captions = {compiler: '模拟日志', dependency: '预检回放', verification: '产物核对回放'};
         const {diagnostic} = sample;
         log = sample.log;
         selectButtons('log-case', kind);
@@ -2086,9 +2087,10 @@
         input.placeholder = '例如 ' + sample.keyword;
         result.hidden = true;
         result.textContent = '';
-        byId('build-count').textContent = (dependency ? '预检回放' : '模拟日志') + ' · 第 ' + diagnostic.line + ' 行';
+        byId('build-count').textContent = captions[kind] + ' · 第 ' + diagnostic.line + ' 行';
         byId('build-action').textContent = sample.action;
-        if (sample.source) byId('build-action').append(' ', sourceLink('查看版本清单', sample.source));
+        if (sample.source) byId('build-action').append(' ', sourceLink(sample.reference ? '查看启动程序配置' : '查看版本清单', sample.source));
+        if (sample.reference) byId('build-action').append(' · ', sourceLink('对照原始报告', sample.reference));
         byId('build-excerpt').replaceChildren(...diagnostic.lines.map((line, index) => {
           const entry = document.createElement('span');
           const number = diagnostic.start + index;

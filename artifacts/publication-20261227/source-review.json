@@ -1547,7 +1547,7 @@
         {
           "path": ".github/workflows/host-checks.yml",
           "before_sha256": "28df51108ccd43f59ca05a23e05f41fa55461d70064a7e77a9de2b15e4297890",
-          "after_sha256": "e05e8faafbffcc823e6942fa6774a811fc7533af370c99c6a6ee24ee766f9ebe",
+          "after_sha256": "2f704b5745567bce7be90924f24e8a44ac7a09336989bf85213f7ad291fd4900",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -1811,7 +1811,7 @@
         {
           "path": ".github/workflows/host-checks.yml",
           "before_sha256": "28df51108ccd43f59ca05a23e05f41fa55461d70064a7e77a9de2b15e4297890",
-          "after_sha256": "e05e8faafbffcc823e6942fa6774a811fc7533af370c99c6a6ee24ee766f9ebe",
+          "after_sha256": "2f704b5745567bce7be90924f24e8a44ac7a09336989bf85213f7ad291fd4900",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -2117,7 +2117,7 @@
         {
           "path": ".github/workflows/host-checks.yml",
           "before_sha256": "c44827a80f820af0ac37f1d83c6f0b467737e83681557012f12156a711943c43",
-          "after_sha256": "e05e8faafbffcc823e6942fa6774a811fc7533af370c99c6a6ee24ee766f9ebe",
+          "after_sha256": "2f704b5745567bce7be90924f24e8a44ac7a09336989bf85213f7ad291fd4900",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -2447,7 +2447,7 @@
         {
           "path": ".github/workflows/host-checks.yml",
           "before_sha256": "0d9a0139b0ba0bfdee71e221d19703c3cf90bc096f1df48dbf63f60f68c86a7f",
-          "after_sha256": "e05e8faafbffcc823e6942fa6774a811fc7533af370c99c6a6ee24ee766f9ebe",
+          "after_sha256": "2f704b5745567bce7be90924f24e8a44ac7a09336989bf85213f7ad291fd4900",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -3299,7 +3299,7 @@
         {
           "path": ".github/workflows/host-checks.yml",
           "before_sha256": "84ac92d679dea0f07f41fe3b7ca866369d8c2ebf85e0c33805f5f2babe928d41",
-          "after_sha256": "e05e8faafbffcc823e6942fa6774a811fc7533af370c99c6a6ee24ee766f9ebe",
+          "after_sha256": "2f704b5745567bce7be90924f24e8a44ac7a09336989bf85213f7ad291fd4900",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -4047,6 +4047,12 @@
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
+          "path": "tests/test_listen_overlay.py",
+          "before_sha256": "cc5a9768b70473e84ae6a08508ae5a6fe03cb7c7e75dd9589798ceb40e97bf6e",
+          "after_sha256": "8d1e1bd0dc39c607d699691193acf39b8537d234083f7554d4875e2c4d1b04ef",
+          "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
+        },
+        {
           "path": "tests/test_printf_portability_guard.py",
           "before_sha256": "afb93effa8de9068ede682b0902ac487a345699573ae57e4083a1b0356381934",
           "after_sha256": "78e375a9a12a6eb1bd7d00376842f672d1b7ef8ff5a7376816d460ec80fc8d49",
@@ -4121,7 +4127,7 @@
         {
           "path": ".github/workflows/host-checks.yml",
           "before_sha256": "ad50f2dc52cabf605a219a4d88379b7dbc13b15b38caf088a9b3684aa3762062",
-          "after_sha256": "e05e8faafbffcc823e6942fa6774a811fc7533af370c99c6a6ee24ee766f9ebe",
+          "after_sha256": "2f704b5745567bce7be90924f24e8a44ac7a09336989bf85213f7ad291fd4900",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -4175,7 +4181,7 @@
         {
           "path": "artifacts/publication-20261129/regeneration.json",
           "before_sha256": "11cbb88597d0b229c8430ed8b90b0e351088c55776afb9798b78ccc3b2c8abbb",
-          "after_sha256": "02b28eba6c585258f7e06950355195939bae03af5dfe4026fa51cad0f4cdb967",
+          "after_sha256": "0570ab69616d66c89263192d7fbacd791dc8171cb5a28a4be024d46af7126672",
           "reason": "当前可视化与资源记录随已完成能力演进；此处只登记来源变化，不改写历史验收内容。"
         },
         {
@@ -4848,6 +4854,12 @@
           "path": "tests/test_layered_runtime.py",
           "before_sha256": "97b2e579147e80950972cb4d16b9e0728e9addb31aad83239fc2cb0ef10d0db3",
           "after_sha256": "b00d8a298e9c5810f7e6cc0167e150c99a5b66ded10272beb0e8efd8bb52fac4",
+          "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
+        },
+        {
+          "path": "tests/test_listen_overlay.py",
+          "before_sha256": "cc5a9768b70473e84ae6a08508ae5a6fe03cb7c7e75dd9589798ceb40e97bf6e",
+          "after_sha256": "8d1e1bd0dc39c607d699691193acf39b8537d234083f7554d4875e2c4d1b04ef",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {

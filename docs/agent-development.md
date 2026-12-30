@@ -251,7 +251,8 @@ python scripts/dev-module.py daily-interaction trace `
 | 现象 | 先查什么 | 如何复测 |
 | --- | --- | --- |
 | `doctor` 报 `dependency` | 从日志找到实际 Python 和 ESP-IDF 约束。那次新环境要求 `esptool~=4.14`，安装项目依赖时又降到了 4.12.0。 | 独立构建环境按[固件清单](../tests/requirements-firmware-build.txt)安装，运行 `python scripts/idf-build.py doctor --recipe offline-ci`。原有 4.12.0 环境按本机 IDF 约束预检，历史串口工具保留原版本。 |
-| Linux 重放后报告摘要变化 | E1.20 原件保留 CRLF。新生成的报告放在临时目录，核对 JSON 内容，再核对原件字节。 | 运行 `python tests/test-expression-e1-20-mapping.py`。干净检出再用 `git diff --exit-code --stat HEAD -- artifacts/` 核对归档。 |
+| Linux 重放后报告摘要变化 | E1.20 和聆听条的原件保留 CRLF。E1.20 在临时目录重建，聆听条直接用 50 帧绘制结果核对存档。 | 运行 `python tests/test-expression-e1-20-mapping.py` 和 `python -m unittest tests.test_listen_overlay`。所有回放结束后，在干净检出用 `git diff --exit-code --stat HEAD -- artifacts/` 核对归档。 |
+| 构建结束后只有启动程序不匹配 | [首次干净编译](https://github.com/404-NOT-FOUND-ERROR/DeskBot-Hardware/actions/runs/52685295063)用了 `v5.5.5`，参考镜像的 SDK 标签是 `v5.5.5-dirty`。本机控制变量重编时，偏移 46–51 的六个标签字节、末尾校验字节和 32 字节摘要随之变化。 | [N32R16 启动组件](../firmware/releases/esp_vocat_n32r16/bootloader_components/deskbot_release/CMakeLists.txt)只为启动程序描述保留原标签。核对 `bootloader_idf_label`、实际 `idf_revision` 和 `protected_sha256`。参考镜像 15,504 B，完整摘要见[原始报告](../artifacts/display-clock-e3f9d3/firmware-build-report.json)。 |
 | 分层表情只有部分转场不同 | 固定 DFM、动作序列和时刻。沿用旧背景插值后，27 处差异中有 26 处恢复一致。再移除眼部速度延续，取消后 120 ms 的最后一处也恢复一致。 | 运行 `python -m unittest tests.test_layered_face`。保留 [v1](../tests/fixtures/layered-face-pixels-v1.json) 的 87 个采样点，用 [v2](../tests/fixtures/layered-face-pixels-v2.json) 核对现有 RGB 转场。r8 直接对照逐像素参考。 |
 
 更新开发工具后，若历史工作台报告引用了改动的文件，先核对 `python scripts/archived_products.py --check`。确认差异只涉及来源后，在保有原始输入的工作区复现生成记录，逐项检查原件摘要。最后运行 `python scripts/build-publication-20261227.py --check` 和 `python scripts/check-publication.py` 验证当前源码与归档。

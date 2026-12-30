@@ -48,8 +48,13 @@ class ListenOverlayTests(unittest.TestCase):
         self.assertEqual(build.returncode,0,build.stdout+build.stderr)
         run=subprocess.run([str(exe),str(fixture)],capture_output=True,text=True,timeout=120)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
-        result=json.loads(run.stdout);self.assertEqual(result['frames'],50);self.assertGreater(result['pixel_checks'],1000000)
-        (ROOT/'artifacts/layered-face-20261124-r8/listen-gfx-tests.json').write_text(json.dumps(result,indent=2)+'\n')
+        result = json.loads(run.stdout)
+        self.assertEqual(result['frames'], 50)
+        self.assertGreater(result['pixel_checks'], 1000000)
+        self.assertIs(result['swap'], True)
+        self.assertIs(result['odd_clip'], True)
+        reference = ROOT / 'artifacts/layered-face-20261124-r8/listen-gfx-tests.json'
+        self.assertEqual(result, json.loads(reference.read_bytes()))
 
     def test_rgb565_blend_is_bounded_and_monotone(self):
         spec = importlib.util.spec_from_file_location('face_compiler', ROOT / 'scripts/test-expression-e1-26-cpp.py')

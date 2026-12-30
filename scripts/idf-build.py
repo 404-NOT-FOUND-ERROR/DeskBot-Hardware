@@ -21,7 +21,10 @@ import tempfile
 from build_log import ROOT, WORK, clean_log, diagnose, excerpt, new_run, print_excerpt, write_json
 
 sys.path.insert(0, str(ROOT))
-from scripts.build_recipes import CATALOG, firmware_python, load_recipes, resolve_recipe, verify_build_report
+from scripts.build_recipes import (
+    BOOT_COMPONENT, BOOT_CONFIG, BOOT_IMAGE, CATALOG, DAILY_REFERENCE, PROTECTED, TABLE,
+    firmware_python, load_recipes, resolve_recipe, verify_build_report,
+)
 
 
 SOURCE = ROOT / "firmware/body"
@@ -30,9 +33,7 @@ PROFILE = "body-n32r16"
 PUBLIC_PROFILE = "body-public-o2f2"
 DAILY_CACHE = WORK / PROFILE
 DAILY_RELEASE = ROOT / "firmware/releases/esp_vocat_n32r16"
-DAILY_REFERENCE = ROOT / "artifacts/display-clock-e3f9d3/firmware-build-report.json"
 DAILY_PARTITIONS = "partitions/deskbot-upper-assets-8m.csv"
-TABLE = "partition_table/partition-table.bin"
 R8 = ROOT / "artifacts/layered-face-20261124-r8"
 FACE_MOTION = ROOT / "assets/procedural-face/motion.json"
 FACE_GENERATOR = ROOT / "scripts/build-procedural-face.py"
@@ -43,9 +44,6 @@ DEFAULTS = "sdkconfig.defaults.o2f2"
 PARTITIONS = "partitions/v2/16m.csv"
 LOCK = "dependencies.lock"
 CONFIG_JSON = "config/sdkconfig.json"
-BOOT_CONFIG = "bootloader/config/sdkconfig.json"
-PROTECTED = ("bootloader/bootloader.bin", TABLE, "srmodels/srmodels.bin", "ota_data_initial.bin",
-             "flasher_args.json", BOOT_CONFIG)
 EFC_HAPPY_INPUTS = ("deskbot_happy.efc", "esp_efc_codec.h", "esp_efc_codec.c",
                    "efc_codec.h", "efc_simd.h", "libesp_efc_codec.a", "LICENSE")
 DAILY_PATCH_INPUTS = ("scripts/prepare-n32r16-display.py", "scripts/e3c3b_display_dma.py",
@@ -146,7 +144,7 @@ def n32r16_preflight() -> dict:
     if target["chip"] != CHIP or protected[TABLE]["sha256"] != target["partition_table_sha256"]:
         raise ValueError("accepted partition table differs from the N32R16 release target")
     pins = [DAILY_RELEASE / name for name in ("target.json", "partitions.csv", "sdkconfig.defaults", "sdkconfig.daily")]
-    pins += [SOURCE / DEFAULTS, SOURCE / LOCK, DAILY_REFERENCE]
+    pins += [SOURCE / DEFAULTS, SOURCE / LOCK, DAILY_REFERENCE, DAILY_RELEASE / BOOT_COMPONENT]
     inputs = {path.relative_to(ROOT).as_posix(): digest(path) for path in pins}
     return {
         "release_target": target,
@@ -204,6 +202,10 @@ def stage_sources(project: Path, log, *, daily: bool = False,
     names = capture(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard",
                      "--", "firmware/body"], log, record=False).split("\0")
     files = {name.removeprefix("firmware/body/") for name in names if name and (ROOT / name).is_file()}
+    if daily:
+        if BOOT_COMPONENT in files:
+            raise ValueError("N32R16 bootloader component collides with a body source")
+        files.add(BOOT_COMPONENT)
     if motion_header is not None:
         files.add(FACE_HEADER)
     inventory = project.parent / "sources.json"
@@ -221,6 +223,8 @@ def stage_sources(project: Path, log, *, daily: bool = False,
     hashes = {}
     for name in sorted(files):
         source, target = SOURCE / name, project / name
+        if daily and name == BOOT_COMPONENT:
+            source = DAILY_RELEASE / name
         raw = motion_header if name == FACE_HEADER and motion_header is not None else source.read_bytes()
         hashes[name] = hashlib.sha256(raw).hexdigest()
         if name == LOCK:
@@ -569,6 +573,22 @@ def verify_daily_configuration(output: Path, report: dict, *, include_boot: bool
     return accepted
 
 
+def verify_protected_outputs(output: Path, accepted: dict, report: dict) -> None:
+    # Retain the observed hashes even when a comparison fails before archival.
+    observed = {name: digest(output / name) for name in PROTECTED}
+    report["protected_sha256"] = observed
+    protected = {name: value == accepted[name]["sha256"] for name, value in observed.items()}
+    report["protected_equal"] = protected
+    # esp_bootloader_desc_t starts after the 24-byte image and 8-byte segment
+    # headers. Its IDF label is separate from the SDK's actual Git revision.
+    with (output / BOOT_IMAGE).open("rb") as stream:
+        stream.seek(40)
+        report["bootloader_idf_label"] = stream.read(32).partition(b"\0")[0].decode("ascii", "replace")
+    different = [name for name, equal in protected.items() if not equal]
+    if different:
+        raise ValueError(f"protected build outputs differ from the accepted baseline: {', '.join(different)}")
+
+
 def verify_daily_artifacts(output: Path, env: dict, report: dict, hashes: dict,
                            run: Path, artifacts: list[Path]) -> None:
     from firmware.body.scripts import display_menu_layout as layout
@@ -577,11 +597,8 @@ def verify_daily_artifacts(output: Path, env: dict, report: dict, hashes: dict,
     from protocol.studio_sensor_lab import effective_overrides
 
     accepted = verify_daily_configuration(output, report, include_boot=True)
-    protected = {name: digest(output / name) == accepted[name]["sha256"] for name in PROTECTED}
-    report["protected_equal"] = protected
-    different = [name for name, equal in protected.items() if not equal]
-    if different:
-        raise ValueError(f"protected build outputs differ from the accepted baseline: {', '.join(different)}")
+    verify_protected_outputs(output, accepted, report)
+    protected = report["protected_equal"]
     flash = json.loads((output / "flasher_args.json").read_bytes())
     app, elf, table = artifacts
     elf_sha = digest(elf)

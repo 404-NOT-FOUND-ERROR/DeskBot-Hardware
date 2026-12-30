@@ -145,6 +145,50 @@ class BuildRecipeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "artifact differs"):
             recipes.verify_build_report(moved / "report.json", recipe=recipe)
 
+    def test_protected_inputs_retain_diagnostics_and_compare_every_byte(self):
+        accepted = {}
+        for name in recipes.PROTECTED:
+            path = self.folder / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(bytes(40) + b"v5.5.5-dirty\0" + bytes(24))
+            accepted[name] = {"sha256": recipes.digest(path)}
+        result = {}
+        build.verify_protected_outputs(self.folder, accepted, result)
+        self.assertEqual(result["bootloader_idf_label"], "v5.5.5-dirty")
+        self.assertEqual(set(result["protected_sha256"]), set(recipes.PROTECTED))
+        boot = self.folder / recipes.BOOT_IMAGE
+        pristine = boot.read_bytes()
+        for offset in (0, 46, len(pristine) - 1):
+            raw = bytearray(pristine)
+            raw[offset] ^= 1
+            boot.write_bytes(raw)
+            with self.assertRaisesRegex(ValueError, recipes.BOOT_IMAGE):
+                build.verify_protected_outputs(self.folder, accepted, result)
+            self.assertFalse(result["protected_equal"][recipes.BOOT_IMAGE])
+            self.assertEqual(result["protected_sha256"][recipes.BOOT_IMAGE], recipes.digest(boot))
+            self.assertEqual(boot.read_bytes(), raw)
+
+    def test_archive_rechecks_the_six_protected_hashes_against_the_reference(self):
+        path, report, _ = self.archive()
+        inputs = build.n32r16_preflight()["release_inputs"]
+        self.assertIn("firmware/releases/esp_vocat_n32r16/" + build.BOOT_COMPONENT, inputs)
+        accepted = json.loads(recipes.DAILY_REFERENCE.read_bytes())["artifacts"]
+        expected = {name: accepted[name]["sha256"] for name in recipes.PROTECTED}
+        report.update(release_inputs=inputs, protected_equal=dict.fromkeys(recipes.PROTECTED, True),
+                      protected_sha256=expected, bootloader_idf_label="v5.5.5-dirty")
+        path.write_text(json.dumps(report), encoding="utf-8")
+        self.assertEqual(recipes.verify_build_report(path)["result"], "passed")
+        for field in ("protected_sha256", "protected_equal", "bootloader_idf_label"):
+            broken = {k: v for k, v in report.items() if k != field}
+            path.write_text(json.dumps(broken), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "protected N32R16"):
+                recipes.verify_build_report(path)
+        for name in recipes.PROTECTED:
+            report["protected_sha256"] = {**expected, name: "0" * 64}
+            path.write_text(json.dumps(report), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "protected N32R16"):
+                recipes.verify_build_report(path)
+
     def test_sample_page_requires_loopback_and_matches_both_receipts(self):
         path, report, _ = self.archive()
         receipt_path = path.parent / "wifi/expression/build/report.json"
