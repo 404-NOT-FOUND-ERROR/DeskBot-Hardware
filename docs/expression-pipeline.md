@@ -1,5 +1,39 @@
 # 表情制作与替换
 
+## 双角色实时表演
+
+实时反应工作台 `89a3a44` 更新了 Crimson Night 与 Dust Trail 两套圆屏角色。DeskBot 将动作表版本升到 v3，每套有 27 段独立编排和 29 个共用语义入口。Dust Trail 有 247 个姿态点，Crimson Night 有 248 个。屏幕为 360 × 360，换情绪的 360 ms 转场仍从当前姿势接续。
+
+角色表演方法与制作工作台同步到 `Face_Expression_Parametric_Workbench` 的 `cc1915a`。设计从性格里的小动作起笔，再按语义安排进入、主体、反应和收场。两位角色使用同一组情绪与语音输入，各自保留节奏、道具和反应方式。
+
+```mermaid
+flowchart LR
+    A[角色动作 JSON] --> B[姿态表生成器]
+    B --> C[同一 C++ 动作播放器]
+    C --> D[角色轮廓绘制]
+    D --> E[PSRAM 中的 RGB565 画面]
+    E --> F[GFX 按轮廓送到 ST77916]
+    G[扬声器输出 PCM] --> H[开度与明亮度采样]
+    H --> I[同一表情帧时钟上的口型]
+    I --> D
+```
+
+「搞怪」可以演成两段不同的经历：绯夜放出蝙蝠，蝙蝠掉头回来吓了他一跳；流金沙丘抛接雪茄耍帅，险些失手，最后被胡子接住。每段动作的意图和节拍记录在 `artifacts/round-face-v2/direction.json`，双语工作台把它和实际 C++ 预览一起播放。
+
+牛仔的左右胡须独立变化，雪茄、眼睛和嘴部按角色姿态分别绘制。吸血鬼保留小蝙蝠和獠牙动作。发声口型取扬声器 PCM 的短时响度与高频明亮度，经轻量原子样本送到表情线程，控制开口、嘴角和局部轮廓刷新。浏览器预览调用同一 C++ 播放与栅格代码。ESPDesign 可切换两种角色、完整语义表演、追视与模拟说话；双语离线工作台提供逐帧表演说明。
+
+角色动作从 `assets/procedural-face/themes/` 输入，由 `scripts/build-procedural-face.py` 生成 C++ 表。`scripts/build-theme-previews.py` 为两个主题各编一个真实绘制器 WebAssembly 模块，并把播放器、动作数据和双语说明写进[离线双角色表演台](../artifacts/round-face-v2/characters.html)。改完一个主题后同步更新 `motion.json` 的默认部署主题和生成头文件，再运行全实时表情专项、双角色像素检查和 ESPDesign 浏览器检查。
+
+镜像回归逐项检查全部语义，并对带扬声器 PCM 的说话姿态同步检查。Cowboy 口型微旋转随左右方向翻转，角色轮廓与口型必须保持同一镜像关系。RGB565 抗锯齿边缘允许每个颜色通道相差不超过一级，每段最多 4 个量化边缘像素，整套角色最多 20 个；超过任一界限即失败。
+
+电脑端主题切换是两个各自编译的真实 C++ 实例。N32R16 目前按构建动作表选择一个常驻角色主题，另一个主题留作资源和预览候选，不会在同一固件中即时变换身份。角色的构建设计、传感与状态接口仍走统一语义及播放器。
+
+每套主题都有一条构建指纹，绑定角色 ID、动作 JSON、生成器、编译动作表、预览 WASM、语音适配、语义映射和固件实际使用的玩家与栅格源码。ESPDesign 和离线角色工作台都读取同一组源码摘要，改动后可追到具体角色与绘制实现。
+
+双角色来源分为实时动作和创作工作流。实时动作工作区在 2026-12-30 核对到 [`89a3a44d9079af3a490e1f988bd01f5e6ceeddff`](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/commit/89a3a44d9079af3a490e1f988bd01f5e6ceeddff)。角色动机、逐语义节拍与说话表演流程同步自 [Face_Expression_Parametric_Workbench `cc1915aa294ad557c45ace067601e1e9e70e34f9`](https://github.com/404-NOT-FOUND-ERROR/Face_Expression_Parametric_Workbench/commit/cc1915aa294ad557c45ace067601e1e9e70e34f9)。该次工作流更新未改变两套主题的动作 JSON。
+
+2026-12-30 的 `offline-ci` 候选 `build-75tu19dr` 完成 N32R16 全量构建和产物核对，发布候选为 `candidate-build-75tu19dr-25b39d74cd`。本次选用 Cowboy，动作源摘要 `d7868dc3…`，栅格绘制摘要 `5b7452ad…`。App 为 3,746,464 B，SHA-256 `bec71f79…`，ELF SHA-256 `9583571e…`，分区余 2,397,536 B。构建记录标出 8 条编译警告，涉及视频组件 ioctl 宏、IFFT IRAM 段和未使用的闹钟符号。实际编译的 UDP 接收、会话看门狗与清理均已核对。该候选尚未安装，圆屏、实声口型和三轮问答没有这版的实机结果。装机和三轮问答按[各自固件版本](baseline-status.md)记录。本机记录位于 `tmp/agent-development/task-runs/task-e5lk_fyl/`。
+
 **2026-12-08 DeskBot EFC 试验。** r8「开心」主体使用乐鑫 EFC 1.1.1，进入和回绿沿用 DFM1。启用时使用 32 KiB 后台任务 PSRAM 栈，S3 连续三轮均完整解码，最小剩余栈 19,872 B。单段试验较日常 App 增加 139,280 B。真实问答中，语音前端缓冲持续满，设备停留在聆听。恢复备忘录语音版后，主人确认问答正常。下次试装同时验收语音识别、播报和回待机。试验记录保存在 AirBoat 项目的 `research/experience/20261208-deskbot-efc-happy/README.md`。
 
 **2026-12-08 DeskBot 实时动作实验。** 已用 r8 配套生成独立圆屏预览，验证触点追视、松手回弹和模拟聆听交接。生产 C++ 适配与 S3 实屏计时列为候选。 [预览与接入研究](../research/experience/20261208-grok-live-face-integration/README.md)

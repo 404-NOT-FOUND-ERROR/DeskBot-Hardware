@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "assets/procedural-face/motion.json"
 OUTPUT = ROOT / "firmware/body/main/boards/esp_vocat/studio_procedural_motion.h"
 FIELDS = ("x", "y", "w", "h", "radius", "tilt", "px", "py", "pw", "ph", "pupilArc")
+FEATURES = ("x", "y", "angle", "width", "height", "curl", "grin", "blush", "tear", "heart",
+            "prop", "propX", "propY", "propAngle", "propBeat", "fang", "whiskerL", "whiskerR")
 
 
 def unique_object(pairs):
@@ -28,11 +30,14 @@ def coordinate(value):
 def validate(data):
     """Check the declarative contract before producing any C++ source."""
     fields = {"schema", "source", "screen", "lifecycle", "semanticOrder", "aliases", "clips"}
-    if (not isinstance(data, dict) or data.get("schema") != "deskbot.procedural_motion/v2"
+    character = isinstance(data, dict) and data.get("character") in ("vampire", "cowboy")
+    if character:
+        fields.add("character")
+    if (not isinstance(data, dict) or data.get("schema") != "deskbot.procedural_motion/v3"
             or set(data) != fields
             or data.get("screen") != {"width": 360, "height": 360}
             or not isinstance(data.get("source"), str) or not data["source"].strip()):
-        raise ValueError("expected a complete procedural_motion/v2 contract for the 360 × 360 screen")
+            raise ValueError("expected a complete procedural_motion/v3 contract for the 360 × 360 screen")
     clips, aliases, lifecycle = data["clips"], data["aliases"], data["lifecycle"]
     order = data["semanticOrder"]
     if (not isinstance(clips, dict) or not isinstance(aliases, dict) or not isinstance(order, list)
@@ -75,12 +80,24 @@ def validate(data):
                     or previous < 0 and item[0] != 0):
                 raise ValueError(f"{name}: timestamps must increase from 0 ms")
             previous, pose = item
-            if (not isinstance(pose, dict) or set(pose) != {"eyes", "color", "accent"}
+            required_pose = {"eyes", "color", "eyeColor", "accent"}
+            if character:
+                required_pose.add("features")
+                f = pose.get("features") if isinstance(pose, dict) else None
+                if (not isinstance(f, dict) or set(f) != set(FEATURES)
+                        or not all(coordinate(v) for v in f.values())
+                        or min(f["width"], f["height"]) <= 0
+                        or not all(0 <= f[k] <= 1 for k in ("grin", "blush", "tear", "heart", "prop", "fang"))
+                        or not all(0 <= f[k] <= 360 for k in ("propX", "propY"))
+                        or not -1 <= f["propBeat"] <= 1):
+                    raise ValueError(f"{name} at {previous} ms: invalid character features")
+            if (not isinstance(pose, dict) or set(pose) != required_pose
                     or not coordinate(pose["accent"]) or not 0 <= pose["accent"] <= 1
-                    or not isinstance(pose["color"], list) or len(pose["color"]) != 3
-                    or not all(coordinate(channel) and 0 <= channel <= 255 for channel in pose["color"])
+                    or any(not isinstance(pose[field], list) or len(pose[field]) != 3
+                           or not all(coordinate(channel) and 0 <= channel <= 255 for channel in pose[field])
+                           for field in ("color", "eyeColor"))
                     or not isinstance(pose["eyes"], list) or len(pose["eyes"]) != 2):
-                raise ValueError(f"{name} at {previous} ms: expected two eyes, RGB and accent")
+                raise ValueError(f"{name} at {previous} ms: expected two eyes, background RGB, eye RGB and accent")
             for eye in pose["eyes"]:
                 if (not isinstance(eye, dict) or set(eye) != set(FIELDS)
                         or not all(coordinate(eye[key]) for key in FIELDS)
@@ -89,8 +106,19 @@ def validate(data):
 
 
 def mirrored(pose):
-    return {**pose, "eyes": [{**eye, "x": 360 - eye["x"], "tilt": -eye["tilt"], "px": -eye["px"]}
-                             for eye in reversed(pose["eyes"])]}
+    flipped = not pose.get("mirrored", False)
+    if "features" in pose:
+        f = pose["features"]
+        pose = {**pose, "features": {**f, "x": 360 - f["x"], "angle": -f["angle"],
+                                     "propX": 360 - f["propX"], "propAngle": -f["propAngle"],
+                                     "whiskerL": f["whiskerR"], "whiskerR": f["whiskerL"]}}
+    result = {**pose, "eyes": [{**eye, "x": 360 - eye["x"], "tilt": -eye["tilt"], "px": -eye["px"]}
+                               for eye in reversed(pose["eyes"])]}
+    if flipped:
+        result["mirrored"] = True
+    else:
+        result.pop("mirrored", None)
+    return result
 
 
 def generate(data):
@@ -105,12 +133,22 @@ def generate(data):
         eyes = ",".join("{" + ",".join(number(eye[key]) for key in FIELDS) + "}"
                         for eye in pose["eyes"])
         color = ",".join(number(value) for value in pose["color"])
-        return "{{" + eyes + "},{" + color + "}," + number(pose["accent"]) + "}"
+        red, green, blue = (int(value) for value in pose["eyeColor"])
+        eye_color = (red << 16) | (green << 8) | blue
+        extra = ""
+        if "features" in pose:
+            extra = ",{" + ",".join(number(pose["features"][key]) for key in FEATURES) + "}"
+        return "{{" + eyes + "},{" + color + "},0x" + format(eye_color, "06x") + "u," + number(pose["accent"]) + "," + str(pose.get("mirrored", False)).lower() + extra + "}"
 
     lines = ["// Generated by scripts/build-procedural-face.py from assets/procedural-face/motion.json.",
-             "#pragma once", "namespace deskbot_face {",
+             "#pragma once", "#ifndef DESKBOT_PROCEDURAL_MOTION_INCLUDED",
+             "#define DESKBOT_PROCEDURAL_MOTION_INCLUDED", "namespace deskbot_face {",
              "struct ProceduralKey { uint32_t ms; ProceduralPose pose; };",
              "struct ProceduralClip { const ProceduralKey* keys; unsigned count; bool loop; float shape_lead, pupil_lead; };"]
+    if "character" in data:
+        lines[0] = f"// Generated from assets/procedural-face/themes/{data['character']}.json"
+        lines.insert(4, f"#define DESKBOT_IS_VAMPIRE {int(data['character'] == 'vampire')}")
+        lines.insert(5, f'#define DESKBOT_CHARACTER_ID "deskbot.{data["character"]}"')
     for name, clip in clips.items():
         lines.append(f"inline constexpr ProceduralKey motion_{name}[] = {{")
         lines.extend("    {" + str(ms) + "," + packed(mirrored(pose) if clip["mirror"] else pose) + "},"
@@ -138,7 +176,8 @@ def generate(data):
         lines.extend([f"    if ({condition}) {{",
                       f"        static constexpr ProceduralClip clip{{motion_{name}, sizeof(motion_{name})/sizeof(ProceduralKey), {str(clip['loop']).lower()}, {number(clip['shapeLead'])}, {number(clip['pupilLead'])}}};",
                       "        return &clip;", "    }"])
-    lines.extend(["    return nullptr;", "}", "}  // namespace deskbot_face"])
+    lines.extend(["    return nullptr;", "}", "}  // namespace deskbot_face",
+                  "#endif  // DESKBOT_PROCEDURAL_MOTION_INCLUDED"])
     return "\n".join(lines) + "\n"
 
 
@@ -172,6 +211,9 @@ def main():
     semantic = json.dumps(data["semanticOrder"], separators=(",", ":")).encode()
     summary = {
         "schema": "deskbot.procedural_face_generation/v1",
+        "motion_schema": data["schema"],
+        **({"character": data["character"], "character_id": f"deskbot.{data['character']}"}
+           if "character" in data else {}),
         "performances": len(data["clips"]), "semantic_count": len(data["semanticOrder"]),
         "sparse_poses": sum(len(clip["keys"]) for clip in data["clips"].values()),
         "aliases": len(data["aliases"]), "transition_ms": data["lifecycle"]["transitionMs"],

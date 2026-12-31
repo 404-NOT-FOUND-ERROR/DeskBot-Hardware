@@ -15,6 +15,9 @@ struct Layered {
     bool full_damage=true;
     unsigned damage_count=0;
     gfx_anim_surface_area_t damage[3]{};
+#if DESKBOT_PROCEDURAL_FACE
+    deskbot_face::VoiceMouthEnvelope voice_mouth{};
+#endif
     uint64_t tick_us=0,period_us=0;
     uint32_t rendered_frames=0,draw_max_us=0,frame_us=0,frame_max_us=0;
     uint64_t draw_us=0;
@@ -82,6 +85,10 @@ esp_err_t FaceTick(void* context) {
 #if DESKBOT_FACE_RASTER
     if (face.raster.Running()) {
         const auto previous = face.raster.Front().pose;
+#if DESKBOT_PROCEDURAL_FACE && defined(DESKBOT_IS_VAMPIRE) && !DESKBOT_EFC_HAPPY_TRIAL
+        // Promote releases the old front buffer to the worker immediately.
+        const auto previous_ink=face.raster.FrontInk();
+#endif
 #if DESKBOT_FRAME_TIMING
         int64_t promoted_us = 0;
         const int64_t promote_start_us = esp_timer_get_time();
@@ -94,6 +101,11 @@ esp_err_t FaceTick(void* context) {
         }
         const auto& frame = face.raster.Front();
         face.damage_count = ActiveFace::Damage(previous,frame.pose,regions);
+#if DESKBOT_PROCEDURAL_FACE && defined(DESKBOT_IS_VAMPIRE) && !DESKBOT_EFC_HAPPY_TRIAL
+        if (!face.full_damage && std::equal(previous.color,previous.color+3,frame.pose.color)) {
+            face.damage_count=face.raster.FrontInk().ClipDamage(previous_ink,regions,face.damage_count);
+        }
+#endif
         advance_us = frame.advance_us;
         face.raster_us += frame.compose_us;
 #if DESKBOT_FRAME_TIMING
@@ -118,6 +130,13 @@ esp_err_t FaceTick(void* context) {
         face.clock_valid=true;
         const auto previous=face.player.CurrentPose();
         const int64_t advance_start=esp_timer_get_time();
+#if DESKBOT_PROCEDURAL_FACE
+        bool fresh_speech=false;
+        const auto speech=ReadSpeechSamples(now/1000,fresh_speech);
+        face.voice_mouth.Advance(speech,fresh_speech,elapsed);
+        face.player.SetSpeech(face.voice_mouth.Weight(),face.voice_mouth.Open(),face.voice_mouth.Spread(),
+                              face.voice_mouth.Lead(),face.voice_mouth.Trail());
+#endif
         face.player.Advance(elapsed);
         advance_us=uint32_t(esp_timer_get_time()-advance_start);
         face.damage_count=face.player.Damage(previous,regions);
@@ -273,6 +292,9 @@ void ClearFace(Runtime& runtime) {
     if(auto* listen=emote_get_obj_by_name(runtime.handle,"listen_anim")) gfx_anim_set_white_mask(listen,false);
 #if DESKBOT_FACE_RASTER
     face->raster.Stop();
+#endif
+#if DESKBOT_PROCEDURAL_FACE
+    face->voice_mouth.Reset();
 #endif
     ESP_LOGI("LayeredFace","frames=%lu draw_total_us=%lu draw_max_us=%lu workspace=%u",
         (unsigned long)face->rendered_frames,(unsigned long)std::min<uint64_t>(face->draw_us,0xffffffffu),

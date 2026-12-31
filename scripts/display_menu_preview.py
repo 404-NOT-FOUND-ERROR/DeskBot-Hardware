@@ -41,11 +41,11 @@ def encode_file(path):
     return base64.b64encode(path.read_bytes()).decode("ascii")
 
 
-def controller_wasm(folder, target):
+def controller_wasm(folder, target, motion_header_dir=None):
     """Keep independent lifetimes for memo reboot and the other controllers."""
     output = folder / f"{target}.wasm"
     builder = runpy.run_path(str(ROOT / "scripts/build-preview-wasm.py"))
-    builder["build"](output, target=target)
+    builder["build"](output, target=target, motion_header_dir=motion_header_dir)
     return encode_file(output)
 
 

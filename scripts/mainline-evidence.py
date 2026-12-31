@@ -21,6 +21,7 @@ from protocol.studio_app_deployment import matches_readback
 from protocol.wifi_trial_deployment import app_elf
 from scripts.build_log import write_json
 from scripts.display_menu_observation import BASE_STEPS, LATENCY_STEPS, TOOL_STEPS
+from scripts.motion_preview import DRAW_SOURCE_PATHS
 
 
 DISPLAY_STEPS = {"basic": BASE_STEPS, "tools": TOOL_STEPS, "latency": LATENCY_STEPS}
@@ -95,16 +96,44 @@ def check_procedural_face_generation(
     header = build_path.with_name(Path(MOTION_HEADER).name)
     summary = build_path.with_name("procedural-face-generation.json")
     output = generation.get("output")
+    theme = generation.get("character")
+    role_match = True
+    draw_sources_match = True
+    if theme is not None:
+        expected_id = f"deskbot.{theme}"
+        header_text = header.read_text(encoding="utf-8")
+        role_match = (
+            theme in ("cowboy", "vampire")
+            and generation.get("character_id") == expected_id
+            and re.findall(r"^#define DESKBOT_IS_VAMPIRE ([01])$", header_text, re.M)
+                == [str(int(theme == "vampire"))]
+            and re.findall(r'^#define DESKBOT_CHARACTER_ID "([a-z0-9.]+)"$', header_text, re.M)
+                == [expected_id]
+        )
+    renderer_inputs = [("input", "assets/procedural-face/motion.json"),
+                       ("generator", "scripts/build-procedural-face.py")]
+    if theme is not None:
+        renderer_inputs.extend((("renderer", "main/boards/esp_vocat/character_raster.inc"),
+                                ("speech_adapter", "main/boards/esp_vocat/studio_voice_mouth.h")))
+        draw_source = generation.get("draw_source")
+        draw_sources_match = (
+            isinstance(draw_source, dict)
+            and set(draw_source) == set(DRAW_SOURCE_PATHS)
+            and all(isinstance(draw_source.get(key), dict)
+                    and draw_source[key].get("path") == path
+                    and SHA256.fullmatch(str(draw_source[key].get("sha256", "")))
+                    and draw_source[key]["sha256"] == sources.get(path)
+                    for key, path in DRAW_SOURCE_PATHS.items())
+        )
     sources_match = all(
         isinstance(generation.get(field), dict)
         and generation[field].get("sha256") == sources.get(path)
-        for field, path in (
-            ("input", "assets/procedural-face/motion.json"),
-            ("generator", "scripts/build-procedural-face.py"),
-        )
+        for field, path in renderer_inputs
     )
     passed = (
         generation.get("schema") == "deskbot.procedural_face_generation/v1"
+        and role_match
+        and draw_sources_match
         and sources_match
         and isinstance(output, dict)
         and output.get("sha256") == compiled_hash

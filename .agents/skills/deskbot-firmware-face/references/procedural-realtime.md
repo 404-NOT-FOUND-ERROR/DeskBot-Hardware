@@ -1,45 +1,51 @@
 # DeskBot 全实时表情流程
 
-DeskBot 在 ST77916 360 × 360 圆屏上由姿态表绘制眼形、瞳孔、底色和装饰。当前实现用 360 ms 过渡接续到新动作，待机和聆听支持追视。 [渲染链路图](https://github.com/404-NOT-FOUND-ERROR/Face_Expression_Parametric_Workbench/blob/main/docs/images/deskbot-live-rendering-zh.svg)
+DeskBot 使用 360 × 360 ST77916 圆屏。角色姿态表由固件 C++ 播放器绘制，转场从当前画面接续。待机与聆听支持追视。角色动作、实际扬声器 PCM 口型与局部轮廓刷新共享同一帧状态。
+
+## 从角色动机到圆屏表演
+
+角色创作从性格中的小动作开始。逐项写清每个语义下角色想做什么、观众先看到什么、哪里停一下以及怎样收场。保留每个角色自己的节拍和道具行为，不要求同一语义演成同一种动作。
+
+- 先看无声表演，再叠加同一组语音输入。让眼睛、嘴角、上唇、胡须或道具按角色习惯先后响应。
+- 固定头与眼检查发音部位。对照原稿、收圆、展开、重音、停顿、句中收口和句末恢复。
+- 关掉表情标签，用小屏确认首帧、关键反应和收尾仍能读懂。快速切换与取消时检查身份特征和道具是否自然退出。
+- 用实际扬声器 PCM 的短时响度与明亮度驱动口型。预览使用同一 C++ 播放器、绘制器和语音适配器。
 
 ## 角色能力核对
 
-核对 `motion.json` 的 `schema`、生成器、目标头文件与播放器。用 `git worktree list` 定位来源树，按该树的技能和构建记录复现预览。移植双角色 v3 至较早格式时，列出目标树还需接入的姿态字段、插值与镜像、绘制、语音回调、刷新区域和回归测试。目标构建以实际编译的角色与输入摘要为准。
+对照 29 个语义与 27 段表演，分别验证两套主题的别名、口型和道具。ESPDesign 读取双语表演台发布的两份 WebAssembly，重建动作表并核对固件绘制源、编译器记录与播放器指纹。修改绘制代码后先重建表演台，再更新离线指南。
 
-有对白的角色从扬声器播放侧提取短时开度和明亮度，分别控制上下唇与嘴角。按角色选择有物理联系的跟随动作，分开句中收口与句末恢复。对照同一姿态下的圆口、横向展开、重音、停顿与打断，再叠加追视和道具。检查[局部刷新](rendering-performance.md#新角色的局部刷新)覆盖全部跟随部位。
+## 动作源与双角色预览
 
-## 从固件到双语预览
-
-1. 从活跃检出的 `docs/baseline-status.md` 和 `docs/project-mainline.md` 锁定要交付的构建。动作源由 `assets/procedural-face/motion.json` 与 `scripts/build-procedural-face.py` 共同提供，按最终编译清单核对生成器加入的表演和别名。编辑后运行 `python scripts/build-procedural-face.py`，同步供主机检查的 `firmware/body/main/boards/esp_vocat/studio_procedural_motion.h`。
-2. 用 N32R16 构建报告中的 `procedural_face_generation.output` 确认目标构建实际生成的头文件和 SHA-256。主机测试用的源码目录头文件也可用于编辑期间预览，发布预览从目标构建导出。
-3. 在 [实时 ESP 反应工作台](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace) 运行下列命令。将浏览器资产的 `sourceSha256`、表演数量、姿态数量和别名数量与该构建报告对齐。
+1. 从活跃检出的 `docs/baseline-status.md` 和构建记录确定当前固件基线。确认本轮语义入口、角色、动作源和实际安装状态。
+2. 两套角色分别维护在 `assets/procedural-face/themes/cowboy.json` 与 `assets/procedural-face/themes/vampire.json`。`assets/procedural-face/motion.json` 是当前固件动作表入口，部署哪个角色就从对应主题更新该文件。
+3. 运行 `python scripts/build-procedural-face.py` 生成固件姿态表。运行 `--check` 核对生成文件；构建报告中的 `procedural_face_generation.output` 与 SHA-256 说明本次固件实际编入了哪套动作。
+4. 运行 `python scripts/build-theme-previews.py`，为两套主题各编译一次 DeskBot 生产 C++ 玩家与圆屏绘制器，并嵌入双语离线表演台。ESPDesign 与离线工作台使用同一批生成摘要。
+5. 每段动作检查进入、主体、反应或余震、收场、循环规则、别名路由、追视、途中换情绪和取消。`sleepy` 复用 `tried` 的疲惫视觉，循环与单次行为仍按各自语义执行。
 
 ```powershell
-python scripts/export-procedural-motion.py "<构建报告记录的 studio_procedural_motion.h 路径>"
-python scripts/serve.py
+python scripts/build-procedural-face.py
+python scripts/build-procedural-face.py --check
+python scripts/build-theme-previews.py
+node tests/round-face-characters.cjs
+python scripts/test-characters.py
+node tests/round-face-speech-browser.cjs
 ```
 
-4. 用[全实时对照](http://127.0.0.1:8769/demo/?lang=zh-CN&mode=procedural)逐项播放或播放全套。用[历代表情工作台](http://127.0.0.1:8769/history/?lang=zh-CN&compare=procedural)对齐时间或进度，检查原速、逐帧、镜像和中英切换。
-5. 验证每个语义的进入、主体、返回和循环。表演、姿态和别名数量从本轮生成报告读取。`sleepy` 和 `tried` 共用疲惫动作，前者继续循环，后者播完回待机。待机与聆听时验证追视，动作途中检查眼睛、瞳孔和底色从当前帧接续。
+镜像测试逐一覆盖 29 个语义，并对开心、搞怪和喜欢的口型采样检查。几何与说话动作必须保持水平镜像关系。RGB565 抗锯齿边缘每个通道最多容许一级量化差异，每段不超过 4 个边缘像素，整套不超过 20 个。局部重绘还要与整帧重画逐像素一致。
 
-## 运行主机检查与构建
+## N32R16 构建与交接
 
-在 DeskBot 活跃检出按影响选择专项。诊断候选可直接创建任务，任务已包含实时表情专项、预检、构建和产物核对。日常候选使用 `daily`，配对目录沿用本机配置。
+诊断候选沿现有任务入口完成模块检查、目标预检和构建。构建后核对目标板、分区、生成的角色表、渲染源码、App、ELF、资源余量、实际编译的 UDP 接收代码与日志看门狗。保留同版安装回读和可恢复的 App。
 
 ```powershell
+python scripts/dev-module.py realtime-face check
 python scripts/dev-module.py display-menu check
 python scripts/dev-module.py xiaozhi-voice check
 python scripts/dev-task.py start realtime-face --recipe diagnostic --wifi-profile $deskbotWifiProfile
 python scripts/dev-task.py check <运行编号> --batch
 ```
 
-- 实时表情专项核对全部语义、途中改向与取消，并比较局部重绘与整帧像素。修改共享播放器时包含 `tests.test_layered_runtime`。
-- 从构建报告核对实际编译源码、姿态表摘要、App 与 ELF、分区余量和受保护区。按当前安装回执核对设备身份、App 回读、NVS 和回退点。
-- [主线安装和历史样本](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/blob/main/docs/procedural-device-trial.md)记录了 12 月 17 日主线的 63 项主机检查、五步屏幕检查和 12 次派发。
+设备验证分开记录动作回执、圆屏观感、语音与转头。转场途中改向要确认新目标在上次过渡完成前生效。表情画面检查开心、惊讶、思考、说话与回待机；小智检查三轮短问答、字幕、声音开头与尾音、播完续听及一次结束后重开。语音链路按 `docs/voice-handoff.md` 核对会话清理、看门狗和实际编译的 UDP 接收组件。
 
-## 同版实机复验
-
-1. 跑菜单、木鱼、回主页、聆听与回待机。按当前映射选择表情。单测本体可用待机、聆听眼神和平静，联动测试再加入会触发底座的动作。分别记录正常切换和转场中改向。核对设备实际接收时刻、动作切换与播放阶段。只有新目标在上次转场结束前生效，才计入途中改向。检查眼睛连续性、道具消退和回到角色待机。
-2. 点脸后先观察眼睛与聆听波形，再做三轮短问答，含一次点脸结束再开聊。记录字幕、首字、句中声音、尾音与播完续听。确认菜单往返、睡眠唤醒与触摸追视。
-3. 用帧号关联表情异常和时序。回答播完卡屏时同时记录触摸与页面状态、GFX 接管、LCD 末块完成。声音短顿时对齐语音到包、解码、PCM 队列和 I2S 写入。 [圆屏诊断](rendering-performance.md)
-4. 交接记录标明构建、安装、自动检查、实屏反馈与回退各自的证据。如果后续生成记录对应相同 App 与 ELF，沿用同一镜像的安装记录。
+帧异常按同一帧号关联姿态推进、后台绘制、GFX 接管、提交和 LCD 末块完成。说话停顿对齐 UDP 到包、解码、PCM 队列及 I2S 写入。电脑构建、安装回读、自动回归、实屏观感和有声问答分别写明证据范围。

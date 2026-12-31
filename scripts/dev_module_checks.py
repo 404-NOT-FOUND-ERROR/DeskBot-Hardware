@@ -22,16 +22,25 @@ def load_modules():
     return {module["id"]: module for module in json.loads(REGISTRY.read_bytes())["modules"]}
 
 
-def module_files(module):
-    paths = [
-        *module["sources"].values(), *module["interfaces"].values(),
-        *(entry.partition("::")[0] for entry in module["check"]),
-        *module.get("check_inputs", []),
-        *(value for key, value in module.get("preview", {}).items() if key != "design_reference"),
-        *module.get("observation", {}).values(),
-    ]
+def module_inputs(module):
+    """Enumerate declared roles even when a changed input has just been removed."""
+    for group in ("sources", "interfaces"):
+        for key, path in module[group].items():
+            yield f"{group}.{key}", path
+    for entry in module["check"]:
+        yield "check", entry.partition("::")[0]
+    for path in module.get("check_inputs", []):
+        yield "check_inputs", path
+    for group in ("preview", "observation"):
+        for key, path in module.get(group, {}).items():
+            if group != "preview" or key != "design_reference":
+                yield f"{group}.{key}", path
     if module.get("browser_check"):
-        paths.append(module["browser_check"])
+        yield "browser_check", module["browser_check"]
+
+
+def module_files(module):
+    paths = [path for _, path in module_inputs(module)]
     for path in paths:
         if not (ROOT / path).is_file():
             raise ValueError(f"registered file is missing: {path}")

@@ -4,12 +4,15 @@
 from __future__ import annotations
 
 import argparse
+import base64
 from hashlib import sha256
 import json
 import tempfile
 import os
 from pathlib import Path
 import re
+import runpy
+import subprocess
 import sys
 from urllib.parse import quote
 
@@ -20,13 +23,14 @@ sys.path.insert(0, str(ROOT))
 from scripts.display_menu_contract import build_contract
 from scripts.display_menu_preview import controller_wasm, preview_html
 from scripts.dev_features import CATALOG, FEATURE_ID, IDEA_SCHEMA, RESERVED_ID, brief, feature_index
+from scripts.dev_impact import ImpactIndex
 from scripts.feature_share import TARGET, read_partition_map, share_catalog
 from scripts.dev_task_verify import command as verify_command, next_action
 from scripts.display_menu_observation import BASE_STEPS, TOOL_STEPS, FOCUS_ROUTES
 from scripts.performance_retest import build_plan
 from scripts.interaction_trace import guide_examples
 from scripts.release_candidate import published, validate as validate_candidate, OUTPUT as RELEASE_OUTPUT, PERFORMANCE
-from scripts.motion_preview import motion_data
+from scripts.motion_preview import motion_export_fingerprint, motion_data
 
 
 SPEC = ROOT / "ESPDesign.md"
@@ -222,6 +226,57 @@ def shared_button_guide(module: dict, contract: dict) -> dict:
     }
 
 
+def character_workbench(folder: Path) -> dict:
+    """Validate the shipped players against the local tables and production renderer."""
+    export = (ROOT / "artifacts/round-face-v2/characters.html").read_text(encoding="utf-8")
+    cast = json.loads(export.split("window.cast=", 1)[1].split(";</script>", 1)[0])
+    generator = ROOT / "scripts/build-procedural-face.py"
+    motion_builder = runpy.run_path(str(generator))
+    base = motion_data()
+    base["character"] = base["data"]["character"]
+    base["themes"] = {}
+    for theme in ("cowboy", "vampire"):
+        source = ROOT / f"assets/procedural-face/themes/{theme}.json"
+        contract = json.loads(source.read_bytes(), object_pairs_hook=motion_builder["unique_object"])
+        if contract.get("character") != theme or contract.get("schema") != "deskbot.procedural_motion/v3":
+            raise ValueError(f"Invalid {theme} character motion source")
+        if contract["semanticOrder"] != base["data"]["semanticOrder"]:
+            raise ValueError(f"{theme} character semantics differ from the shared role vocabulary")
+        include_dir = folder / f"{theme}-include"
+        include_dir.mkdir(parents=True, exist_ok=True)
+        header = include_dir / "studio_procedural_motion.h"
+        result = subprocess.run([sys.executable, "-B", str(generator), "--input", str(source), "--output", str(header)],
+                                cwd=ROOT, text=True, encoding="utf-8", errors="replace", capture_output=True, timeout=30)
+        if result.returncode:
+            raise ValueError(result.stderr or result.stdout or f"{theme} action table generation failed")
+        wasm_path = folder / f"{theme}.wasm"
+        player = cast[theme]
+        wasm_path.write_bytes(base64.b64decode(player["bytes"], validate=True))
+        compiler = player["fingerprint_components"]["compiler"]
+        if compiler.get("path") not in ("zig", "zig.exe") or not re.fullmatch("[0-9a-f]{64}", compiler.get("sha256", "")):
+            raise ValueError(f"Invalid compiler record for {theme}")
+        fingerprint = motion_export_fingerprint(theme, source, generator, header, wasm_path, compiler)
+        if (fingerprint["components"] != player["fingerprint_components"] or
+                fingerprint["sha256"] != player["fingerprint"] or
+                fingerprint["components"]["preview_wasm"]["sha256"] != player["sha256"]):
+            raise ValueError(f"Stale {theme} preview. Run python scripts/build-theme-previews.py")
+        base["themes"][theme] = {
+            "source_sha256": sha256(source.read_bytes()).hexdigest(),
+            "generator_sha256": sha256(generator.read_bytes()).hexdigest(),
+            "compiled_header_sha256": sha256(header.read_bytes()).hexdigest(),
+            "wasm_sha256": player["sha256"],
+            "fingerprint": fingerprint,
+            "fingerprint_sha256": fingerprint["sha256"],
+            "wasm": player["bytes"],
+        }
+        base["themes"][theme]["data"] = contract
+        if theme == base["character"] and (
+                contract != base["data"] or
+                base["themes"][theme]["compiled_header_sha256"] != base["header_sha256"]):
+            raise ValueError(f"{theme} preview differs from the active firmware motion table")
+    return base
+
+
 def capability_plan(registry: dict, contract: dict) -> dict:
     plan = json.loads(CATALOG.read_bytes())
 
@@ -304,7 +359,7 @@ def page(output: Path) -> str:
         {
             "id": "screen",
             "name": "圆屏页面",
-            "summary": "场景 JSON 生成触区、状态和共享按钮参数。备忘录与计时页共用控件入口，坐标与按压调整一起进入浏览器预览和固件检查。",
+            "summary": "从一颗闹钟刻度开始，对照柔光与点阵两版圆屏。实装界面的坐标、触区和事件可在下方查到，预览和固件共用一份场景 JSON。",
             "definition": screen["canonical_display_scene"],
             "generator": screen["scene_generator"],
             "runtime": screen["gestures_and_pages"],
@@ -314,12 +369,12 @@ def page(output: Path) -> str:
         {
             "id": "face",
             "name": "实时表情",
-            "summary": "动作 JSON 生成固件的姿态表。生产渲染器从当前姿态接续，专项覆盖快切、取消和回待机。",
+            "summary": "角色动作和扬声器口型汇入同一帧。后台画好双眼、嘴和道具，圆屏按相邻两帧的轮廓更新。",
             "definition": face["motion_poses"],
             "generator": face["motion_generator"],
             "runtime": face["renderer"],
             "proof": face["native_rendering_tests"],
-            "command": "python scripts/dev-module.py realtime-face check",
+            "command": "python scripts/dev-module.py realtime-face check --browser",
         },
         {
             "id": "board",
@@ -443,12 +498,17 @@ def page(output: Path) -> str:
     offline = json.loads(OFFLINE_CANDIDATE.read_bytes())
     if validate_candidate(offline)["status"] != "built" or offline["build"]["recipe"] != "offline-ci":
         raise ValueError("请为电脑示例选择回环构建记录")
+    plan = capability_plan(registry, scene_contract)
+    impact = ImpactIndex(registry, plan)
+    if missing := impact.missing - impact.products:
+        raise ValueError(f"登记输入缺失 {sorted(missing)}")
     data = {
         "spec": spec,
         "revision": sha256(spec_bytes).hexdigest()[:12],
         "root": base_url,
         "rules": RULES,
-        "capability_plan": capability_plan(registry, scene_contract),
+        "capability_plan": plan,
+        "impact": impact.guide(),
         "execution_guide": execution_guide(spec),
         "modules": modules,
         "board": board_data,
@@ -472,15 +532,14 @@ def page(output: Path) -> str:
         "release_candidate": release,
         "release_offline": offline,
         "release_offline_path": OFFLINE_CANDIDATE.relative_to(ROOT).as_posix(),
-        "motion_workbench": motion_data(),
     }
     with tempfile.TemporaryDirectory(prefix="esp-design-face-") as folder:
-        data["motion_workbench"]["wasm"] = controller_wasm(Path(folder), "face")
+        data["motion_workbench"] = character_workbench(Path(folder))
     embedded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     template = TEMPLATE.read_text(encoding="utf-8")
     if template.count("__DESIGN_PAYLOAD__") != 1:
         raise ValueError("Guide template must have one data placeholder")
-    for name in ("creator", "share", "face-workbench", "release"):
+    for name in ("creator", "share", "face-workbench", "release", "impact"):
         script = TEMPLATE.with_name(f"esp-design-{name}.js").read_text(encoding="utf-8")
         marker = f"__{name.upper()}_SCRIPT__"
         if template.count(marker) != 1 or "</script" in script.lower():

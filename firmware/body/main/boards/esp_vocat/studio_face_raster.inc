@@ -26,6 +26,11 @@ public:
 #endif
     };
 
+#if DESKBOT_PROCEDURAL_FACE && defined(DESKBOT_IS_VAMPIRE) && !DESKBOT_EFC_HAPPY_TRIAL
+    // The compositor owns the current front until Promote releases it.
+    deskbot_face::CharacterInk FrontInk() const { return ink_[front_]; }
+#endif
+
     bool Start(ActiveFace& player
 #if DESKBOT_EFC_HAPPY_TRIAL
                , bool matching_pack, unsigned happy_body_frames, int happy_index
@@ -53,7 +58,11 @@ public:
         }
         done_ = xSemaphoreCreateBinary();
         if (pixels_[0] && pixels_[1] && done_ &&
+#if DESKBOT_PROCEDURAL_FACE && defined(DESKBOT_IS_VAMPIRE) && !DESKBOT_EFC_HAPPY_TRIAL
+            DrawInitial(player) &&
+#else
             player.Draw(0, 0, Side, Side, pixels_[0], Side, true) &&
+#endif
             xTaskCreatePinnedToCoreWithCaps(Entry, "deskbot_face", WorkerStackBytes, this, 3, &task_, 1,
                                            MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT) == pdPASS) {
             frames_[0] = {player.CurrentPose(), player.GetPhase(), player.Clock(), 0, 0, true};
@@ -80,6 +89,7 @@ public:
             esp_timer_delete(wake_timer_);
             wake_timer_ = nullptr;
         }
+        voice_mouth_.Reset();
 #endif
         if (done_) { vSemaphoreDelete(done_); done_ = nullptr; }
 #if DESKBOT_EFC_HAPPY_TRIAL
@@ -242,6 +252,11 @@ private:
                 last_touch_us = 0;
                 player_->DiscardMotionSample();
                 player_->SetGaze({});
+#if DESKBOT_PROCEDURAL_FACE
+                // Returning from a menu must not resume the last syllable.
+                voice_mouth_.Reset();
+                player_->SetSpeech(0, 0, 0);
+#endif
             }
             if (cue != request.cue) {
                 if (now - pose_time > int64_t(ActiveFace::kMaxMotionSampleMs) * 1000)
@@ -256,6 +271,13 @@ private:
                 pose_time = now;
             }
             const auto elapsed = uint32_t(std::min<int64_t>((now - pose_time) / 1000, 60000));
+#if DESKBOT_PROCEDURAL_FACE
+            bool fresh_speech=false;
+            const auto speech=ReadSpeechSamples(uint64_t(now)/1000,fresh_speech);
+            voice_mouth_.Advance(speech,fresh_speech,elapsed);
+            player_->SetSpeech(voice_mouth_.Weight(),voice_mouth_.Open(),voice_mouth_.Spread(),
+                               voice_mouth_.Lead(),voice_mouth_.Trail());
+#endif
             player_->Advance(elapsed);
             pose_time += int64_t(elapsed) * 1000;
             const auto gaze_elapsed = static_cast<uint32_t>(std::min<int64_t>((now - gaze_time) / 1000, 100));
@@ -292,7 +314,12 @@ private:
             deskbot_face::Region regions[3]{{0, 0, Side, Side}};
             const unsigned count = frame.valid ? player_->Damage(frame.pose, regions) : 1;
 #if DESKBOT_PROCEDURAL_FACE && !DESKBOT_EFC_HAPPY_TRIAL
+#if defined(DESKBOT_IS_VAMPIRE)
+            // A zero-damage tick retains this buffer's last painted extent.
+            player_->DrawRegions(regions, count, pixels_[back], Side, true, &ink_[back]);
+#else
             player_->DrawRegions(regions, count, pixels_[back], Side, true);
+#endif
 #else
 #if DESKBOT_EFC_HAPPY_TRIAL
             const bool efc = efc_.Decode(player_->GetPhase(), int(player_->Current()), player_->Clock());
@@ -347,6 +374,13 @@ private:
 #endif
     uint16_t* pixels_[2]{};
     Frame frames_[2]{};
+#if DESKBOT_PROCEDURAL_FACE && defined(DESKBOT_IS_VAMPIRE) && !DESKBOT_EFC_HAPPY_TRIAL
+    deskbot_face::CharacterInk ink_[2]{};
+    bool DrawInitial(ActiveFace& player) {
+        constexpr deskbot_face::Region full{0,0,Side,Side};
+        return player.DrawRegions(&full,1,pixels_[0],Side,true,&ink_[0]);
+    }
+#endif
     unsigned front_ = 0;
     portMUX_TYPE lock_ = portMUX_INITIALIZER_UNLOCKED;
     RequestState request_{};
@@ -354,6 +388,7 @@ private:
 #if DESKBOT_PROCEDURAL_FACE
     esp_timer_handle_t wake_timer_ = nullptr;
     std::atomic<bool> wake_pending_{false};
+    deskbot_face::VoiceMouthEnvelope voice_mouth_{};
 #endif
     SemaphoreHandle_t done_ = nullptr;
     bool ready_ = false, stopping_ = false;

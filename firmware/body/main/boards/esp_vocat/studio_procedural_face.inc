@@ -23,9 +23,20 @@ float PMix(float from, float to, float amount) {
     return from + (to - from) * amount;
 }
 
+unsigned EyeChannel(uint32_t color, unsigned channel) {
+    return channel == 0 ? (color >> 16) & 255u : channel == 1 ? (color >> 8) & 255u : color & 255u;
+}
+
+uint32_t PackEyeColor(float red, float green, float blue) {
+    return (uint32_t(std::lround(PClamp(red, 0, 255))) << 16) |
+           (uint32_t(std::lround(PClamp(green, 0, 255))) << 8) |
+           uint32_t(std::lround(PClamp(blue, 0, 255)));
+}
+
 ProceduralPose MixPose(const ProceduralPose& from, const ProceduralPose& to, float shape, float pupils,
                        float color, float carry, const ProceduralEye velocity[2]) {
     ProceduralPose pose{};
+    pose.mirrored = shape < .5f ? from.mirrored : to.mirrored;
     constexpr float ProceduralEye::*fields[] = {
         &ProceduralEye::x, &ProceduralEye::y, &ProceduralEye::w, &ProceduralEye::h,
         &ProceduralEye::radius, &ProceduralEye::tilt, &ProceduralEye::px, &ProceduralEye::py,
@@ -47,7 +58,23 @@ ProceduralPose MixPose(const ProceduralPose& from, const ProceduralPose& to, flo
     for (unsigned channel = 0; channel < 3; ++channel) {
         pose.color[channel] = PMix(from.color[channel], to.color[channel], color);
     }
+    pose.eye_color = PackEyeColor(PMix(float(EyeChannel(from.eye_color, 0)), float(EyeChannel(to.eye_color, 0)), color),
+                                  PMix(float(EyeChannel(from.eye_color, 1)), float(EyeChannel(to.eye_color, 1)), color),
+                                  PMix(float(EyeChannel(from.eye_color, 2)), float(EyeChannel(to.eye_color, 2)), color));
     pose.accent = PMix(from.accent, to.accent, color);
+#ifdef DESKBOT_IS_VAMPIRE
+    using F = ProceduralPose::Features;
+    for (auto field : {&F::x, &F::y, &F::angle, &F::width, &F::height, &F::curl,
+                       &F::grin, &F::blush, &F::tear, &F::heart, &F::prop, &F::propX,
+                       &F::propY, &F::propAngle, &F::propBeat, &F::fang, &F::whiskerL, &F::whiskerR}) {
+        pose.features.*field = PMix(from.features.*field, to.features.*field, shape);
+        // Hidden props keep their last anchor during an interruption.
+        if (field == &F::propX || field == &F::propY || field == &F::propAngle) {
+            if (!to.features.prop) pose.features.*field = from.features.*field;
+            else if (!from.features.prop) pose.features.*field = to.features.*field;
+        }
+    }
+#endif
     return pose;
 }
 
@@ -104,8 +131,35 @@ struct Outline {
         active_edge_count = 0;
     }
 
+    // A closed y-monotone outline has just two rising chains when
+    // traversed from its top in opposite directions. Merge them in O(n).
+    // Concave lids and props can reverse direction: sort those as usual.
+    bool MergeChains() {
+        if (count < 3) return false;
+        unsigned top=0;
+        for (unsigned i=1;i<count;++i) if (points[i].y<points[top].y) top=i;
+        unsigned left=top, right=top;
+        for (unsigned used=0; used<count; ++used) {
+            const unsigned prev=left ? left-1 : count-1;
+            const unsigned next=right+1==count ? 0 : right+1;
+            const bool reverse=points[left].y<=points[right].y;
+            const unsigned edge=reverse ? left : next;
+            const float from=points[reverse ? left : right].y;
+            const float to=points[reverse ? prev : next].y;
+            if (to<from) return false;
+            if (to>from) scan_edges[scan_edge_count++]=static_cast<uint8_t>(edge);
+            if (reverse) left=prev;
+            else right=next;
+        }
+        return true;
+    }
+
     void BuildScanIndex() {
         scan_edge_count = 0;
+#ifdef DESKBOT_IS_VAMPIRE
+        if (MergeChains()) return;
+        scan_edge_count = 0;
+#endif
         for (unsigned edge = 0; edge < count; ++edge) {
             if (EdgeStart(edge).y != points[edge].y)
                 scan_edges[scan_edge_count++] = static_cast<uint8_t>(edge);
@@ -224,6 +278,10 @@ std::array<unsigned, 3> BackgroundChannels(const ProceduralPose& pose) {
             unsigned(std::lround(PClamp(pose.color[2], 0, 255)))};
 }
 
+[[maybe_unused]] std::array<unsigned, 3> EyeChannels(const ProceduralPose& pose) {
+    return {EyeChannel(pose.eye_color, 0), EyeChannel(pose.eye_color, 1), EyeChannel(pose.eye_color, 2)};
+}
+
 }  // namespace
 
 bool ProceduralFace::Init() {
@@ -292,6 +350,11 @@ void ProceduralFace::EvaluateBody() {
         pose_ = SampleClip(*clip_, clock_);
     }
     ApplyGaze();
+    pose_.features.talk = talk_;
+    pose_.features.voice = voice_level_;
+    pose_.features.spread = spread_;
+    pose_.features.lead = lead_;
+    pose_.features.trail = trail_;
 }
 
 void ProceduralFace::ApplyGaze() {
@@ -322,6 +385,11 @@ void ProceduralFace::Evaluate() {
                     PSmooth(progress + lead*clip_->pupil_lead), PSmooth(progress), carry,
                     incoming_velocity_.eyes);
     ApplyGaze();
+    pose_.features.talk = talk_;
+    pose_.features.voice = voice_level_;
+    pose_.features.spread = spread_;
+    pose_.features.lead = lead_;
+    pose_.features.trail = trail_;
 }
 
 void ProceduralFace::Advance(uint32_t elapsed_ms) {
@@ -379,8 +447,88 @@ void ProceduralFace::SetGaze(GazeOffset gaze) {
     Evaluate();
 }
 
+void ProceduralFace::SetSpeech(float weight, float open, float spread, float lead, float trail) {
+    lead_ = PClamp(lead);
+    trail_ = PClamp(trail);
+    talk_ = PClamp(weight);
+    voice_level_ = PClamp(open);
+    spread_ = PClamp(spread);
+    pose_.features.talk = talk_;
+    pose_.features.voice = voice_level_;
+    pose_.features.spread = spread_;
+    pose_.features.lead = lead_;
+    pose_.features.trail = trail_;
+}
+
 unsigned ProceduralFace::Damage(const ProceduralPose& previous, const ProceduralPose& current, Region* regions) {
     if (!regions) return 0;
+    if (previous.mirrored != current.mirrored) {
+        regions[0] = {0, 0, int16_t(kProceduralSide), int16_t(kProceduralSide)};
+        return 1;
+    }
+    unsigned count = 0;
+#ifdef DESKBOT_IS_VAMPIRE
+    using F = ProceduralPose::Features;
+    constexpr float F::*character_fields[] = {
+#if DESKBOT_IS_VAMPIRE
+        &F::x, &F::y, &F::angle, &F::width, &F::height, &F::curl,
+        &F::whiskerL, &F::whiskerR,
+#endif
+        &F::grin, &F::blush, &F::tear, &F::heart, &F::prop, &F::propX, &F::propY,
+        &F::propAngle, &F::propBeat, &F::fang,
+    };
+#if !DESKBOT_IS_VAMPIRE
+    const auto& a=previous.features;
+    const auto& b=current.features;
+    const bool whiskers_changed=a.x!=b.x || a.y!=b.y || a.angle!=b.angle ||
+        a.width!=b.width || a.height!=b.height || a.curl!=b.curl ||
+        a.whiskerL!=b.whiskerL || a.whiskerR!=b.whiskerR;
+    // Outside accents and independent props may cross the eye/mouth bounds.
+    const bool extras=previous.accent>.01f || current.accent>.01f ||
+        a.tear>0 || a.blush>0 || a.prop>.02f;
+    if (extras) {
+        regions[0]={0,0,int16_t(kProceduralSide),int16_t(kProceduralSide)};
+        return 1;
+    }
+#endif
+    for (auto field : character_fields) {
+        if (previous.features.*field != current.features.*field) {
+            regions[0] = {0, 0, int16_t(kProceduralSide), int16_t(kProceduralSide)};
+            return 1;
+        }
+    }
+    if (previous.features.voice != current.features.voice || previous.features.talk != current.features.talk ||
+        previous.features.spread != current.features.spread
+#if !DESKBOT_IS_VAMPIRE
+        || whiskers_changed || previous.features.lead != current.features.lead || previous.features.trail != current.features.trail
+#endif
+        ) {
+        float left = kProceduralSide, top = kProceduralSide, right = 0, bottom = 0;
+        for (const auto* pose : {&previous, &current}) {
+            const auto& mouth = pose->features;
+#if DESKBOT_IS_VAMPIRE
+            const float half_width = mouth.width * .58f + 8.f;
+            left = std::min(left, mouth.x - half_width);
+            right = std::max(right, mouth.x + half_width);
+            top = std::min(top, mouth.y - std::max(53.f, mouth.height * .90f + 7.f));
+            bottom = std::max(bottom, mouth.y + std::max(59.f, mouth.height * 1.04f + 7.f));
+#else
+            // The outer tufts pitch with the head. Include both tips and the
+            // vocal lift in the same third region as the mouth.
+            const float tip = mouth.width*.78f + 18.f;
+            left = std::min(left,mouth.x-tip);
+            right = std::max(right,mouth.x+tip);
+            top = std::min(top,mouth.y-94.f);
+            bottom = std::max(bottom,mouth.y+76.f);
+#endif
+        }
+        const int x = std::max(0, int(std::floor(left)));
+        const int y = std::max(0, int(std::floor(top)));
+        const int r = std::min(int(kProceduralSide), int(std::ceil(right)));
+        const int b = std::min(int(kProceduralSide), int(std::ceil(bottom)));
+        if (r > x && b > y) regions[count++] = {int16_t(x), int16_t(y), int16_t(r-x), int16_t(b-y)};
+    }
+#endif
     const auto before_background = BackgroundChannels(previous);
     const auto after_background = BackgroundChannels(current);
     const bool background_blend_changed = before_background != after_background;
@@ -389,7 +537,7 @@ unsigned ProceduralFace::Damage(const ProceduralPose& previous, const Procedural
         regions[0] = {0, 0, int16_t(kProceduralSide), int16_t(kProceduralSide)};
         return 1;
     }
-    unsigned count = 0;
+    const bool same_eye_color = previous.eye_color == current.eye_color;
     for (unsigned eye = 0; eye < 2; ++eye) {
         const auto& before = previous.eyes[eye];
         const auto& after = current.eyes[eye];
@@ -401,9 +549,15 @@ unsigned ProceduralFace::Damage(const ProceduralPose& previous, const Procedural
         const bool same_accent = previous.accent == current.accent ||
             (previous.accent <= .01f && current.accent <= .01f);
         // Even when the flat RGB565 colour matches, blended edges can change.
-        if (same_white && same_pupil && same_accent && !background_blend_changed) continue;
+        if (same_white && same_pupil && same_accent && same_eye_color && !background_blend_changed) continue;
 
-        const bool pupil_only = same_white && same_accent && !background_blend_changed;
+#if defined(DESKBOT_IS_VAMPIRE) && !DESKBOT_IS_VAMPIRE
+        // The cowboy's iris and moving glint extend beyond the nominal pupil.
+        // Clip the whole lid, including its rotated silhouette on both frames.
+        constexpr bool pupil_only = false;
+#else
+        const bool pupil_only = same_white && same_accent && same_eye_color && !background_blend_changed;
+#endif
         float left = kProceduralSide, top = kProceduralSide, right = 0, bottom = 0;
         for (const auto* pose : {&previous, &current}) {
             const auto& shape = pose->eyes[eye];
@@ -414,8 +568,13 @@ unsigned ProceduralFace::Damage(const ProceduralPose& previous, const Procedural
             const float half_w = pupil_only ? std::max(.5f, shape.pw * .5f) : shape.w * .5f;
             const float half_h = pupil_only ?
                 std::max(.5f, shape.ph * .5f) + std::abs(shape.pupilArc) : shape.h * .5f;
+#if defined(DESKBOT_IS_VAMPIRE) && !DESKBOT_IS_VAMPIRE
+            const float ex = half_w * std::abs(cosine)*1.13f + half_h * std::abs(sine)*1.35f + 3.f;
+            const float ey = half_h * std::abs(cosine)*1.35f + half_w * std::abs(sine)*1.13f + 3.f;
+#else
             const float ex = half_w * std::abs(cosine) + half_h * std::abs(sine) + 2.f;
             const float ey = half_h * std::abs(cosine) + half_w * std::abs(sine) + 2.f;
+#endif
             left = std::min(left, cx - ex); right = std::max(right, cx + ex);
             top = std::min(top, cy - ey); bottom = std::max(bottom, cy + ey);
             if (!pupil_only && pose->accent > .01f) {
@@ -430,12 +589,25 @@ unsigned ProceduralFace::Damage(const ProceduralPose& previous, const Procedural
         const int r = std::min(int(kProceduralSide), int(std::ceil(right))), b = std::min(int(kProceduralSide), int(std::ceil(bottom)));
         if (r > x && b > y) regions[count++] = {int16_t(x), int16_t(y), int16_t(r-x), int16_t(b-y)};
     }
+#if defined(DESKBOT_IS_VAMPIRE) && !DESKBOT_IS_VAMPIRE
+    // Never draw a moving eye twice across overlapping eye/whisker boxes.
+    if (count==3) {
+        int x=kSide, y=kSide, r=0, b=0;
+        for (unsigned i=0;i<count;++i) {
+            const auto& box=regions[i];
+            x=std::min<int>(x,box.x); y=std::min<int>(y,box.y);
+            r=std::max(r,box.x+box.w); b=std::max(b,box.y+box.h);
+        }
+        regions[0]={int16_t(x),int16_t(y),int16_t(r-x),int16_t(b-y)};
+        return 1;
+    }
+#endif
     return count;
 }
 
 namespace {
 
-void FillPixels(uint16_t* dst, std::size_t count, uint16_t pixel) {
+[[maybe_unused]] void FillPixels(uint16_t* dst, std::size_t count, uint16_t pixel) {
     if (!count) return;
     if (reinterpret_cast<std::uintptr_t>(dst) % alignof(uint32_t)) {
         *dst++ = pixel;
@@ -450,9 +622,10 @@ void FillPixels(uint16_t* dst, std::size_t count, uint16_t pixel) {
     if (count) *dst = pixel;
 }
 
-void RasterizeRegions(const ProceduralPose& pose, const Region* regions, unsigned count,
+[[maybe_unused]] void RasterizeRegions(const ProceduralPose& pose, const Region* regions, unsigned count,
                       uint16_t* out, int stride, int origin_x, int origin_y, bool swap) {
     const auto background = BackgroundChannels(pose);
+    const auto eye_color = EyeChannels(pose);
     const uint16_t blank = To565(background[0], background[1], background[2], swap);
     for (unsigned i = 0; i < count; ++i) {
         const auto& region = regions[i];
@@ -518,46 +691,65 @@ void RasterizeRegions(const ProceduralPose& pose, const Region* regions, unsigne
                     const unsigned coverage = std::min(256u, unsigned(white[col]));
                     if (!coverage) continue;
                     const unsigned pupil = std::min(coverage, unsigned(black[col]));
-                    const unsigned foreground = 255 * (coverage - pupil) + 128;
-                    if (coverage == 256) {
-                        const unsigned gray = foreground >> 8;
-                        dest[col] = To565(gray, gray, gray, swap);
-                        continue;
-                    }
                     const unsigned uncovered = 256 - coverage;
                     const unsigned color[3] = {
-                        (background[0] * uncovered + foreground) >> 8,
-                        (background[1] * uncovered + foreground) >> 8,
-                        (background[2] * uncovered + foreground) >> 8};
+                        (background[0] * uncovered + eye_color[0] * (coverage - pupil) + 128) >> 8,
+                        (background[1] * uncovered + eye_color[1] * (coverage - pupil) + 128) >> 8,
+                        (background[2] * uncovered + eye_color[2] * (coverage - pupil) + 128) >> 8};
                     dest[col] = To565(color[0], color[1], color[2], swap);
                 }
             }
         }
     }
 }
-
 }  // namespace
+
+#ifdef DESKBOT_IS_VAMPIRE
+void DrawCharacter(const ProceduralPose& pose, uint16_t* pixels, int x, int y,
+                   int width, int height, int stride, bool swap, CharacterInk* ink = nullptr);
+#endif
 
 bool ProceduralFace::Draw(int x, int y, int width, int height, uint16_t* out, int stride, bool swap) const {
     if (!initialized_ || !out || x < 0 || y < 0 || width < 0 || height < 0 ||
         width > kSide - x || height > kSide - y || stride < width) return false;
     if (width && height) {
+#ifdef DESKBOT_IS_VAMPIRE
+        DrawCharacter(pose_, out, x, y, width, height, stride, swap);
+#else
         const Region region{int16_t(x), int16_t(y), int16_t(width), int16_t(height)};
         RasterizeRegions(pose_, &region, 1, out, stride, x, y, swap);
+#endif
     }
     return true;
 }
 
 bool ProceduralFace::DrawRegions(const Region* regions, unsigned count, uint16_t* out,
-                                  int stride, bool swap) const {
+                                  int stride, bool swap, CharacterInk* ink) const {
+#ifndef DESKBOT_IS_VAMPIRE
+    (void)ink;
+#endif
     if (!initialized_ || !out || stride < kSide || (count && !regions)) return false;
     for (unsigned i = 0; i < count; ++i) {
         const auto& region = regions[i];
         if (region.x < 0 || region.y < 0 || region.w < 0 || region.h < 0 ||
             region.x + region.w > kSide || region.y + region.h > kSide) return false;
     }
-    if (count) RasterizeRegions(pose_, regions, count, out, stride, 0, 0, swap);
+    if (count) {
+#ifdef DESKBOT_IS_VAMPIRE
+        for (unsigned i = 0; i < count; ++i) {
+            const auto& region = regions[i];
+            DrawCharacter(pose_, out + std::size_t(region.y) * stride + region.x,
+                          region.x, region.y, region.w, region.h, stride, swap, i == 0 ? ink : nullptr);
+        }
+#else
+        RasterizeRegions(pose_, regions, count, out, stride, 0, 0, swap);
+#endif
+    }
     return true;
 }
 
 }  // namespace deskbot_face
+
+#ifdef DESKBOT_IS_VAMPIRE
+#include "character_raster.inc"
+#endif

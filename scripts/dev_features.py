@@ -33,6 +33,11 @@ def check_target(module, key, entry):
             raise ValueError(f"{key}: missing test method {entry}")
 
 
+def feature_roles(spec):
+    """The page, state owner, event entry points and declared shared sources."""
+    return tuple(dict.fromkeys([spec["source"], spec["owner"], *spec["entries"], *spec.get("shared", [])]))
+
+
 def resolve_feature(template, modules, contract, layout):
     """Only declared implementations get a runnable entry. All paths come from the module index."""
     key = template["id"]
@@ -55,12 +60,11 @@ def resolve_feature(template, modules, contract, layout):
         raise ValueError(f"{key}: {spec['source']} does not implement {page['id']}")
     sources = {}
     contents = {}
-    for role in (spec["source"], spec["owner"], *spec["entries"], *spec.get("shared", [])):
+    for role in feature_roles(spec):
         if role not in files:
             raise ValueError(f"{key}: unregistered source {role}")
-        if role not in sources:
-            sources[role] = files[role]
-            contents[role] = (ROOT / files[role]).read_text(encoding="utf-8")
+        sources[role] = files[role]
+        contents[role] = (ROOT / files[role]).read_text(encoding="utf-8")
 
     def require_symbol(role, symbol):
         if not re.search(r"(?<![\w.])" + re.escape(symbol) + r"(?![\w.])", contents[role]):

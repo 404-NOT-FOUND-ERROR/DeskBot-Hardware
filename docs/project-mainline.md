@@ -1,14 +1,20 @@
 # 当前开发主线
 
+## 圆屏与表情
+
+[圆屏规范与交互样机](round-ui/index.html)把柔光版和点阵版放在一起。打开闹钟，拖动分钟，再试一次停止响铃。V1 对应现有界面，V2 用于比较读数、手势和提示。
+
+实时表情使用 v3 双主题。Cowboy 和 Vampire 各有自己的动作节拍，共用 29 个语义、360 ms 转场、追视和扬声器 PCM 口型。预览与固件共用 C++ 播放器和绘制器，Cowboy 镜像下的胡须与嘴角一起转动。[双角色工作台](characters.md) · [主线构建和实机记录](baseline-status.md) · [表情接入](expression-pipeline.md#双角色实时表演)
+
 [第一阶段](agent-standardization-roadmap.md#接下来的开发顺序)的电脑端已完成。从[能力地图](../artifacts/esp-design/index.html#capabilities)的 16 项能力和 11 个组合里选一个动作，去[创作工作台](../artifacts/esp-design/index.html#creator-workbench)试用五个样板，写下想法或[分享清单](../artifacts/esp-design/index.html#feature-share/sip-counter)。想换一双眼睛，可以在[实时预览](../artifacts/esp-design/index.html#motion-workbench)试表情和追视，导出动作。Agent 用同一套渲染器构建固件，[发布页](../artifacts/esp-design/index.html#release-candidate)可以核对改动、安装回读与回退点。
 
-12 月 24 日，COM4 已安装[实时形态诊断版 `build-ef17oq_6`](baseline-status.md#12-月-24-日实时形态版)。启动时电量 99%，基础 5 步、工具 16 步和 12 次表情派发通过。[同板预算](../artifacts/esp-design/index.html#performance)有 29 项通过、19 项待采。现场从[同版检查点](../artifacts/esp-design/index.html#verification)继续，确认表情快切、眼动与底座、充电提示、对话后状态栏和三轮有声问答。
+12 月 24 日的[实时形态诊断版](baseline-status.md#12-月-24-日实时形态版)通过基础 5 步、工具 16 步和 12 次表情派发。主人确认状态栏、眼动和三轮语音，12 月 25 日完成复测。
 
 [回环版 `build-ba95yjw7`](esp-design/release-offline-20261224.json)独立完成电脑构建与 8 项产物核对。在模拟 Flash 中恢复原 App 后，安装后写入的 NVS 测试标记仍在。跨版本分发和自由组合暂缓。
 
 2026-12-21，Agent 工作环境按任务目标选择调查与验证路径。相关改动可以一起推进，电脑端任务可连续检查，构建复用工具链解释器。 [规则与迁移记录](agent-environment-review.md) · [执行演示](../artifacts/esp-design/index.html#execution)
 
-COM4 最近完成验收的是 **`build-7v_17elq`**。同一任务串起专项、构建、归档、设备身份、安装回读、重连与自动观察，主人确认圆屏及三轮有声问答正常。 [同版状态](baseline-status.md#12-月-20-日任务闭环日常版) · [任务记录](../artifacts/agent-evidence/2026-12-27/agent-development/task-runs/task-vxziy1y5/manifest.json)
+12 月 20 日，COM4 完成验收的版本为 **`build-7v_17elq`**。同一任务串起专项、构建、归档、设备身份、安装回读、重连与自动观察，主人确认圆屏及三轮有声问答正常。 [同版状态](baseline-status.md#12-月-20-日任务闭环日常版) · [任务记录](../artifacts/agent-evidence/2026-12-27/agent-development/task-runs/task-vxziy1y5/manifest.json)
 
 Agent 标准化已接入共享控件与场景契约查询。备忘录、番茄钟、闹钟、到时页和形象工作台的按钮统一读取组件与场景参数，固件与浏览器分别使用共用绘制入口。Agent 可按对象读取矩形、状态、事件和共用位置，用户可在 ESPDesign 中查询相同结果并复制命令。配套候选的构建和验收状态随运行记录更新。 [控件契约](../artifacts/esp-design/index.html#scene-contract) · [共享按钮](display-menu-layout.md#共享按钮组件) · [后续顺序](agent-standardization-roadmap.md#接下来的开发顺序)
 

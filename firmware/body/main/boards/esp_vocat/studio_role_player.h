@@ -1,4 +1,6 @@
 #pragma once
+#include <cstddef>
+#include <cstdint>
 #include "studio_role_graph.h"
 #include "gfx.h"
 #include "studio_runtime_snapshot.h"
@@ -52,6 +54,11 @@ void ClearVoiceGaze();
 deskbot_face::VoiceGazePresentation ReadVoiceGazePresentation();
 #endif
 void SyncOwners(emote_handle_t handle, Owners owners);
+#if DESKBOT_PROCEDURAL_FACE
+// Called after a PCM block reaches the speaker. The audio task only publishes
+// a compact atomic sample; the face worker applies it on its own frame clock.
+void PublishSpeechSamples(const int16_t* samples, size_t count, uint64_t sampled_us);
+#endif
 void OnFrame(emote_handle_t handle, gfx_player_event_t event, const void* object);
 void Drain(emote_handle_t handle, uint64_t ticket);
 void Poll(emote_handle_t handle);

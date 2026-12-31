@@ -1,6 +1,6 @@
 # 圆屏与菜单布局
 
-工具界面以 [圆屏设计 2.1](round-ui/design-v2.1.html) 为准。固件构建和电脑回归预览使用同一份布局 JSON 定位页面、控件和主页叠层。[布局 JSON](../firmware/body/main/boards/esp_vocat/display-menu-layout.json) · [Mosaico 电脑预览](https://github.com/esp-mosaico/esp-mosaico-utils/tree/f58f4f9e5363f908b17a8e1ea8fdf4dd77561ef1/mosaico-tools/tools/gsp-sim)
+[圆屏样机](round-ui/index.html)可切换 V1 柔光和 V2 点阵。现行固件沿用 [V1 原稿（历史编号 2.1）](round-ui/design-v2.1.html)。[V2 迁移规范](round-ui/DESIGN.md)说明新样式与实机控件的对应关系。固件构建和电脑回归预览使用同一份布局 JSON 定位页面、控件和主页叠层。[布局 JSON](../firmware/body/main/boards/esp_vocat/display-menu-layout.json) · [Mosaico 电脑预览](https://github.com/esp-mosaico/esp-mosaico-utils/tree/f58f4f9e5363f908b17a8e1ea8fdf4dd77561ef1/mosaico-tools/tools/gsp-sim)
 
 ## 接口与数据流
 

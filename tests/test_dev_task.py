@@ -231,19 +231,26 @@ class DevTaskTests(unittest.TestCase):
             self.assertEqual(task.firmware_python(), interpreter)
             probe.assert_not_called()
 
+    def completed_face_checks(self, path, manifest):
+        self.assertEqual([s["id"] for s in manifest["stages"]],
+                         ["module-check", "browser-check", "doctor", "build", "artifact-check"])
+        for stage in manifest["stages"][:2]:
+            stage["state"] = "passed"
+        task.write_json(path, manifest)
+
     def test_failed_firmware_interpreter_lookup_keeps_a_retryable_attempt(self):
         self.enterContext(patch.object(task, "task_build_inputs", return_value={}))
         path, manifest = task.start("realtime-face", None, "offline-ci")
-        manifest["stages"][0]["state"] = "passed"
-        task.write_json(path, manifest)
+        self.completed_face_checks(path, manifest)
         self.enterContext(patch.object(task, "WORK", path.parent))
         error = task.subprocess.CalledProcessError(1, ["powershell.exe"], stderr="Missing ESP-IDF Python")
         with (patch.object(task, "firmware_python", side_effect=error),
               patch.object(task.subprocess, "run") as execute):
             failed, code = task.check(path, batch=True)
             self.assertEqual((code, failed["next_stage"]), (1, "doctor"))
-            self.assertEqual(failed["stages"][1]["last_attempt"]["state"], "failed")
-            self.assertIn("Missing ESP-IDF Python", (ROOT / failed["stages"][1]["last_attempt"]["log"]).read_text())
+            doctor = next(s for s in failed["stages"] if s["id"] == "doctor")
+            self.assertEqual(doctor["last_attempt"]["state"], "failed")
+            self.assertIn("Missing ESP-IDF Python", (ROOT / doctor["last_attempt"]["log"]).read_text())
             execute.assert_not_called()
 
     def test_batch_completes_a_firmware_task_through_verified_artifacts(self):
@@ -263,12 +270,18 @@ class DevTaskTests(unittest.TestCase):
             report.write_text('{"result":"passed"}', encoding="utf-8")
             return 0
 
-        with (patch.object(task, "run_check", return_value=0),
+        def face_stage(module, log, *, browser_report):
+            calls.append("browser-check" if browser_report else "module-check")
+            if browser_report:
+                task.write_json(browser_report, {"result": "passed"})
+            return 0
+
+        with (patch.object(task, "run_check", side_effect=face_stage),
               patch.object(task, "run_firmware_stage", side_effect=firmware_stage),
               patch.object(task, "check_task_artifacts", side_effect=artifacts)):
             result, code = task.check(path, batch=True)
         self.assertEqual((result["result"], code, result["next_stage"]), ("passed", 0, None))
-        self.assertEqual(calls, ["doctor", "build", "artifact-check"])
+        self.assertEqual(calls, ["module-check", "browser-check", "doctor", "build", "artifact-check"])
         self.assertTrue(all(stage["attempt_count"] == 1 for stage in result["stages"]))
 
     def test_build_failure_resumes_with_an_exact_report_and_native_diagnostic(self):
@@ -276,8 +289,7 @@ class DevTaskTests(unittest.TestCase):
         self.enterContext(patch.object(task, "WORK", work))
         self.enterContext(patch.object(task, "task_build_inputs", return_value={}))
         path, manifest = task.start("realtime-face", None, "offline-ci")
-        manifest["stages"][0]["state"] = "passed"
-        task.write_json(path, manifest)
+        self.completed_face_checks(path, manifest)
         calls = []
 
         def invoke(command, *, cwd, stdout, stderr):
@@ -300,10 +312,10 @@ class DevTaskTests(unittest.TestCase):
               patch.object(task.subprocess, "run", side_effect=invoke)):
             self.assertEqual(task.check(path)[1], 0)
             self.assertEqual(task.check(path)[1], 37)
-            failed = task.show(path)["stages"][2]["last_attempt"]
+            failed = next(s for s in task.show(path)["stages"] if s["id"] == "build")["last_attempt"]
             self.assertEqual(failed["diagnostic"]["category"], "compiler")
             self.assertEqual(task.check(path)[1], 0)
-        built = task.load_manifest(path)["stages"][2]["attempts"]
+        built = next(s for s in task.load_manifest(path)["stages"] if s["id"] == "build")["attempts"]
         self.assertNotEqual(built[0]["build_run"], built[1]["build_run"])
         with patch.object(task, "verify_build_report", return_value={"result": "passed"}) as verify:
             self.assertEqual(task.check(path)[1], 0)

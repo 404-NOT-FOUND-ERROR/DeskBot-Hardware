@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeskBot / 圆屏设计规范 · V2 点阵</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#fafaf8;color:#141414;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px}a:hover{color:#be282d}
+button,a{touch-action:manipulation}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid #ed4949;outline-offset:3px}
+button:disabled{opacity:.58;cursor:default}h1,h2,h3,p{margin:0}svg{display:block}button svg{pointer-events:none}
+.wrap{width:min(1216px,93%);margin:auto}
+header,.brand,nav,.bar,.switch,.line,.version,.titlebox,footer,.links{display:flex;align-items:center}
+header,footer,.line,.bar{justify-content:space-between}header{height:76px;border-bottom:1px solid #d5d5d1}
+.brand{gap:12px;font:600 20px "Segoe UI",sans-serif;letter-spacing:-.8px}.brand small{font:12px/1.2 Consolas,monospace;letter-spacing:1px;border-left:1px solid #ccc;padding-left:14px}
+nav{gap:28px;font-size:14px}nav a{text-decoration:none}#language{border:1px solid #bfbfbc;padding:5px 14px;border-radius:22px;font-size:13px}
+.titlebox{justify-content:space-between;padding:44px 0 35px;gap:28px;align-items:end}
+h1{font-size:clamp(36px,4.4vw,62px);font-weight:550;line-height:1.16;letter-spacing:-.048em}
+.titlebox p{margin-top:14px;color:#585957;font-size:16px;max-width:680px}
+.eyebrow,.serial,.tag{font:13px/1.2 Consolas,monospace;letter-spacing:1px}
+.eyebrow{display:flex;gap:10px;align-items:center;margin-bottom:14px}.signal{width:9px;height:9px;background:#e34042;border-radius:50%;display:inline-block}
+.switch{gap:3px;padding:4px;border-radius:34px;background:#e9e9e6;flex:none}
+.switch button{padding:9px 20px;border-radius:28px;font-size:14px;font-weight:550;transition:background .2s,color .2s}
+.switch [aria-pressed=true]{background:#111;color:white}
+.bar{border-top:1px solid #d5d5d1;padding:16px 0 22px;font-size:14px;gap:10px;color:#484846}
+.links{gap:20px;flex:none}.links button{text-decoration:underline;text-underline-offset:4px}.links button[aria-pressed=true]{color:#ba282d}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 36px;padding:6px 0 52px}
+.sample{width:min(100%,360px);margin-inline:auto}
+.glass{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1;border-radius:50%;background:#101010;container-type:inline-size;user-select:none;-webkit-user-select:none}
+.face,.v1{width:360px;height:360px;background:#101010;color:#fafaf8;transform:scale(var(--scale,1));transform-origin:0 0;position:absolute;inset:0;overflow:hidden;touch-action:none;outline-offset:-6px;border:none;border-radius:50%;font:18px/1.2 "Segoe UI","Microsoft YaHei",sans-serif}
+.face{--white:#fafaf8;--dim:#adadad;--track:#373737;--red:#ff4b50;--ink:#101010;--knob:#f4f4f2}
+.face *{user-select:none}
+.face button,.face .txt,.face .art{position:absolute;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500;text-align:center;white-space:nowrap}
+.face button{transition:color .15s,background .15s,transform .11s cubic-bezier(.2,.85,.2,1);border-radius:30px;touch-action:none}
+.face button:active:not(:disabled),.face button.held{transform:scale(.94)}
+.face .major{background:var(--knob);color:var(--ink);font-weight:600}.face .task{border-radius:12px}.face .task:active{background:#222}
+.face .minor{background:#303030}.face .label{font-size:19px;font-weight:550}.face .sub{font-size:16px;color:var(--dim)}
+.face .track{position:absolute;border-radius:32px;background:#282828}
+.face .pick{font-size:16px;color:#c3c3c3}.face .pick[aria-pressed=true]{color:var(--ink);background:var(--white)}
+.face .rim,.guide{position:absolute;inset:0;pointer-events:none}
+.face .read{border-radius:13px;cursor:ns-resize}.face .read:disabled{opacity:1;cursor:default}.face .pick:disabled{opacity:.75}.face .marker{border-radius:50%}
+html[lang=en] .face .sub{font-size:15px}.face .task{font-size:18px;justify-content:flex-start;gap:14px;text-align:left;padding-inline:8px}
+.task.done{color:#a4a4a4;text-decoration:line-through}.task .circle{display:grid;place-items:center;width:23px;height:23px;border:2px solid #d1d1d1;border-radius:50%;flex:none}
+.task.done .circle{background:#ddd;color:#101010}
+.face .alarm-toggle{background:#484848;display:block;transition:background .23s}
+.face .alarm-toggle span{width:40px;height:40px;border-radius:50%;background:#858585;display:grid;place-items:center;margin:5px;transition:transform .24s cubic-bezier(.15,.73,.26,1)}
+.face .alarm-toggle[aria-checked=true]{background:var(--knob)}
+.face .alarm-toggle[aria-checked=true] span{transform:translateX(58px);background:#101010}
+.face .alarm-toggle::before{content:attr(data-status);font-size:15px;position:absolute;right:17px;top:16px}
+.face .alarm-toggle[aria-checked=true]::before{color:#141414;left:17px;right:auto}
+.face .fish{border-radius:50%}.fish.struck svg{animation:strike .26s cubic-bezier(.15,.75,.23,1)}
+@keyframes strike{0%{transform:scale(.89) rotate(-5deg)}60%{transform:scale(1.04) rotate(2deg)}}
+.guide{display:none}.show-guides .guide{display:block}.show-guides .face button{outline:1px dashed #77dcff;outline-offset:-1px}
+.line{padding:17px 0 9px;gap:12px}.line h3{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600}.serial{color:#858581;letter-spacing:0}
+.open{width:34px;height:34px;border-radius:50%;border:1px solid #ccc;display:grid;place-items:center;text-decoration:none;font-size:19px}
+.sample p{font-size:14px;color:#5c5d5a;min-height:2.8em}.sample p button{text-decoration:underline;margin-left:8px;text-underline-offset:3px;color:#222}
+.section{padding:42px 0 52px;border-top:1px solid #cdcdca}
+h2{font-size:clamp(27px,3.2vw,40px);letter-spacing:-.035em;line-height:1.3;font-weight:550;margin-bottom:22px}
+.standards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}.standards article{min-width:0}
+.standards h3{font-size:19px;margin:16px 0 7px;font-weight:600}.standards p,.rule p{color:#565654;line-height:1.85}
+.tile{height:172px;background:#101010;color:#fafaf8;border-radius:24px;display:grid;place-items:center;position:relative}
+.tile svg{max-width:93%}.tag{position:absolute;bottom:13px;left:18px;color:#b4b4b4;font-size:12px}
+.swatches{display:flex;gap:8px}.swatches i{display:block;width:43px;height:43px;border-radius:50%;border:1px solid #ffffff33}
+.rule{display:grid;grid-template-columns:1fr 2fr;gap:16px;border-top:1px solid #dbdbd7;padding:18px 0}.rule h3{font-size:17px;font-weight:550}
+footer{border-top:1px solid #ccc;padding:28px 0 58px;gap:16px;flex-wrap:wrap}
+.single .gallery{grid-template-columns:1fr;margin:0 auto;max-width:390px;padding-top:15px}.single .section,.single footer,.single .titlebox>div:first-child{display:none}
+.single .titlebox{justify-content:center;padding:20px 0}.single .bar{border:0;padding:0 0 12px;justify-content:center}.single .sample p{text-align:center}.single .links{flex-wrap:wrap;justify-content:center}
+html[lang=en] .face .pick,html[lang=en] .face .task{font-size:16px}
+@media(max-width:925px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.titlebox{align-items:start;flex-direction:column}.standards{grid-template-columns:1fr 1fr}.bar{flex-wrap:wrap}.brand small{display:none}}
+@media(max-width:640px){.wrap{width:91%}header{height:62px}nav{gap:15px}nav a:nth-child(2){display:none}.gallery,.standards,.rule{grid-template-columns:1fr}.gallery{gap:24px}.titlebox{padding:28px 0 23px;gap:18px}.titlebox p{font-size:14px}.bar{padding:15px 0}.rule{gap:6px}.section{padding-block:28px}footer{font-size:14px}.brand{font-size:17px;gap:8px}}
+@media(max-width:380px) and (max-height:400px){.single .wrap{width:100%}.single header,.single .bar,.single .titlebox,.single .line,.single .sample p{display:none}.single .gallery{padding:0}.single{background:#101010}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><svg id="logo" width="31" height="31" viewBox="0 0 31 31" aria-hidden="true"></svg>DeskBot <small>ROUND DISPLAY</small></div>
+<nav><a id="samples" href="#examples"></a><a id="tokens" href="#design"></a><button id="language"></button></nav></header>
+<main><div class="titlebox"><div><div class="eyebrow"><i class="signal"></i> ESP32-S3 &nbsp; / &nbsp; 360 × 360 PX</div><h1></h1><p id="intro"></p></div>
+<div class="switch"><button id="v1"></button><button id="v2"></button></div></div>
+<div class="bar"><span id="hint"></span><div class="links"><button id="guides" aria-pressed="false"></button><button id="reset"></button><a id="source" href="DESIGN.md"></a></div></div>
+<div id="examples" class="gallery"></div>
+<section class="section" id="design"></section><section class="section" id="migration"></section></main>
+<footer><div>DeskBot &nbsp; / &nbsp; ST77916 &nbsp; · &nbsp; RGB565</div><div class="links"><a id="old" href="design-v2.1.html"></a><a href="../../artifacts/esp-design/index.html#scene-contract">ESPDesign ↗</a></div></footer>
+</div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), params=new URLSearchParams(location.search);
+const en=params.get('lang')==='en', t=(a,b)=>en?b:a;
+const ids=['timer','alarm','memo','woodfish','shell','ring'];
+const order=['woodfish','memo','alarm','timer','shell'];
+let view=ids.includes(params.get('screen'))?params.get('screen'):'',version=params.get('v')==='1'?1:2;
+const title={timer:t('番茄钟','Focus timer'),alarm:t('闹钟','Alarm'),memo:t('备忘录','Memo'),woodfish:t('敲木鱼','Woodfish'),shell:t('形象工作台','Shell studio'),ring:t('到时提醒','Time’s up')};
+const hints={
+ timer:t('上下拖动调分钟，点开始试计时。','Drag the digits up or down. Start, pause, resume or reset.'),
+ alarm:t('轻点外圈选闹钟，上下拖动时分，切换单次和每天。','Pick a rim marker. Drag hours or minutes and choose once or daily.'),
+ memo:t('点一行划掉待办，长按删除。上下拖动翻看清单。','Tap to complete, hold to delete, swipe up for more.'),
+ woodfish:t('轻点木鱼。每敲一下，木槌回弹，数字加一。','Tap the fish to strike it and count each beat.'),
+ shell:t('从角色进入识别，查看模拟磁场和两次登记的差异。','Open a mock scan and compare two saved readings.'),
+ ring:t('试试响铃时的停止和稍后提醒。此处只演示画面。','Try stop and snooze in a silent alarm preview.')};
+const pad=n=>String(n).padStart(2,'0'), fmt=s=>pad(Math.floor(s/60))+':'+pad(s%60), clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+const svg=(w,h,inside,cls='')=>'<svg class="'+cls+'" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+inside+'</svg>';
+const dot=(x,y,r,c='currentColor')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const multi=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const glyph={
+0:'0011100/0100010/1000001/1000001/1000001/1000001/1000001/1000001/1000001/0100010/0011100',
+1:'0001000/0011000/0101000/0001000/0001000/0001000/0001000/0001000/0001000/0001000/0111110',
+2:'0111110/1000001/0000001/0000001/0000010/0000100/0001000/0010000/0100000/1000000/1111111',
+3:'0111110/1000001/0000001/0000001/0000010/0011100/0000010/0000001/0000001/1000001/0111110',
+4:'0000100/0001100/0010100/0010100/0100100/0100100/1000100/1111111/0000100/0000100/0000100',
+5:'1111111/1000000/1000000/1000000/1111100/0000010/0000001/0000001/0000001/1000010/0111100',
+6:'0011110/0100001/1000000/1000000/1011110/1100001/1000001/1000001/1000001/0100001/0011110',
+7:'1111111/0000001/0000010/0000010/0000100/0000100/0001000/0001000/0010000/0010000/0010000',
+8:'0111110/1000001/1000001/1000001/0100010/0011100/0100010/1000001/1000001/1000001/0111110',
+9:'0111100/1000010/1000001/1000001/1000001/1000011/0111101/0000001/0000001/1000010/0111100',
+':':'0/0/0/1/0/0/0/1/0/0/0','%':'1100001/1100001/0000010/0000010/0000100/0001000/0010000/0100000/0100000/1000011/1000011'
+};
+function matrix(pattern,pitch,ratio=.41){
+ const rows=pattern.split('/');
+ return svg(rows[0].length*pitch,rows.length*pitch,rows.map((line,y)=>[...line].map((cell,x)=>cell==='0'?'':dot((x+.5)*pitch,(y+.5)*pitch,pitch*ratio,cell==='2'?'#ff4b50':'currentColor')).join('')).join(''));
+}
+function num(text,pitch=6){
+ const p=[...String(text)].map(c=>glyph[c].split('/'));
+ return matrix(multi(11,i=>p.map(g=>g[i]).join('00')+(i===10?'':'/')),pitch,.415);
+}
+const paths={
+ play:'M7 4L20 12 7 20Z',pause:'M6 5H10V19H6ZM14 5H18V19H14Z',
+ timer:'M9 2H15M12 6a8 8 0 1 0 .01 0M12 10v4l3 1M18 7l2-2',
+ alarm:'M12 4C8 4 6 7 6 11v3l-2 3h16l-2-3v-3c0-4-2-7-6-7ZM10 20q2 2 4 0M12 2v2',
+ reset:'M4 4v6h6M5 9a8 8 0 1 1-.1 6',check:'M4 12l5 5L20 6',back:'M14 5l-7 7 7 7M8 12h12',
+ memo:'M5 3h14v14l-4 4H5ZM9 9h6M9 13h4M14 20v-4h4',
+ scan:'M3 8V3h5M16 3h5v5M3 16v5h5M21 16v5h-5M3 12h18',
+ shell:'M4 15a8 8 0 0 1 16 0v4H4ZM9 12v2M15 12v2M12 6V3',
+ woodfish:'M3 15a8 6 0 1 1 16 0v1h-7M4 17q3 6 13 3M14 8l6-5'
+};
+function icon(key,size=22){return svg(size,size,'<g transform="scale('+(size/24)+')"><path d="'+paths[key]+'" fill="'+(['play','pause'].includes(key)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></g>')}
+function pos(x,y,w,h){return 'left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px'}
+function text(str,y,h=24,cls='sub',x=0,w=360){return '<div class="txt '+cls+'" style="'+pos(x,y,w,h)+'">'+str+'</div>'}
+function btn(key,label,content,x,y,w,h,cls='',extra=''){return '<button type="button" data-act="'+key+'" aria-label="'+label+'" class="'+cls+'" style="'+pos(x,y,w,h)+'" '+extra+'>'+content+'</button>'}
+const head=(key,name=title[key],y=53)=>text(icon(key,21)+name,y,26,'label');
+function segment(labels,selected,locked=false){return '<div class="track" style="'+pos(84,188,192,50)+'"></div>'+labels.map((v,i)=>btn('mode'+i,v,v,86+95*i,189,93,48,'pick','aria-pressed="'+(i===selected)+'"'+(locked?' disabled':''))).join('')}
+const xy=(turn,r)=>[180+r*Math.sin(turn*Math.PI*2),180-r*Math.cos(turn*Math.PI*2)].map(n=>+n.toFixed(2));
+function rim(active=0,alarm=false){
+ let dots=multi(60,i=>dot(...xy(i/60,158),i%5===0?4:3,i<active?'#fafaf8':i%5===0?'#707070':'#353535'));
+ if(!alarm && active>0)dots+=dot(...xy(active/60,158),6,'#fafaf8');
+ if(alarm)S.alarms.forEach((a,i)=>{
+  const [x,y]=xy(alarmPositions()[i]/1440,158),sel=i===S.index;
+  dots+=dot(x,y,11,'#101010')+dot(x,y,sel?8:6,sel?'#ff4b50':a.on?'#fafaf8':'#777');
+  if(!a.on)dots+=dot(x,y,4,'#101010');
+ });
+ return svg(360,360,dots,'rim')
+}
+const guides=svg(360,360,'<g fill="none" stroke="#75d4ff" stroke-dasharray="4 4"><circle cx="180" cy="180" r="158"/><circle cx="180" cy="180" r="138"/><path d="M0 180H360M180 0V360"/></g>','guide');
+
+function init(){return {minutes:[25,5],mode:0,seconds:1500,phase:'ready',deadline:0,
+ alarms:[{min:480,on:true,repeat:1},{min:750,on:false,repeat:0}],index:0,field:'',
+ tasks:[t('周六带充电线','Pack charger'),t('给薄荷浇水','Water mint'),t('取新外壳','Pick up shell'),t('整理书桌','Tidy the desk'),t('寄明信片','Mail postcards')].map((name,i)=>({name,done:i===4,id:i})),
+ scroll:0,del:null,count:128,shell:'home',ring:'alarm'} }
+let S=init();
+function timer(){
+ const label=({ready:t('开始','Start'),running:t('暂停','Pause'),paused:t('继续','Resume')})[S.phase];
+ if(S.phase==='done')return ring(true);
+ const left=S.seconds, max=S.minutes[S.mode]*60;
+ const status=S.phase==='paused'?t('已暂停','Paused'):S.phase==='running'?(S.mode?t('休息中','On a break'):t('专注中','Focusing')):title.timer;
+ return rim(S.phase==='ready'?S.minutes[S.mode]:left/max*60)+head('timer',status,54)+
+ btn('duration',fmt(left),num(fmt(left)),53,93,254,80,'read',S.phase==='ready'?'':'disabled')+
+ segment([t('专注','Focus'),t('休息','Break')],S.mode,S.phase!=='ready')+
+ btn('run',label,icon(S.phase==='running'?'pause':'play',18)+label,88,254,122,50,'major')+
+ btn('clear',t('重置','Reset'),icon('reset'),222,254,50,50,'minor')
+}
+function alarmPositions(){
+ const [a,b]=S.alarms.map(a=>a.min),diff=((b-a+2160)%1440)-720;
+ const sep=(diff<0?-1:1)*Math.max(0,96-Math.abs(diff))/2;
+ return [a-sep,b+sep]
+}
+function alarm(){
+ const a=S.alarms[S.index],hour=Math.floor(a.min/60),minute=a.min%60;
+ const now=new Date(),when=a.min>now.getHours()*60+now.getMinutes()?t('今天','Today'):t('明天','Tomorrow');
+ const caption=!a.on?t('闹钟已关','Alarm off'):a.repeat?title.alarm+' · '+when:title.alarm;
+ return rim(0,true)+head('alarm',caption)+
+ btn('hours',t('小时 ','Hours ')+hour,num(pad(hour)),61,93,108,80,'read')+
+ text(num(':'),93,80,'art',170,20)+btn('mins',t('分钟 ','Minutes ')+minute,num(pad(minute)),191,93,108,80,'read')+
+ segment([t('每天','Daily'),t('单次','Once')],a.repeat)+
+ btn('toggle',t('闹钟开关','Alarm switch'),'<span>'+icon('alarm')+'</span>',126,250,108,50,'alarm-toggle','role="switch" aria-checked="'+a.on+'" data-status="'+(a.on?t('开','ON'):t('关','OFF'))+'"')+
+ alarmPositions().map((value,i)=>{const [x,y]=xy(value/1440,156);return btn('alarm'+i,fmt(S.alarms[i].min),'',x-24,y-24,48,48,'marker','aria-pressed="'+(S.index===i)+'"')}).join('')
+}
+function memo(){
+ if(S.del!==null){
+  const task=S.tasks.find(m=>m.id===S.del);
+  return head('memo',t('删除备忘','Delete memo?'),72)+text(task.name,140,42,'label')+
+   btn('cancel',t('取消','Cancel'),t('取消','Cancel'),78,218,96,50,'minor')+
+   btn('delete',t('删除','Delete'),t('删除','Delete'),186,218,96,50,'major')
+ }
+ const count=S.tasks.filter(m=>!m.done).length;
+ let s=head('memo',title.memo,45)+text((en?count+' open':count+' 条待办'),78);
+ if(!S.tasks.length)return s+text(t('都记完了','All clear'),158,30,'label');
+ const list=S.tasks.slice().sort((a,b)=>Number(a.done)-Number(b.done));
+ s+=list.slice(S.scroll,S.scroll+3).map((m,i)=>btn('task'+m.id,m.name,'<span class="circle">'+(m.done?icon('check',17):'')+'</span>'+m.name,61,113+55*i,239,52,'task'+(m.done?' done':''),'aria-pressed="'+m.done+'"')).join('');
+ if(list.length>3)s+=svg(360,360,multi(list.length,i=>dot(...xy(.205+i*.09/(list.length-1),154),3.5,i>=S.scroll&&i<S.scroll+3?'#eee':'#454545')),'rim');
+ return s+text(svg(92,10,multi(8,i=>dot(5+i*11.5,5,3.4,i<count?'#fafaf8':'#383838'))),285,16,'art')
+}
+function fishArt(){
+ // A slotted wooden drum. The lower lip and the mallet share one dot grid.
+ return svg(176,132,multi(16,j=>multi(22,i=>{
+  let x=4+i*8,y=5+j*8;
+  const body=((x-79)/73)**2+((y-79)/49)**2<=1;
+  const notch= Math.hypot(x-60,y-79)<12 || (y>=76&&y<88&&x>60);
+  const mallet=Math.hypot(x-119,y-18)<14 || (x>124&&x<170&&Math.abs(y-(x-114)*.79-14)<4.1);
+  return body&&!notch||mallet?dot(x,y,3.35):'';
+ })))
+}
+function woodfish(){return head('woodfish',title.woodfish,42)+btn('strike',t('敲一下','Strike'),fishArt(),83,76,194,146,'fish')+
+ text(num(S.count,Math.min(4.5,204/(String(S.count).length*9))),230,52,'art')+text(t('敲击次数','Strikes'),287)}
+function shell(){
+ const back=btn('back',t('返回','Back'),icon('back'),81,252,50,50,'minor');
+ if(S.shell==='live')return head('scan',t('外壳识别','Shell scan'))+text(num('98%',5),99,58,'art')+
+ text(t('置信度  ·  模拟','Confidence · mock'),163)+text('X −36.4    Y 18.7    Z 52.1',199,28,'')+back+btn('archive',t('登记档案','Records'),t('登记档案','Records'),141,252,138,50,'major');
+ if(S.shell==='archive')return head('scan',t('登记档案','Records'))+text(t('轴　　 当前　　 上次','Axis    Now     Prior'),98)+
+ ['X      −36.4       12.8','Y        18.7     −27.5','Z        52.1       41.3'].map((r,i)=>text('<code>'+r.replaceAll(' ','&nbsp;')+'</code>',131+31*i,26,'')).join('')+
+ btn('scan',t('返回识别','Scan'),icon('back',19)+t('返回识别','Scan'),105,252,150,50,'minor');
+ const hat='0000111111110000/0001111111111000/0001111111111000/0111111111111110/1111111111111111/0000000000000000/0001100000011000/0001100000011000/0000000000000000/0011100110011100/0111111001111110/0001100000011000';
+ return head('shell')+text(matrix(hat,8),92,100,'art')+text(t('流金沙丘','Cowboy'),202,28,'label')+
+ btn('scan',t('外壳识别','Scan'),icon('scan',18)+t('外壳识别','Scan'),103,251,154,50,'major')
+}
+function ring(focus=false){
+ const msg=focus?t('专注结束','Session done'):t('时间到了','Time’s up');
+ if(!focus&&S.ring!=='alarm')return head('alarm',title.alarm,77)+text(S.ring==='snoozed'?t('5 分钟后提醒','Snoozed 5 min'):t('已停止','Stopped'),147,42,'label')+btn('rerun','Replay',icon('reset')+t('再试一次','Replay'),104,231,152,50,'major');
+ return svg(360,360,multi(60,i=>dot(...xy(i/60,158),i%5?2.7:4,i%5?'#383838':'#aaa'))+dot(180,22,6,'#ff4b50'),'rim')+
+ text(icon(focus?'timer':'alarm',32),57,38,'art')+text(num(focus?'00:00':fmt(S.alarms[S.index].min)),110,71,'art')+
+ text(focus&&S.mode?t('休息结束','Break over'):msg,193,30,'label')+
+ btn('stop',t('停止','Stop'),t('停止','Stop'),focus?112:72,242,focus?136:96,50,'major')+
+ (focus?'':btn('snooze',t('5 分钟后','+5 min'),t('5 分钟后','+5 min'),178,242,110,50,'minor'))
+}
+const draw={timer,alarm,memo,woodfish,shell,ring:()=>ring(false)};
+function refresh(id){
+ const box=$('#'+id+' .face');
+ if(!box)return;
+ const focus=box.contains(document.activeElement)?document.activeElement.dataset.act:null;
+ box.innerHTML=draw[id]()+guides;
+ if(focus)box.querySelector('[data-act="'+focus+'"]')?.focus({preventScroll:true});
+}
+function rewind(){S.seconds=60*S.minutes[S.mode];S.phase='ready';S.deadline=0}
+function action(id,key){
+ if(!key)return;
+ if(key==='run'){
+  if(S.phase==='running'){S.seconds=Math.max(0,Math.ceil((S.deadline-Date.now())/1000));S.phase=S.seconds?'paused':'done'}
+  else{S.deadline=Date.now()+1000*S.seconds;S.phase='running'}
+ }else if(key==='clear')rewind();
+ else if(key.startsWith('mode')){
+  const i=Number(key.slice(-1));
+  if(id==='timer'){if(i!==S.mode&&S.phase==='ready'){S.mode=i;rewind()}}
+  else S.alarms[S.index].repeat=i;
+ }else if(key==='toggle')S.alarms[S.index].on=!S.alarms[S.index].on;
+ else if(key.startsWith('alarm'))S.index=Number(key.slice(-1));
+ else if(key.startsWith('task')){const m=S.tasks.find(m=>m.id===Number(key.slice(4)));m.done=!m.done}
+ else if(key==='cancel')S.del=null;
+ else if(key==='delete'){S.tasks=S.tasks.filter(m=>m.id!==S.del);S.del=null;S.scroll=clamp(S.scroll,0,Math.max(0,S.tasks.length-3))}
+ else if(key==='strike')S.count=Math.min(S.count+1,999999);
+ else if(key==='scan')S.shell='live';
+ else if(key==='archive')S.shell='archive';
+ else if(key==='back')S.shell='home';
+ else if(key==='stop'){if(id==='timer')rewind();else S.ring='off'}
+ else if(key==='rerun')S.ring='alarm';
+ else if(key==='snooze')S.ring='snoozed';
+ else return;
+ refresh(id);
+ if(id==='alarm')refresh('ring');
+ if(key==='strike')$('#woodfish .fish').classList.add('struck');
+}
+function scrollList(step){S.scroll=clamp(S.scroll+step,0,Math.max(S.tasks.length-3,0));refresh('memo')}
+function adjust(id,key,amount,base){
+ if(key==='duration'&&S.phase==='ready'){S.minutes[S.mode]=clamp(base+amount,1,60);rewind()}
+ if(id==='alarm'){const a=S.alarms[S.index];a.min=key==='hours'?((Math.floor(base/60)+amount)%24+24)%24*60+base%60:base-base%60+((base%60+amount)%60+60)%60;refresh('ring')}
+ refresh(id);
+}
+function switchPage(delta){if(view&&order.includes(view)){S.del=null;view=order[(order.indexOf(view)+delta+order.length)%order.length];setPage()}}
+function connect(face,id){
+ let press=null;
+ const value=()=>id==='timer'?S.minutes[S.mode]:S.alarms[S.index].min;
+ const target=e=>e.target.closest('button:not(:disabled)')?.dataset.act;
+ face.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  face.setPointerCapture(e.pointerId);
+  const key=target(e);
+  press={x:e.clientX,y:e.clientY,k:360/face.getBoundingClientRect().width,key,start:performance.now(),base:value(),step:0};
+  if(key?.startsWith('task'))press.wait=setTimeout(()=>{if(press){S.del=Number(key.slice(4));press=null;refresh('memo')}},600)
+ });
+ function cancel(){if(!press)return;clearTimeout(press.wait);if(press.step)adjust(id,press.key,0,press.base);press=null}
+ face.addEventListener('pointercancel',cancel);
+ face.addEventListener('lostpointercapture',cancel);
+ face.addEventListener('pointermove',e=>{
+  if(!press||!e.isPrimary)return;
+  const dx=(e.clientX-press.x)*press.k,dy=(press.y-e.clientY)*press.k;
+  if(Math.hypot(dx,dy)>10){clearTimeout(press.wait);press.moved=true}
+  if(['hours','mins','duration'].includes(press.key)&&Math.abs(dy)>Math.abs(dx)){
+   const step=Math.trunc(dy/11);
+   if(step!==press.step){press.step=step;adjust(id,press.key,step,press.base)}
+  }
+ });
+ face.addEventListener('pointerup',e=>{
+  if(!press||!e.isPrimary)return;
+  const p=press;press=null;clearTimeout(p.wait);
+  const dx=(e.clientX-p.x)*p.k,dy=(p.y-e.clientY)*p.k;
+  if(p.step)return;
+  if(Math.abs(dx)>Math.max(30,Math.abs(dy))&&view)switchPage(dx>0?1:-1);
+  else if(id==='memo'&&Math.abs(dy)>24&&S.del===null)scrollList(dy>0?1:-1);
+  else if(!p.moved&&Math.hypot(dx,dy)<11&&document.elementFromPoint(e.clientX,e.clientY)?.closest('button')?.dataset.act===p.key)action(id,p.key)
+ });
+ face.addEventListener('click',e=>{if(e.detail===0)action(id,target(e))});
+ face.addEventListener('keydown',e=>{
+  if(['ArrowLeft','ArrowRight'].includes(e.key))switchPage(e.key==='ArrowRight'?1:-1);
+  if(!['ArrowUp','ArrowDown'].includes(e.key))return;
+  const key=target(e),dir=e.key==='ArrowUp'?1:-1;
+  if(['hours','mins','duration'].includes(key)){e.preventDefault();adjust(id,key,dir,value())}
+  if(id==='memo'&&S.del===null){e.preventDefault();scrollList(-dir)}
+ });
+ face.addEventListener('wheel',e=>{if(id==='memo'&&S.del===null){e.preventDefault();scrollList(Math.sign(e.deltaY))}},{passive:false});
+}
+setInterval(()=>{
+ if(S.phase!=='running'||version===1)return;
+ const s=Math.max(0,Math.ceil((S.deadline-Date.now())/1000));
+ if(s!==S.seconds){S.seconds=s;if(!s)S.phase='done';refresh('timer')}
+},180);
+
+function link(id,v=version){
+ const q=new URLSearchParams();
+ if(id)q.set('screen',id);if(v===1)q.set('v','1');if(en)q.set('lang','en');
+ return 'index.html'+(q.size?'?'+q:'');
+}
+const resize=new ResizeObserver(entries=>entries.forEach(e=>e.target.style.setProperty('--scale',e.contentRect.width/360)));
+function setPage(){
+ document.body.classList.toggle('single',!!view);
+ const old=version===1;
+ if(old&&view==='ring')view='alarm';
+ $('#design').hidden=old;$('#migration').hidden=old;
+ $('#source').href=old?'design-v2.1.html'+(en?'?lang=en':''):'DESIGN.md';$('#v1').setAttribute('aria-pressed',old);$('#v2').setAttribute('aria-pressed',!old);
+ $('#samples').textContent=view?t('全部样机','All tools'):t('样机','Examples');
+ $('#samples').href=view?link(''):'#examples';
+ $('#tokens').href=view?link('')+'#design':'#design';
+ $('#intro').textContent=old?t('每个工具有自己的颜色，读数从屏幕下方的柔光中浮现。','Each tool has its own hue, softly lit from below.'):t('点阵写时间，实心字讲事情。红点告诉你，正在调哪一个闹钟。','Dots tell time. Solid type carries words. One red mark shows which alarm you are editing.');
+ $('#guides').hidden=old;$('#reset').hidden=old;
+ $('#hint').textContent=view?'':old?t('原设计 2.1 · 五个工具页 · 当前固件的视觉基线','Original 2.1 · Five tools · Installed visual baseline'):t('点按圆屏试用，点 ↗ 打开单屏。示例数据仅在本页生效。','Tap any dial or open ↗ for a single view. Sample data stays on this page.');
+ resize.disconnect();
+ const subset=view?[view]:ids.slice(0,old?5:6);
+ $('#examples').innerHTML=subset.map((id,i)=>{
+  const label=title[id],note=old&&id==='alarm'?t('选中外圈闹钟，拖动时分。','Pick an alarm and drag the digits.'):hints[id];
+  const face=old?'<iframe title="'+label+'" class="v1" src="design-v2.1.html?preview=1&screen='+id+(en?'&lang=en':'')+'"></iframe>':'<div class="face" role="group" aria-label="'+label+'" tabindex="0"></div>';
+  return '<article class="sample" id="'+id+'"><div class="glass">'+face+'</div><div class="line"><h3><span class="serial">0'+(ids.indexOf(id)+1)+'</span>'+label+'</h3><a class="open" aria-label="'+(view?t('关闭','Close'):label)+'" href="'+link(view?'':id)+'">'+(view?'×':'↗')+'</a></div><p>'+note+(!old&&id==='timer'?'<button id="finish">'+t('预览到时','Try finish')+'</button>':'')+'</p></article>'
+ }).join('')+(old&&!view?'<article class="sample"><div class="glass" style="display:grid;place-items:center;color:white"><a href="design-v2.1.html'+(en?'?lang=en':'')+'">'+t('查看 V1 配色与原稿 ↗','Open V1 palette ↗')+'</a></div></article>':'');
+ document.querySelectorAll('.glass').forEach(el=>resize.observe(el));
+ if(!old)for(const id of subset){refresh(id);connect($('#'+id+' .face'),id)}
+ if($('#finish'))$('#finish').onclick=()=>{S.phase='done';S.seconds=0;refresh('timer')};
+ const next=link(view);
+ try{history.replaceState(null,'',next+location.hash)}catch{}
+ if(view)document.title=title[view]+' · DeskBot';
+}
+function setup(){
+ document.documentElement.lang=en?'en':'zh-CN';document.title=t('圆屏设计规范','Round display')+' · DeskBot';
+ $('#logo').innerHTML=multi(9,i=>dot(5.5+10*(i%3),5.5+10*Math.floor(i/3),4,i===2?'#e34042':'#151515'));
+ $('#language').textContent=en?'中文':'EN';$('#language').onclick=()=>{const u=new URL(link(view),location.href);if(en)u.searchParams.delete('lang');else u.searchParams.set('lang','en');location.href=u.href};
+ $('h1').textContent=t('圆屏设计规范','Round display');
+ $('#tokens').textContent=t('规范','Principles');
+ $('#v1').textContent=t('V1  柔光','V1  Glow');$('#v2').textContent=t('V2  点阵','V2  Dots');
+ for(const n of [1,2])$('#v'+n).onclick=()=>{version=n;setPage()};
+ $('#guides').textContent=t('显示触区','Show targets');
+ $('#guides').onclick=e=>{const on=document.body.classList.toggle('show-guides');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?t('隐藏触区','Hide targets'):t('显示触区','Show targets')};
+ $('#reset').textContent=t('重置样机','Reset');$('#reset').onclick=()=>{S=init();setPage()};
+ $('#source').textContent=t('规范原文 ↗','DESIGN.md ↗');$('#old').textContent=t('V1 原稿 ↗','V1 original ↗');if(en)$('#old').href+='?lang=en';
+ const standards=[
+ ['RGB565','<div class="swatches">'+['#101010','#373737','#adadad','#fafaf8','#ff4b50'].map(c=>'<i style="background:'+c+'"></i>').join('')+'</div>',t('黑底与四阶明度','Black and four values'),t('白色留给读数和主要操作，灰色分清说明与轨道。红色只指向当前闹钟，或亮起的到时提示。','White for readings and actions, gray for labels and rails. Red locates the selected alarm or signals time up.')],
+ ['7 × 11  /  6 PX',num('08:36'),t('数字由点组成','A grid for digits'),t('每个数字占 7 × 11 格，点距 6 px，点径约 5 px。中文标签用实心字，时间变化时冒号和字位都留在原处。','Each digit uses a 7 × 11 grid. A 5 px dot every 6 px keeps strokes clear. Labels are solid and the colon stays put.')],
+ ['R 158  /  48 PX',svg(260,120,multi(25,i=>dot(130+150*Math.sin((i-12)*.08),175-150*Math.cos((i-12)*.08),i===15?7:i%3?3:4,i===15?'#ff4b50':i<15?'white':'#444'))+'<rect x="142" y="10" width="48" height="48" rx="24" stroke="#8a8a8a" stroke-dasharray="3 3" fill="none"/>'),t('标记小，落指宽','Small mark, large target'),t('闹钟圆点贴近外沿，触区向内收。相邻时刻很近时，两个标记沿短弧分开，读数仍保留设置的时间。','The target sits inside the marker. Near alarms spread along the shorter arc while the time stays exact.')]
+ ];
+ $('#design').innerHTML='<div class="eyebrow">01 / V2</div><h2>'+t('一眼读完，伸手就能用','Read at a glance')+'</h2><div class="standards">'+standards.map(([tag,art,name,note])=>'<article><div class="tile">'+art+'<span class="tag">'+tag+'</span></div><h3>'+name+'</h3><p>'+note+'</p></article>').join('')+'</div>';
+ const rules=[
+ [t('从矩形到圆形','Follow the circle'),t('把横向进度绕到屏幕边缘，中心让给时间和待办。上方说明当前工具，拇指常落的下半区放主操作。','Wrap progress around the edge. Leave the centre to time and notes, the top to context and the bottom to actions.')],
+ [t('同一圈，两种读法','Two scales'),t('番茄钟一圈 60 分钟，开始后显示本轮剩余比例。闹钟一圈 24 小时，零点在正上方，顺时针读到中午正下方。','The timer sets up to 60 minutes, then tracks the fraction left. Alarm markers use a 24-hour clock, midnight at the top and noon at the bottom.')],
+ [t('留下熟悉的手感','Familiar controls'),t('调时间时，手指上下移动，数字原位变化。点一下待办划去，长按再确认删除。单屏下左右滑动可以换工具。','Drag digits vertically. Tap a note to complete it or hold to confirm removal. Swipe sideways in the single view to change tools.')],
+ [t('走上真实圆屏','From preview to device'),t('当前固件使用 V1。V2 先在浏览器验证尺寸与操作，随后映射到共享布局和 LVGL 控件。最后在实屏核对点距、亮度、边缘触摸和说话时的刷新。','V1 is on the device. Check scale and gestures in this V2 study, then map to shared layout and LVGL. Verify spacing, brightness, edge taps and updates during speech on the panel.')]
+ ];
+ $('#migration').innerHTML='<div class="eyebrow">02 / 360 × 360</div><h2>'+t('落到桌宠上','On the desk')+'</h2>'+rules.map(([a,b])=>'<div class="rule"><h3>'+a+'</h3><p>'+b+'</p></div>').join('');
+ setPage()
+}
+setup();
+</script></body></html>

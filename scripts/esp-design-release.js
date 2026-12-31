@@ -38,7 +38,11 @@ function renderReleaseCandidate(selectPreview) {
         !positive(s.package_bytes) || s.package_bytes + s.partition_free_bytes !== guide.board.assets.bytes ||
         s.partition_free_bytes < 0 || typeof s.role_id !== 'string' ||
         r.candidate_id !== 'candidate-' + b.run + '-' + s.binary_sha256.slice(0,10) ||
-        m.schema !== 'deskbot.procedural_motion/v2' || m.screen.width !== 360 || m.screen.height !== 360 || !positive(m.transition_ms) ||
+        !['deskbot.procedural_motion/v2','deskbot.procedural_motion/v3'].includes(m.schema) ||
+        (m.schema === 'deskbot.procedural_motion/v3' && (!['cowboy','vampire'].includes(m.character) ||
+          !validHash(m.character_raster_sha256) || !validHash(m.speech_adapter_sha256) ||
+          m.aliases !== 2 || m.index.aliases.neutral !== 'idle' || m.index.aliases.sleepy !== 'tried')) ||
+        m.screen.width !== 360 || m.screen.height !== 360 || !positive(m.transition_ms) ||
         !positive(m.performances) || m.performances !== Object.keys(m.index.clips).length ||
         m.aliases !== Object.keys(m.index.aliases).length || m.performances + m.aliases !== s.semantics ||
         m.index.aliases.sleepy !== 'tried' || !positive(m.sparse_poses) || m.sparse_poses < 2 * m.performances ||
@@ -122,7 +126,7 @@ function renderReleaseCandidate(selectPreview) {
         ['回退备份',short(recovery.backup_sha256)], ['运行存档','恢复前后一致'], ['配套资源','沿用原分区']);
     }
     rows.push(['构建',build.recipe + ' · ' + build.artifact_count + ' 项归档产物核对通过'],
-      ['实时预览',motionMatches(record) ? '动作源、生成器、姿态表、播放器和情绪映射与预览一致' : '这份候选和当前预览有差异，请按构建编号核对动作源与播放器。'],
+      ['实时预览',motionMatches(record) ? '动作表、生成器、播放器、轮廓、口型与情绪映射均和预览一致' : '这份候选和当前预览有差异，请按构建编号核对动作源与播放器。'],
       ['小智语音',voice.transport_component + ' · ' + short(voice.transport_sha256) + ' · 会话清理与看门狗已核对']);
     if (device) {
       const when = new Date(device.finished_at).toLocaleString('zh-CN', {hour12:false});
@@ -149,7 +153,8 @@ function renderReleaseCandidate(selectPreview) {
     ui('origin').textContent = (imported ? '本机文件' : installed ? '装机归档' : '回环构建') + ' · ' + build.run;
     ui('file-status').textContent = '';
     ui('candidate-name').textContent = record.candidate_id;
-    ui('candidate-summary').textContent = shape.role_id + ' · ' + motion.performances + ' 段动作 · ' +
+    const character = {cowboy:'流金沙丘 · Cowboy', vampire:'绯夜 · Vampire'}[motion.character];
+    ui('candidate-summary').textContent = (character || shape.role_id) + ' · ' + motion.performances + ' 段动作 · ' +
       motion.semantic_count + ' 个语义 · ' + motion.sparse_poses + ' 个姿态点 · ' + motion.transition_ms + ' ms 过渡';
     ui('gates').replaceChildren(...Object.entries(gateNames).filter(([k]) => device || host.includes(k)).map(([k,label]) => {
       const pill = document.createElement('span');

@@ -680,6 +680,40 @@
       .plan-options button { align-items:baseline; gap:6px; padding:7px; font-size:.89rem; }
       .brand { flex-shrink:0; }
     }
+    .impact-select { margin-left:auto; display:flex; flex:1 1 280px; max-width:400px; min-width:0; gap:10px; align-items:center; font-size:.88rem; }
+    .impact-select select { flex:1; min-width:0; max-width:100%; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:9px; font:inherit; }
+    .impact-map { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); overflow-wrap:anywhere; }
+    .impact-map article { display:grid; gap:15px; padding:clamp(16px,2vw,25px); align-content:start; min-width:0; }
+    .impact-map .impact-code { background:var(--night); color:white; }
+    .impact-code a { color:var(--mint); }
+    .impact-code a:focus-visible { outline-color:var(--mint); }
+    .impact-code summary, .impact-code small { color:var(--periwinkle); }
+    .impact-source { display:flex; flex-wrap:wrap; gap:3px 10px; font-size:1.13rem; }
+    #impact-note { color:#efefff; max-width:36em; font-size:1rem; }
+    .impact-code details { font-size:.86rem; border-top:1px solid #393958; padding-top:10px; }
+    .impact-code details p { margin-top:6px; }
+    .impact-track { display:grid; gap:14px; border-left:1px solid #545378; margin-left:4px; padding:3px 0 3px 17px; }
+    .impact-track dt { position:relative; color:#dfdefe; font-size:.8rem; }
+    .impact-track dt::before { content:""; position:absolute; left:-21px; top:.45em; width:7px; height:7px; background:var(--mint); border-radius:50%; }
+    .impact-track div:last-child dt::before { background:var(--periwinkle); }
+    .impact-track dd { display:flex; gap:6px 14px; flex-wrap:wrap; color:#eeeaff; margin:1px 0 0; font-size:.97rem; }
+    .impact-actions { display:grid; gap:6px; }
+    .impact-actions:empty { display:none; }
+    .impact-actions details { background:var(--soft); padding:8px 12px; border-radius:var(--radius); }
+    .impact-actions summary { font-size:.94rem; font-weight:600; }
+    .impact-actions summary small { margin-left:9px; font-weight:400; color:var(--accent); }
+    .impact-actions p { margin:5px 0; font-size:.9rem; }
+    .impact-actions .links { font-size:.82rem; }
+    .impact-handoff { display:grid; grid-template-columns:1fr 1.15fr; align-items:center; gap:12px; padding:15px 20px; border-top:1px solid var(--line); }
+    .impact-handoff>div { min-width:0; display:grid; gap:6px; font-size:.86rem; }
+    @media (max-width:780px) {
+      .impact-select { flex-basis:100%; max-width:none; }
+      .impact-map, .impact-handoff { grid-template-columns:minmax(0,1fr); }
+    }
+    @media (max-width:560px) {
+      #impact-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .impact-select { grid-column:1/-1; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
@@ -698,6 +732,7 @@
         <a href="#execution">自主执行</a>
         <a href="#workflow">开发链路</a>
         <a href="#architecture">系统架构</a>
+        <a href="#impact">改动影响</a>
         <a href="#project-flow">产品数据流</a>
         <a href="#source-to-runtime">生成链路</a>
         <a href="#performance">性能对照</a>
@@ -785,6 +820,7 @@
             <div class="links" id="cap-files"></div>
             <div class="links" id="cap-use"></div>
             <div class="actions"><a href="#module-detail" id="cap-module" class="button">查模块与复跑命令</a>
+              <a href="#impact" id="cap-impact" class="button">改这里要复测什么</a>
               <a href="#rule-capabilities" data-open-spec>读 Agent 规范</a></div>
           </article>
         </div>
@@ -1209,6 +1245,63 @@
       </div>
     </section>
 
+    <section class="section" id="impact" aria-labelledby="impact-title">
+      <div class="section-heading">
+        <h2 id="impact-title">改了摸头手势，还要试闹钟吗？</h2>
+        <p class="quiet">试着从手势识别切到共用规则。沿着同一行代码，看摸头和到点提醒在哪里相遇。</p>
+      </div>
+      <div class="panel flow">
+        <div class="execution-options" id="impact-options">
+          <button class="button" data-impact="head_touch">只改摸头手势</button>
+          <button class="button" data-impact="interaction_policy">改共用规则</button>
+          <button class="button" data-impact="clock_state">调整计时</button>
+          <button class="button" data-impact="storage">改备忘录存储</button>
+          <label class="impact-select">查其他改动<select id="impact-select"></select></label>
+        </div>
+        <div class="impact-map" id="impact-map">
+          <article class="impact-code">
+            <div>
+              <small id="impact-kind">拟改文件</small>
+              <h3 class="impact-source" id="impact-source" aria-live="polite"></h3>
+            </div>
+            <p id="impact-note"></p>
+            <dl class="impact-track" id="impact-track"></dl>
+            <details id="impact-refs" open>
+              <summary>谁引用了这份文件</summary>
+              <div id="impact-edges"></div>
+            </details>
+            <details id="impact-roles"><summary>查看模块登记和文件路径</summary><div id="impact-paths"></div></details>
+          </article>
+          <article>
+            <h3>建议复测的动作</h3>
+            <div class="impact-actions" id="impact-scenes"></div>
+            <div class="impact-actions" id="impact-templates"></div>
+            <p class="quiet" id="impact-empty" hidden>这份文件可从下方模块检查开始核对。</p>
+          </article>
+        </div>
+        <div class="impact-handoff">
+          <div>
+            <h4>交给 Agent</h4>
+            <p class="quiet">本页展示生成指南时的源码关系。在仓库里运行 <code>python scripts/dev-impact.py</code> 可查当前工作树的改动。</p>
+            <div class="actions">
+              <button class="button" id="impact-copy">复制复测清单</button>
+              <span id="impact-status" role="status"></span>
+            </div>
+          </div>
+          <div>
+            <pre class="module-command" id="impact-commands"></pre>
+            <details id="impact-brief"><summary>查看完整清单</summary><pre class="module-command" id="impact-text"></pre></details>
+          </div>
+        </div>
+      </div>
+      <div class="reference links">
+        <a data-path="contracts/dev-modules.v1.json">模块与场景</a>
+        <a data-path="docs/esp-design/capability-plan.json">能力与组合</a>
+        <a data-path="scripts/dev_impact.py">查看分析逻辑</a>
+        <a data-path="DEVELOPMENT.md#查询改动影响">用 Git 对比</a>
+      </div>
+    </section>
+
     <section class="section" id="project-flow" aria-labelledby="project-flow-title">
       <div class="section-heading">
         <h2 id="project-flow-title">桌宠怎样听见、记住和行动</h2>
@@ -1349,6 +1442,7 @@
               <p class="quiet" id="contract-uses" hidden></p>
               <pre class="module-command" id="contract-command"></pre>
               <div class="actions">
+                <a data-path="docs/round-ui/index.html" href="../../docs/round-ui/index.html">体验圆屏 V2 · 对照 V1</a>
                 <button class="button" id="copy-contract-command" type="button">复制查询命令</button>
                 <span class="status" id="contract-status" role="status"></span>
                 <a data-path="docs/display-menu-layout.md#查看场景契约" href="../../docs/display-menu-layout.md#查看场景契约">契约字段</a>
@@ -1392,7 +1486,7 @@
     <section class="section" id="motion-workbench" aria-labelledby="motion-workbench-title">
       <div class="section-heading">
         <h2 id="motion-workbench-title">试一试这双眼睛</h2>
-        <p class="quiet">刚笑起来，又被什么惊到了？连点「开心」和「惊讶」，看看它怎么接住上一个眼神。圆屏由固件的 C++ 播放器实时绘制。</p>
+        <p class="quiet">同一个「搞怪」，绯夜放出蝙蝠却被吓了一跳，流金沙丘抛接雪茄险些失手。切换角色、加上口型与镜像，在圆屏里看同一情绪怎样长成不同节拍。画面由固件的 C++ 播放器实时绘制。</p>
       </div>
       <div class="release-grid">
         <div class="panel motion-stage">
@@ -1407,6 +1501,7 @@
         <div class="panel motion-controls">
           <h3>从一个心情开始</h3>
           <div class="motion-actions">
+            <label>角色 <select id="motion-theme" aria-label="选择角色主题"><option value="cowboy">流金沙丘 · Cowboy</option><option value="vampire">绯夜 · Vampire</option></select></label>
             <select id="motion-semantic" aria-label="选择表情语义"></select>
             <button class="button primary" id="motion-play" type="button">重播</button>
             <button class="button" id="motion-play-all" type="button">播放全套</button>
@@ -1414,8 +1509,9 @@
           <div class="motion-actions" id="motion-quick"></div>
           <p id="motion-source-summary"></p>
           <div class="motion-actions">
-            <label><input id="motion-mirror" type="checkbox"> 镜像左右眼</label>
-            <label>底色 <input id="motion-color" type="color"></label>
+            <button class="button" id="motion-speak" type="button" aria-pressed="false">模拟扬声器口型</button>
+            <label><input id="motion-mirror" type="checkbox"> 镜像动作</label>
+            <label>眼睛颜色 <input id="motion-color" type="color"></label>
             <button class="button" id="motion-reset" type="button">还原此动作</button>
           </div>
           <p class="quiet" id="motion-diff" role="status"></p>
@@ -1423,8 +1519,8 @@
             <button class="button primary" id="motion-export" type="button">导出动作 JSON</button>
             <a href="#release-candidate">查看装机记录 ↓</a>
           </div>
-          <p class="quiet">移动指针试待机和聆听时的追视。底座动作和聆听条在真机核对。把导出的文件交给 Agent，就能生成下一版。</p>
-          <div class="links"><a data-path="assets/procedural-face/motion.json">动作源</a><a data-path="DEVELOPMENT.md#实时形态发布">生成与安装</a><a data-path="docs/voice-gaze-turn.md">眼动与转向</a></div>
+          <p class="quiet">移动指针，看看它的眼睛会不会跟过来。打开口型模拟，再换个角色，留意胡梢和獠牙的节奏。两套草稿各自保留，固件每次编入一个角色。</p>
+          <div class="links"><a href="../round-face-v2/characters.html" target="_blank" rel="noopener">双角色表演工作台 ↗</a><a id="motion-source">当前角色动作</a><a data-path="docs/expression-pipeline.md#双角色实时表演">口型与送屏</a><a data-path="DEVELOPMENT.md#实时形态发布">生成与安装</a><a data-path="docs/voice-gaze-turn.md">眼动与转向</a></div>
         </div>
       </div>
     </section>
@@ -1803,8 +1899,8 @@
       },
       'realtime-face': {
         name: '实时表情',
-        detail: '实时姿态和转场生成动作表。生产渲染器计算表情，并按当前显示所有权提交帧。',
-        files: [['motion_poses', '姿态与动作描述'], ['motion_generator', '姿态表生成器'], ['renderer', '生产渲染器']],
+        detail: '两套角色共用 29 个语义。播放器接续当前姿势，扬声器的声音带动嘴部。圆屏合并前后两帧的轮廓，送出变化的区域。',
+        files: [['cowboy_motion', '流金沙丘'], ['vampire_motion', '绯夜'], ['motion_generator', '姿态表生成器'], ['renderer', '播放器'], ['speaker_audio_adapter', '口型采样'], ['character_raster', '轮廓绘制'], ['display_handoff', '送屏']],
       },
       'display-menu': {
         name: '圆屏与工具',
@@ -2189,6 +2285,7 @@
           byId('cap-files').append(trial);
         }
         byId('cap-module').onclick = () => showModule(item.module);
+        byId('cap-impact').href = '#impact/capability/' + item.id;
         const matching = data.templates.filter(t => t.capabilities.includes(item.id));
         byId('cap-use').replaceChildren(...matching.map(t => {
           const link = document.createElement('a');
@@ -2819,6 +2916,7 @@
 
     __SHARE_SCRIPT__
     __FACE-WORKBENCH_SCRIPT__
+    __IMPACT_SCRIPT__
 
     function renderHandoff() {
       const bytes = Uint8Array.from(atob(guide.capability_plan.tools_wasm), ch => ch.charCodeAt(0));
@@ -3643,6 +3741,13 @@
         const link = sourceLink(label, path);
         link.title = path;
         item.append(link);
+        if (Object.hasOwn(guide.impact.files, path)) {
+          const impactLink = document.createElement('a');
+          impactLink.href = '#impact/file/' + path;
+          impactLink.textContent = '查影响';
+          impactLink.setAttribute('aria-label', '查 ' + path.split('/').pop() + ' 的改动影响');
+          item.append(' · ', impactLink);
+        }
         return item;
       });
     }
@@ -3791,6 +3896,7 @@
     if (location.hash === '#task-report') byId('task-report').open = true;
     showModule('daily-interaction');
     showTrial('symptom');
+    renderImpact();
     if (location.hash === '#spec' || location.hash.startsWith('#rule-')) {
       openSpec();
       byId(location.hash.slice(1))?.scrollIntoView();

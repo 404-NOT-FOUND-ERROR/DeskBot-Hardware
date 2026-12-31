@@ -8,6 +8,10 @@
 #include <algorithm>
 #include <cstring>
 
+#if defined(DESKBOT_PROCEDURAL_FACE) && DESKBOT_PROCEDURAL_FACE
+#include "../boards/esp_vocat/studio_role_player.h"
+#endif
+
 #if CONFIG_USE_AUDIO_PROCESSOR
 #include "processors/afe_audio_processor.h"
 #else
@@ -340,6 +344,9 @@ void AudioService::AudioOutputTask() {
         const auto write_start_us = esp_timer_get_time();
         codec_->OutputData(task->pcm);
         const auto write_end_us = esp_timer_get_time();
+#if defined(DESKBOT_PROCEDURAL_FACE) && DESKBOT_PROCEDURAL_FACE
+        deskbot_role::PublishSpeechSamples(task->pcm.data(), task->pcm.size(), write_start_us);
+#endif
 
         /* Update the last output time */
         last_output_time_ = std::chrono::steady_clock::now();

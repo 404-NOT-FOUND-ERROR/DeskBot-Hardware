@@ -108,33 +108,54 @@ class MainlineEvidenceTests(unittest.TestCase):
         ]
         self.write_face_events()
 
-    def record_motion_generation(self, *, recorded=True, archived=True, compiled_bytes=b"generated header"):
+    def record_motion_generation(self, *, recorded=True, archived=True, compiled_bytes=None,
+                                 character=None, wrong_character_id=False, wrong_draw_source=False):
         build_path = self.build_run / "report.json"
         build = json.loads(build_path.read_bytes())
         archive_record = build["artifacts"]["report.json"]
         archive_path = Path(archive_record["path"])
         header = self.build_run / "studio_procedural_motion.h"
-        header.write_bytes(b"generated header")
+        if compiled_bytes is None:
+            compiled_bytes = ((f'#define DESKBOT_IS_VAMPIRE {int(character == "vampire")}\n'
+                               f'#define DESKBOT_CHARACTER_ID "deskbot.{character}"\n').encode()
+                              if character else b"generated header")
+        header_bytes = compiled_bytes if character else b"generated header"
+        header.write_bytes(header_bytes)
         input_hash = app.sha(b"motion JSON")
         generator_hash = app.sha(b"generator")
+        source_sha256 = {
+            "assets/procedural-face/motion.json": input_hash,
+            "scripts/build-procedural-face.py": generator_hash,
+            EVIDENCE.MOTION_HEADER: app.sha(compiled_bytes),
+            "main/boards/esp_vocat/studio_voice_mouth.h": app.sha(b"speech adapter"),
+        }
+        for key, path in EVIDENCE.DRAW_SOURCE_PATHS.items():
+            source_sha256[path] = app.sha(("draw source " + key).encode())
         archive = {
             "procedural_face": True,
-            "source_sha256": {
-                "assets/procedural-face/motion.json": input_hash,
-                "scripts/build-procedural-face.py": generator_hash,
-                EVIDENCE.MOTION_HEADER: app.sha(compiled_bytes),
-            },
+            "source_sha256": source_sha256,
         }
         build["procedural_face"] = True
         if recorded:
             summary_path = self.build_run / "procedural-face-generation.json"
             generation = {
                 "schema": "deskbot.procedural_face_generation/v1",
+                "motion_schema": "deskbot.procedural_motion/v3" if character else "deskbot.procedural_motion/v2",
                 "input": {"path": "assets/procedural-face/motion.json", "sha256": input_hash},
                 "generator": {"path": "scripts/build-procedural-face.py", "sha256": generator_hash},
-                "output": {"path": str(header), "sha256": app.sha(header.read_bytes()),
-                           "bytes": header.stat().st_size},
+                "output": {"path": str(header), "sha256": app.sha(header_bytes), "bytes": len(header_bytes)},
             }
+            if character:
+                generation.update(character=character,
+                                  character_id=("deskbot.other" if wrong_character_id else f"deskbot.{character}"),
+                                  renderer={"path": "main/boards/esp_vocat/character_raster.inc",
+                                            "sha256": source_sha256["main/boards/esp_vocat/character_raster.inc"]},
+                                  speech_adapter={"path": "main/boards/esp_vocat/studio_voice_mouth.h",
+                                                  "sha256": source_sha256["main/boards/esp_vocat/studio_voice_mouth.h"]},
+                                  draw_source={key: {"path": path,
+                                                     "sha256": (app.sha(b"wrong draw source") if wrong_draw_source and key == "character_raster"
+                                                                else source_sha256[path])}
+                                               for key, path in EVIDENCE.DRAW_SOURCE_PATHS.items()})
             write_json(summary_path, generation)
             generation["summary_path"] = summary_path.relative_to(ROOT).as_posix()
             build["procedural_face_generation"] = generation
@@ -155,6 +176,18 @@ class MainlineEvidenceTests(unittest.TestCase):
         self.assert_check(report, "procedural_face_generation_binding", "passed")
         self.assertEqual(report["candidate"]["compiled_procedural_face_motion_sha256"],
                          app.sha(b"generated header"))
+
+    def test_character_generation_binds_identity_and_complete_draw_source(self):
+        self.record_motion_generation(character="cowboy")
+        self.assert_check(self.summarize(), "procedural_face_generation_binding", "passed")
+
+    def test_character_generation_rejects_an_unmatched_role_identity(self):
+        self.record_motion_generation(character="cowboy", wrong_character_id=True)
+        self.assert_check(self.summarize(), "procedural_face_generation_binding", "failed")
+
+    def test_character_generation_rejects_a_changed_draw_source(self):
+        self.record_motion_generation(character="cowboy", wrong_draw_source=True)
+        self.assert_check(self.summarize(), "procedural_face_generation_binding", "failed")
 
     def test_historical_build_without_generation_record_fails_automatic_check(self):
         self.record_motion_generation(recorded=False)

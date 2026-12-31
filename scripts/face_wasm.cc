@@ -1,6 +1,7 @@
 // The browser feeds events to the production player. Editing a clip makes
 // a private copy of its keyframes, shared by every alias of that clip.
 #include "studio_procedural_face.h"
+#include "studio_voice_mouth.h"
 #include <cstring>
 #include "studio_procedural_motion.h"
 #include <vector>
@@ -36,10 +37,17 @@ const ProceduralClip* WorkbenchClip(const char* name) {
 
 using namespace deskbot_face;
 static ProceduralFace player;
+static VoiceMouthEnvelope speech;
 static uint16_t pixels[kSide * kSide];
 
 #define EXPORT(name) extern "C" __attribute__((export_name(#name)))
-EXPORT(init) bool init() { return player.Init(); }
+EXPORT(init) bool init() { speech.Reset(); return player.Init(); }
+EXPORT(speech_block) void speech_block(unsigned level, unsigned bright, bool fresh, uint32_t ms) {
+    speech.Advance({uint8_t(level), uint8_t(bright)}, fresh, ms);
+    player.SetSpeech(speech.Weight(), speech.Open(), speech.Spread(), speech.Lead(), speech.Trail());
+}
+EXPORT(speech_reset) void speech_reset() { speech.Reset(); player.SetSpeech(0, 0, 0); }
+EXPORT(speech_open) float speech_open() { return speech.Open(); }
 EXPORT(request) bool request(unsigned id) {
     return id < kProceduralSemanticCount && player.Request(kProceduralSemanticNames[id], true);
 }
@@ -67,6 +75,12 @@ EXPORT(edit) bool edit(unsigned id, bool flip, int rgb) {
     draft->keys.assign(source->keys, source->keys + source->count);
     for (auto& key : draft->keys) {
         if (flip) {
+            auto& features = key.pose.features;
+            features.x = kSide - features.x;
+            features.angle = -features.angle;
+            features.propX = kSide - features.propX;
+            features.propAngle = -features.propAngle;
+            std::swap(features.whiskerL, features.whiskerR);
             auto& pair = key.pose.eyes;
             std::swap(pair[0], pair[1]);
             for (auto& eye : pair) {
@@ -74,9 +88,10 @@ EXPORT(edit) bool edit(unsigned id, bool flip, int rgb) {
                 eye.px = -eye.px;
                 eye.tilt = -eye.tilt;
             }
+            key.pose.mirrored = !key.pose.mirrored;
         }
         if (rgb >= 0) {
-            for (int i = 0; i < 3; ++i) key.pose.color[i] = float((rgb >> (16 - 8 * i)) & 255);
+            key.pose.eye_color = uint32_t(rgb);
         }
     }
     draft->clip.keys = draft->keys.data();

@@ -53,10 +53,19 @@ def compiler_path(override: str | None = None) -> Path:
     raise ValueError("Install ziglang==0.15.2, add zig to PATH, or set DESKBOT_ZIG.")
 
 
-def command_for(compiler: Path, output: Path, target: str) -> list[str]:
-    include_args = [part for path in ((STUBS if target == "memo" else ()) + (STORE_SOURCE.parent,)) for part in ("-I", str(path))]
+def command_for(compiler: Path, output: Path, target: str,
+                motion_header_dir: Path | None = None) -> list[str]:
+    include_paths = ((motion_header_dir,) if motion_header_dir else ()) + \
+        (STUBS if target == "memo" else ()) + (STORE_SOURCE.parent,)
+    include_args = [part for path in include_paths for part in ("-I", str(path))]
     if target == "face":
         include_args.extend(["-I", str(STORE_SOURCE.parent.parent), "-DDESKBOT_FACE_RASTER=1"])
+        if motion_header_dir:
+            header = motion_header_dir / "studio_procedural_motion.h"
+            if not header.is_file():
+                raise ValueError(f"Generated motion header is missing: {header}")
+            if "#define DESKBOT_IS_VAMPIRE " in header.read_text(encoding="utf-8"):
+                include_args.append("-DDESKBOT_CHARACTER=1")
     return [
         str(compiler), "c++", "-target", "wasm32-wasi", "-mexec-model=reactor",
         "-std=c++17", "-fno-exceptions", "-fno-rtti", "-Wall", "-Wextra", "-Werror",
@@ -64,11 +73,12 @@ def command_for(compiler: Path, output: Path, target: str) -> list[str]:
     ]
 
 
-def build(output: Path, *, target: str = "memo", zig: str | None = None) -> dict[str, str | int]:
+def build(output: Path, *, target: str = "memo", zig: str | None = None,
+          motion_header_dir: Path | None = None) -> dict[str, str | int]:
     compiler = compiler_path(zig)
     output = output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
-    process = subprocess.run(command_for(compiler, output, target), cwd=ROOT, text=True,
+    process = subprocess.run(command_for(compiler, output, target, motion_header_dir), cwd=ROOT, text=True,
                              encoding="utf-8", errors="replace", capture_output=True, timeout=180)
     if process.returncode:
         output.unlink(missing_ok=True)
@@ -90,9 +100,12 @@ def main() -> int:
     parser.add_argument("--target", choices=TARGETS, default="memo")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--zig", help="Zig 0.15.2 executable. Defaults to DESKBOT_ZIG or the project toolchain.")
+    parser.add_argument("--motion-header-dir", type=Path,
+                        help="Use a generated studio_procedural_motion.h from this directory for a character preview.")
     args = parser.parse_args()
     try:
-        result = build(args.output or OUTPUT_DIR / f"{args.target}.wasm", target=args.target, zig=args.zig)
+        result = build(args.output or OUTPUT_DIR / f"{args.target}.wasm", target=args.target, zig=args.zig,
+                       motion_header_dir=args.motion_header_dir)
     except (OSError, subprocess.SubprocessError, ValueError) as error:
         print(f"preview-wasm: {error}", file=sys.stderr)
         return 1

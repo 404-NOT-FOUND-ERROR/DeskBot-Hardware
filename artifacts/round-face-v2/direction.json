@@ -1,0 +1,407 @@
+{
+  "idle": {
+    "vampire": [
+      "发现你在看，立刻收起坏笑，又忍不住偷看。",
+      "Caught peeking, he turns innocent and steals another look."
+    ],
+    "cowboy": [
+      "慢慢歪头，眨只眼，胡梢最后弹一下。",
+      "An easy tilt, a wink, then the tip catches up."
+    ],
+    "label": "待机",
+    "ms": [
+      0,
+      0
+    ]
+  },
+  "happy": {
+    "vampire": [
+      "瞟你一眼，憋不住笑了两声，又假装看别处。",
+      "Two little chuckles escape before he looks away."
+    ],
+    "cowboy": [
+      "抬眼迎你，笑意一路扬到胡梢，侧头招呼。",
+      "A bright greeting travels from eyes to whiskers and ends in a wink."
+    ],
+    "label": "开心",
+    "ms": [
+      490,
+      316
+    ]
+  },
+  "laughing": {
+    "vampire": [
+      "憋到缩成一团，笑得一口尖牙全露，余笑又冒出来。",
+      "He folds up, laughs with fangs out and sneaks in one last giggle."
+    ],
+    "cowboy": [
+      "笑得前仰后合，胡子慢半拍才跟上。",
+      "He rocks with laughter, his moustache a beat behind."
+    ],
+    "label": "大笑",
+    "ms": [
+      290,
+      331
+    ]
+  },
+  "relaxed": {
+    "vampire": [
+      "慢慢卸下戒心，合一下眼，又掀起一边偷看。",
+      "He lets his guard down, closes his eyes and peeks through one lid."
+    ],
+    "cowboy": [
+      "往后一靠，舒舒服服歪着，胡子随呼气落下。",
+      "He leans back and lets the tips settle on the exhale."
+    ],
+    "label": "放松",
+    "ms": [
+      851,
+      1480
+    ]
+  },
+  "angry": {
+    "vampire": [
+      "咬紧嘴，露一点牙警告你，收回去还盯着你。",
+      "He presses his lips together, bares just the tips and holds your gaze."
+    ],
+    "cowboy": [
+      "收起笑脸转正，绷住胡子，只让一边抽一下。",
+      "He squares up, holds dead still and lets one tip twitch."
+    ],
+    "label": "生气",
+    "ms": [
+      664,
+      876
+    ]
+  },
+  "sad": {
+    "vampire": [
+      "别过脸，回头时眼角挂住一滴泪，又躲开。",
+      "He looks away, turns back with one tear and hides it."
+    ],
+    "cowboy": [
+      "还想把笑撑起来，试了一回，两边胡子都垮下去。",
+      "He tries to keep smiling, but both tips gradually sink."
+    ],
+    "label": "难过",
+    "ms": [
+      1180,
+      1267
+    ]
+  },
+  "crying": {
+    "vampire": [
+      "眼泪忍不住了，闭眼抽噎两下。",
+      "Two stifled sobs finally break through."
+    ],
+    "cowboy": [
+      "仰头把泪憋回去，眨眼后还是掉下来了。",
+      "He looks up to hold it in. One blink gives him away."
+    ],
+    "label": "哭泣",
+    "ms": [
+      1330,
+      1130
+    ]
+  },
+  "embarrassed": {
+    "vampire": [
+      "躲开视线，偷偷回看，被发现时马上缩回去。",
+      "He steals a look back and ducks as soon as you catch him."
+    ],
+    "cowboy": [
+      "眨眼耍帅却翘歪了胡子，越想理好越脸红。",
+      "His wink knocks the tips askew. Trying to fix them makes him blush."
+    ],
+    "label": "害羞",
+    "ms": [
+      822,
+      657
+    ]
+  },
+  "loving": {
+    "vampire": [
+      "嘴上还在逞强，眼角的小心心已经跳了两次。",
+      "He plays it cool. Two tiny heartbeats betray him."
+    ],
+    "cowboy": [
+      "端端正正鞠一躬，再送你一个飞眼。",
+      "A courtly bow and a wink just for you."
+    ],
+    "label": "喜爱",
+    "ms": [
+      620,
+      863
+    ]
+  },
+  "confident": {
+    "vampire": [
+      "先斜眼打量，挑起嘴角，刻意再亮一下牙。",
+      "A sidelong appraisal, a crooked grin and one deliberate flash of fang."
+    ],
+    "cowboy": [
+      "慢慢亮出大雪茄，抬头摆好姿势等你看。",
+      "He presents the cigar, lifts his chin and holds the pose for applause."
+    ],
+    "label": "得意",
+    "ms": [
+      983,
+      907
+    ]
+  },
+  "funny": {
+    "vampire": [
+      "放蝙蝠吓你，反被一个回马枪吓到，装完无辜才偷笑。",
+      "His own bat doubles back. He ducks, feigns innocence and grins."
+    ],
+    "cowboy": [
+      "想抛接雪茄耍帅，险些失手，胡子接住才敢摆造型。",
+      "He nearly fumbles the toss. His moustache saves it and he strikes a pose."
+    ],
+    "label": "搞怪",
+    "ms": [
+      621,
+      548
+    ]
+  },
+  "silly": {
+    "vampire": [
+      "故意斗眼扮鬼脸，一眨眼又变得乖巧。",
+      "He crosses his eyes and blinks back to innocence."
+    ],
+    "cowboy": [
+      "拿两边胡子当跷跷板，眼神追着翘起的一端。",
+      "He plays seesaw with the tips and watches each one rise."
+    ],
+    "label": "俏皮",
+    "ms": [
+      230,
+      531
+    ]
+  },
+  "surprised": {
+    "vampire": [
+      "瞳孔先缩，嘴巴才张开，眨眼确认没看错。",
+      "The pupils narrow before the jaw drops. He blinks to make sure."
+    ],
+    "cowboy": [
+      "斜眼瞧一回，再猛地回头确认，胡梢还在颤。",
+      "A slow double take leaves the tips bouncing."
+    ],
+    "label": "惊讶",
+    "ms": [
+      266,
+      426
+    ]
+  },
+  "shocked": {
+    "vampire": [
+      "先缩起来，试着只睁一只眼探探危险。",
+      "He flinches and cracks one eye to check for danger."
+    ],
+    "cowboy": [
+      "吓得一哆嗦，赶紧歪头恢复派头。",
+      "He jolts, then angles his head to recover his composure."
+    ],
+    "label": "受惊",
+    "ms": [
+      522,
+      202
+    ]
+  },
+  "confused": {
+    "vampire": [
+      "换个角度审视你，换一边还是看不明白。",
+      "He checks both angles and still cannot work you out."
+    ],
+    "cowboy": [
+      "先点头装懂，停一拍才歪头露馅。",
+      "He nods as if he gets it. A delayed tilt gives him away."
+    ],
+    "label": "困惑",
+    "ms": [
+      864,
+      1154
+    ]
+  },
+  "question": {
+    "vampire": [
+      "眯起一只眼，略微凑近，等你解释。",
+      "One eye narrows as he leans in for an explanation."
+    ],
+    "cowboy": [
+      "轻抬下巴，挑一边胡梢，把话递给你。",
+      "A lifted chin and one raised tip pass the floor to you."
+    ],
+    "label": "疑问",
+    "ms": [
+      251,
+      360
+    ]
+  },
+  "thinking": {
+    "vampire": [
+      "眼珠左右打量，坏点子冒出来，嘴角先泄密。",
+      "His eyes dart between options. A smirk betrays the plan."
+    ],
+    "cowboy": [
+      "盯着胡梢拨弄两下，忽然抬眼想到办法。",
+      "Two thoughtful twitches, then he looks up with a solution."
+    ],
+    "label": "思考",
+    "ms": [
+      930,
+      1750
+    ]
+  },
+  "listening": {
+    "vampire": [
+      "收起尖牙，偏头盯住你，生怕漏掉秘密。",
+      "He tucks his fangs away and leans in for a secret."
+    ],
+    "cowboy": [
+      "歪头接话，轻轻点两下表示听到了。",
+      "He turns to listen and nods twice in acknowledgement."
+    ],
+    "label": "聆听",
+    "ms": [
+      410,
+      403
+    ]
+  },
+  "winking": {
+    "vampire": [
+      "一长一短眨两下，像在对暗号。",
+      "A long wink and a short one make a secret signal."
+    ],
+    "cowboy": [
+      "歪头行礼，单眨一次，胡梢补一个招呼。",
+      "One tipped salute. A curl adds the flourish."
+    ],
+    "label": "眨眼",
+    "ms": [
+      273,
+      401
+    ]
+  },
+  "insert": {
+    "vampire": [
+      "快速挤一下眼，悄悄递个暗示。",
+      "A quick conspiratorial squeeze of one eye."
+    ],
+    "cowboy": [
+      "点一下头，胡梢一挑就把话让回来。",
+      "One nod and a flick hand the conversation back."
+    ],
+    "label": "插入动画",
+    "ms": [
+      118,
+      345
+    ]
+  },
+  "look_left": {
+    "vampire": [
+      "眼神先溜过去，稍等才侧头再瞄一眼。",
+      "The eyes sneak left before the head follows for a second peek."
+    ],
+    "cowboy": [
+      "顺势侧头，左胡梢先翘起来打招呼。",
+      "He turns to greet someone with the left tip."
+    ],
+    "label": "看左",
+    "ms": [
+      852,
+      417
+    ]
+  },
+  "look_right": {
+    "vampire": [
+      "眼神先溜过去，稍等才侧头再瞄一眼。",
+      "The eyes sneak right before the head follows for a second peek."
+    ],
+    "cowboy": [
+      "顺势侧头，右胡梢先翘起来打招呼。",
+      "He turns to greet someone with the right tip."
+    ],
+    "label": "看右",
+    "ms": [
+      852,
+      417
+    ]
+  },
+  "look_around": {
+    "vampire": [
+      "左右侦察，回头再查一次，确定没人看才坏笑。",
+      "He checks for witnesses twice before he dares grin."
+    ],
+    "cowboy": [
+      "从右向左扫过远处，认出人时胡梢一挑。",
+      "He scans the horizon and lifts a tip when he spots a friend."
+    ],
+    "label": "张望",
+    "ms": [
+      665,
+      1280
+    ]
+  },
+  "beat_swing": {
+    "vampire": [
+      "眼睛抢在下一拍，嘴角拖着半拍甩回来。",
+      "His eyes anticipate the beat and the grin trails behind."
+    ],
+    "cowboy": [
+      "像骑马一样一沉一弹，左右各颠两下。",
+      "A riding rhythm with two bounces on each side."
+    ],
+    "label": "摇摆",
+    "ms": [
+      540,
+      903
+    ]
+  },
+  "eat": {
+    "vampire": [
+      "盯准目标亮牙咬住，小口嚼两下。",
+      "He sights his bite, snaps and chews twice."
+    ],
+    "cowboy": [
+      "左右换边嚼，胡子跟着鼓，最后一咽。",
+      "He chews from side to side and swallows."
+    ],
+    "label": "吃东西",
+    "ms": [
+      265,
+      695
+    ]
+  },
+  "delicious": {
+    "vampire": [
+      "先品一口，突然睁大眼，又盯上了下一口。",
+      "His eyes light up and immediately seek the next bite."
+    ],
+    "cowboy": [
+      "慢慢品出味道，连点两下头认可。",
+      "He takes his time, then nods twice in approval."
+    ],
+    "label": "好吃",
+    "ms": [
+      527,
+      545
+    ]
+  },
+  "tried": {
+    "vampire": [
+      "眼皮抬到一半又落下，硬撑着打了个哈欠。",
+      "Heavy lids fall back. A stubborn effort turns into a yawn."
+    ],
+    "cowboy": [
+      "打盹惊醒，赶紧端起架子，最后又歪倒了。",
+      "He snaps awake, straightens up and slowly tips over again."
+    ],
+    "label": "疲惫",
+    "ms": [
+      1690,
+      2640
+    ]
+  }
+}

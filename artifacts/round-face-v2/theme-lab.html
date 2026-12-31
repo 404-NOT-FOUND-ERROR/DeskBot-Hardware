@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:,">
+  <title>DeskBot · Vampire / Cowboy Theme Lab</title>
+  <link rel="stylesheet" href="theme-lab.css">
+</head>
+<body>
+  <main class="lab">
+    <header class="topbar">
+      <a href="../../demo/" id="back" class="back">← <span data-i18n="back">回到表情工作台</span></a>
+      <div class="brand"><span class="mark">DB</span><span>THEME LAB</span></div>
+      <button id="language" class="language" type="button">EN</button>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow" data-i18n="eyebrow">DESKBOT · 全实时风格候选</p>
+        <h1 data-i18n="title">吸血鬼 <em>× 牛仔</em></h1>
+        <p class="lede" data-i18n="lede">绯夜喜欢捉弄你，流金沙丘喜欢耍帅。</p>
+      </div>
+      <div class="contract"><b>27</b><span data-i18n="performances">套表演</span><b>29</b><span data-i18n="semantics">个语义</span><b>360²</b><span data-i18n="poses">圆屏像素</span></div>
+    </section>
+
+    <section class="stage">
+      <div class="stage-head">
+        <div><p class="eyebrow" data-i18n="stageLabel">CHARACTER COMPARISON</p><h2 data-i18n="stageTitle">同一语义，两种性格</h2></div>
+        <span id="status" class="status"><i></i><span aria-live="polite" data-i18n="loading">正在启动播放器…</span></span>
+      </div>
+      <div class="faces">
+        <article class="face-card vampire">
+          <div class="card-head"><div><span class="tag" data-i18n="vampireTag">吸血鬼</span><h3 data-i18n="vampireTitle">Crimson Night</h3></div><span class="swatch"></span></div>
+          <div class="screen"><canvas id="vampire" width="360" height="360" aria-label="Vampire real-time expression"></canvas></div>
+          <div class="caption"><span id="vampire-caption"></span><span id="vampire-state">IDLE · 0 ms</span></div>
+        </article>
+        <article class="face-card cowboy">
+          <div class="card-head"><div><span class="tag" data-i18n="cowboyTag">牛仔</span><h3 data-i18n="cowboyTitle">Dust Trail</h3></div><span class="swatch"></span></div>
+          <div class="screen"><canvas id="cowboy" width="360" height="360" aria-label="Cowboy real-time expression"></canvas></div>
+          <div class="caption"><span id="cowboy-caption"></span><span id="cowboy-state">IDLE · 0 ms</span></div>
+        </article>
+        <fieldset disabled class="controls">
+          <div class="control-title"><span class="tag" data-i18n="director">PERFORMANCE DIRECTOR</span><strong data-i18n="controlTitle">动作控制</strong></div>
+          <label for="semantic" data-i18n="semanticLabel">选择语义</label>
+          <select id="semantic"></select>
+          <div class="row">
+            <button id="previous" class="small" type="button">←</button>
+            <button id="play" class="primary" type="button">▶ <span data-i18n="play">播放</span></button>
+            <button id="next" class="small" type="button">→</button>
+          </div>
+          <button id="tour" class="tour" type="button">✦ <span data-i18n="tour">完整走一遍</span></button>
+          <div class="row transport">
+            <button id="pause" type="button"></button>
+            <button id="frame" type="button" data-i18n="frame">前进一帧</button>
+            <button id="reset" type="button" data-i18n="reset">待机</button>
+          </div>
+          <div class="line"></div>
+          <div class="setting"><label for="talk" data-i18n="talk">模拟说话</label><label class="switch"><input id="talk" type="checkbox"><span></span></label></div>
+          <div class="setting"><label for="notes" data-i18n="notes">表演提示</label><label class="switch"><input id="notes" type="checkbox"><span></span></label></div>
+          <div class="setting"><span data-i18n="mirror">镜像预览</span><label class="switch"><input id="mirror" aria-label="Mirror" type="checkbox"><span></span></label></div>
+          <div class="setting speed"><span data-i18n="speed">播放速度</span><output id="speed-value">1.00×</output></div>
+          <input id="speed" aria-label="Playback speed" type="range" min="0.55" max="1.65" step="0.05" value="1">
+          <p class="hint" data-i18n="hint">拖动圆屏测试待机和聆听追视。中途切换会从当前姿态平滑进入下一段。</p>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="map">
+      <div class="map-head"><div><p class="eyebrow" data-i18n="mapLabel">SEMANTIC MAP</p><h2 data-i18n="mapTitle">完整语义入口</h2></div><span id="current" class="current">idle → idle</span></div>
+      <div id="semantic-grid" class="grid"></div>
+    </section>
+
+    <footer><span>✦</span><span data-i18n="footer">预览读取主题 JSON，并使用生产 C++ 播放器和栅格器。模拟语音使用预设节奏。</span></footer>
+  </main>
+  <script src="theme-lab.js"></script>
+</body>
+</html>

@@ -12,6 +12,9 @@
 
 | 入口 | 输入 | 输出 |
 | --- | --- | --- |
+| [`python scripts/dev-impact.py`](../DEVELOPMENT.md#查询改动影响) | 工作树变更，可用 `--base` 指定比较起点 | 模块、引用链、待追查文件与建议检查 |
+| `python scripts/dev-impact.py --file interaction_policy.h --json` | 文件名或路径，可重复 `--file` | [摸头和到点提醒](../artifacts/esp-design/index.html#impact)共用的规则、引用行及复测动作 |
+| `python scripts/dev-impact.py --capability touch` | [能力 ID](../artifacts/esp-design/index.html#impact/capability/touch) | 从全部实现来源展开受影响的行为 |
 | `python scripts/dev-feature.py` | [功能样板](../DEVELOPMENT.md#从功能样板开始) | 可运行功能、圆屏起始页及所属模块 |
 | `python scripts/dev-feature.py memo show` | 功能 ID | 状态、触区、源码、预览、检查和实机观察方法 |
 | `python scripts/dev-module.py` | 模块登记表 | 模块列表 |
@@ -258,6 +261,8 @@ python scripts/dev-module.py daily-interaction trace `
 更新开发工具后，若历史工作台报告引用了改动的文件，先核对 `python scripts/archived_products.py --check`。确认差异只涉及来源后，在保有原始输入的工作区复现生成记录，逐项检查原件摘要。最后运行 `python scripts/build-publication-20261227.py --check` 和 `python scripts/check-publication.py` 验证当前源码与归档。
 
 ## N32R16 独立构建记录
+
+- 2026-12-30，实时表情主线升至 v3。Cowboy 与 Vampire 各有 27 段动作和 29 个语义入口，姿态点分别为 247、248。双语离线工作台和 ESPDesign 预览均使用生产 C++ 播放器、角色绘制器及语音口型适配器。`task-wiu0dqpr` 的 `offline-ci` 构建 `build-9gcc08z0` 与产物核对通过，App 3,742,064 B、分区余 2,401,936 B、编译警告 0。实际 UDP 接收组件摘要与实机基线一致。未连接串口，未写入设备。 [双主题源与电脑验证](characters.md) · [接入链路](expression-pipeline.md#双角色实时表演)
 
 - 2026-12-30，本机回环任务 `task-x1loa68m` 以 `esptool 4.12.0` 完成增量构建 `build-gsu5v9ye` 和八项产物核对。App 3,694,416 B，分区余 2,449,584 B。六项保护产物与基线一致，实际编译的 `esp_udp.cc` 摘要为 `b53f8600…37d33`。小智语音专项 21 项通过。候选处于电脑构建阶段，托管运行按[提交记录](https://github.com/404-NOT-FOUND-ERROR/DeskBot-Hardware/actions/workflows/host-checks.yml)查询。
 

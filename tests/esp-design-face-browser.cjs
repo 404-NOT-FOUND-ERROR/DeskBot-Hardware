@@ -26,11 +26,34 @@ async function main() {
     const source = id => page.locator('[data-release-source="' + id + '"]');
     assert.equal(await ui("semantic").locator("option").count(), 29);
     assert.equal(await ui("pause").innerText(), "继续");
-    assert.match(await ui("diff").innerText(), new RegExp("已对齐 " + current.build.run));
+    assert.equal(guide.motion_workbench.character,"cowboy");
+    assert.equal(guide.motion_workbench.character_raster_sha256.length,64);
+    assert.equal(guide.motion_workbench.speech_adapter_sha256.length,64);
+    assert.deepEqual(Object.keys(guide.motion_workbench.themes).sort(),["cowboy","vampire"]);
+    for (const [theme, entry] of Object.entries(guide.motion_workbench.themes)) {
+      assert.equal(entry.fingerprint.character,theme);
+      assert.equal(entry.fingerprint.character_id,"deskbot."+theme);
+      assert.equal(entry.fingerprint.sha256,entry.fingerprint_sha256);
+      assert.match(entry.fingerprint.sha256,/^[a-f0-9]{64}$/);
+      assert.equal(entry.fingerprint.components.motion_source.path,"assets/procedural-face/themes/"+theme+".json");
+      assert.ok(entry.fingerprint.components.compiled_action_table.sha256.length===64);
+      assert.ok(entry.fingerprint.components.production_render_sources.character_raster.sha256.length===64);
+      assert.equal(entry.fingerprint.components.preview_wasm.sha256,entry.wasm_sha256);
+    }
+    assert.equal(guide.motion_workbench.data.schema,"deskbot.procedural_motion/v3");
+    assert.equal(Object.values(guide.motion_workbench.data.clips).reduce((n,clip)=>n+clip.keys.length,0),247);
+    assert.match(await ui("diff").innerText(), /v3 动作表.*27 段表演.*29 个语义.*247 个姿态点/);
+    assert.match(await ui("diff").innerText(),/构建指纹 [a-f0-9]{12}/);
+    assert.equal(await canvas.getAttribute("data-build-fingerprint"),guide.motion_workbench.themes.cowboy.fingerprint_sha256);
     // Exercise the actual deep link and animation clock, then step the player synchronously.
     await ui("quick").getByText("开心", {exact:true}).click();
     await page.waitForFunction(() => document.querySelector("#motion-canvas").dataset.phase === "2");
     assert.match(await ui("status").innerText(), /开心 · 动作主体/);
+    await ui("speak").click();
+    await page.evaluate(() => { const step=document.querySelector("#motion-step"); for(let i=0;i<10;i++) step.click(); });
+    assert.ok(Number(await canvas.getAttribute("data-mouth")) > 0, "the player must open its mouth from speaker samples");
+    await ui("speak").click();
+    assert.equal(await canvas.getAttribute("data-mouth"),"0.000");
     const played = await page.evaluate(() => {
       const get = id => document.getElementById("motion-" + id);
       const {data} = JSON.parse(document.querySelector("#guide-data").textContent).motion_workbench;
@@ -115,7 +138,7 @@ async function main() {
     const exported = JSON.parse(fs.readFileSync(await download.path(),"utf8"));
     const expected = structuredClone(data);
     expected.clips.tried.mirror = !expected.clips.tried.mirror;
-    expected.clips.tried.keys.forEach(([,pose]) => { pose.color = [36,134,250]; });
+      expected.clips.tried.keys.forEach(([,pose]) => { pose.eyeColor = [36,134,250]; });
     assert.deepEqual(exported, expected);
     const {spawnSync} = require("node:child_process");
     const os = require("node:os");
@@ -131,10 +154,10 @@ async function main() {
       fs.rmdirSync(scratch);
     }
     await ui("reset").click();
-    assert.match(await ui("diff").innerText(), /已对齐/);
+    assert.match(await ui("diff").innerText(), /v3 动作表/);
     await source("offline").click();
     assert.match(await release("state").innerText(), /未装机/);
-    assert.match(await ui("diff").innerText(), new RegExp(draft.build.run));
+    assert.match(await ui("diff").innerText(), /v3 动作表/);
     assert.equal(await release("rollback-button").isVisible(),false);
     assert.equal(await release("gates").locator(".release-pill").count(),5);
     assert.equal(await release("chart-link").isHidden(),true);
@@ -212,6 +235,20 @@ async function main() {
         assert.deepEqual(overflow,[],name + " width " + width + " " + JSON.stringify(overflow));
       }
     }
+    await ui("theme").selectOption("vampire");
+    assert.match(await ui("diff").innerText(),/v3 动作表/);
+    assert.equal(await canvas.getAttribute("data-build-fingerprint"),guide.motion_workbench.themes.vampire.fingerprint_sha256);
+    assert.match(await ui("semantic").locator("option").nth(2).innerText(),/开心/);
+    assert.match(await page.locator("#motion-source").getAttribute("href"),/themes\/vampire\.json$/);
+    const vampireDraftColor=await ui("color").inputValue();
+    await ui("color").evaluate(el=>{el.value="#d84c9d";el.dispatchEvent(new Event("input"));});
+    await ui("theme").selectOption("cowboy");
+    assert.match(await ui("diff").innerText(),/v3 动作表/);
+    assert.notEqual(await ui("color").inputValue(),"#d84c9d");
+    await ui("theme").selectOption("vampire");
+    assert.equal(await ui("color").inputValue(),"#d84c9d");
+    await ui("color").evaluate((el,value)=>{el.value=value;el.dispatchEvent(new Event("input"));},vampireDraftColor);
+    await ui("theme").selectOption("cowboy");
     assert.deepEqual(errors,[]);
     console.log("ESPDesign · 29 semantics, real frame continuity, gaze, alias edits, draft compilation, release records and recovery passed.");
   } finally {

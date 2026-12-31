@@ -25,6 +25,7 @@ from scripts.build_recipes import (
     BOOT_COMPONENT, BOOT_CONFIG, BOOT_IMAGE, CATALOG, DAILY_REFERENCE, PROTECTED, TABLE,
     firmware_python, load_recipes, resolve_recipe, verify_build_report,
 )
+from scripts.motion_preview import DRAW_SOURCE_PATHS
 
 
 SOURCE = ROOT / "firmware/body"
@@ -38,6 +39,9 @@ R8 = ROOT / "artifacts/layered-face-20261124-r8"
 FACE_MOTION = ROOT / "assets/procedural-face/motion.json"
 FACE_GENERATOR = ROOT / "scripts/build-procedural-face.py"
 FACE_HEADER = "main/boards/esp_vocat/studio_procedural_motion.h"
+FACE_RASTER = "main/boards/esp_vocat/character_raster.inc"
+FACE_VOICE_ADAPTER = "main/boards/esp_vocat/studio_voice_mouth.h"
+FACE_DRAW_SOURCES = DRAW_SOURCE_PATHS
 CHIP = "esp32s3"
 IDF_COMMIT = "b774170ff46c393eeb5e495ea37936038d3f4f4f"
 DEFAULTS = "sdkconfig.defaults.o2f2"
@@ -308,6 +312,17 @@ def generate_procedural_face_motion(run: Path, log) -> tuple[bytes, dict]:
              "--summary-json", str(summary_path)], log)
     summary = json.loads(summary_path.read_bytes())
     output = header.read_bytes()
+    if summary.get("character") in ("cowboy", "vampire"):
+        if summary.get("character_id") != f"deskbot.{summary['character']}":
+            raise ValueError("real-time face role identity differs from its theme")
+        summary["renderer"] = {"path": FACE_RASTER, "sha256": digest(SOURCE / FACE_RASTER)}
+        summary["speech_adapter"] = {"path": FACE_VOICE_ADAPTER, "sha256": digest(SOURCE / FACE_VOICE_ADAPTER)}
+        summary["draw_source"] = {
+            key: {"path": path, "sha256": digest(SOURCE / path)}
+            for key, path in FACE_DRAW_SOURCES.items()
+        }
+        summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
+                                encoding="utf-8", newline="\n")
     if (summary.get("schema") != "deskbot.procedural_face_generation/v1"
             or summary.get("input", {}).get("sha256") != digest(FACE_MOTION)
             or summary.get("generator", {}).get("sha256") != digest(FACE_GENERATOR)
@@ -371,6 +386,11 @@ def build(report: dict, env: dict, lock: dict, log, run: Path) -> None:
             generation = report["procedural_face_generation"]
             build_inputs.update({item["path"]: item["sha256"]
                                  for item in (generation["input"], generation["generator"])})
+            build_inputs.update({item["path"]: item["sha256"]
+                                 for item in (generation.get("renderer"), generation.get("speech_adapter"))
+                                 if item})
+            build_inputs.update({item["path"]: item["sha256"]
+                                 for item in generation.get("draw_source", {}).values()})
         shared = runpy.run_path(str(ROOT / "scripts/build-expression-e1-26-body.py"))
         sdkconfig = daily_sdkconfig(report.get("sensor_lab")) if daily else (project / DEFAULTS).read_bytes()
         if daily:

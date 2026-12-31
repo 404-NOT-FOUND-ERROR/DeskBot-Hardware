@@ -15,10 +15,26 @@ struct ProceduralEye {
 struct ProceduralPose {
     ProceduralEye eyes[2]{};
     float color[3]{};
+    uint32_t eye_color = 0xffffffu;
     float accent = 0;
+    bool mirrored = false;
+    // Character values stay zero for the standard motion library.
+    struct Features {
+        float x, y, angle, width, height, curl, grin, blush, tear, heart;
+        float prop, propX, propY, propAngle, propBeat, fang, whiskerL, whiskerR;
+        float talk = 0, voice = 0, spread = 0, lead = 0, trail = 0;
+    } features{};
 };
 
 struct ProceduralClip;
+
+// Painted silhouettes in screen coordinates. The two eyes own their
+// accents. The third box includes the mouth, facial hair and loose props.
+struct CharacterInk {
+    Region bounds[3]{};
+    void Include(unsigned part,int left,int top,int right,int bottom);
+    unsigned ClipDamage(const CharacterInk& previous,Region* regions,unsigned count) const;
+};
 
 class ProceduralFace {
 public:
@@ -30,11 +46,12 @@ public:
     void Advance(uint32_t elapsed_ms);
     void DiscardMotionSample();
     void SetGaze(GazeOffset gaze);
+    void SetSpeech(float weight, float open, float spread, float lead = 0, float trail = 0);
     bool AcceptsGaze() const;
     bool Draw(int x, int y, int width, int height, uint16_t* out, int stride, bool swap = false) const;
     // All regions share the same pose. The output starts at the frame origin.
     bool DrawRegions(const Region* regions, unsigned count, uint16_t* out, int stride,
-                     bool swap = false) const;
+                     bool swap = false, CharacterInk* ink = nullptr) const;
     static unsigned Damage(const ProceduralPose& previous, const ProceduralPose& current, Region* regions);
     unsigned Damage(const ProceduralPose& previous, Region* regions) const {
         return Damage(previous, pose_, regions);
@@ -60,6 +77,7 @@ private:
     uint32_t sample_ms_ = 0;
     bool initialized_ = false;
     bool loop_ = true;
+    float talk_ = 0, voice_level_ = 0, spread_ = 0, lead_ = 0, trail_ = 0;
 
     void Begin(const ProceduralClip* target, unsigned semantic, Phase phase);
     void Evaluate();

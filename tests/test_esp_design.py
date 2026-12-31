@@ -11,6 +11,7 @@ import unittest
 
 from scripts.dev_features import CATALOG, brief, create_draft, feature_index, import_idea, register_draft
 from scripts.dev_module_checks import load_modules
+from scripts.dev_impact import ImpactIndex
 from scripts.display_menu_contract import build_contract
 
 
@@ -36,6 +37,18 @@ class ESPDesignTests(unittest.TestCase):
 
     def test_guide_is_current(self):
         subprocess.run([sys.executable, "scripts/check-esp-design.py"], cwd=ROOT, check=True, timeout=255)
+
+    def test_impact_views_match_the_cli_for_all_registered_inputs_and_capabilities(self):
+        html, guide = self.read_guide()
+        self.assertIn('id="impact"', html)
+        index = ImpactIndex()
+        self.assertEqual(guide["impact"], index.guide())
+        self.assertFalse(index.missing)
+        for key, feature in guide["capability_plan"]["features"].items():
+            self.assertEqual(index.feature_files[key], set(feature["files"].values()))
+        for key, report in guide["impact"]["capabilities"].items():
+            self.assertIn(key, report["capabilities"])
+            self.assertEqual(set(report["registrations"]), set(index.cap_files[key]))
 
     def test_capability_examples_and_roadmap_follow_their_sources(self):
         _, guide = self.read_guide()
