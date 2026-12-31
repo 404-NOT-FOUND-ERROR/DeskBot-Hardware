@@ -122,8 +122,10 @@ python scripts/idf-build.py verify --run $buildRun
 | 范围 | 固件 ELF SHA-256 | 核对结果 |
 | --- | --- | --- |
 | 公开基线 · `build-gnqsgm8j` | `3b7f1d8f203ded3162985080a3626d0ef03936e6d18761f708f513c802189ade` | 离线构建，3,696,736 B，8 项产物核对通过。使用回环配对 |
-| 本机候选 · `build-ikw__vxm` | `9cdf15af6997d803a4957f7179211fc006e56b761917f798758dad2d2c56888b` | 诊断构建，3,744,608 B，应用分区余量 2,399,392 B。保留本机并行的角色、口型与音频改动，8 项产物通过 |
+| 本机候选 · `build-tm1bgy1v` | `e9ffbcefe432f2194e9065063866229695bff6fb2d4e1dfe6adb5a845561f512` | 诊断构建，3,744,640 B，应用分区余量 2,399,360 B。包含本机 Cowboy 口型修正和音频改动，8 项产物通过 |
 | 直接回退 | `build-q6srij6r` | 本机 32 MiB 快照、原配对和应用回退计划已核对 |
 | 安装与现场 | 待同版核验 | 应用回读、NVS、启动、实屏、手机操作与三轮有声问答分别记录 |
 
-[愿景与各阶段进度](ulemii-roadmap.md) · [能力与来源](../contracts/ulemii-focus.v1.json)
+专注功能的五个固件文件与[硬件 PR](https://github.com/404-NOT-FOUND-ERROR/DeskBot-Hardware/pull/1)逐一核对。诊断版的 8 条编译警告与本机表情支线构建一致，涉及视频组件的 ioctl 宏、IFFT 的 IRAM 属性和闹钟页的未使用符号。主机回归通过圆屏 150 项、小智语音 21 项。
+
+[愿景与各阶段进度](ulemii-roadmap.md) · [能力与来源](../contracts/ulemii-focus.v1.json) · [Ulemii 演示与记录](https://github.com/tongmd/ulemii/blob/feature/ulemii-deskbot-focus/examples/deskbot/DEMO.md)
