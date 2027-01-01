@@ -504,6 +504,7 @@ def page(output: Path) -> str:
         raise ValueError(f"登记输入缺失 {sorted(missing)}")
     data = {
         "spec": spec,
+        "ulemii": json.loads((ROOT / "contracts/ulemii-focus.v1.json").read_bytes()),
         "revision": sha256(spec_bytes).hexdigest()[:12],
         "root": base_url,
         "rules": RULES,
@@ -539,7 +540,7 @@ def page(output: Path) -> str:
     template = TEMPLATE.read_text(encoding="utf-8")
     if template.count("__DESIGN_PAYLOAD__") != 1:
         raise ValueError("Guide template must have one data placeholder")
-    for name in ("creator", "share", "face-workbench", "release", "impact"):
+    for name in ("creator", "share", "face-workbench", "release", "impact", "ulemii"):
         script = TEMPLATE.with_name(f"esp-design-{name}.js").read_text(encoding="utf-8")
         marker = f"__{name.upper()}_SCRIPT__"
         if template.count(marker) != 1 or "</script" in script.lower():

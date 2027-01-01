@@ -30,7 +30,7 @@
     },
     {
       "path": ".github/workflows/host-checks.yml",
-      "sha256": "2b9fe3aa39d8a755d57b827e0777aa7a655f3e250f6c388fd9ef3ebaad6dd3d6"
+      "sha256": "28f1878b298e43b1ed8b0cad71813832f78071d4873a4e024125e1e41a434477"
     },
     {
       "path": ".gitignore",
@@ -54,7 +54,7 @@
     },
     {
       "path": "ESPDesign.md",
-      "sha256": "2368ace67f15f99815d27c4320e28ac482291addb942bcbd101cf225f48a9e3e"
+      "sha256": "d67be892243b6494b95ca5da75442e5de8ec07b371b876dddecb073fe7408b6f"
     },
     {
       "path": "LICENSE",
@@ -62,11 +62,11 @@
     },
     {
       "path": "README.en.md",
-      "sha256": "49077370f2037de3109bb7380a2380f051213730380d534a8b2011231b391223"
+      "sha256": "34102a5d8ae98a79b84d75413fc48294383313b90d1da6e5b0e2fdc57523c55b"
     },
     {
       "path": "README.md",
-      "sha256": "ceb24b0c32bd127f1dff8b000254281ea0741e495fd33deefa8e7da8d67df217"
+      "sha256": "00efd2d41fe97c512a633f67530009dd3fc87f3da3eafe9c162b16fb2bb587f8"
     },
     {
       "path": "THIRD_PARTY.md",
@@ -2910,7 +2910,7 @@
     },
     {
       "path": "artifacts/esp-design/index.html",
-      "sha256": "e9843c1df29e8e65ad547afabe8374901985aa32a0d56fdabfb094a1d29ac73e"
+      "sha256": "27cff419484575ccf08db3101764da6665263d543e161f38354aea70273b6cbb"
     },
     {
       "path": "artifacts/expression-addressing-e1-38-20261030/README.txt",
@@ -6249,6 +6249,10 @@
       "sha256": "de39dd5a99940fb84eacd30602ab2e75ed570e6f5b51511e51f40bb46d66d0dd"
     },
     {
+      "path": "contracts/ulemii-focus.v1.json",
+      "sha256": "3f3f9913b184d5d0410a9e13dbd3b56e5fa2bfd2646dfbf67f9237856169de8c"
+    },
+    {
       "path": "docs/agent-development.md",
       "sha256": "f1a3be779aaf151597e3bb71617bd822f4846e02520c88dc159e64e5b0763b9d"
     },
@@ -7153,6 +7157,14 @@
       "sha256": "f9e4e378019b182a77fc49a102ddca36013abe8cd6ce219fbd4cc8867826eece"
     },
     {
+      "path": "docs/ulemii-focus.md",
+      "sha256": "1959ce35132b88966a52c92cad90bd313ac14616ebdbbe57c59066bc2d3e7ccd"
+    },
+    {
+      "path": "docs/ulemii-roadmap.md",
+      "sha256": "b99040deb59673074e1451dd984b43320582d3ee9030ebdce690cf1146a6ee53"
+    },
+    {
       "path": "docs/unified-role-package-e3f9b.md",
       "sha256": "31c096f6f534f49d679083cb755f42f2fca82c52e372a957b35653a4fd3d1f50"
     },
@@ -7290,7 +7302,7 @@
     },
     {
       "path": "firmware/body/SOURCE_MANIFEST.sha256",
-      "sha256": "0e59044414d45de671e5f7aaa5dce90b4532d2ed6386abb26419b95a6a15b84a"
+      "sha256": "b2f23c63d7280cebfaba58078835bf3fff973a5bf7a9d775a2f214ec58affd55"
     },
     {
       "path": "firmware/body/UPSTREAM_LICENSE",
@@ -10906,7 +10918,7 @@
     },
     {
       "path": "firmware/body/main/boards/esp_vocat/customer_ui/alarm_pomodoro.cc",
-      "sha256": "f2c729bb83f04065b937a12d567e9153e959c59fadd79c974bd79d7b51deaaa6"
+      "sha256": "600aba4910b04eed461b21645db3493a4c27fd474a1ce9209266c4cd5c4e38fd"
     },
     {
       "path": "firmware/body/main/boards/esp_vocat/customer_ui/alarm_pomodoro.h",
@@ -10942,7 +10954,7 @@
     },
     {
       "path": "firmware/body/main/boards/esp_vocat/customer_ui/clock_state.h",
-      "sha256": "3e931d637ef48bba67799e25e3a4c5c1e97373db03ad719b775af929a556278f"
+      "sha256": "5164a3a82aad9e15627a54b746adbb2f480389dbe77be604671d3120cd3e8d16"
     },
     {
       "path": "firmware/body/main/boards/esp_vocat/customer_ui/csi_ui/esp_radar_csi.cc",
@@ -11245,6 +11257,10 @@
       "sha256": "5160e76ddef87b04cb27e466d4ea1bb62c231ce89c20004ffc6bfb0ca2669aff"
     },
     {
+      "path": "firmware/body/main/boards/esp_vocat/studio_focus.h",
+      "sha256": "32fb7b6b9b7c4fa055a9950ccd577d6c087b867be83c6bc5bcea80e419ae929b"
+    },
+    {
       "path": "firmware/body/main/boards/esp_vocat/studio_frame_timing.h",
       "sha256": "21806c7c58a3c07f5a02e2c97ce2a881789864dcb1fbb3ac86558878d4ccc754"
     },
@@ -11338,7 +11354,7 @@
     },
     {
       "path": "firmware/body/main/boards/esp_vocat/studio_usb_diagnostic.cc",
-      "sha256": "6d312b1daae95ede7d6db7f7841011ac4ba3ce5eb92249451af171e093807ec2"
+      "sha256": "dfe5f8ae602e9b924d2f4233114d687b3dae44c915becceaf1c2c994809c55a0"
     },
     {
       "path": "firmware/body/main/boards/esp_vocat/studio_usb_diagnostic.h",
@@ -11346,7 +11362,7 @@
     },
     {
       "path": "firmware/body/main/boards/esp_vocat/studio_usb_session.h",
-      "sha256": "dab460d655e06c50318ed897401d140342ccba84bff4369c68b93a86b8b58068"
+      "sha256": "377ad6fcfc8b57123e4fd93aea82e9316c312730e706a15488f7d830bbc8a82a"
     },
     {
       "path": "firmware/body/main/boards/esp_vocat/studio_voice_mouth.h",
@@ -13346,7 +13362,7 @@
     },
     {
       "path": "scripts/build-esp-design.py",
-      "sha256": "125140bb41a6bd44a61822a235476e2486373e5bfbe552d7d75b5058eaa4a3be"
+      "sha256": "d6eaf675a682256574f3b8305708bf41cf226010b2657f16a2e920e45c43f3dc"
     },
     {
       "path": "scripts/build-expression-binding-decision-e1-14.py",
@@ -14085,8 +14101,12 @@
       "sha256": "9aa9a8402cdabe5e4fa762cba19497b6c4ef8926b2c167bc12ac8b538e73d6cf"
     },
     {
+      "path": "scripts/esp-design-ulemii.js",
+      "sha256": "c985bf2f1636bb34a2c12ed8a551fab015d326f86bdc7ae2067a7f4aac497573"
+    },
+    {
       "path": "scripts/esp-design.html",
-      "sha256": "c699cc8eb1fb862401290957532439d42ba7e465910b10fa441ecbab0ea91363"
+      "sha256": "c5c1b5788a3ef3a5e2e338cb5ec7394c39168b8c698753dd20b52aeee6bfd03b"
     },
     {
       "path": "scripts/evaluate-shell-repeatability.py",
@@ -15259,6 +15279,10 @@
     {
       "path": "tests/esp-design-face-browser.cjs",
       "sha256": "3aef13464c0f0e6d8aebf58aea288fc602ea1a6797fbe5f5440b202d2b6f7c9d"
+    },
+    {
+      "path": "tests/esp-design-ulemii.cjs",
+      "sha256": "a5bf4d8efcc8c96c17fe88742691c4f4ce90d6d2d601e501d643920457a9ca87"
     },
     {
       "path": "tests/expression-binding-decision-ui-smoke.cjs",
@@ -16691,6 +16715,14 @@
     {
       "path": "tests/test_wifi_trial_deployment.py",
       "sha256": "78a2ffcffb01737b755d10224291000bc731e7a7d661cae772bce86de2f504e2"
+    },
+    {
+      "path": "tests/ulemii_focus.cc",
+      "sha256": "2eda0bb0519f2c6ce22f13936135dd09860b714d301bce2d75581ef7ed3f7231"
+    },
+    {
+      "path": "tests/ulemii_transport.cc",
+      "sha256": "4231cc4a65c00319a543c01d39feb712c770b97d50032e1dd78f1a42c459c249"
     },
     {
       "path": "tests/upper_probe_test_support.py",

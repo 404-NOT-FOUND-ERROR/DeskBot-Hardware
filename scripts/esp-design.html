@@ -717,6 +717,46 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
+    .uf-panel { padding:clamp(16px,3vw,32px); display:grid; gap:22px; }
+    .uf-bar, .uf-ledger { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+    .uf-map { display:grid; grid-template-columns:1fr 1.15fr 1fr; border-block:1px solid var(--line); }
+    .uf-node { min-width:0; text-align:center; padding:30px 8px; display:grid; gap:8px; place-items:center; }
+    .uf-node[data-lit=true] { background:var(--tint); }
+    .uf-node b { color:var(--accent); font-size:clamp(1.4rem,4.2vw,3.6rem); line-height:1.15; font-variant-numeric:tabular-nums; }
+    .uf-node small { color:var(--muted); }
+    .uf-node.uf-device, .uf-node.uf-device[data-lit=true] { background:#211b55; color:white; }
+    .uf-device b, .uf-device small { color:var(--mint); }
+    .uf-node svg { width:56px; height:46px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; }
+    .uf-panel .actions { gap:8px; }
+    .uf-panel .button:disabled { opacity:.45; cursor:default; }
+    .uf-log { min-height:5em; padding:14px 18px; background:var(--soft); border-left:3px solid var(--accent); }
+    .uf-log p { margin:3px 0; }
+    .uf-panel .links { gap:10px 18px; }
+    .uf-contract summary { cursor:pointer; font-weight:600; padding:8px 0; }
+    .uf-contract article { display:grid; gap:6px; padding:16px 0; border-top:1px solid var(--line); }
+    .uf-contract p { margin:0; }
+    .uf-contract small { color:var(--muted); font-size:.9em; }
+    .uf-trial { display:grid; gap:16px; border-top:1px solid var(--line); padding-top:24px; }
+    .uf-trial [aria-pressed=true] { color:white; background:var(--accent); border-color:var(--accent); }
+    .uf-trial-info { display:grid; gap:10px; }
+    .uf-progress { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); list-style:none; padding:0; gap:3px; }
+    .uf-progress li { position:relative; display:grid; place-items:center; padding:16px 1px; background:var(--soft); font-variant-numeric:tabular-nums; }
+    .uf-progress li:last-child { background:var(--tint); }
+    .uf-progress li+li::before { content:'→'; color:var(--accent); position:absolute; inset-inline-start:0; top:50%; transform:translate(-50%,-50%); }
+    .uf-progress b { font-size:clamp(1.25rem,3vw,2.25rem); color:var(--accent); line-height:1.45; }
+    .uf-progress small { font-size:clamp(.71rem,1.35vw,.86rem); color:var(--muted); }
+    .uf-trial .quiet { font-size:.91rem; }
+    @media(max-width:580px) {
+      #uf-trials { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; gap:4px; }
+      #uf-trials .button { padding:6px 2px; font-size:clamp(.73rem,3vw,.86rem); }
+      .uf-progress li { font-size:.8rem; }
+      .uf-progress li+li::before { top:18px; }
+    }
+    @media(max-width:640px) {
+      .uf-node { padding:20px 1px; font-size:.85rem; }
+      .uf-node svg { width:38px; }
+      .uf-panel .button { font-size:.86rem; padding-inline:12px; }
+    }
   </style>
 </head>
 <body id="top">
@@ -734,6 +774,7 @@
         <a href="#architecture">系统架构</a>
         <a href="#impact">改动影响</a>
         <a href="#project-flow">产品数据流</a>
+        <a href="#ulemii-focus">一起专注</a>
         <a href="#source-to-runtime">生成链路</a>
         <a href="#performance">性能对照</a>
         <a href="#quality-and-proof">CI 与验收</a>
@@ -1299,6 +1340,68 @@
         <a data-path="docs/esp-design/capability-plan.json">能力与组合</a>
         <a data-path="scripts/dev_impact.py">查看分析逻辑</a>
         <a data-path="DEVELOPMENT.md#查询改动影响">用 Git 对比</a>
+      </div>
+    </section>
+
+    <section class="section" id="ulemii-focus" aria-labelledby="uf-title">
+      <div class="section-heading">
+        <h2 id="uf-title">从桌边离开，回来接着读</h2>
+        <p class="quiet">给自己留 25 分钟。接电话时，在圆屏上按一下暂停。看看手机和电脑如何接住刚才的进度。</p>
+      </div>
+      <div class="panel uf-panel">
+        <div class="uf-bar">
+          <strong>Ulemii · 离线演练</strong>
+          <div class="actions">
+            <button class="button primary" type="button" data-focus-start="phone"></button>
+            <button class="button" type="button" data-focus-start="body"></button>
+            <button class="button" type="button" data-focus-start="computer"></button>
+          </div>
+        </div>
+        <div class="uf-map">
+          <div class="uf-node">
+            <svg aria-hidden="true" viewBox="0 0 56 46"><rect x="17" y="3" width="22" height="40" rx="5"/><path d="M25 38h6"/></svg>
+            <span>手机</span><b id="uf-phone"></b><small id="uf-phone-label"></small>
+          </div>
+          <div class="uf-node uf-device">
+            <svg aria-hidden="true" viewBox="0 0 56 46"><circle cx="28" cy="21" r="18"/><path d="M20 19v4m16-4v4m-12 4q4 4 8 0M15 43h26"/></svg>
+            <span>圆屏 · 计时</span><b id="uf-body"></b><small id="uf-body-label"></small>
+          </div>
+          <div class="uf-node">
+            <svg aria-hidden="true" viewBox="0 0 56 46"><rect x="5" y="5" width="46" height="30" rx="4"/><path d="M28 35v6m-9 0h18"/></svg>
+            <span>电脑</span><b id="uf-computer"></b><small id="uf-computer-label"></small>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="button primary" type="button" data-focus-action="pause">圆屏暂停</button>
+          <button class="button" type="button" data-focus-action="resume">继续</button>
+          <button class="button" type="button" data-focus-action="cancel">结束本轮</button>
+          <button class="button" type="button" data-focus-action="finish">快进到结束</button>
+          <button class="button" type="button" data-focus-action="link"></button>
+          <button class="button" type="button" data-focus-action="pair"></button>
+          <button class="button" type="button" data-focus-action="reopen">重开手机应用</button>
+          <button class="button" type="button" data-focus-action="retry">重发上次开始</button>
+          <button class="button" type="button" data-focus-action="talk"></button>
+          <button class="button" type="button" data-focus-action="town"></button>
+          <button class="button" type="button" data-focus-action="reset">重置演练</button>
+        </div>
+        <div class="uf-log" role="status"><strong id="uf-from"></strong><p id="uf-event"></p></div>
+        <div class="uf-ledger"><code id="uf-stats"></code><span>洄水镇 · <span id="uf-town-label"></span></span></div>
+        <details class="uf-contract"><summary>谁在处理这件事，怎样确认结果？</summary><div id="uf-steps"></div></details>
+        <div class="uf-trial" aria-labelledby="uf-trial-title">
+          <div class="uf-bar">
+            <h3 id="uf-trial-title">真机记录 · 断开前后，还停在同一秒吗？</h3>
+            <div class="actions" id="uf-trials" role="group" aria-label="选择一次 USB 实测"></div>
+          </div>
+          <p class="quiet">电脑上的两个窗口共用一台 ESP-Vocat。每轮都丢弃网页的第一次开始回应，后两轮再各丢一条 USB 消息。</p>
+          <div class="uf-trial-info" aria-live="polite" aria-atomic="true">
+            <p id="uf-story"></p>
+            <ol id="uf-progress" class="uf-progress" aria-label="同一轮的三个读数"></ol>
+            <div class="uf-ledger"><strong id="uf-once"></strong><span id="uf-latency"></span></div>
+          </div>
+          <div class="uf-ledger quiet"><span id="uf-version"></span><a id="uf-trace" target="_blank" rel="noopener noreferrer">查看这轮脱敏记录 ↗</a></div>
+          <p class="quiet">设备已提交表情和字幕。手机操作、圆屏目视、桌宠端暂停和三轮有声问答留给现场核对。</p>
+        </div>
+        <div class="links" id="uf-sources"></div>
       </div>
     </section>
 
@@ -2913,6 +3016,7 @@
     }
 
     __CREATOR_SCRIPT__
+    __ULEMII_SCRIPT__
 
     __SHARE_SCRIPT__
     __FACE-WORKBENCH_SCRIPT__

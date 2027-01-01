@@ -1,0 +1,130 @@
+{
+  "schema": "ulemii.focus/v1",
+  "title": "一起专注",
+  "limits": {
+    "min_minutes": 1,
+    "max_minutes": 60,
+    "usb_lease_ms": 30000,
+    "usb_min_interval_ms": 250,
+    "ui_target_ms": 1000
+  },
+  "owner": "deskbot_clock::Countdown",
+  "identity": {
+    "application": ["workspace", "app_id", "app_version"],
+    "pairing": ["owner", "binding"],
+    "usb": ["target_id", "boot_id", "client_nonce", "session_id", "sequence"],
+    "operation": ["op_id", "stamp"],
+    "stamp_inputs": ["target_id", "boot_id", "round", "revision"]
+  },
+  "feedback": ["none", "pending", "presented", "skipped"],
+  "results": ["ok", "applied", "stale", "busy", "active"],
+  "usb_trials": {
+    "build": "build-tm1bgy1v",
+    "app_revision": "372ead0be4195be6ad26537cf4b84c54924d47f5",
+    "pause_at": "app",
+    "cases": [
+      {
+        "id": "http", "label": "网页丢回应",
+        "story": "浏览器没收到开始结果，用原操作号再问一次。连接服务找回了这轮的回执。",
+        "start_ms": 245, "pause_ms": 479, "rejoin_ms": 11096, "starts": 1,
+        "remaining_ms": [1494805, 1494805, 1494805]
+      },
+      {
+        "id": "outbound", "label": "USB 丢指令",
+        "story": "第一条开始指令在电脑端丢失。读回发现轮次和进度都没变，连接服务再发一次，设备收到一条。",
+        "start_ms": 1813, "pause_ms": 552, "rejoin_ms": 9115, "starts": 1,
+        "remaining_ms": [1494715, 1494715, 1494715]
+      },
+      {
+        "id": "reply", "label": "USB 丢回执",
+        "story": "桌宠已经开始，回执在电脑端丢失。读回找到了同一个操作标记，计时沿着原来那一轮继续。",
+        "start_ms": 1507, "pause_ms": 428, "rejoin_ms": 10105, "starts": 1,
+        "remaining_ms": [1493565, 1493565, 1493565]
+      }
+    ]
+  },
+  "handoff": [
+    {"name":"建立应用", "owner":"Ulemii 工作区", "event":"从一句话提取主题和分钟数，保存应用及版本。", "proof":"重开后仍是同一个应用。"},
+    {"name":"连接身体", "owner":"本机连接服务", "event":"配对码把这份应用交给一台已核对固件的桌宠。", "proof":"断开再配对，旧页面的动作失效。"},
+    {"name":"接住进度", "owner":"圆屏番茄钟", "event":"按轮次与版本执行一次，手机和电脑读同一份结果。", "proof":"在圆屏暂停，重开手机后剩余时间相同。"},
+    {"name":"安排回应", "owner":"小智与表情播放器", "event":"主页空闲时展示表情和短字幕，忙时让对话先说完。", "proof":"核对设备回执、实屏和三轮有声回答。"},
+    {"name":"留在镇里", "owner":"洄水镇", "event":"开启关联后，走完一轮才把这段时间带进生活。", "proof":"重复投递累计一次，取消后时长保持原值。"}
+  ],
+  "inputs": [
+    "小智语音",
+    "圆屏触摸",
+    "手机",
+    "电脑"
+  ],
+  "outputs": [
+    "原生倒计时",
+    "待机表情",
+    "短字幕",
+    "应用进度",
+    "授权的完成时长"
+  ],
+  "actions": {
+    "read": "读取当前轮次",
+    "start": "开始一轮",
+    "pause": "暂停",
+    "resume": "继续",
+    "cancel": "结束本轮"
+  },
+  "states": [
+    "ready",
+    "running",
+    "paused",
+    "finished"
+  ],
+  "sources": [
+    {
+      "title": "时钟与轮次",
+      "path": "firmware/body/main/boards/esp_vocat/customer_ui/clock_state.h"
+    },
+    {
+      "title": "命令与回执",
+      "path": "firmware/body/main/boards/esp_vocat/studio_focus.h"
+    },
+    {
+      "title": "闲时回应",
+      "path": "firmware/body/main/boards/esp_vocat/customer_ui/alarm_pomodoro.cc"
+    },
+    {
+      "title": "设备会话",
+      "path": "firmware/body/main/boards/esp_vocat/studio_usb_session.h"
+    },
+    {
+      "title": "边界测试",
+      "path": "tests/ulemii_focus.cc"
+    },
+    {
+      "title": "跨端契约",
+      "path": "docs/ulemii-focus.md"
+    },
+    {
+      "title": "愿景与进度",
+      "path": "docs/ulemii-roadmap.md"
+    },
+    {
+      "title": "串口联测",
+      "path": "tests/ulemii_transport.cc"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "phone",
+      "name": "手机发起",
+      "text": "从手机点开始。桌上的它笑了，电脑也知道这一轮还剩多久。"
+    },
+    {
+      "id": "body",
+      "name": "桌边开口",
+      "text": "和小智说「开始一轮番茄钟」。手机再打开时，计时已经在走。"
+    },
+    {
+      "id": "computer",
+      "name": "电脑发起",
+      "text": "坐在电脑前开始阅读，伸手在圆屏上按暂停，回来再从任意一端继续。"
+    }
+  ]
+}

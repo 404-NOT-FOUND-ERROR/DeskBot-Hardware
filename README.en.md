@@ -33,6 +33,12 @@ The body, client and Studio keep clear state ownership while sharing life record
 | [Current mainline](docs/project-mainline.md) | Active firmware, client, expression and device evidence |
 | [ESPDesign.md development standard](ESPDesign.md) | Shared rules for module lookup, state reuse, builds, installation and verification |
 
+### A focus timer with Ulemii
+
+Ask for a 25-minute reading timer on your phone. Tap Start and the face on your desk smiles with a short caption. Pause it on the round screen to take a call. Your laptop shows the same second when you return.
+
+[Try the handoff](artifacts/esp-design/index.html#ulemii-focus) · [Integration](docs/ulemii-focus.md) · [Product roadmap](docs/ulemii-roadmap.md)
+
 ### Try a new pair of eyes
 
 In the ESPDesign expression workbench, switch from Happy to Surprised and then Listening. The same player carries the performance through its entrance, main action, mid-performance change and exit. The edited motion becomes a declaration that both the browser preview and firmware build can read.
