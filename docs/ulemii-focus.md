@@ -119,11 +119,12 @@ python scripts/idf-build.py verify --run $buildRun
 
 ## 同版交付记录
 
-两份构建采用 ESP-IDF v5.5.5 工具链，报告标记为 `v5.5.5-dirty`，实际 UDP 源文件均为 `deskbot-display/esp_udp.cc`，SHA-256 为 `b53f86000390bedd9aefb2a548d7986f24cab611274d5df835eaba6b51237d33`。
+以下构建采用 ESP-IDF v5.5.5 工具链，报告标记为 `v5.5.5-dirty`，实际 UDP 源文件均为 `deskbot-display/esp_udp.cc`，SHA-256 为 `b53f86000390bedd9aefb2a548d7986f24cab611274d5df835eaba6b51237d33`。
 
 | 范围 | 固件 ELF SHA-256 | 核对结果 |
 | --- | --- | --- |
-| 公开基线 · `build-gnqsgm8j` | `3b7f1d8f203ded3162985080a3626d0ef03936e6d18761f708f513c802189ade` | 离线构建，3,696,736 B，8 项产物核对通过。使用回环配对 |
+| 最新公开源码 · `build-5lx12qp2` | `fba4f3c382f79984e19c37328a916f33929a7c65e33c59aaaa52a4e39ab69f1a` | [1db5666](https://github.com/404-NOT-FOUND-ERROR/DeskBot-Hardware/commit/1db5666ff2e148d5e70f7cf0b84620a252fec824) 同步实时表情和圆屏主线。回环构建 3,746,384 B，0 警告，8 项产物通过，保留在电脑端 |
+| 初版公开基线 · `build-gnqsgm8j` | `3b7f1d8f203ded3162985080a3626d0ef03936e6d18761f708f513c802189ade` | 回环构建 3,696,736 B，8 项产物通过 |
 | 本机候选 · `build-tm1bgy1v` | `e9ffbcefe432f2194e9065063866229695bff6fb2d4e1dfe6adb5a845561f512` | 诊断构建，3,744,640 B，应用分区余量 2,399,360 B。包含本机 Cowboy 口型修正和音频改动，8 项产物通过 |
 | 直接回退 | `build-q6srij6r` | 本机 32 MiB 快照、原配对和应用回退计划已核对 |
 | 安装 · `build-tm1bgy1v` | 与上方本机候选一致 | 安装前保存 32 MiB 快照。应用回读、NVS 对比、范围外静态数据、启动身份均通过。设备连上 Wi-Fi 和小智 MQTT |
