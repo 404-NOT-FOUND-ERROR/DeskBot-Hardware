@@ -128,6 +128,38 @@
     }
     local('steps').append(article);
   }
+  // Field results are immutable. Selecting a trace never touches the rehearsal clock.
+  const trials=spec.usb_trials;
+  const traceRoot='https://github.com/tongmd/ulemii/blob/'+trials.app_revision+'/examples/deskbot/demo/usb/';
+  function showTrial(row) {
+    for (const button of local('trials').children)
+      button.setAttribute('aria-pressed',String(row.id===button.dataset.focusTrial));
+    local('story').textContent=row.story;
+    local('progress').replaceChildren(...row.remaining_ms.map((ms,i)=>{
+      const point=document.createElement('li');
+      const label=['电脑暂停','重开应用','重新配对'][i];
+      for (const [tag,value] of [['span',label],['b',format(Math.ceil(ms/1000))],['small',ms.toLocaleString('en-US')+' ms']]) {
+        const item=document.createElement(tag);
+        item.textContent=value;
+        point.append(item);
+      }
+      return point;
+    }));
+    local('once').textContent='设备启动计时 '+row.starts+' 次';
+    local('latency').textContent='开始 '+row.start_ms+' ms · 暂停 '+row.pause_ms+' ms · 重新配对 '+(row.rejoin_ms/1000).toFixed(2)+' 秒';
+    local('version').textContent=trials.build+' · Windows / Chromium · USB';
+    local('trace').href=traceRoot+(row.id==='http'?'':row.id+'/')+'events.jsonl';
+  }
+  for (const trial of trials.cases) {
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='button';
+    button.dataset.focusTrial=trial.id;
+    button.textContent=trial.label;
+    button.onclick=()=>showTrial(trial);
+    local('trials').append(button);
+  }
+  showTrial(trials.cases[0]);
   renderLinks(local('sources'),spec.sources.map(row=>[row.title,row.path]));
   reset(); paint();
   setInterval(()=>{if(phase==='running' && !document.hidden){tick();paint();}},500);

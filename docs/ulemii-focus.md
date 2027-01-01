@@ -79,6 +79,8 @@ sequenceDiagram
 
 设备返回 `ready / running / paused / finished`。到点优先于暂停。推迟或丢失的写入回执先通过读回处理。最近 512 条操作收据保存在本机，已执行的同号动作只返回最新进度。旧请求即使落到新一轮也要经过设备的版本检查。主动断开释放 USB，会话关闭失败时设备按租期过期。物理断线期间本体继续走时，断电重启会重新初始化倒计时。
 
+连接服务从收到上一个回包起留出 280 ms。完整指令发出后，等待 1.15 秒仍未收到匹配回执，就在同一会话读取设备。操作标记匹配且进度版本已更新，直接采用当前结果。轮次、版本和阶段都没变，才补发一次原指令。会话失效时先重新核验设备。
+
 应用仅在可见时轮询，间隔 420 ms。连接服务合并 300 ms 内的重复读取。正常同步目标为 1 秒，单独统计配对、重新发现和应用重开。设备显示回执分为 `none / pending / presented / skipped`。其中 `presented` 表示向播放器提交了表情并调用短字幕接口，屏幕效果由现场目视记录。
 
 ## 说话时谁来回应
@@ -124,8 +126,22 @@ python scripts/idf-build.py verify --run $buildRun
 | 公开基线 · `build-gnqsgm8j` | `3b7f1d8f203ded3162985080a3626d0ef03936e6d18761f708f513c802189ade` | 离线构建，3,696,736 B，8 项产物核对通过。使用回环配对 |
 | 本机候选 · `build-tm1bgy1v` | `e9ffbcefe432f2194e9065063866229695bff6fb2d4e1dfe6adb5a845561f512` | 诊断构建，3,744,640 B，应用分区余量 2,399,360 B。包含本机 Cowboy 口型修正和音频改动，8 项产物通过 |
 | 直接回退 | `build-q6srij6r` | 本机 32 MiB 快照、原配对和应用回退计划已核对 |
-| 安装与现场 | 待同版核验 | 应用回读、NVS、启动、实屏、手机操作与三轮有声问答分别记录 |
+| 安装 · `build-tm1bgy1v` | 与上方本机候选一致 | 安装前保存 32 MiB 快照。应用回读、NVS 对比、范围外静态数据、启动身份均通过。设备连上 Wi-Fi 和小智 MQTT |
+| 自动触控 · 同次开机 | 5 步通过，16 项分段覆盖 | 长流程前 14 步通过，第 15 步计划点击时提醒已停止。单独复测计时、停止和回待机，3 步通过。原中断保留 |
+| 人工体验 | 待现场确认 | 手机发起、圆屏表情和字幕、触摸或语音暂停、重开、重连与三轮有声问答 |
 
 专注功能的五个固件文件与[硬件 PR](https://github.com/404-NOT-FOUND-ERROR/DeskBot-Hardware/pull/1)逐一核对。诊断版的 8 条编译警告与本机表情支线构建一致，涉及视频组件的 ioctl 宏、IFFT 的 IRAM 属性和闹钟页的未使用符号。主机回归通过圆屏 150 项、小智语音 21 项。
 
-[愿景与各阶段进度](ulemii-roadmap.md) · [能力与来源](../contracts/ulemii-focus.v1.json) · [Ulemii 演示与记录](https://github.com/tongmd/ulemii/blob/feature/ulemii-deskbot-focus/examples/deskbot/DEMO.md)
+### 真机上的三次阅读
+
+两个 Windows Chromium 窗口连同一台 ESP-Vocat。窄屏窗口发起 25 分钟阅读，桌面窗口按下暂停。关掉窄屏窗口，从新的浏览器环境打开同一份应用，再断开并重新配对。每次都能回到刚才那一秒。
+
+| 丢失的消息 | 两个窗口显示开始 | 显示暂停 | 重新配对 | 暂停、重开、重配的剩余时间 |
+| --- | ---: | ---: | ---: | ---: |
+| [网页回执](https://github.com/tongmd/ulemii/blob/372ead0be4195be6ad26537cf4b84c54924d47f5/examples/deskbot/demo/usb/events.jsonl) | 245 ms | 479 ms | 11,096 ms | 1,494,805 ms |
+| [网页回执和 USB 开始指令](https://github.com/tongmd/ulemii/blob/372ead0be4195be6ad26537cf4b84c54924d47f5/examples/deskbot/demo/usb/outbound/events.jsonl) | 1,813 ms | 552 ms | 9,115 ms | 1,494,715 ms |
+| [网页回执和 USB 执行回执](https://github.com/tongmd/ulemii/blob/372ead0be4195be6ad26537cf4b84c54924d47f5/examples/deskbot/demo/usb/reply/events.jsonl) | 1,507 ms | 428 ms | 10,105 ms | 1,493,565 ms |
+
+每行是一次独立实测，从点击到两个窗口显示相同状态，重新配对含等待设备身份广播。电脑端注入丢包，固件沿用已安装的诊断版。每轮实际只启动一次，设备返回 `presented`。第二份应用看到占用，旧授权的暂停请求返回 `revoked`。新授权继续并结束本轮，最终读回 `ready`。
+
+[愿景与各阶段进度](ulemii-roadmap.md) · [能力与来源](../contracts/ulemii-focus.v1.json) · [Ulemii 演示与记录](https://github.com/tongmd/ulemii/blob/372ead0be4195be6ad26537cf4b84c54924d47f5/examples/deskbot/DEMO.md)

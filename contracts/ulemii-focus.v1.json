@@ -18,6 +18,31 @@
   },
   "feedback": ["none", "pending", "presented", "skipped"],
   "results": ["ok", "applied", "stale", "busy", "active"],
+  "usb_trials": {
+    "build": "build-tm1bgy1v",
+    "app_revision": "372ead0be4195be6ad26537cf4b84c54924d47f5",
+    "pause_at": "app",
+    "cases": [
+      {
+        "id": "http", "label": "网页丢回应",
+        "story": "浏览器没收到开始结果，用原操作号再问一次。连接服务找回了这轮的回执。",
+        "start_ms": 245, "pause_ms": 479, "rejoin_ms": 11096, "starts": 1,
+        "remaining_ms": [1494805, 1494805, 1494805]
+      },
+      {
+        "id": "outbound", "label": "USB 丢指令",
+        "story": "第一条开始指令在电脑端丢失。读回发现轮次和进度都没变，连接服务再发一次，设备收到一条。",
+        "start_ms": 1813, "pause_ms": 552, "rejoin_ms": 9115, "starts": 1,
+        "remaining_ms": [1494715, 1494715, 1494715]
+      },
+      {
+        "id": "reply", "label": "USB 丢回执",
+        "story": "桌宠已经开始，回执在电脑端丢失。读回找到了同一个操作标记，计时沿着原来那一轮继续。",
+        "start_ms": 1507, "pause_ms": 428, "rejoin_ms": 10105, "starts": 1,
+        "remaining_ms": [1493565, 1493565, 1493565]
+      }
+    ]
+  },
   "handoff": [
     {"name":"建立应用", "owner":"Ulemii 工作区", "event":"从一句话提取主题和分钟数，保存应用及版本。", "proof":"重开后仍是同一个应用。"},
     {"name":"连接身体", "owner":"本机连接服务", "event":"配对码把这份应用交给一台已核对固件的桌宠。", "proof":"断开再配对，旧页面的动作失效。"},
