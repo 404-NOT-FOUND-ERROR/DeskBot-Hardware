@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts import dev_task_device, dev_task_verify
 from scripts.build_log import ROOT, WORK
 from scripts.feature_share import board_requirements, read_partition_map
-from scripts.motion_preview import clip_index, differences, digest
+from scripts.motion_preview import CHARACTER_INPUTS, DRAW_SOURCE_PATHS, clip_index, differences, digest
 from scripts.performance_budget import ORDER
 
 SCHEMA = "deskbot.release_candidate/v1"
@@ -120,7 +120,8 @@ def compare_previous(device, backup, build, sources, index):
             or any(old["resources"][k] != build["resources"][k] for k in ("graph_sha256", "image_sha256"))):
         raise ValueError("备份 App、角色资源或动作表与上一版构建不一致")
     delta = differences(clip_index(old_header), index)
-    delta.update(renderer_changed=old_sources[RENDERER] != sources[RENDERER],
+    delta.update(renderer_changed=any(old_sources.get(path) != sources.get(path)
+                                      for path in [RENDERER, *(BOARD + name for name in CHARACTER_INPUTS.values())]),
                  app_bytes=build["artifacts"]["xiaozhi.bin"]["bytes"] - old["artifacts"]["xiaozhi.bin"]["bytes"],
                  routing_changed=old_sources["main/display/emote_display.cc"] != sources["main/display/emote_display.cc"])
     return delta
@@ -209,7 +210,8 @@ def export(task_path=TASK, shape_path=SHAPE, target_path=TARGET):
                       preview=relative(shape_path.with_name("index.html"))),
         "motion": {k: generation[k] for k in ("performances", "semantic_count", "sparse_poses", "aliases",
                                               "transition_ms", "semantic_sha256")} |
-                  dict(schema="deskbot.procedural_motion/v2", screen={"width": 360, "height": 360},
+                  dict(schema=generation.get("motion_schema", "deskbot.procedural_motion/v2"),
+                       screen={"width": 360, "height": 360},
                        input_sha256=generation["input"]["sha256"], generator_sha256=generation["generator"]["sha256"],
                        compiled_header_sha256=generation["output"]["sha256"], renderer_sha256=sources[RENDERER],
                        mapping_sha256=sources["main/display/emote_display.cc"], index=clip_index(build_path.with_name(HEADER)), differences=None),
@@ -218,6 +220,25 @@ def export(task_path=TASK, shape_path=SHAPE, target_path=TARGET):
                     "package_report_sha256": build["artifacts"]["report.json"]["sha256"],
                     "task_manifest_sha256": manifest_hash, "shape_report_sha256": digest(shape_path)},
     }
+    if generation.get("motion_schema") == "deskbot.procedural_motion/v3":
+        # Match the archived compiler input, never a theme from a later checkout.
+        character = generation.get("character")
+        header = build_path.with_name(HEADER).read_text(encoding="utf-8")
+        flags = re.findall(r"^#define DESKBOT_IS_VAMPIRE ([01])$", header, re.M)
+        character_id = f"deskbot.{character}"
+        ids = re.findall(r'^#define DESKBOT_CHARACTER_ID "([a-z0-9.]+)"$', header, re.M)
+        draw_source = generation.get("draw_source")
+        if (character not in ("cowboy", "vampire") or generation.get("character_id") != character_id
+                or flags != [str(int(character == "vampire"))] or ids != [character_id]
+                or not isinstance(draw_source, dict) or set(draw_source) != set(DRAW_SOURCE_PATHS)
+                or any(not isinstance(draw_source.get(key), dict)
+                       or draw_source[key].get("path") != path
+                       or draw_source[key].get("sha256") != sources.get(path)
+                       for key, path in DRAW_SOURCE_PATHS.items())):
+            raise ValueError("生成记录与编入固件的角色不一致")
+        result["motion"].update(character=character, character_id=character_id,
+                                draw_source=draw_source,
+                                **{key: sources[BOARD + name] for key, name in CHARACTER_INPUTS.items()})
     chart = None
     if device and device.get("live_run"):
         # The task pins the outer IDF report. The installer pins its archived Wi-Fi report.
@@ -325,7 +346,20 @@ def validate(candidate, comparison=None):
                 or build["app_bytes"] + build["app_headroom_bytes"] != app["bytes"]
                 or type(build["artifact_count"]) is not int or build["artifact_count"] <= 0):
             raise ValueError("请核对形态画布、帧调度和分区容量")
-        if (motion["schema"] != "deskbot.procedural_motion/v2" or motion["screen"] != {"width": 360, "height": 360}
+        if motion["schema"] == "deskbot.procedural_motion/v3" and (
+                motion.get("character") not in ("cowboy", "vampire")
+                or motion.get("character_id") != f"deskbot.{motion.get('character')}"
+                or not CHARACTER_INPUTS.keys() <= motion.keys()
+                or not isinstance(motion.get("draw_source"), dict)
+                or set(motion["draw_source"]) != set(DRAW_SOURCE_PATHS)
+                or any(not isinstance(motion["draw_source"].get(key), dict)
+                       or motion["draw_source"][key].get("path") != path
+                       or not re.fullmatch(r"[a-f0-9]{64}", str(motion["draw_source"][key].get("sha256", "")))
+                       for key, path in DRAW_SOURCE_PATHS.items())
+                or index["aliases"] != {"neutral": "idle", "sleepy": "tried"}):
+            raise ValueError("请核对角色、轮廓绘制器、口型输入和语义别名")
+        if (motion["schema"] not in ("deskbot.procedural_motion/v2", "deskbot.procedural_motion/v3")
+                or motion["screen"] != {"width": 360, "height": 360}
                 or motion["performances"] != len(index["clips"]) or motion["aliases"] != len(index["aliases"])
                 or motion["semantic_count"] != motion["performances"] + motion["aliases"]
                 or index["aliases"].get("sleepy") != "tried" or not set(index["aliases"].values()) <= index["clips"].keys()

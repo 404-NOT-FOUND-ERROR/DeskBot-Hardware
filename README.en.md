@@ -45,9 +45,9 @@ In the ESPDesign expression workbench, switch from Happy to Surprised and then L
 
 [![ESPDesign live expression workbench](docs/images/espdesign-motion.png)](artifacts/esp-design/index.html#motion-workbench)
 
-**Two character studies** · [Explore the project](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace) · [Download the offline demo](https://raw.githubusercontent.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/main/artifacts/round-face-v2/characters.html)
+**Two real-time characters** · [Open the offline workbench](artifacts/round-face-v2/characters.html) · [Acting and device measurements](docs/characters.md)
 
-When Crimson Night gets angry, he shows the tips of his fangs. Dust Trail gives himself away with a twitch of one whisker. Turn on **Simulate speech** to see how each reacts to the same rhythm. The [firmware skill](.agents/skills/deskbot-firmware-face/SKILL.md) covers motion formats, speech, partial redraws and device checks.
+One **Playful** cue becomes two different stories. Crimson Night releases a bat and gets startled when it turns back. Dust Trail juggles a cigar, nearly drops it, then catches it with his moustache. They share semantics and voice input while keeping their own timing and props. Turn on **Simulate speech** to see the same audio move the eyes, mouth and whiskers. The [firmware skill](.agents/skills/deskbot-firmware-face/SKILL.md) covers motion formats, speech, partial redraws and device checks.
 
 [![Crimson Night and Dust Trail reacting side by side](https://raw.githubusercontent.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/main/artifacts/round-face-v2/duet-en.gif)](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace)
 
@@ -59,7 +59,13 @@ Expression authoring, character editing, device connection, release and recovery
 
 ## Current mainline
 
-The current line targets an ESP32-S3 N32R16 with a 360 × 360 round display, 16 MiB PSRAM, a C61 base and XiaoZhi voice. The latest device build, `build-ef17oq_6`, passed installation readback, the five-step base check, the 16-step tool route, 12 expression dispatches and three voice rounds.
+The current line targets an ESP32-S3 N32R16 with a 360 × 360 round display, 16 MiB PSRAM, a C61 base and XiaoZhi voice. The field-tested baseline, `build-ef17oq_6`, passed installation readback, the five-step base check, the 16-step tool route, 12 expression dispatches and three voice rounds.
+
+V2 sets time in dots and wraps progress around the rim. Compare it with the V1 glow style on the device in the interactive preview.
+
+![Six round display studies](docs/round-ui/dials.png)
+
+[Round display · Try V2 dots and V1 glow](docs/round-ui/index.html?lang=en) · [Migration spec](docs/round-ui/DESIGN.md)
 
 | Capability | Current state |
 | --- | --- |

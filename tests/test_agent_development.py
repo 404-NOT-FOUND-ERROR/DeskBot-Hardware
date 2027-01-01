@@ -20,7 +20,8 @@ ROOT = build_log.ROOT
 BINARY = ROOT / "scripts/idf-build.py"
 spec = importlib.util.spec_from_file_location("deskbot_idf_build", BINARY)
 build = importlib.util.module_from_spec(spec)
-with patch.dict(sys.modules, {"build_log": build_log}):
+# Resolve the script's sibling imports without rolling back newly loaded protocol classes.
+with patch.object(sys, "path", [str(BINARY.parent), *sys.path]):
     spec.loader.exec_module(build)
 
 
@@ -175,6 +176,11 @@ class DiagnosticTests(unittest.TestCase):
             self.assertTrue((ROOT / summary["summary_path"]).is_file())
 
         self.assertEqual(summary["schema"], "deskbot.procedural_face_generation/v1")
+        self.assertEqual(summary["motion_schema"], "deskbot.procedural_motion/v3")
+        self.assertEqual(summary["character"], json.loads(build.FACE_MOTION.read_bytes())["character"])
+        self.assertEqual(summary["renderer"]["path"], build.FACE_RASTER)
+        self.assertEqual(summary["renderer"]["sha256"], build.digest(ROOT / "firmware/body" / build.FACE_RASTER))
+        self.assertEqual(summary["speech_adapter"]["path"], build.FACE_VOICE_ADAPTER)
         self.assertEqual(header, tracked.replace(b"\r\n", b"\n"))
         self.assertEqual(header_path.read_bytes(), tracked)
 

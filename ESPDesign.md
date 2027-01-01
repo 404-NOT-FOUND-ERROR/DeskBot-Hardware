@@ -50,11 +50,13 @@ flowchart TD
 
 ## 定位模块
 
+查[改动影响](artifacts/esp-design/index.html#impact)时，用 `python scripts/dev-impact.py --file touch_sensor.cc` 查单个文件，`--capability touch` 展开能力的全部来源，省略参数对照工作树与 HEAD。加 `--json` 取结构化计划。沿 `registrations` 查归属，`references` 查引用行，`scenarios` 查相关动作，`templates` 按场景选测。电脑工具看 `host_checks`。按需执行 `commands`，从源码和构建输入补查 `unmapped`。[用法与范围](DEVELOPMENT.md#查询改动影响)
+
 已知模块可直接运行 `python scripts/dev-module.py <模块ID>`，查询全部模块时省略 ID。登记的接口和专项帮助缩小入口，源码搜索按依赖展开。排查跨模块问题时，从最后一个通过的回执继续追踪。
 
 | 要改的行为 | 模块 ID | 可读的入口 |
 | --- | --- | --- |
-| 圆屏页面、滑动和备忘录 | `display-menu`、`device-memo` | [布局与页面行为](docs/display-menu-layout.md) |
+| 圆屏页面、滑动和备忘录 | `display-menu`、`device-memo` | [布局与页面行为](docs/display-menu-layout.md) · [V1 / V2 对照](docs/round-ui/index.html) · [点阵规范](docs/round-ui/DESIGN.md) |
 | 实时眼神、表情过渡和素材替换 | `realtime-face`、`expression-workbench` | [表情管线](docs/expression-pipeline.md) |
 | 小智聆听、播报和会话清理 | `xiaozhi-voice` | [语音交接](docs/voice-handoff.md) |
 | 触摸、入座、声源眼动和底座转向 | `daily-interaction` | [声源联动示例](docs/voice-gaze-turn.md) |
@@ -94,7 +96,7 @@ flowchart TD
 
 ## 声明、复用与硬件边界
 
-- 把变化集中在实际维护的源头。圆屏的位置、触区和事件来自[共享布局 JSON](firmware/body/main/boards/esp_vocat/display-menu-layout.json)，固件与预览使用它的编译结果。实时表情以[动作描述](assets/procedural-face/motion.json)与生成器为入口。生成物随输入更新，构建记录保存影响产物的输入和摘要。
+- 把变化集中在实际维护的源头。圆屏的位置、触区和事件来自[共享布局 JSON](firmware/body/main/boards/esp_vocat/display-menu-layout.json)，固件与预览使用它的编译结果。实时表情以[流金沙丘动作表](assets/procedural-face/themes/cowboy.json)、[绯夜动作表](assets/procedural-face/themes/vampire.json)、[v3 生成器](scripts/build-procedural-face.py)和[角色栅格绘制器](firmware/body/main/boards/esp_vocat/character_raster.inc)为入口。角色动作经 C++ 播放器与圆屏绘制器进入 RGB565 缓冲，实际扬声器 PCM 经短时采样后驱动口型。构建记录保存角色、生成表和固件输入摘要。
 - 复用现有控件、状态和事件接口。一个模块负责写入其状态，跨模块通过已登记的接口传递事件与结果。改变已有字段、默认值或持久化格式时，要核对旧布局、资源包或数据的读取路径。
 - 圆屏按钮在 `tool_scenes` 引用 `shared.components`，由场景编译器生成触区与按压参数。固件共用 `deskbot_tool_face::Button`，浏览器共用相同的求值结果。改共享参数时，同时验证备忘录确认、计时操作、取消按压和旧布局迁移。 [共享按钮](docs/display-menu-layout.md#共享按钮组件)
 - 从[实机目标配置](firmware/releases/esp_vocat_n32r16/target.json)读取板型、分区和容量。本体使用 32 MiB Flash 与 16 MiB PSRAM。涉及缓存、音频或送屏时，按实际分配能力选内存，分别观察内部 SRAM 低水位、最大连续内部 DMA 块、PSRAM 占用和交互延迟。用同板型、同场景进行前后对照。 [内存与性能口径](docs/firmware-performance-architecture.md)
@@ -102,7 +104,7 @@ flowchart TD
 ## 源定义与生成链路
 
 - 圆屏改动先用 `display-menu contract --scene <场景> --object <对象>` 查看求值后的触区、状态和事件。共用组件列出它在其他场景中的引用。用同一份布局修改、预览和生成固件参数，CI 归档完整的工具场景契约。 [交互查询](artifacts/esp-design/index.html#scene-contract) · [契约字段](docs/display-menu-layout.md#查看场景契约)
-- 页面从共享场景生成布局头文件，由页面代码处理状态和事件。姿态 JSON 生成实时表情表，上传的位图动画经工作台编成 DFM1。保留生成输入、输出和播放器验证入口。 [场景生成](firmware/body/scripts/display_menu_layout.py) · [表情管线](docs/expression-pipeline.md)
+- 页面从共享场景生成布局头文件，由页面代码处理状态和事件。角色姿态 JSON 生成实时表情表，固件与浏览器工作台共用 C++ 玩家和绘制器。每个角色按自己的动机、节拍、表情与道具演绎同一语义，双语工作台将表演说明和圆屏预览一起呈现。上传的位图动画经工作台编成 DFM1。保留角色源、生成输入、输出和播放器验证入口。表情工作台以同一 SHA-256 指纹关联角色、动作源、编译表、生产绘制源码、语义映射、语音适配和预览产物。 [场景生成](firmware/body/scripts/display_menu_layout.py) · [实时角色工作台](artifacts/round-face-v2/characters.html) · [表情管线](docs/expression-pipeline.md)
 - 板型和分区来自目标清单与分区表。变更语音或显示组件时，用构建报告与编译数据库核对实际编入的实现，再按相同配置复跑测试。 [构建命令](docs/agent-development.md#构建) · [语音交接](docs/voice-handoff.md)
 
 ## 复现与低噪构建

@@ -1,5 +1,38 @@
 {
   "schema": "deskbot.dev_modules/v1",
+  "host_checks": {
+    "agent-index": {
+      "name": "模块索引与任务计划",
+      "inputs": [
+        "contracts/dev-modules.v1.json", "scripts/dev-impact.py", "scripts/dev_impact.py",
+        "scripts/dev-module.py", "scripts/dev_module_checks.py", "scripts/dev-task.py"
+      ],
+      "tests": ["tests/test_dev_module_checks.py", "tests/test_dev_task.py"],
+      "expectation": "从单个文件和一组 Git 改动分别查影响，再核对任务能否按原有输入接续。"
+    },
+    "esp-design": {
+      "name": "ESPDesign 离线指南",
+      "inputs": [
+        "ESPDesign.md", "contracts/dev-modules.v1.json", "docs/esp-design/capability-plan.json",
+        "docs/agent-standardization-roadmap.md", "scripts/build-esp-design.py", "scripts/check-esp-design.py",
+        "scripts/dev_features.py", "scripts/dev-feature.py", "scripts/dev_impact.py", "scripts/esp-design.html",
+        "scripts/esp-design-impact.js", "scripts/esp-design-creator.js", "scripts/esp-design-release.js",
+        "scripts/esp-design-share.js", "scripts/esp-design-face-workbench.js"
+      ],
+      "outputs": ["artifacts/esp-design/index.html"],
+      "tests": ["tests/test_esp_design.py", "tests/esp-design-browser.cjs", "tests/esp-design-face-browser.cjs"],
+      "expectation": "重新生成指南，核对能力、样板和复测清单，再从窄屏打开来源和预览。"
+    },
+    "publication": {
+      "name": "文档与来源快照",
+      "inputs": [
+        "DEVELOPMENT.md", "docs/agent-development.md", "scripts/publication_evidence.py"
+      ],
+      "outputs": ["artifacts/publication-20261227/source-snapshot.json", "artifacts/publication-20261227/source-review.json"],
+      "tests": ["scripts/build-publication-20261227.py", "scripts/check-publication.py"],
+      "expectation": "核对文档链接、当前源码摘要和历史记录。"
+    }
+  },
   "modules": [
     {
       "id": "display-menu",
@@ -172,6 +205,8 @@
       "scenarios": {
         "memo-capacity": {
           "title": "备忘录满载时怎样保存",
+          "impact_sources": ["storage", "storage_api", "row_order", "voice_tools", "page"],
+          "capabilities": ["memo", "voice", "screen"],
           "expectations": [
             "八条都是待办时，保留原有记录，并提示「备忘录已满」。",
             "已满且有已完成项时，以新待办替换录入最早的已完成项。",
@@ -245,7 +280,14 @@
       "build_profile": "body-n32r16",
       "sources": {
         "motion_poses": "assets/procedural-face/motion.json",
+        "cowboy_motion": "assets/procedural-face/themes/cowboy.json",
+        "vampire_motion": "assets/procedural-face/themes/vampire.json",
         "motion_generator": "scripts/build-procedural-face.py",
+        "character_raster": "firmware/body/main/boards/esp_vocat/character_raster.inc",
+        "raster_worker": "firmware/body/main/boards/esp_vocat/studio_face_raster.inc",
+        "role_player": "firmware/body/main/boards/esp_vocat/studio_role_player.cc",
+        "speaker_audio_adapter": "firmware/body/main/boards/esp_vocat/studio_voice_mouth.h",
+        "audio_output_hook": "firmware/body/main/audio/audio_service.cc",
         "role_vocabulary": "firmware/body/main/boards/esp_vocat/studio_role_graph.h",
         "emotion_actions": "firmware/body/main/display/emote_display.cc",
         "generated_motion_table": "firmware/body/main/boards/esp_vocat/studio_procedural_motion.h",
@@ -262,6 +304,24 @@
       "check": [
         "tests/test_procedural_face.py",
         "tests/test_layered_face.py::LayeredFaceTests.test_gaze_uses_fresh_direction_and_matching_presentation"
+      ],
+      "browser_check": "tests/run_realtime_face_browser.py",
+      "check_inputs": [
+        "scripts/face_wasm.cc",
+        "scripts/build-preview-wasm.py",
+        "scripts/build-theme-previews.py",
+        "scripts/motion_preview.py",
+        "scripts/esp-design-face-workbench.js",
+        "scripts/esp-design-release.js",
+        "scripts/browser-runtime.cjs",
+        "tests/esp-design-face-browser.cjs",
+        "tests/round-face-characters.cjs",
+        "tests/round-face-speech-browser.cjs",
+        "artifacts/round-face-v2/direction.json",
+        "artifacts/round-face-v2/characters.html",
+        "artifacts/round-face-v2/theme-lab.css",
+        "artifacts/round-face-v2/theme-lab.js",
+        "artifacts/round-face-v2/theme-lab.html"
       ],
       "check_environment": {
         "DESKBOT_LAYERED_ASSET": "artifacts/layered-face-20261124-r8"
@@ -369,6 +429,7 @@
       "scenarios": {
         "head-touch": {
           "title": "摸一下，表情回应",
+          "capabilities": ["touch", "face"],
           "precondition": "回到主页待机，采集窗口内只轻触头顶一次。",
           "expectations": ["头顶触摸进入本体回调。", "短表情派发后，在圆屏观察实际回应。"],
           "trace_steps": [
@@ -379,6 +440,7 @@
         },
         "touch-chat": {
           "title": "三连触，开始聊天",
+          "capabilities": ["touch", "voice", "connect"],
           "precondition": "回到主页待机，在 1.5 秒内轻触并完全松开三次，只做一组。",
           "expectations": ["三次触摸识别为一个开聊手势。", "唤醒进入小智聆听后，现场说一句话核对声音。"],
           "trace_steps": [
@@ -393,6 +455,7 @@
         },
         "voice-turn": {
           "title": "从侧面开口，眼睛与底座跟过来",
+          "capabilities": ["direction", "face", "base", "voice"],
           "precondition": "主页聆听时，从标记的左侧或右侧说一句话；本体和 C61 日志来自同一轮单次转向。",
           "expectations": ["对应眼动帧完成送屏后，本体调用角度接口。", "按角度与顺序核对底座日志，在现场观察眼睛与实际起转。"],
           "trace_steps": [

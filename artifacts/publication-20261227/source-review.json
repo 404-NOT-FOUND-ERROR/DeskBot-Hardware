@@ -101,7 +101,7 @@
         {
           "path": "firmware/body/SOURCE_MANIFEST.sha256",
           "before_sha256": "8ee17908601c862d23055aeb986d8be3606e1bfd6a2d4dccdf8ba1470c0b5ba1",
-          "after_sha256": "10794d45f7dec0cae9636dd172e5424b9926b163be4bc043bcbf5ff30e5c9dc4",
+          "after_sha256": "b2f23c63d7280cebfaba58078835bf3fff973a5bf7a9d775a2f214ec58affd55",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -257,7 +257,7 @@
         {
           "path": "firmware/body/main/audio/audio_service.cc",
           "before_sha256": "28d0894f0f60d89d4059f0d02bca1ffe497ccc6f4d1ca8dfd6f9d6edca1ae3ff",
-          "after_sha256": "940daa509c2e7238e3e386d35e50e0e29bbc0b85ca5ae8cb4c219e953b0b913f",
+          "after_sha256": "36e456106697281c2970af1f04c57dc6caae6a03711a279d71e8f2bdeff8c810",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -371,7 +371,7 @@
         {
           "path": "firmware/body/SOURCE_MANIFEST.sha256",
           "before_sha256": "4999a8f11c6f6e53b4c745f99acd355b865932c6017657ed40fb402f5e8d5d2e",
-          "after_sha256": "10794d45f7dec0cae9636dd172e5424b9926b163be4bc043bcbf5ff30e5c9dc4",
+          "after_sha256": "b2f23c63d7280cebfaba58078835bf3fff973a5bf7a9d775a2f214ec58affd55",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -587,7 +587,7 @@
         {
           "path": "firmware/body/SOURCE_MANIFEST.sha256",
           "before_sha256": "4999a8f11c6f6e53b4c745f99acd355b865932c6017657ed40fb402f5e8d5d2e",
-          "after_sha256": "10794d45f7dec0cae9636dd172e5424b9926b163be4bc043bcbf5ff30e5c9dc4",
+          "after_sha256": "b2f23c63d7280cebfaba58078835bf3fff973a5bf7a9d775a2f214ec58affd55",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -869,7 +869,7 @@
         {
           "path": "firmware/body/SOURCE_MANIFEST.sha256",
           "before_sha256": "4999a8f11c6f6e53b4c745f99acd355b865932c6017657ed40fb402f5e8d5d2e",
-          "after_sha256": "10794d45f7dec0cae9636dd172e5424b9926b163be4bc043bcbf5ff30e5c9dc4",
+          "after_sha256": "b2f23c63d7280cebfaba58078835bf3fff973a5bf7a9d775a2f214ec58affd55",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -1151,7 +1151,7 @@
         {
           "path": "firmware/body/SOURCE_MANIFEST.sha256",
           "before_sha256": "4999a8f11c6f6e53b4c745f99acd355b865932c6017657ed40fb402f5e8d5d2e",
-          "after_sha256": "10794d45f7dec0cae9636dd172e5424b9926b163be4bc043bcbf5ff30e5c9dc4",
+          "after_sha256": "b2f23c63d7280cebfaba58078835bf3fff973a5bf7a9d775a2f214ec58affd55",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -1547,13 +1547,13 @@
         {
           "path": ".github/workflows/host-checks.yml",
           "before_sha256": "28df51108ccd43f59ca05a23e05f41fa55461d70064a7e77a9de2b15e4297890",
-          "after_sha256": "04a4fe3d353ea86b9a5a706a4df5707bc1cebcd62b79f0c5fc341cdd604341b7",
+          "after_sha256": "28f1878b298e43b1ed8b0cad71813832f78071d4873a4e024125e1e41a434477",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
           "path": "firmware/body/SOURCE_MANIFEST.sha256",
           "before_sha256": "4999a8f11c6f6e53b4c745f99acd355b865932c6017657ed40fb402f5e8d5d2e",
-          "after_sha256": "10794d45f7dec0cae9636dd172e5424b9926b163be4bc043bcbf5ff30e5c9dc4",
+          "after_sha256": "b2f23c63d7280cebfaba58078835bf3fff973a5bf7a9d775a2f214ec58affd55",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -1811,13 +1811,13 @@
         {
           "path": ".github/workflows/host-checks.yml",
           "before_sha256": "28df51108ccd43f59ca05a23e05f41fa55461d70064a7e77a9de2b15e4297890",
-          "after_sha256": "04a4fe3d353ea86b9a5a706a4df5707bc1cebcd62b79f0c5fc341cdd604341b7",
+          "after_sha256": "28f1878b298e43b1ed8b0cad71813832f78071d4873a4e024125e1e41a434477",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
           "path": "firmware/body/SOURCE_MANIFEST.sha256",
           "before_sha256": "a7e6064a4b0e530302c35c8e1d29505258edbd232932257178d8401fc579483f",
-          "after_sha256": "10794d45f7dec0cae9636dd172e5424b9926b163be4bc043bcbf5ff30e5c9dc4",
+          "after_sha256": "b2f23c63d7280cebfaba58078835bf3fff973a5bf7a9d775a2f214ec58affd55",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -2117,13 +2117,13 @@
         {
           "path": ".github/workflows/host-checks.yml",
           "before_sha256": "c44827a80f820af0ac37f1d83c6f0b467737e83681557012f12156a711943c43",
-          "after_sha256": "04a4fe3d353ea86b9a5a706a4df5707bc1cebcd62b79f0c5fc341cdd604341b7",
+          "after_sha256": "28f1878b298e43b1ed8b0cad71813832f78071d4873a4e024125e1e41a434477",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
           "path": "firmware/body/SOURCE_MANIFEST.sha256",
           "before_sha256": "a7e6064a4b0e530302c35c8e1d29505258edbd232932257178d8401fc579483f",
-          "after_sha256": "10794d45f7dec0cae9636dd172e5424b9926b163be4bc043bcbf5ff30e5c9dc4",
+          "after_sha256": "b2f23c63d7280cebfaba58078835bf3fff973a5bf7a9d775a2f214ec58affd55",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -2447,7 +2447,7 @@
         {
           "path": ".github/workflows/host-checks.yml",
           "before_sha256": "0d9a0139b0ba0bfdee71e221d19703c3cf90bc096f1df48dbf63f60f68c86a7f",
-          "after_sha256": "04a4fe3d353ea86b9a5a706a4df5707bc1cebcd62b79f0c5fc341cdd604341b7",
+          "after_sha256": "28f1878b298e43b1ed8b0cad71813832f78071d4873a4e024125e1e41a434477",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -2471,13 +2471,13 @@
         {
           "path": "README.en.md",
           "before_sha256": "8620497ce09c8e22dad05073b685edb359bd541cb65880ba83711548324f2968",
-          "after_sha256": "9b9f77a427c81439b62e96491366df02b01083753e59e3ca93b4ade984ea8c7a",
+          "after_sha256": "34102a5d8ae98a79b84d75413fc48294383313b90d1da6e5b0e2fdc57523c55b",
           "reason": "主线说明已按当前能力与 Agent 工作流更新；归档报告仍指向原版本来源。"
         },
         {
           "path": "README.md",
           "before_sha256": "1a378a72c420dedefb7918e6f2300d2f6dc37792f54b61832fa91a87219b616c",
-          "after_sha256": "118bc454c420a589f6d3b9b993ac11de4590466ef7821f4d3963b78abd27e2e2",
+          "after_sha256": "00efd2d41fe97c512a633f67530009dd3fc87f3da3eafe9c162b16fb2bb587f8",
           "reason": "主线说明已按当前能力与 Agent 工作流更新；归档报告仍指向原版本来源。"
         },
         {
@@ -2489,7 +2489,7 @@
         {
           "path": "docs/baseline-status.md",
           "before_sha256": "bf6f04805ef45f7d1d426b8d71168db5a1d3919cffd3e0d6056a045dd46359fc",
-          "after_sha256": "289aaeb0458cd1cd2cd697d9e3652e607d3c045634bbe4f7820a0474d15bcdc9",
+          "after_sha256": "1dacf61dcae2713af46044fb746a96c62b308d4bf98ee3aad0d7c28f24ba8eab",
           "reason": "主线说明已按当前能力与 Agent 工作流更新；归档报告仍指向原版本来源。"
         },
         {
@@ -2537,7 +2537,7 @@
         {
           "path": "docs/project-mainline.md",
           "before_sha256": "8eb4b447cc93c989f7febec51e4c4c12b398fc7c331eef80840426bd32bc64b2",
-          "after_sha256": "eebc082b47a64186b2016ee0fc0fc990ad737a745164b2737510133dad32b3e4",
+          "after_sha256": "6cc20338536eb91ecf41219e703b335523d17e762273ad5369b0efedecf690b3",
           "reason": "主线说明已按当前能力与 Agent 工作流更新；归档报告仍指向原版本来源。"
         },
         {
@@ -2567,7 +2567,7 @@
         {
           "path": "firmware/body/SOURCE_MANIFEST.sha256",
           "before_sha256": "dc2f8bdbbfb5a4b9865af4ff4ac5be8d1c99d1b7dd79d6b516b7340cea2c89e5",
-          "after_sha256": "10794d45f7dec0cae9636dd172e5424b9926b163be4bc043bcbf5ff30e5c9dc4",
+          "after_sha256": "b2f23c63d7280cebfaba58078835bf3fff973a5bf7a9d775a2f214ec58affd55",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -2597,7 +2597,7 @@
         {
           "path": "firmware/body/main/audio/audio_service.cc",
           "before_sha256": "28d0894f0f60d89d4059f0d02bca1ffe497ccc6f4d1ca8dfd6f9d6edca1ae3ff",
-          "after_sha256": "940daa509c2e7238e3e386d35e50e0e29bbc0b85ca5ae8cb4c219e953b0b913f",
+          "after_sha256": "36e456106697281c2970af1f04c57dc6caae6a03711a279d71e8f2bdeff8c810",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -2771,7 +2771,7 @@
         {
           "path": "firmware/body/main/boards/esp_vocat/studio_layered_runtime.inc",
           "before_sha256": "ad57a211d83b9fe6e3a4b565ec322a25f463a3921204bafb54c53f0c4243ad3d",
-          "after_sha256": "8fcbc1298c3d9a222922f17399d4622c3414048170d996c684eb535806d94ec5",
+          "after_sha256": "1929b4d26362f46acec9ac46e0a65e8cc985a740921dfb2ec5ffd0849c3b68a4",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -2783,13 +2783,13 @@
         {
           "path": "firmware/body/main/boards/esp_vocat/studio_role_player.cc",
           "before_sha256": "d6f83fe5e8ea6b3100e6ef45c3f0f5403fc9c06f785e6cd7604f6de33fde46de",
-          "after_sha256": "90dc20a8ab6f61346fdd5c77a1a47736b3218ef2ef41ab9513910d700905c95d",
+          "after_sha256": "2aa3a296021a6a995f02b00f86ecddf797fde48e5e913cba57658ba850460684",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
           "path": "firmware/body/main/boards/esp_vocat/studio_role_player.h",
           "before_sha256": "b1ca6335e3122270ac0ecbc31af3d810d5400e45a6ebc755207185cc7df3c04e",
-          "after_sha256": "515015364475c2e4ca81bd93e3a07fccd0fd9fa7cd80c03755784b9612814572",
+          "after_sha256": "3bbcbbf72181af95c16acdc628083749fd9651c1fa9c9868dec97f4e82c85ec7",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -3299,7 +3299,7 @@
         {
           "path": ".github/workflows/host-checks.yml",
           "before_sha256": "84ac92d679dea0f07f41fe3b7ca866369d8c2ebf85e0c33805f5f2babe928d41",
-          "after_sha256": "04a4fe3d353ea86b9a5a706a4df5707bc1cebcd62b79f0c5fc341cdd604341b7",
+          "after_sha256": "28f1878b298e43b1ed8b0cad71813832f78071d4873a4e024125e1e41a434477",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -3323,13 +3323,13 @@
         {
           "path": "README.en.md",
           "before_sha256": "e44892f3f5f6f6652666418869be00c125c0e287d04d79d33d881b9ff04be499",
-          "after_sha256": "9b9f77a427c81439b62e96491366df02b01083753e59e3ca93b4ade984ea8c7a",
+          "after_sha256": "34102a5d8ae98a79b84d75413fc48294383313b90d1da6e5b0e2fdc57523c55b",
           "reason": "主线说明已按当前能力与 Agent 工作流更新；归档报告仍指向原版本来源。"
         },
         {
           "path": "README.md",
           "before_sha256": "863f3ce9f37093e33cb174499a7ebaf9b32605e0271374c0c3af17ff6e4eeb7f",
-          "after_sha256": "118bc454c420a589f6d3b9b993ac11de4590466ef7821f4d3963b78abd27e2e2",
+          "after_sha256": "00efd2d41fe97c512a633f67530009dd3fc87f3da3eafe9c162b16fb2bb587f8",
           "reason": "主线说明已按当前能力与 Agent 工作流更新；归档报告仍指向原版本来源。"
         },
         {
@@ -3365,7 +3365,7 @@
         {
           "path": "docs/baseline-status.md",
           "before_sha256": "324f5a22bf11bd0776b7456812f523e81ca8f0955147f2c0b4383abf4e191c26",
-          "after_sha256": "289aaeb0458cd1cd2cd697d9e3652e607d3c045634bbe4f7820a0474d15bcdc9",
+          "after_sha256": "1dacf61dcae2713af46044fb746a96c62b308d4bf98ee3aad0d7c28f24ba8eab",
           "reason": "主线说明已按当前能力与 Agent 工作流更新；归档报告仍指向原版本来源。"
         },
         {
@@ -3383,7 +3383,7 @@
         {
           "path": "docs/expression-pipeline.md",
           "before_sha256": "4ab10aa7101ae72224d08375179b4570698f3de3d05ef60f2f09a74867410b07",
-          "after_sha256": "0c5ae4b1abaa1449135810cb6847675bb7ad3a39a8444682811b06ca87fd164f",
+          "after_sha256": "af83947701b77937cf1a13e98653fd1263be5ea1acfab92dc783ede98ad4f6a2",
           "reason": "主线说明已按当前能力与 Agent 工作流更新；归档报告仍指向原版本来源。"
         },
         {
@@ -3413,7 +3413,7 @@
         {
           "path": "docs/project-mainline.md",
           "before_sha256": "91c0e06dc9fa05302aef0814eabeb0f0cc21dce432c5bb91e9576e4bf4418da7",
-          "after_sha256": "eebc082b47a64186b2016ee0fc0fc990ad737a745164b2737510133dad32b3e4",
+          "after_sha256": "6cc20338536eb91ecf41219e703b335523d17e762273ad5369b0efedecf690b3",
           "reason": "主线说明已按当前能力与 Agent 工作流更新；归档报告仍指向原版本来源。"
         },
         {
@@ -3437,7 +3437,7 @@
         {
           "path": "firmware/body/SOURCE_MANIFEST.sha256",
           "before_sha256": "921be27419eff657d58d72999827bb008664abdca6738df92c1e3dd45a1b6cfb",
-          "after_sha256": "10794d45f7dec0cae9636dd172e5424b9926b163be4bc043bcbf5ff30e5c9dc4",
+          "after_sha256": "b2f23c63d7280cebfaba58078835bf3fff973a5bf7a9d775a2f214ec58affd55",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -3467,7 +3467,7 @@
         {
           "path": "firmware/body/main/audio/audio_service.cc",
           "before_sha256": "28d0894f0f60d89d4059f0d02bca1ffe497ccc6f4d1ca8dfd6f9d6edca1ae3ff",
-          "after_sha256": "940daa509c2e7238e3e386d35e50e0e29bbc0b85ca5ae8cb4c219e953b0b913f",
+          "after_sha256": "36e456106697281c2970af1f04c57dc6caae6a03711a279d71e8f2bdeff8c810",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -3611,7 +3611,7 @@
         {
           "path": "firmware/body/main/boards/esp_vocat/studio_layered_runtime.inc",
           "before_sha256": "a327c9400bb7f8f7efb100ae35f7ae3373e62c87bef1a79ec92b9193d6d8993d",
-          "after_sha256": "8fcbc1298c3d9a222922f17399d4622c3414048170d996c684eb535806d94ec5",
+          "after_sha256": "1929b4d26362f46acec9ac46e0a65e8cc985a740921dfb2ec5ffd0849c3b68a4",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -3623,13 +3623,13 @@
         {
           "path": "firmware/body/main/boards/esp_vocat/studio_role_player.cc",
           "before_sha256": "d6f83fe5e8ea6b3100e6ef45c3f0f5403fc9c06f785e6cd7604f6de33fde46de",
-          "after_sha256": "90dc20a8ab6f61346fdd5c77a1a47736b3218ef2ef41ab9513910d700905c95d",
+          "after_sha256": "2aa3a296021a6a995f02b00f86ecddf797fde48e5e913cba57658ba850460684",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
           "path": "firmware/body/main/boards/esp_vocat/studio_role_player.h",
           "before_sha256": "b1ca6335e3122270ac0ecbc31af3d810d5400e45a6ebc755207185cc7df3c04e",
-          "after_sha256": "515015364475c2e4ca81bd93e3a07fccd0fd9fa7cd80c03755784b9612814572",
+          "after_sha256": "3bbcbbf72181af95c16acdc628083749fd9651c1fa9c9868dec97f4e82c85ec7",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -4127,7 +4127,7 @@
         {
           "path": ".github/workflows/host-checks.yml",
           "before_sha256": "ad50f2dc52cabf605a219a4d88379b7dbc13b15b38caf088a9b3684aa3762062",
-          "after_sha256": "04a4fe3d353ea86b9a5a706a4df5707bc1cebcd62b79f0c5fc341cdd604341b7",
+          "after_sha256": "28f1878b298e43b1ed8b0cad71813832f78071d4873a4e024125e1e41a434477",
           "reason": "当前回归与 CI 随主线实现更新；旧报告仍保留当时测试输入和结果。"
         },
         {
@@ -4151,13 +4151,13 @@
         {
           "path": "README.en.md",
           "before_sha256": "98973a48bd8ff4fde72c83c58d66cf1a82fab472f7fe639f610f2da689e8fee7",
-          "after_sha256": "9b9f77a427c81439b62e96491366df02b01083753e59e3ca93b4ade984ea8c7a",
+          "after_sha256": "34102a5d8ae98a79b84d75413fc48294383313b90d1da6e5b0e2fdc57523c55b",
           "reason": "主线说明已按当前能力与 Agent 工作流更新；归档报告仍指向原版本来源。"
         },
         {
           "path": "README.md",
           "before_sha256": "92cd654eb49faf7896f1c805551e0840a59e3f63ddb9ea10277d5e2de35070e2",
-          "after_sha256": "118bc454c420a589f6d3b9b993ac11de4590466ef7821f4d3963b78abd27e2e2",
+          "after_sha256": "00efd2d41fe97c512a633f67530009dd3fc87f3da3eafe9c162b16fb2bb587f8",
           "reason": "主线说明已按当前能力与 Agent 工作流更新；归档报告仍指向原版本来源。"
         },
         {
@@ -4199,7 +4199,7 @@
         {
           "path": "docs/baseline-status.md",
           "before_sha256": "7bdbc2e674efefd6cd0420c2be97cda8d011282318ac592cc53fccfe72030ad5",
-          "after_sha256": "289aaeb0458cd1cd2cd697d9e3652e607d3c045634bbe4f7820a0474d15bcdc9",
+          "after_sha256": "1dacf61dcae2713af46044fb746a96c62b308d4bf98ee3aad0d7c28f24ba8eab",
           "reason": "主线说明已按当前能力与 Agent 工作流更新；归档报告仍指向原版本来源。"
         },
         {
@@ -4217,7 +4217,7 @@
         {
           "path": "docs/expression-pipeline.md",
           "before_sha256": "4ab10aa7101ae72224d08375179b4570698f3de3d05ef60f2f09a74867410b07",
-          "after_sha256": "0c5ae4b1abaa1449135810cb6847675bb7ad3a39a8444682811b06ca87fd164f",
+          "after_sha256": "af83947701b77937cf1a13e98653fd1263be5ea1acfab92dc783ede98ad4f6a2",
           "reason": "主线说明已按当前能力与 Agent 工作流更新；归档报告仍指向原版本来源。"
         },
         {
@@ -4241,7 +4241,7 @@
         {
           "path": "docs/project-mainline.md",
           "before_sha256": "07ea8ad0da15b1a94914d4e9694f911c6eb71bd173b740f5ddeeba73187bf384",
-          "after_sha256": "eebc082b47a64186b2016ee0fc0fc990ad737a745164b2737510133dad32b3e4",
+          "after_sha256": "6cc20338536eb91ecf41219e703b335523d17e762273ad5369b0efedecf690b3",
           "reason": "主线说明已按当前能力与 Agent 工作流更新；归档报告仍指向原版本来源。"
         },
         {
@@ -4259,7 +4259,7 @@
         {
           "path": "firmware/body/SOURCE_MANIFEST.sha256",
           "before_sha256": "921be27419eff657d58d72999827bb008664abdca6738df92c1e3dd45a1b6cfb",
-          "after_sha256": "10794d45f7dec0cae9636dd172e5424b9926b163be4bc043bcbf5ff30e5c9dc4",
+          "after_sha256": "b2f23c63d7280cebfaba58078835bf3fff973a5bf7a9d775a2f214ec58affd55",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -4289,7 +4289,7 @@
         {
           "path": "firmware/body/main/audio/audio_service.cc",
           "before_sha256": "28d0894f0f60d89d4059f0d02bca1ffe497ccc6f4d1ca8dfd6f9d6edca1ae3ff",
-          "after_sha256": "940daa509c2e7238e3e386d35e50e0e29bbc0b85ca5ae8cb4c219e953b0b913f",
+          "after_sha256": "36e456106697281c2970af1f04c57dc6caae6a03711a279d71e8f2bdeff8c810",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -4433,7 +4433,7 @@
         {
           "path": "firmware/body/main/boards/esp_vocat/studio_layered_runtime.inc",
           "before_sha256": "a327c9400bb7f8f7efb100ae35f7ae3373e62c87bef1a79ec92b9193d6d8993d",
-          "after_sha256": "8fcbc1298c3d9a222922f17399d4622c3414048170d996c684eb535806d94ec5",
+          "after_sha256": "1929b4d26362f46acec9ac46e0a65e8cc985a740921dfb2ec5ffd0849c3b68a4",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
@@ -4445,13 +4445,13 @@
         {
           "path": "firmware/body/main/boards/esp_vocat/studio_role_player.cc",
           "before_sha256": "d6f83fe5e8ea6b3100e6ef45c3f0f5403fc9c06f785e6cd7604f6de33fde46de",
-          "after_sha256": "90dc20a8ab6f61346fdd5c77a1a47736b3218ef2ef41ab9513910d700905c95d",
+          "after_sha256": "2aa3a296021a6a995f02b00f86ecddf797fde48e5e913cba57658ba850460684",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {
           "path": "firmware/body/main/boards/esp_vocat/studio_role_player.h",
           "before_sha256": "b1ca6335e3122270ac0ecbc31af3d810d5400e45a6ebc755207185cc7df3c04e",
-          "after_sha256": "515015364475c2e4ca81bd93e3a07fccd0fd9fa7cd80c03755784b9612814572",
+          "after_sha256": "3bbcbbf72181af95c16acdc628083749fd9651c1fa9c9868dec97f4e82c85ec7",
           "reason": "12 月主线持续整合实时表情、显示、语音和底座行为；本记录更新来源核对点，旧版回执按原文保留。"
         },
         {

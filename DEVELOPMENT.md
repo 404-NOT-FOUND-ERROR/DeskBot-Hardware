@@ -20,12 +20,35 @@ flowchart LR
 | 阶段 | 入口 | 完成条件 |
 | --- | --- | --- |
 | 找模块 | `python scripts/dev-module.py <模块>` | 找到实际源码、状态负责模块、接口和专项检查。 |
+| 查影响 | [`python scripts/dev-impact.py`](#查询改动影响) | 对照工作树，找到共用代码、现场动作与建议复测的模块。 |
 | 复现 | 圆屏预览、固定事件回放或已有设备记录 | 写清输入、预期结果和一条关键边界，复现当前表现。 |
 | 跑专项 | `python scripts/dev-module.py <模块> check` | 查阅本轮结果。若失败，从摘要定位第一处错误，再展开相关日志。 |
 | 构建候选 | `dev-task.py start <模块ID> --recipe <配置>` | 沿同一任务编号核对板型、实际编译组件、App 和 ELF。 |
 | 验收 | 模块观测入口与现场观察 | 关联本轮证据。涉及实机时核对设备、App ELF 与开机编号，记录首个缺口及人工观察。 |
 
 构建和验收按改动范围执行。文档及电脑端工具可用现有装机做只读观察。涉及小智语音时，按语音交接核对会话清理、看门狗、实际编译的 UDP 接收代码，并在同一固件上记录三轮有声问答。 [构建与同版证据](docs/agent-development.md) · [语音交接](docs/voice-handoff.md)
+
+## 查询改动影响
+
+你想让它轻轻一碰就笑。改的是 [手势识别](firmware/body/main/boards/esp_vocat/touch_sensor.cc)，先试一次轻触，再试三连触。若改到[共用规则](firmware/body/main/boards/esp_vocat/customer_ui/interaction_policy.h)，还要让闹钟在待机和聊天时各响一次。两处都要判断当前页面和会话是否允许小智开口。
+
+在 [ESPDesign](artifacts/esp-design/index.html#impact) 切换这两处改动，展开引用行和场景，复制复测清单。指南随源码生成。在本地直接查正在改的文件，可以用下面的命令。
+
+```powershell
+python scripts/dev-impact.py --file touch_sensor.cc
+python scripts/dev-impact.py --file interaction_policy.h --file clock_state.h --json
+python scripts/dev-impact.py --capability touch
+python scripts/dev-impact.py
+python scripts/dev-impact.py --base HEAD~1 --json
+```
+
+- 文件可用唯一文件名或仓库相对路径。按能力查询会包含该能力的全部来源。多文件合并时，每个模块的检查只列一次。
+- Git 模式默认以 HEAD 为基准，比较当前工作树，包含暂存、未暂存和未忽略的新文件。改名保留新旧两条路径。已移除的登记文件列在 `missing`，登记范围外的文件列在 `unmapped`。
+- `registrations` 区分实现、接口、测试输入、预览和观察工具。`references` 在登记的 C/C++ 源文件中反查双引号包含，优先同目录，再取唯一匹配的路径后缀，每个引用方保留一条最短路径。宏、编译条件与实际编入的文件由构建报告核对。
+- `capabilities` 是文件直接对应的能力，`via_includes` 是固件引用方对应的能力。`scenarios` 从场景步骤和补充来源找到复测动作，`related` 标出一起观察的能力。`templates` 只沿直接能力或样板文件查一层组合，用 `runnable` 区分可运行功能和场景建议。
+- `host_checks` 单列开发工具、指南与来源快照的检查。`commands` 给出电脑检查计划。实际结果看每条命令产出的报告。语音、动作与屏幕表现沿用同版验收记录。
+
+新增场景时，在[模块登记表](contracts/dev-modules.v1.json)写好 `capabilities` 和 `trace_steps[].source`。补充文件可用 `impact_sources` 引用当前模块的源码或接口键。功能组合沿用[能力库](docs/esp-design/capability-plan.json)的声明。用 `python scripts/build-esp-design.py` 更新离线指南。
 
 ## 任务预检与接续
 
@@ -232,7 +255,7 @@ python scripts/dev-feature.py sip-counter share --feature-only --json
 
 ### 实时形态发布
 
-在[试眼神](artifacts/esp-design/index.html#motion-workbench)选「开心」，在动作中途换成「惊讶」，再取消。移动鼠标试追视，改色或镜像后点「导出动作 JSON」。29 个语义共用 19 段表演。困倦循环播放疲惫的动作，疲惫播放一轮。编辑共用动作时检查所有关联语义。
+在[试眼神](artifacts/esp-design/index.html#motion-workbench)选 Cowboy 或 Vampire，再选「开心」，中途换「惊讶」，也可以取消、追视和模拟扬声器口型。两个 v3 角色使用同一组 29 个语义，各有 27 段表演，Dust Trail 有 247 个姿态点，Crimson Night 有 248 个。困倦沿用疲惫动作并循环，疲惫播完回待机。网页与 C++ 固件使用同一套角色栅格和嘴部跟随代码。
 
 先把 `deskbot-motion.json` 放在本机工作目录，在项目根目录运行下面的命令。生成器会创建临时输出目录。
 
@@ -245,6 +268,9 @@ python scripts/build-procedural-face.py --input deskbot-motion.json --output tmp
 ```powershell
 python scripts/build-procedural-face.py
 python scripts/build-procedural-face.py --check
+python scripts/build-theme-previews.py
+node tests/round-face-characters.cjs
+node tests/round-face-speech-browser.cjs
 python scripts/dev-module.py xiaozhi-voice check
 python scripts/dev-task.py start realtime-face --recipe offline-ci
 python scripts/dev-task.py check <运行编号> --batch

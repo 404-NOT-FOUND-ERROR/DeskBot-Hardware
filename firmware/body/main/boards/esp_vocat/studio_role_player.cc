@@ -10,6 +10,8 @@
 #include "studio_layered_face.inc"
 #if DESKBOT_PROCEDURAL_FACE
 #include "studio_procedural_face.inc"
+#include "studio_voice_mouth.h"
+#include <atomic>
 #endif
 #include "studio_layered_gfx.h"
 #include "studio_role_json.h"
@@ -35,6 +37,26 @@ extern const uint8_t deskbot_happy_efc_end[] asm("_binary_deskbot_happy_efc_end"
 #endif
 
 namespace deskbot_role {
+#if DESKBOT_PROCEDURAL_FACE
+namespace {
+std::atomic<uint64_t> voice_mouth_sample{0};
+constexpr uint64_t kVoiceMouthFreshMs = 120;
+}
+
+void PublishSpeechSamples(const int16_t* samples, size_t count, uint64_t sampled_us) {
+    const auto block = deskbot_face::MeasureSpeech(samples, count);
+    const uint64_t packed = ((sampled_us / 1000) << 16) |
+        (uint64_t(block.level) << 8) | block.brightness;
+    voice_mouth_sample.store(packed, std::memory_order_relaxed);
+}
+
+deskbot_face::SpeechBlock ReadSpeechSamples(uint64_t now_ms, bool& fresh) {
+    const uint64_t packed = voice_mouth_sample.load(std::memory_order_relaxed);
+    const uint64_t sampled_ms = packed >> 16;
+    fresh = sampled_ms && now_ms >= sampled_ms && now_ms - sampled_ms <= kVoiceMouthFreshMs;
+    return {uint8_t((packed >> 8) & 255u), uint8_t(packed & 255u)};
+}
+#endif
 #if DESKBOT_LAYERED_FACE
 #if DESKBOT_PROCEDURAL_FACE
 using ActiveFace = deskbot_face::ProceduralFace;

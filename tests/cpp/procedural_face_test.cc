@@ -1,5 +1,6 @@
 #include "studio_layered_face.inc"
 #include "studio_procedural_face.inc"
+#include "studio_voice_mouth.h"
 #include <cassert>
 #include <chrono>
 #include <fstream>
@@ -16,6 +17,32 @@ std::vector<uint16_t> Frame(const ProceduralFace& face, int tile = 360, bool swa
 }
 
 int main(int argc, char** argv) {
+    const int16_t silence[] = {0, 0, 0, 0};
+    const int16_t soft_voice[] = {600, -900, 800, -700};
+    const int16_t loud_voice[] = {9000, -12000, 11000, -10000};
+    assert(MeasureSpeech(silence, 4).level == 0);
+    assert(MeasureSpeech(nullptr, 8).level == 0);
+    const auto soft = MeasureSpeech(soft_voice, 4);
+    const auto loud = MeasureSpeech(loud_voice, 4);
+    const int16_t smooth[] = {1000,1000,1000,1000};
+    const int16_t bright[] = {1000,-1000,1000,-1000};
+    assert(soft.level > 0 && loud.level > soft.level);
+    assert(MeasureSpeech(smooth, 4).level == MeasureSpeech(bright, 4).level);
+    assert(MeasureSpeech(smooth, 4).brightness < MeasureSpeech(bright, 4).brightness);
+    VoiceMouthEnvelope envelope;
+    envelope.Advance({},true,40);
+    assert(!envelope.Weight());
+    envelope.Advance(loud,true,40);
+    const float attack = envelope.Open();
+    assert(attack > 0 && attack < 1);
+    assert(envelope.Lead() > envelope.Trail() && envelope.Trail()==0);
+    envelope.Advance({},true,40);
+    assert(envelope.Open() < attack && envelope.Weight() > .7f);
+    assert(envelope.Trail()>0);
+    for (int i=0; i<20; ++i) envelope.Advance(loud,false,40);
+    assert(!envelope.Weight() && !envelope.Open() && !envelope.Spread());
+    assert(!envelope.Lead() && !envelope.Trail());
+
     ProceduralFace face;
     assert(face.Init());
     assert(sizeof(face) < 2048);
@@ -49,6 +76,133 @@ int main(int argc, char** argv) {
         assert(std::equal(compact.data() + row * tile.w, compact.data() + (row + 1) * tile.w,
                           swapped.data() + (tile.y + row) * kSide + tile.x));
     }
+
+#ifdef DESKBOT_IS_VAMPIRE
+    ProceduralFace speaking;
+    assert(speaking.Init());
+    speaking.SetSpeech(0,0,0);
+    const auto closed_mouth = Frame(speaking);
+    const auto closed_pose = speaking.CurrentPose();
+    speaking.SetSpeech(1,.88f,.22f);
+    const auto open_pose = speaking.CurrentPose();
+    Region mouth_regions[3];
+    const unsigned mouth_damage_count = ProceduralFace::Damage(closed_pose, open_pose, mouth_regions);
+    assert(mouth_damage_count == 1);
+    assert(mouth_regions[0].w < kSide && mouth_regions[0].h < kSide);
+    auto partial_mouth = closed_mouth;
+    assert(speaking.DrawRegions(mouth_regions, mouth_damage_count, partial_mouth.data(), kSide));
+    const auto open_mouth = Frame(speaking);
+    assert(partial_mouth == open_mouth);
+    assert(closed_mouth != open_mouth);
+    // Upper lip and both corners must move independently from the jaw.
+    for (const auto* semantic : kProceduralSemanticNames) {
+        assert(speaking.Request(semantic, true));
+        speaking.Advance(550);
+        speaking.SetSpeech(1,.5f,0);
+        auto patch = Frame(speaking);
+        auto round = speaking.CurrentPose();
+        speaking.SetSpeech(1,.5f,1);
+        assert(speaking.Damage(round,mouth_regions)==1);
+        const auto wide = Frame(speaking);
+        assert(wide!=patch);
+        assert(speaking.DrawRegions(mouth_regions, 1, patch.data(), kSide));
+        assert(wide==patch);
+        speaking.SetSpeech(1,0,0);
+        auto pause = Frame(speaking);
+        assert(pause!=wide);
+        speaking.SetSpeech(0,0,0);
+    }
+    assert(!std::equal(closed_mouth.begin()+225*kSide,closed_mouth.begin()+258*kSide,
+                       open_mouth.begin()+225*kSide));
+#if !DESKBOT_IS_VAMPIRE
+    assert(speaking.Init());
+    speaking.SetSpeech(1,.7f,.35f,.2f,0);
+    for (const auto* cue : {"silly", "eat"}) {
+        ProceduralFace onset;
+        assert(onset.Init() && onset.Request(cue, true));
+        auto saved=onset.CurrentPose();
+        auto pixels=Frame(onset);
+        onset.Advance(25);
+        onset.SetSpeech(1,.5f,1,.72f,.34f);
+        unsigned n=onset.Damage(saved,mouth_regions);
+        assert(n<=3 && onset.DrawRegions(mouth_regions,n,pixels.data(),kSide));
+        assert(pixels==Frame(onset));
+    }
+    auto tufts=speaking.CurrentPose();
+    tufts.features.whiskerL+=.25f;
+    assert(ProceduralFace::Damage(speaking.CurrentPose(),tufts,mouth_regions)==1);
+    assert(mouth_regions[0].w*mouth_regions[0].h<kSide*kSide/2);
+#endif
+    // Alternate back buffers just as FaceRaster does. An earlier frame of
+    // the same buffer, not the last visible frame, determines the old bounds.
+    ProceduralFace alternating;
+    assert(alternating.Init());
+    ProceduralPose stale[2]={alternating.CurrentPose(),alternating.CurrentPose()};
+    std::vector<uint16_t> buffers[2]={Frame(alternating,360,true),Frame(alternating,360,true)};
+    unsigned tick=0;
+#if !DESKBOT_IS_VAMPIRE
+    unsigned partial=0;
+#endif
+    CharacterInk ink[2]{};
+    auto lcd=buffers[0];
+    std::size_t submitted=0, original=0;
+    const Region screen{0,0,kSide,kSide};
+    for (int j=0;j<2;++j)
+        assert(alternating.DrawRegions(&screen,1,buffers[j].data(),kSide,true,&ink[j]));
+    for (const auto* name : kProceduralSemanticNames) {
+        assert(alternating.Request(name,true));
+        for (unsigned t=0;t<48;++t,++tick) {
+            const unsigned index=tick%2;
+            alternating.Advance(25+15*(t%5));
+            alternating.SetGaze({float(int(t%35)-17),float(int(t%21)-10),.08f});
+            alternating.SetSpeech(t%8 ? 1.f : 0.f, (t%11)/10.f, (t%7)/6.f, (t%6)/5.f, (t%9)/8.f);
+            if (t==42) alternating.Cancel();
+            Region dirty[3];
+            const auto changes=alternating.Damage(stale[index],dirty);
+            assert(changes<=3);
+#if !DESKBOT_IS_VAMPIRE
+            if (changes==1 && dirty[0].w*dirty[0].h<kSide*kSide) ++partial;
+#endif
+            assert(alternating.DrawRegions(dirty,changes,buffers[index].data(),kSide,true,&ink[index]));
+            assert(buffers[index]==Frame(alternating,360,true));
+            const auto prior_count=alternating.Damage(stale[index^1],dirty);
+            for (unsigned j=0;j<prior_count;++j) original+=dirty[j].w*dirty[j].h;
+            const auto& displayed = stale[index^1];
+            const bool same_background = std::equal(displayed.color, displayed.color+3,
+                                                    alternating.CurrentPose().color);
+            const auto sent = same_background ? ink[index].ClipDamage(ink[index^1],dirty,prior_count)
+                                              : prior_count;
+            assert(sent<=3);
+            if (!prior_count) assert(!sent);
+            for (unsigned j=0;j<sent;++j) {
+                const auto& r=dirty[j];
+                assert(r.x>=0 && r.y>=0 && r.w>0 && r.h>0 && r.x+r.w<=kSide && r.y+r.h<=kSide);
+                if (sent && same_background) assert(!(r.x & 1) && !(r.w & 1));
+                submitted+=r.w*r.h;
+                for (int y=r.y;y<r.y+r.h;++y) {
+                    const int pos=y*kSide+r.x;
+                    std::copy_n(buffers[index].data()+pos,r.w,lcd.data()+pos);
+                }
+            }
+            assert(lcd==buffers[index]);
+            stale[index]=alternating.CurrentPose();
+        }
+    }
+    assert(tick==29*48);
+    assert(submitted*4<original*3);
+#if !DESKBOT_IS_VAMPIRE
+    assert(partial>0);
+    auto first=Frame(speaking);
+    auto prior=speaking.CurrentPose();
+    speaking.SetSpeech(1,.7f,.35f,.9f,.3f);
+    assert(first!=Frame(speaking));
+    assert(speaking.Damage(prior,mouth_regions)==1);
+    assert(speaking.DrawRegions(mouth_regions,1,first.data(),kSide));
+    assert(first==Frame(speaking));
+    speaking.SetSpeech(0,0,0);
+    assert(Frame(speaking)==closed_mouth);
+#endif
+#endif
 
     // Exercise odd row widths and varying alignment without touching the padding.
     constexpr int fill_stride = 7;
@@ -86,6 +240,20 @@ int main(int argc, char** argv) {
     assert(ProceduralFace::Damage(before_color, after_color, color_damage) == 1);
     assert(color_damage[0].w == kSide && color_damage[0].h == kSide);
 
+    // Changing the eye pigment redraws only the two eye regions and matches a full frame.
+    auto before_eyes = face.CurrentPose();
+    auto after_eyes = before_eyes;
+    after_eyes.eye_color = 0xff2010u;
+    std::vector<uint16_t> full_eyes(kSide * kSide), partial_eyes(kSide * kSide);
+    RasterizeRegions(before_eyes, &full, 1, full_eyes.data(), kSide, 0, 0, false);
+    partial_eyes = full_eyes;
+    const unsigned eye_damage_count = ProceduralFace::Damage(before_eyes, after_eyes, color_damage);
+    assert(eye_damage_count == 2);
+    RasterizeRegions(after_eyes, color_damage, eye_damage_count, partial_eyes.data(), kSide, 0, 0, false);
+    RasterizeRegions(after_eyes, &full, 1, full_eyes.data(), kSide, 0, 0, false);
+    assert(partial_eyes == full_eyes);
+    assert(full_eyes != Frame(face));
+
     static_assert(kProceduralSemanticCount == 29);
     for (unsigned i = 0; i < kProceduralSemanticCount; ++i)
         assert(FindProceduralSemantic(kProceduralSemanticNames[i]) == i);
@@ -118,7 +286,7 @@ int main(int argc, char** argv) {
                 assert(batched == patched);
                 const auto next = Frame(face);
                 assert(patched == next);
-                if (BackgroundChannels(old_pose) != BackgroundChannels(face.CurrentPose()) &&
+                if (EyeChannels(old_pose) != EyeChannels(face.CurrentPose()) &&
                     (count != 1 || regions[0].w != kSide || regions[0].h != kSide)) {
                     assert(patched[0] == next[0]);
                     ++avoided_full_redraws;
@@ -198,9 +366,16 @@ int main(int argc, char** argv) {
             ppm.write(rgb, 3);
         }
     }
+#if defined(DESKBOT_IS_VAMPIRE) && DESKBOT_IS_VAMPIRE
+    assert(avoided_full_redraws == 0);
+#else
     assert(avoided_full_redraws > 0);
+#endif
     std::cout << "{\"semantics\":29,\"switches\":" << switches << ",\"redraws\":" << redraws
               << ",\"avoided_full_redraws\":" << avoided_full_redraws
+#ifdef DESKBOT_IS_VAMPIRE
+              << ",\"submitted_pixels\":" << submitted << ",\"original_pixels\":" << original
+#endif
               << ",\"interrupts\":" << interrupts << ",\"state_bytes\":" << sizeof(face)
               << ",\"snapshot_bytes\":0}\n";
 }

@@ -345,6 +345,73 @@ async function checkFeatureShare(page, plan) {
   }
 }
 
+async function checkImpact(page, guide) {
+  const ui = id => page.locator("#impact-" + id);
+  const example = key => page.locator('[data-impact="' + key + '"]');
+  const paths = Object.keys(guide.impact.files);
+  const policy = paths.find(p => p.endsWith("/interaction_policy.h"));
+  await page.goto(pathToFileURL(pagePath).href + "#impact");
+  assert.equal(await ui("select").locator("option").count(),
+    paths.length + guide.capability_plan.capabilities.length);
+  assert.match(await ui("source").innerText(), /touch_sensor\.cc/);
+  await ui("select").selectOption("file/scripts/dev_impact.py");
+  assert.match(await ui("scenes").innerText(), /模块索引与任务计划.*ESPDesign 离线指南/s);
+  assert.match(await ui("commands").innerText(), /node tests\/esp-design-browser.cjs/);
+  await example("head_touch").click();
+  assert.equal(await ui("refs").isVisible(), false);
+  assert.match(await ui("scenes").innerText(), /摸一下.*三连触/s);
+  assert.equal(await ui("templates").locator("details").count(), 2);
+  await example("interaction_policy").click();
+  assert.equal(new URL(page.url()).hash, "#impact/file/" + policy);
+  await page.reload();
+  assert.equal(await example("interaction_policy").getAttribute("aria-pressed"), "true");
+  assert.match(await ui("track").innerText(), /计时与提醒.*摸头与手势/s);
+  assert.match(await ui("edges").innerText(), /alarm_end\.cc 第 \d+ 行 → interaction_ticket\.h/);
+  assert.equal(await ui("edges").locator("p").count(), guide.impact.files[policy].references.length);
+  assert.equal(await ui("source").locator("a").getAttribute("href"), guide.root + policy);
+  assert.equal(await ui("templates").locator("details").count(), 4);
+  await ui("copy").click();
+  const brief = await page.evaluate(() => window.copiedText);
+  assert.match(brief, /--file "interaction_policy.h" --json/);
+  for (const cmd of guide.impact.files[policy].commands) assert.ok(brief.includes(cmd));
+  assert.match(brief, /trace --scenario touch-chat/);
+  assert.match(brief, /功能样板 · 只响一次的闹钟/);
+  assert.match(brief, /组合建议 · 安静陪我专注/);
+  await ui("templates").getByText("只响一次的闹钟", {exact:false}).first().click();
+  await ui("templates").locator('a[href="#feature-templates/alarm"]').click();
+  await page.locator('[data-feature="alarm"][aria-pressed=true]').waitFor();
+  await page.goBack();
+  await example("interaction_policy").waitFor();
+  await ui("select").selectOption("capability/touch");
+  assert.match(await ui("commands").innerText(), /--capability touch --json/);
+  await ui("track").locator('a[href$="/touch_sensor.cc"]').click();
+  await example("head_touch").and(page.locator('[aria-pressed="true"]')).waitFor();
+  await ui("track").locator('a[href="#capabilities/touch"]').click();
+  await page.locator('#cap-impact[href="#impact/capability/touch"]').click();
+  await page.waitForFunction(() => document.querySelector("#impact-select").value === "capability/touch");
+  await ui("track").locator('a[href="#module-detail"]').first().click();
+  await page.locator("#module-registry summary").click();
+  const moduleLink = page.locator('#module-index a[href="#impact/file/' + policy + '"]').first();
+  await moduleLink.click();
+  await page.waitForFunction(p => document.querySelector("#impact-select").value === "file/" + p, policy);
+  await ui("select").selectOption("file/tests/cpp/memo_stubs/nvs.h");
+  assert.equal(await ui("empty").isVisible(), true);
+  assert.equal(await ui("templates").locator("details").count(), 0);
+  assert.match(await ui("track").innerText(), /检查与预览/);
+  await example("storage").click();
+  assert.match(await ui("scenes").innerText(), /备忘录已满/);
+  await example("clock_state").click();
+  assert.match(await ui("templates").innerText(), /专注一小会儿.*只响一次的闹钟/s);
+  for (const width of [1366, 768, 390, 320]) {
+    await page.setViewportSize({width, height:900});
+    await example("interaction_policy").click();
+    await ui("roles").locator("summary").click();
+    await ui("brief").locator("summary").click();
+    const fits = await page.locator("#impact").evaluate(el => el.scrollWidth <= el.clientWidth);
+    assert.ok(fits, "impact panel at " + width);
+  }
+}
+
 async function main() {
   const manifest = manifestPath ? JSON.parse(fs.readFileSync(manifestPath, "utf8")) : fixture;
   const browser = await chromium.launch(launchOptions);
@@ -1134,6 +1201,7 @@ async function main() {
     dev.verification.identity.boot_id = dev.observed_boot_id;
     await checkCreator(page, guide.capability_plan, manifest, local, hostFixture);
     await checkFeatureShare(page, guide.capability_plan);
+    await checkImpact(page, guide);
     await page.goto("about:blank");
     await page.goto(pathToFileURL(pagePath).href + "#scene-contract");
     assert.equal(await explorer.isVisible(), true);
@@ -1143,7 +1211,8 @@ async function main() {
     assert.deepEqual(errors, []);
     console.log("ESPDesign passed with", capabilities.length, "capabilities,", templates.length, "templates,",
       Object.keys(live).length, "interactive features, creator export, v1/v2 share round trips, DFM1 playback, CLI import, evidence,",
-      roadmap.length, "roadmap stages, deep links, workflow, scene contracts, traces, evidence, imports and responsive layout.");
+      Object.keys(guide.impact.files).length, "impact sources,", roadmap.length,
+      "roadmap stages, deep links, workflow, scene contracts, traces, evidence, imports and responsive layout.");
   } finally {
     await browser.close();
   }

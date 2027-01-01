@@ -1,5 +1,16 @@
 # 当前基线与验证状态 / Baseline Status
 
+## 双角色构建与实机记录
+
+| 范围 | 版本 | 已核对的内容 |
+| --- | --- | --- |
+| 主线电脑构建 | `build-75tu19dr` · ELF `9583571e…` | N32R16 回环配置，Cowboy 口型镜像修正版，App 3,746,464 B，分区余 2,397,536 B，8 条编译警告。[构建详情](expression-pipeline.md#双角色实时表演) |
+| 12 月 30 日实机 | `build-q6srij6r` · ELF `a7477570…` | 牛仔版。1 月 1 日 USB 观察的固件与启动编号和安装回执一致，主页待机。直接回退为 `build-g240_5j3`。 |
+| 1 月 1 日并行试装 | `build-tm1bgy1v` · ELF `e9ffbcef…` | 专注钟集成试验。App、NVS、应用区外数据和启动核验通过，直接回退为 `build-q6srij6r`。基础 5 步和专注钟专项通过。工具第 15 步由主人手动停止，自动检查读到主页聆听，三轮语音待验。 |
+| 现场验收基线 | `build-ef17oq_6` | 12 月 24 日安装，25 日复测。实屏与三轮有声问答均有现场确认。 |
+
+主线电脑构建用 `offline-ci` 验证编译与产物，实际编译的 `deskbot-display/esp_udp.cc` SHA-256 为 `b53f86000390bedd9aefb2a548d7986f24cab611274d5df835eaba6b51237d33`。实机使用独立的联网配置。安装事务和完整快照保存在本机。
+
 ## 12 月 24 日实时形态版
 
 [任务 `task-rxni81y_`](../artifacts/agent-evidence/2026-12-27/agent-development/task-runs/task-rxni81y_/manifest.json) 将[诊断版 `build-ef17oq_6`](../artifacts/agent-evidence/2026-12-27/agent-development/build-runs/build-ef17oq_6/report.json)装入 COM4 的 N32R16。App 3,692,608 B，分区余 2,451,392 B，本次增量构建记录 0 条警告。安装回读、NVS、App 区外 Flash、同次开机基础 5 步、工具 16 步和 12 次表情派发均已核对。[安装回执](../artifacts/agent-evidence/2026-12-27/e3c-live-20261224-wifi-rxni81y--live/install-result.json) · [同版记录](esp-design/release-candidate-20261224.json) · [直接回退 `build-jb9zw_oc`](../artifacts/agent-evidence/2026-12-27/e3c-live-20261224-wifi-rxni81y--live/preflight.json)

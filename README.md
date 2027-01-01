@@ -45,9 +45,9 @@ flowchart LR
 
 [![ESPDesign 实时表情工作台](docs/images/espdesign-motion.png)](artifacts/esp-design/index.html#motion-workbench)
 
-**双角色实验** · [打开项目](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/blob/main/README.zh-CN.md) · [下载离线预览](https://raw.githubusercontent.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/main/artifacts/round-face-v2/characters.html)
+**双角色实时表演** · [打开离线工作台](artifacts/round-face-v2/characters.html) · [创作流程与测量](docs/characters.md)
 
-同样是生气，绯夜露出一点獠牙，流金沙丘只让一侧胡梢抽动。打开「模拟说话」，能看到同一句话如何带动不同部位。把角色接入本体时，按[固件表情技能](.agents/skills/deskbot-firmware-face/SKILL.md)核对动作表版本、口型、局部刷新和语音。
+同一个「搞怪」，绯夜放出蝙蝠却被吓了一跳，流金沙丘抛接雪茄险些失手。角色共享语义和语音输入，各自保留动作节拍与道具。打开「模拟说话」，看同一句声音怎样带动眼睛、嘴角和胡梢。接入本体时，按[固件表情技能](.agents/skills/deskbot-firmware-face/SKILL.md)核对动作表版本、口型、局部刷新和语音。
 
 [![绯夜与流金沙丘的双角色动态对照](https://raw.githubusercontent.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/main/artifacts/round-face-v2/duet.gif)](https://github.com/404-NOT-FOUND-ERROR/Real-time-ESP-reaction-workspace/blob/main/README.zh-CN.md)
 
@@ -59,7 +59,13 @@ flowchart LR
 
 ## 当前主线
 
-当前主线基于 ESP32-S3 N32R16，使用 360 × 360 圆屏、16 MiB PSRAM、C61 底座和小智语音。最新实机版本 `build-ef17oq_6` 已完成安装回读、基础 5 步、工具 16 步、12 次表情派发和三轮语音验收。
+当前主线基于 ESP32-S3 N32R16，使用 360 × 360 圆屏、16 MiB PSRAM、C61 底座和小智语音。实机基线 `build-ef17oq_6` 通过了安装回读、基础 5 步、工具 16 步、12 次表情派发和三轮语音验收。
+
+V2 把时间写成点阵，让进度沿着圆屏边缘走。打开交互样机，可以和当前固件使用的 V1 柔光风格对照。
+
+![圆屏设计的六个示例](docs/round-ui/dials.png)
+
+[圆屏设计 · 试用 V2 点阵与 V1 柔光](docs/round-ui/index.html) · [迁移规范](docs/round-ui/DESIGN.md)
 
 | 能力 | 当前状态 |
 | --- | --- |

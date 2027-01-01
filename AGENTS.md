@@ -9,4 +9,4 @@
 - 固件合入按[语音交接](docs/voice-handoff.md)保留看门狗、会话清理和实际编译的 UDP 组件。构建、安装、自动观测、实屏及三轮有声问答分别标明同版证据。
 - 中文沟通简洁自然，说明关键选择、验证结果与遗留事项。工作流或公共契约变化时，同步 [ESPDesign 规则与指南](ESPDesign.md#可视化规则)。
 
-表情的固件接入和性能诊断见[项目技能](.agents/skills/deskbot-firmware-face/SKILL.md)。圆屏工具以 [360 × 360 原稿](docs/round-ui/design-v2.1.html)和[共享布局](docs/display-menu-layout.md)为准。
+表情的固件接入和性能诊断见[项目技能](.agents/skills/deskbot-firmware-face/SKILL.md)。实装工具沿用 [V1 原稿](docs/round-ui/design-v2.1.html)与[共享布局](docs/display-menu-layout.md)。设计迭代见 [V2 点阵规范](docs/round-ui/DESIGN.md)和[交互示例](docs/round-ui/index.html)。

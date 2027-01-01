@@ -23,7 +23,7 @@ flowchart LR
 
 Agent 构建依赖已集中到 `tests/requirements-agent-toolchain.txt`。Windows CI 使用独立 ESP-IDF 目录、回环配对和同一任务入口，完成 N32R16 预检、构建、产物检查与候选清单。电脑端任务 `task-0qk5zhwj` 的构建 `build-4lxnknmu` 与候选归档均通过；本轮没有写入设备。19 项 USB／Wi-Fi 测试、166 项 Agent 和模块测试、ESPDesign 与实时表情浏览器流程也通过。
 
-全量套件跑完 1,355 项后，发现 9 项旧工作台产物复现不一致、3 项旧源码边界测试和 5 项历史锚点检查失败。它们属于 11 月发布记录和更早实验的来源追踪，原记录继续保留。阶段 3.1 为历史报告建立了 12 月 27 日来源审查，并把发布快照更新、历史回放、当前模块回归分开展示。旧报告沿当时输入重放，当前源码变化逐条保存前后摘要和原因。275 条文档回执链接现已指向 210 份仓库内证据副本，总量约 8 MB。公开副本去掉设备唯一标识、本机路径和 Wi-Fi 地址，清单同时保留原件摘要与副本摘要。完整发布检查恢复通过。下一步在 GitHub 托管运行中核对 Linux、Windows 两类作业的同版产物与失败摘要。
+全量套件跑完 1,355 项后，发现 9 项旧工作台产物复现不一致、3 项旧源码边界测试和 5 项历史锚点检查失败。它们属于 11 月发布记录和更早实验的来源追踪，原记录继续保留。12 月 27 日的来源审查把发布快照更新、历史回放、当前模块回归分开展示。旧报告沿当时输入重放，当前源码变化逐条保存前后摘要和原因。275 条文档回执链接现已指向 210 份仓库内证据副本，总量约 8 MB。公开副本去掉设备唯一标识、本机路径和 Wi-Fi 地址，清单同时保留原件摘要与副本摘要。完整发布检查恢复通过。[主线 34c7b03 的三项 CI](https://github.com/404-NOT-FOUND-ERROR/DeskBot-Hardware/actions/runs/52688976819) 已通过，覆盖 Linux 检查和 Windows 独立构建。
 
 [构建与专项结果](agent-development.md#n32r16-独立构建记录) · [任务记录](../artifacts/agent-evidence/2026-12-27/agent-development/task-runs/task-0qk5zhwj/manifest.json) · [产物归档](../artifacts/agent-evidence/2026-12-27/agent-development/task-runs/task-0qk5zhwj/release-candidate.json) · [当前源码审查](../artifacts/publication-20261227/source-review.json)
 
@@ -49,6 +49,14 @@ Agent 构建依赖已集中到 `tests/requirements-agent-toolchain.txt`。Window
 | 3.5 | 资源预估与回归 | 对照预计开销、固件大小和实测的显示、语音与内存表现。 |
 | 3.6 | ESPDesign 创作流程 | 从原始想法回到预览、改动、验收与恢复记录。 |
 | 3.7 | 安静陪伴 | 在书桌上试一轮完整专注，观察打断、取消和结束后的恢复。 |
+
+### 3.1 · 一次摸头，哪些地方要一起试
+
+在[改动影响](../artifacts/esp-design/index.html#impact)里选「只改摸头手势」，先看轻触时的表情，再试三连触开聊。切到「改共用规则」，清单里多了番茄钟和闹钟。点开源码引用，能看到手势和提醒怎样经由 `interaction_ticket.h` 走到同一份判断。
+
+Agent 和离线页面使用同一个索引。工具从模块登记和真实引用行找到代码，再从场景、能力和样板里取复测动作。可以先查一个文件，也可以在收尾时对照整次 Git 改动。[查询命令与覆盖范围](../DEVELOPMENT.md#查询改动影响)
+
+下一步进入 3.2。沿用这份来源和复测清单，给「专注时摸摸它」定义回应时机、中断和恢复。
 
 ## 标准化里程碑
 

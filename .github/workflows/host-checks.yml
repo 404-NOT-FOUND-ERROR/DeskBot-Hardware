@@ -36,6 +36,7 @@ jobs:
         run: |
           python scripts/dev-module.py display-menu preview --firmware
           node tests/display-menu-layout-browser.cjs
+          node tests/round-ui-design.cjs
       - name: Expression workbench and player checks
         if: ${{ !cancelled() && steps.module-dependencies.outcome == 'success' }}
         env:
@@ -48,6 +49,11 @@ jobs:
         run: python scripts/dev-module.py daily-interaction trace --output tmp/agent-development/interaction-trace-contract.json
       - name: Real-time face generation and renderer checks
         run: python scripts/dev-module.py realtime-face check
+      - name: Production-player character workbench
+        if: ${{ !cancelled() && steps.module-dependencies.outcome == 'success' }}
+        env:
+          DESKBOT_PLAYWRIGHT_MODULE: ${{ github.workspace }}/tmp/browser-runtime/node_modules/playwright
+        run: python scripts/dev-module.py realtime-face check --browser
       - name: Xiaozhi session and reply-audio checks
         run: python scripts/dev-module.py xiaozhi-voice check
       - name: On-device memo and browser preview
@@ -131,6 +137,7 @@ jobs:
         env:
           DESKBOT_PLAYWRIGHT_MODULE: ${{ github.workspace }}/tmp/browser-runtime/node_modules/playwright
         run: |
+          node tests/round-face-speech-browser.cjs
           node tests/esp-design-face-browser.cjs
           node tests/esp-design-browser.cjs
           node tests/esp-design-ulemii.cjs
@@ -200,6 +207,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare the character preview checks
+        run: |
+          npm install --prefix tmp/browser-runtime --no-save --no-package-lock --no-audit --no-fund playwright@1.62.1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node tmp/browser-runtime/node_modules/playwright/cli.js install chromium
       - name: Select isolated ESP-IDF directories
         run: |
           "IDF_PATH=$env:RUNNER_TEMP/deskbot-idf" >> $env:GITHUB_ENV

@@ -1,4 +1,5 @@
 import json
+from hashlib import sha256
 import subprocess
 import sys
 import unittest
@@ -6,12 +7,53 @@ from copy import deepcopy
 from pathlib import Path
 
 from scripts.release_candidate import build_candidate, validate, recovery_snapshot, published, load_json
+from scripts.motion_preview import CHARACTER_INPUTS, motion_data
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReleaseCandidateTests(unittest.TestCase):
+    @staticmethod
+    def as_current_v3(candidate):
+        source = motion_data()
+        data = source["data"]
+        motion = candidate["motion"]
+        motion.update(
+            schema=data["schema"], character=source["character"], character_id=source["character_id"],
+            screen=data["screen"], performances=len(data["clips"]),
+            semantic_count=len(data["semanticOrder"]),
+            sparse_poses=sum(len(clip["keys"]) for clip in data["clips"].values()),
+            aliases=len(data["aliases"]), transition_ms=data["lifecycle"]["transitionMs"],
+            semantic_sha256=source["index"].get("semantic_sha256", motion["semantic_sha256"]),
+            input_sha256=source["input_sha256"], generator_sha256=source["generator_sha256"],
+            compiled_header_sha256=source["header_sha256"], renderer_sha256=source["renderer_sha256"],
+            mapping_sha256=source["mapping_sha256"], index=source["index"],
+            differences=None, draw_source=source["draw_source"],
+            **{key: source[key] for key in CHARACTER_INPUTS},
+        )
+        motion["semantic_sha256"] = sha256(
+            json.dumps(data["semanticOrder"], separators=(",", ":")).encode()).hexdigest()
+        return candidate
+
+    def test_realtime_motion_v3_keeps_the_release_contract(self):
+        candidate = load_json(ROOT / "docs/esp-design/release-offline-20261224.json")
+        self.as_current_v3(candidate)
+        self.assertEqual(validate(candidate)["status"], "built")
+
+    def test_realtime_motion_v3_requires_its_theme_and_draw_source_binding(self):
+        candidate = load_json(ROOT / "docs/esp-design/release-offline-20261224.json")
+        self.as_current_v3(candidate)
+        for mutate in (
+            lambda value: value["motion"].update(character_id="deskbot.vampire"),
+            lambda value: value["motion"].pop("draw_source"),
+            lambda value: value["motion"]["draw_source"]["character_raster"].update(path="wrong.inc"),
+        ):
+            edited = json.loads(json.dumps(candidate))
+            mutate(edited)
+            with self.assertRaises(ValueError):
+                validate(edited)
+
     def test_real_offline_build_contains_no_installation_or_performance_claims(self):
         candidate = load_json(ROOT / "docs/esp-design/release-offline-20261224.json")
         self.assertEqual(validate(candidate)["status"], "built")
